@@ -4,11 +4,9 @@ import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.PendingIntent;
 import android.app.Service;
-import android.app.admin.DevicePolicyManager;
 import android.app.usage.UsageStats;
 import android.app.usage.UsageStatsManager;
 import android.content.BroadcastReceiver;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -17,14 +15,13 @@ import android.os.IBinder;
 import androidx.annotation.Nullable;
 
 import com.arcturus.haven.R;
-import com.arcturus.haven.receivers.HavenDeviceAdminReceiver;
 import com.arcturus.haven.ui.DummyActivity;
 import com.arcturus.haven.util.SettingsManager;
 import com.arcturus.haven.util.Utility;
 
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -63,6 +60,7 @@ public class FreezeService extends Service {
             // for "skipping foreground apps"
             // No app is foreground after the screen is locked.
             mScreenLockTime = new Date().getTime();
+            mUsageStats = Collections.emptyMap();
             if (SettingsManager.getInstance().getSkipForegroundEnabled() &&
                     Utility.checkUsageStatsPermission(FreezeService.this)) {
                 UsageStatsManager usm = getSystemService(UsageStatsManager.class);
@@ -74,7 +72,6 @@ public class FreezeService extends Service {
             mAlarmManager.set(AlarmManager.RTC_WAKEUP,
                     System.currentTimeMillis() + ((long) SettingsManager.getInstance().getAutoFreezeDelay()) * 1000,
                     null, mFreezeWork, null);
-            registerReceiver(mUnlockReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
         }
     };
 
@@ -93,7 +90,7 @@ public class FreezeService extends Service {
     // or "do not freeze foreground apps" is not enabled,
     // then we won't need any usage stats, so we just keep
     // it empty in those cases
-    private Map<String, UsageStats> mUsageStats = new HashMap<>();
+    private Map<String, UsageStats> mUsageStats = Collections.emptyMap();
     private long mScreenLockTime = -1;
 
     // Delayed work
@@ -101,12 +98,7 @@ public class FreezeService extends Service {
 
     private AlarmManager.OnAlarmListener mFreezeWork = () -> {
         synchronized (FreezeService.class) {
-            // Cancel the unlock receiver first - the delay has passed if this work is executed
-            unregisterReceiver(mUnlockReceiver);
-
             if (sAppToFreeze.size() > 0) {
-                DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
-                ComponentName adminComponent = new ComponentName(FreezeService.this, HavenDeviceAdminReceiver.class);
                 for (String app : sAppToFreeze) {
                     boolean shouldFreeze = true;
                     UsageStats stats =  mUsageStats.get(app);
@@ -117,7 +109,7 @@ public class FreezeService extends Service {
                     }
 
                     if (shouldFreeze) {
-                        dpm.setApplicationHidden(adminComponent, app, true);
+                        Utility.setWorkAppHidden(FreezeService.this, app, true);
                     }
                 }
                 sAppToFreeze.clear();
@@ -132,6 +124,7 @@ public class FreezeService extends Service {
         mAlarmManager = getSystemService(AlarmManager.class);
         // This is the only thing that we do
         registerReceiver(mLockReceiver, new IntentFilter(Intent.ACTION_SCREEN_OFF));
+        registerReceiver(mUnlockReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
         // Use foreground notification to keep this service alive until screen is locked
         setForeground();
     }
@@ -139,6 +132,8 @@ public class FreezeService extends Service {
     @Override
     public void onDestroy() {
         super.onDestroy();
+        mAlarmManager.cancel(mFreezeWork);
+        unregisterReceiver(mUnlockReceiver);
         unregisterReceiver(mLockReceiver);
     }
 

@@ -1,6 +1,6 @@
 package com.arcturus.haven.ui;
 
-import android.app.admin.DevicePolicyManager;
+import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
         initSearch();
         mStorage = LocalStorageManager.getInstance();
 
-        if (getSystemService(DevicePolicyManager.class).isProfileOwnerApp(getPackageName())) {
+        if (Utility.isHavenManagedProfile(this)) {
             // We are now in our own profile
             // We should never start the main activity here.
             android.util.Log.d("MainActivity", "started in user profile. stopping.");
@@ -120,7 +120,8 @@ public class MainActivity extends AppCompatActivity {
             // System has already finished provisioning, but Haven still
             // needs to be brought up inside the work profile
             mResumeSetup.launch(null);
-        } else if (!mStorage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)) {
+        } else if (!mStorage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)
+                && !Utility.isWorkProfileAvailable(this)) {
             mStartSetup.launch(null);
         } else {
             // Initialize the settings
@@ -150,7 +151,7 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onServiceDisconnected(ComponentName name) {
-                // dummy
+                mServiceMain = null;
             }
         }, false);
     }
@@ -173,7 +174,11 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
-        mTryStartWorkService.launch(intent);
+        try {
+            mTryStartWorkService.launch(intent);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            showWorkServiceUnavailable();
+        }
     }
 
     private void tryStartWorkServiceCb(ActivityResult result) {
@@ -195,18 +200,34 @@ public class MainActivity extends AppCompatActivity {
         // Bind to the HavenService in work profile
         Intent intent = new Intent(DummyActivity.START_SERVICE);
         intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
-        Utility.transferIntentToProfile(this, intent);
-        mBindWorkService.launch(intent);
+        try {
+            Utility.transferIntentToProfile(this, intent);
+            mBindWorkService.launch(intent);
+        } catch (IllegalStateException | ActivityNotFoundException | SecurityException e) {
+            showWorkServiceUnavailable();
+        }
     }
 
     private void bindWorkServiceCb(ActivityResult result) {
-        if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-            Bundle extra = result.getData().getBundleExtra("extra");
-            IBinder binder = extra.getBinder("service");
-            mServiceWork = IHavenService.Stub.asInterface(binder);
+        Intent data = result.getData();
+        Bundle extra = data == null ? null : data.getBundleExtra("extra");
+        IBinder binder = extra == null ? null : extra.getBinder("service");
+        if (result.getResultCode() != RESULT_OK || binder == null || mServiceMain == null) {
+            showWorkServiceUnavailable();
+            return;
+        }
+        mServiceWork = IHavenService.Stub.asInterface(binder);
+        try {
             registerStartActivityProxies();
             buildView();
+        } catch (RemoteException e) {
+            mServiceWork = null;
+            showWorkServiceUnavailable();
         }
+    }
+
+    private void showWorkServiceUnavailable() {
+        Toast.makeText(this, R.string.work_service_unavailable, Toast.LENGTH_SHORT).show();
     }
 
     private void buildView() {
@@ -279,31 +300,27 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
-    private void registerStartActivityProxies() {
-        try {
-            mServiceMain.setStartActivityProxy(new IStartActivityProxy.Stub() {
-                @Override
-                public void startActivity(Intent intent) throws RemoteException {
-                    MainActivity.this.startActivity(intent);
-                }
-            });
+    private void registerStartActivityProxies() throws RemoteException {
+        mServiceMain.setStartActivityProxy(new IStartActivityProxy.Stub() {
+            @Override
+            public void startActivity(Intent intent) throws RemoteException {
+                MainActivity.this.startActivity(intent);
+            }
+        });
 
-            mServiceWork.setStartActivityProxy(new IStartActivityProxy.Stub() {
-                @Override
-                public void startActivity(Intent intent) throws RemoteException {
-                    // Using the full intent may cause the package manager to
-                    // fail to find the DummyActivity inside profile.
-                    // Instead we try to use an empty intent with only the action
-                    // and then extract the correct component name
-                    Intent dummyIntent = new Intent(intent.getAction());
-                    Utility.transferIntentToProfileUnsigned(MainActivity.this, dummyIntent);
-                    intent.setComponent(dummyIntent.getComponent());
-                    MainActivity.this.startActivity(intent);
-                }
-            });
-        } catch (RemoteException e) {
-            throw new RuntimeException(e);
-        }
+        mServiceWork.setStartActivityProxy(new IStartActivityProxy.Stub() {
+            @Override
+            public void startActivity(Intent intent) throws RemoteException {
+                // Using the full intent may cause the package manager to
+                // fail to find the DummyActivity inside profile.
+                // Instead we try to use an empty intent with only the action
+                // and then extract the correct component name
+                Intent dummyIntent = new Intent(intent.getAction());
+                Utility.transferIntentToProfileUnsigned(MainActivity.this, dummyIntent);
+                intent.setComponent(dummyIntent.getComponent());
+                MainActivity.this.startActivity(intent);
+            }
+        });
     }
 
     @Override
@@ -380,8 +397,10 @@ public class MainActivity extends AppCompatActivity {
         if (itemId == R.id.main_menu_settings) {
             Intent settingsIntent = new Intent(this, SettingsActivity.class);
             Bundle extras = new Bundle();
-            extras.putBinder("profile_service", mServiceWork.asBinder());
-            settingsIntent.putExtra("extras", extras);
+            if (mServiceWork != null && mServiceWork.asBinder().isBinderAlive()) {
+                extras.putBinder("profile_service", mServiceWork.asBinder());
+                settingsIntent.putExtra("extras", extras);
+            }
             startActivity(settingsIntent);
             return true;
         }
@@ -429,6 +448,10 @@ public class MainActivity extends AppCompatActivity {
 
     private void onApkSelected(Uri uri) {
         if (uri == null) return;
+        if (mServiceWork == null || !mServiceWork.asBinder().isBinderAlive()) {
+            showWorkServiceUnavailable();
+            return;
+        }
         UriForwardProxy proxy = new UriForwardProxy(getApplicationContext(), uri);
 
         try {
@@ -444,7 +467,7 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
         } catch (RemoteException e) {
-            // Well, I don't know what to do then
+            showWorkServiceUnavailable();
         }
     }
 }

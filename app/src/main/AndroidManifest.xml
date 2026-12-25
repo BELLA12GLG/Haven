@@ -147,6 +147,7 @@
 
         <!-- The Settings activity -->
         <activity android:name=".ui.SettingsActivity"
+            android:exported="false"
             android:label="@string/settings" />
 
         <!-- An activity that wraps intents that cross the profile boundary -->

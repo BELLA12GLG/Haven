@@ -1,6 +1,7 @@
 package com.arcturus.haven.ui;
 
 import android.app.ActivityManager;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -10,6 +11,7 @@ import android.os.Bundle;
 import android.os.RemoteException;
 import android.provider.Settings;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -58,6 +60,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     private CheckBoxPreference mPrefAutoFreezeService = null;
     private CheckBoxPreference mPrefSkipForeground = null;
     private CheckBoxPreference mPrefPaymentStub = null;
+    private CheckBoxPreference mPrefWorkDebugging = null;
 
     private DropDownPreference mPrefAutoFreezeDelay = null;
 
@@ -74,8 +77,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     @Override
     public void onCreatePreferences(Bundle bundle, String s) {
         addPreferencesFromResource(R.xml.preferences_settings);
-        mServiceWork = IHavenService.Stub.asInterface(
-                getActivity().getIntent().getBundleExtra("extras").getBinder("profile_service"));
+        Bundle extras = requireActivity().getIntent().getBundleExtra("extras");
+        mServiceWork = IHavenService.Stub.asInterface(extras == null ? null : extras.getBinder("profile_service"));
 
         // Set experience mode switcher
         Preference modePref = findPreference(SETTINGS_EXPERIENCE_MODE);
@@ -120,6 +123,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         mPrefPaymentStub = (CheckBoxPreference) findPreference(SETTINGS_PAYMENT_STUB);
         mPrefPaymentStub.setChecked(mManager.getPaymentStubEnabled());
         mPrefPaymentStub.setOnPreferenceChangeListener(this);
+        mPrefWorkDebugging = findPreference("settings_work_debugging");
+        mPrefWorkDebugging.setOnPreferenceChangeListener(this);
 
         // === Services ===
         mPrefAutoFreezeService = (CheckBoxPreference) findPreference(SETTINGS_AUTO_FREEZE_SERVICE);
@@ -144,8 +149,12 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         // as it requires SYSTEM_ALERT_WINDOW which
         // is not allowed on Go devices
         ActivityManager am = (ActivityManager) getContext().getSystemService(Context.ACTIVITY_SERVICE);
-        if (am.isLowRamDevice()) {
+        if (am == null || am.isLowRamDevice()) {
             mPrefCrossProfileFileChooser.setEnabled(false);
+        }
+        if (mServiceWork == null) {
+            mPrefCrossProfileFileChooser.setEnabled(false);
+            mPrefSkipForeground.setEnabled(false);
         }
     }
 
@@ -162,6 +171,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     @Override
     public void onResume() {
         super.onResume();
+        refreshWorkDebugging();
 
         // Update all preferences that may change when returning
         // i.e. preferences that open another dialog for picking
@@ -185,12 +195,58 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     private boolean openSummaryUrl(Preference pref) {
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setData(Uri.parse(pref.getSummary().toString()));
-        startActivity(intent);
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(requireContext(), R.string.no_activity_for_link, Toast.LENGTH_SHORT).show();
+        }
         return true;
+    }
+
+    private void refreshWorkDebugging() {
+        mPrefWorkDebugging.setEnabled(false);
+        if (mServiceWork != null) {
+            try {
+                mPrefWorkDebugging.setChecked(mServiceWork.isWorkProfileDebuggingAllowed());
+                mPrefWorkDebugging.setSummary(R.string.settings_work_debugging_desc);
+                mPrefWorkDebugging.setEnabled(true);
+                return;
+            } catch (RemoteException | SecurityException | IllegalStateException e) {
+                // The profile can disconnect while Settings remains open.
+            }
+        }
+        mPrefWorkDebugging.setChecked(false);
+        mPrefWorkDebugging.setSummary(R.string.work_service_unavailable);
+    }
+
+    private void setWorkDebugging(boolean allowed) {
+        boolean applied = false;
+        try {
+            applied = mServiceWork != null && mServiceWork.setWorkProfileDebuggingAllowed(allowed);
+        } catch (RemoteException | SecurityException | IllegalStateException e) {
+            // Refresh the displayed policy even if applying it failed.
+        }
+        refreshWorkDebugging();
+        if (!applied) {
+            Toast.makeText(requireContext(), R.string.settings_work_debugging_failed, Toast.LENGTH_LONG).show();
+        }
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newState) {
+        if (preference == mPrefWorkDebugging) {
+            if ((boolean) newState) {
+                new MaterialAlertDialogBuilder(requireContext())
+                        .setTitle(R.string.settings_work_debugging)
+                        .setMessage(R.string.settings_work_debugging_warning)
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(R.string.first_run_alert_continue, (dialog, which) -> setWorkDebugging(true))
+                        .show();
+            } else {
+                setWorkDebugging(false);
+            }
+            return false;
+        }
         if (preference == mPrefCrossProfileFileChooser) {
             boolean enabled = (boolean) newState;
             if (!enabled) {

@@ -4,13 +4,32 @@ This records the implementation state of the 16 open GitHub issues reviewed on
 2026-10-27. It pairs each issue with the source files changed and the remaining
 evidence needed before calling a device-specific report resolved.
 
+## Haven 1.0.0 follow-up
+
+| Issue | Change or remaining dependency |
+| --- | --- |
+| #21, #30, #31, #39 | Settings uses a stable fragment container ID and opens even if the work-profile service has yet to connect. The fragment disables service-dependent controls when started without a service. The settings test covers launch and recreation. OEM-specific symptoms still require testing on the reported devices. |
+| #32 and #5 | The isolation manager exposes a work-profile ADB and Shizuku compatibility toggle using the profile owner's Android debugging policy. Confirm access with an already-authorized Shizuku client on the target ROM. |
+| #1 | Setup diagnostics include the Android security patch and provisioning outcome. AOSP's provisioning flow still depends on the vendor ROM's managed-profile support. Test against a current affected device and capture the copied report. |
+| #22 and #37 | The current app accepts an Android-managed ownership transfer and recognizes the adopted profile. An old-package bridge release still requires the matching legacy signing key or signing lineage and validation on a legacy install. |
+| #40 | The README documents the separate F-Droid package entry needed for the new application ID. Publication depends on the F-Droid maintainer. |
+| Upstream PRs #34, #36 | Ported missing Russian translations and the weighted app-list layout that keeps the pager at its available height. |
+
+For device validation, install the same disposable third-party app in the
+personal and work profiles. Freeze and unfreeze its work copy through Haven,
+then verify the personal copy still launches and work data survives. Repeat
+with screen-off auto-freeze and the batch command. Verify protected apps have
+no freeze or uninstall action and exercise the settings gear with a paused or
+unavailable work profile. Use an emulator snapshot for tests that intentionally
+damage the work environment.
+
 ## Product decisions
 
 - **#3 — Internet blocking:** do not add a built-in VPN firewall. Recommend
   closing the feature request as not planned unless it is narrowed to a
   specific, well-bounded use case.
-- **#5 — Shizuku:** do not add generic Shizuku support. Recommend closing the
-  request unless a concrete Haven operation that needs Shizuku is proposed.
+- **#5 — Shizuku:** the compatibility scope is Android's debugging policy
+  for apps inside the Haven-managed work profile.
 - **#9 — Device Owner plus Profile Owner:** keep Haven's current personal-device
   managed-profile flow as Profile Owner-only. Do not add a combined owner mode.
   Reconsider company-owned work-profile enrollment only as a separate product
@@ -194,4 +213,4 @@ depend on a device, signing key, or security review:
 - A complete Motorola logcat for issue #11.
 - Stable release signing-key continuity for issue #17.
 - Device-level widget, picker, and connected-app consent behavior.
-- A scoped Shizuku use case and a VPN prototype decision.
+- Shizuku access with the compatibility toggle on affected ROMs.

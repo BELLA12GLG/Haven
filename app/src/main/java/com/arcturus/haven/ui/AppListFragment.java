@@ -284,7 +284,9 @@ public class AppListFragment extends BaseFragment {
                 menu.add(Menu.NONE, MENU_ITEM_UNFREEZE, Menu.NONE, R.string.unfreeze_app);
                 menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.unfreeze_and_launch);
             } else {
-                menu.add(Menu.NONE, MENU_ITEM_FREEZE, Menu.NONE, R.string.freeze_app);
+                if (!mSelectedApp.isSystem()) {
+                    menu.add(Menu.NONE, MENU_ITEM_FREEZE, Menu.NONE, R.string.freeze_app);
+                }
                 menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.launch);
             }
             // Cross-profile widget / packages settings is also limited to work profile
@@ -309,22 +311,18 @@ public class AppListFragment extends BaseFragment {
                         R.string.manage_app_restrictions);
             }
 
-            // TODO: If we implement God Mode (i.e. Haven as device owner), we should
-            // TODO: use two different lists to store auto freeze apps because we'll be
-            // TODO: able to freeze apps in main profile.
-            MenuItem autoFreeze = menu.add(Menu.NONE, MENU_ITEM_AUTO_FREEZE, Menu.NONE, R.string.auto_freeze);
-            autoFreeze.setCheckable(true);
-            autoFreeze.setChecked(
-                    LocalStorageManager.getInstance().stringListContains(
-                            LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName()));
+            boolean autoFreezeEnabled = LocalStorageManager.getInstance().stringListContains(
+                    LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
+            if (!mSelectedApp.isSystem() || autoFreezeEnabled) {
+                menu.add(Menu.NONE, MENU_ITEM_AUTO_FREEZE, Menu.NONE, R.string.auto_freeze)
+                        .setCheckable(true).setChecked(autoFreezeEnabled);
+            }
             menu.add(Menu.NONE, MENU_ITEM_CREATE_UNFREEZE_SHORTCUT, Menu.NONE, R.string.create_unfreeze_shortcut);
         } else {
             menu.add(Menu.NONE, MENU_ITEM_CLONE, Menu.NONE, R.string.clone_to_work_profile);
         }
 
         if (!mSelectedApp.isSystem()) {
-            // We can't uninstall system apps in both cases
-            // but we'll be able to "freeze" them
             menu.add(Menu.NONE, MENU_ITEM_UNINSTALL, Menu.NONE, R.string.uninstall_app);
         }
 
@@ -354,23 +352,20 @@ public class AppListFragment extends BaseFragment {
                 installOrUninstall(mSelectedApp, false);
                 return true;
             case MENU_ITEM_FREEZE:
-                try {
-                    mService.freezeApp(mSelectedApp);
-                } catch (RemoteException e) {
-
-                }
-                Toast.makeText(getContext(),
-                        getString(R.string.freeze_success, mSelectedApp.getLabel()), Toast.LENGTH_SHORT).show();
-                refresh();
-                return true;
             case MENU_ITEM_UNFREEZE:
+                boolean freeze = item.getItemId() == MENU_ITEM_FREEZE;
+                boolean changed = false;
                 try {
-                    mService.unfreezeApp(mSelectedApp);
-                } catch (RemoteException e) {
-
+                    changed = mService != null && (freeze
+                            ? mService.freezeApp(mSelectedApp)
+                            : mService.unfreezeApp(mSelectedApp));
+                } catch (RemoteException ignored) {
+                    // The profile may have gone offline.
                 }
-                Toast.makeText(getContext(),
-                        getString(R.string.unfreeze_success, mSelectedApp.getLabel()), Toast.LENGTH_SHORT).show();
+                int message = changed
+                        ? (freeze ? R.string.freeze_success : R.string.unfreeze_success)
+                        : R.string.freeze_state_failed;
+                Toast.makeText(getContext(), getString(message, mSelectedApp.getLabel()), Toast.LENGTH_SHORT).show();
                 refresh();
                 return true;
             case MENU_ITEM_LAUNCH:

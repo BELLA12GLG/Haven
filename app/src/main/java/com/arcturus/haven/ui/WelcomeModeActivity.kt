@@ -1,5 +1,6 @@
 package com.arcturus.haven.ui
 
+import android.app.admin.DevicePolicyManager
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -24,8 +25,13 @@ class WelcomeModeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        if (Utility.isProfileOwner(this)) {
-            Utility.hideMainActivityInManagedProfile(this)
+        if (Utility.isHavenManagedProfile(this)) {
+            val policies = getSystemService(DevicePolicyManager::class.java)
+            if (policies?.transferOwnershipBundle != null) {
+                Utility.finishWorkProfileTransfer(this)
+            } else {
+                Utility.hideMainActivityInManagedProfile(this)
+            }
             finish()
             return
         }

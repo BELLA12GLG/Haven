@@ -112,4 +112,12 @@
 \n如果您没有看到通知，请确保您的设备未处于“请勿打扰”模式并尝试下拉通知中心。
 \n
 \n要重置 Haven 并重新开始，您可以在设置中清除 Haven 的数据。</string>
+    <string name="work_service_unavailable">请重新连接到已启用的工作资料。</string>
+    <string name="no_activity_for_link">没有可打开此链接的应用。</string>
+    <string name="settings_work_debugging">允许工作资料调试（ADB 和 Shizuku）</string>
+    <string name="settings_work_debugging_desc">控制工作资料的调试访问。Shizuku 启动和应用授权在 Shizuku 中管理。</string>
+    <string name="settings_work_debugging_warning">已授权的 ADB 客户端和 Shizuku 应用可能获得访问工作应用与数据的额外权限。仅在信任连接设备和调试应用时启用。</string>
+    <string name="settings_work_debugging_failed">Android 未应用所请求的工作资料调试策略。</string>
+    <string name="freeze_state_failed">无法更改 %1$s 的冻结状态。</string>
+    <string name="freeze_all_partial">部分工作应用无法冻结。受保护的应用已跳过。</string>
 </resources>

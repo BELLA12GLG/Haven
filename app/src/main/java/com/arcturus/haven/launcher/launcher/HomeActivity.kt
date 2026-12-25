@@ -4569,13 +4569,19 @@ class HomeActivity : ComponentActivity() {
             onUninstall = if (item.isSystem) null else ({ uninstallVaultApp(item) }),
         )
         popup.show()
-        popup.updateShortcuts(listOf(
-            ShortcutPopupItem(if (item.isFrozen) "Unfreeze & Launch" else "Freeze now", null) {
-                if (item.isFrozen) launchVaultItem(item) else setVaultAppFrozen(item, true)
-            },
-            ShortcutPopupItem(if (item.isAutoFreeze) "Auto-Freeze: On" else "Auto-Freeze: Off", null) { toggleAutoFreeze(item) },
-            ShortcutPopupItem("Add to Home", null) { addVaultShortcutToWorkspace(item) },
-        ))
+        popup.updateShortcuts(buildList {
+            if (item.isFrozen) {
+                add(ShortcutPopupItem(getString(R.string.unfreeze_and_launch), null) { launchVaultItem(item) })
+            } else if (!item.isSystem) {
+                add(ShortcutPopupItem(getString(R.string.freeze_app), null) { setVaultAppFrozen(item, true) })
+            }
+            if (!item.isSystem || item.isAutoFreeze) {
+                add(ShortcutPopupItem(if (item.isAutoFreeze) "Auto-Freeze: On" else "Auto-Freeze: Off", null) {
+                    toggleAutoFreeze(item)
+                })
+            }
+            add(ShortcutPopupItem("Add to Home", null) { addVaultShortcutToWorkspace(item) })
+        })
     }
 
     private fun setVaultAppFrozen(item: VaultAppItem, frozen: Boolean) {
@@ -4586,8 +4592,13 @@ class HomeActivity : ComponentActivity() {
         }
         withHavenProfileSession("op_freeze", "Wake work profile first") { workService, _ ->
             try {
-                if (frozen) workService.freezeApp(wrapper) else workService.unfreezeApp(wrapper)
-                toast(getString(if (frozen) R.string.freeze_success else R.string.unfreeze_success, item.label))
+                val changed = if (frozen) workService.freezeApp(wrapper) else workService.unfreezeApp(wrapper)
+                val message = when {
+                    !changed -> R.string.freeze_state_failed
+                    frozen -> R.string.freeze_success
+                    else -> R.string.unfreeze_success
+                }
+                toast(getString(message, item.label))
                 loadWorkProfileApps()
             } catch (_: Exception) {
                 toast("Failed to update ${item.label}")

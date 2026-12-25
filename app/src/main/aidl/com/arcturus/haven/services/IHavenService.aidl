@@ -19,8 +19,8 @@ interface IHavenService {
     void installApp(in ApplicationInfoWrapper app, IAppInstallCallback callback);
     void installApk(in UriForwardProxy uri, IAppInstallCallback callback);
     void uninstallApp(in ApplicationInfoWrapper app, IAppInstallCallback callback);
-    void freezeApp(in ApplicationInfoWrapper app);
-    void unfreezeApp(in ApplicationInfoWrapper app);
+    boolean freezeApp(in ApplicationInfoWrapper app);
+    boolean unfreezeApp(in ApplicationInfoWrapper app);
     boolean hasUsageStatsPermission();
     boolean hasSystemAlertPermission();
     boolean hasAllFileAccessPermission();
@@ -31,4 +31,6 @@ interface IHavenService {
     void setCrossProfilePackages(in List<String> packages);
     Bundle getManagedApplicationRestrictions(String packageName);
     void setManagedApplicationRestrictions(String packageName, in Bundle restrictions);
+    boolean isWorkProfileDebuggingAllowed();
+    boolean setWorkProfileDebuggingAllowed(boolean allowed);
 }

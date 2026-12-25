@@ -79,7 +79,9 @@ On first launch (`WelcomeModeActivity`), or at any time from Settings, you can c
 ## Security & Architecture Snapshot
 
 - **Hardened Cross-Profile IPC**: Cross-profile intent forwarding via `DummyActivity` is gated by signature-level permission `com.arcturus.haven.permission.INTERNAL_PROFILE_IPC`, and `AuthenticationUtility` binds HMAC signatures to action, timestamp, and single-use nonces.
-- **Profile Owner Isolation**: Android's `DevicePolicyManager` and `HavenDeviceAdminReceiver` own Work Profile provisioning, Quiet Mode, app suspension, and managed app restrictions.
+- **Profile Owner Isolation**: Android's `DevicePolicyManager` and `HavenDeviceAdminReceiver` own Work Profile provisioning, Quiet Mode, app freezing, and managed app restrictions.
+- **Work-profile debugging**: In the isolation manager's Settings, **Allow work-profile debugging (ADB and Shizuku)** controls Haven's Android debugging restriction in the managed profile. The setting reflects Android's effective policy. Start Shizuku and grant any requested app permission in Shizuku itself. Vendor ROM or administrator policy may still prevent debugging. Disable the setting when finished.
+- **Work-profile recovery**: Haven freezes eligible third-party apps only in its managed profile and preserves their data. Haven and system packages are protected from freeze and uninstall through Haven. A work profile shares the Android OS with the personal profile. Use a disposable emulator snapshot for failure tests that require disabling essential packages, changing root-level settings, or intentionally breaking provisioning.
 - **Modular Package Layout (`com.arcturus.haven`)**:
   - `core/` — Modular experience mode management (`HavenExperienceMode`, `HavenModePreferences`).
   - `launcher/` — Kotlin launcher modules: `bridge/` (profile/vault session & icon cache), `core/` (data repositories, models, accessibility service, settings, UI utilities), `launcher/` (Home screen, drawer pipeline, RSS feed, quick settings, icon packs), `search/`, `settings/`, and `widgets/`.
@@ -112,8 +114,9 @@ On Windows, use `gradlew.bat` instead of `./gradlew`. Release packaging (`packag
 - **Optional Launcher Permissions**: Requested only when you enable the corresponding feature—approximate foreground location (`ACCESS_COARSE_LOCATION`) and network (`INTERNET`) for Open-Meteo weather, RSS feeds, and web suggestions; Contacts, Calendar, and Media (`READ_CONTACTS`, `READ_CALENDAR`, `READ_MEDIA_*`) for on-device search; Notification Listener for notification dots; Usage Stats for usage sorting; and Accessibility Service (`canRetrieveWindowContent="false"`) strictly for lock/system gesture actions.
 - **Vendor ROM Compatibility**: Haven relies on Android's Work Profile and Device Policy APIs. Vendor ROMs that disable or heavily alter managed profiles may fail provisioning or restrict features.
 - **Separate Package Identity**: Because Haven uses `com.arcturus.haven`, it does not inherit profile ownership, data, shortcuts, or permissions from Shelter, Island, or older `io.github.kennethchoinfosec.haven` builds.
-- **Release Signing Key (`v1.0.0+`)**: The `v1.0.0` APK (`applicationId = com.arcturus.haven`, `versionCode = 10`) is signed with the Haven release certificate SHA-256 digest `304c04d39ad4cd0b45c8d368521a87edec6bbaf75bb1420166a48108a55bea67` (different from the legacy `v0.1.5` key `3f041588698bcd386a9f9bc0ab06ef0cf6b32f226e1cb53510a48bbb3f6cfef5`). Uninstall any earlier differently signed build before installing `v1.0.0`; see [docs/RELEASING.md](docs/RELEASING.md).
-- **Uninstalling Haven**: If you provisioned a Work Profile, remove the Work Profile in Android Settings first, then uninstall Haven normally.
+- **Upgrading from 0.1.x**: Haven 1.x has a different Android application ID. Keep the old profile owner installed to preserve access to an existing work profile. Read the [migration and signing notes](docs/RELEASING.md) before changing versions or removing a profile.
+- **F-Droid**: A build under the historic application ID cannot update to `com.arcturus.haven` through Android's normal update flow. Publication under the new ID requires a separate F-Droid package entry. This repository does not control its publication schedule.
+- **Uninstalling Haven**: Removing a Work Profile deletes the apps, accounts, and local data inside it. Export or back up anything you need before removing it in Android Settings.
 
 ## Documentation, Source & Issues
 

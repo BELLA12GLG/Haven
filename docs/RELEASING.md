@@ -11,10 +11,9 @@ stable production signing identity for later releases.
 
 Version `0.1.5` is signed with the new Haven release key. Its certificate SHA-256
 is `3f041588698bcd386a9f9bc0ab06ef0cf6b32f226e1cb53510a48bbb3f6cfef5`.
-This key does not match the published `v0.1.4` APK. Users upgrading from `v0.1.4`
-must uninstall it before installing `v0.1.5`; Android will reject an in-place
-update signed by a different certificate. Future releases must keep using this
-new key to preserve updates from `v0.1.5` onward.
+This key does not match the published `v0.1.4` APK. Android rejects an in-place update
+between those builds. Keep the installed owner in place if you need the
+existing work profile and see the migration requirements below.
 
 The private release keystore is stored outside Git at `release/haven-release.jks`.
 Keep it backed up securely and configure `release/keystore.properties` with:
@@ -28,7 +27,7 @@ keyPassword=...
 
 Place the keystore at `release/haven-release.jks`. Both the directory and the
 properties file are ignored by Git. Do not put credentials in CI logs or commit
-them. A release build now fails at packaging time if the signing properties are
+them. A release build fails at packaging time if the signing properties are
 missing; debug builds do not need the release key.
 
 Before publishing, verify the APK and record the certificate fingerprint in the
@@ -53,8 +52,24 @@ with the Haven release keystore stored locally at `release/haven-release.jks`.
 Its certificate SHA-256 digest is:
 `304c04d39ad4cd0b45c8d368521a87edec6bbaf75bb1420166a48108a55bea67`.
 
-Because this key differs from the earlier `v0.1.5` key
-(`3f041588698bcd386a9f9bc0ab06ef0cf6b32f226e1cb53510a48bbb3f6cfef5`), users upgrading
-from prior releases must uninstall any conflicting older build before installing
-`v1.0.0`. Future releases from `v1.0.0` onward should keep using
-`release/haven-release.jks` to preserve in-place updates.
+Future releases under `com.arcturus.haven` must keep using this signing
+identity or provide a supported signing lineage to preserve in-place updates.
+
+## Keeping a legacy work profile
+
+Haven 0.1.x used `io.github.kennethchoinfosec.haven`. Haven 1.x installs under
+`com.arcturus.haven`. Android keeps the existing profile bound to its original
+owner even if both apps are installed. Keep the legacy owner installed while
+you still need the profile. Removing the work profile erases its apps, accounts,
+and local data.
+
+A data-preserving migration requires an update to the installed legacy owner
+under its original application ID and signing identity, or an Android-supported
+signing lineage for that same ID. The legacy owner must explicitly transfer
+ownership to a receiver in the new package inside the work profile on Android 9
+or later. This source registers the receiving admin and initializes the adopted
+profile. The existing 0.1.x releases lack the initiating bridge. Upstream
+[PR #38](https://github.com/Kenneth-Cho-InfoSec/Haven/pull/38) proposes a bridge.
+Both builds and signing identities need verification together before release.
+Export data from individual work apps wherever possible before starting over
+with a new profile.

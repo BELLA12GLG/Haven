@@ -3,7 +3,6 @@ package com.arcturus.haven.ui;
 import android.Manifest;
 import android.app.Activity;
 import android.app.PendingIntent;
-import android.app.admin.DevicePolicyManager;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -34,7 +33,6 @@ import androidx.core.content.ContextCompat;
 
 import com.arcturus.haven.R;
 import com.arcturus.haven.HavenApplication;
-import com.arcturus.haven.receivers.HavenDeviceAdminReceiver;
 import com.arcturus.haven.services.FreezeService;
 import com.arcturus.haven.services.IAppInstallCallback;
 import com.arcturus.haven.services.IFileShuttleService;
@@ -137,7 +135,6 @@ public class DummyActivity extends ComponentActivity {
     private static final AtomicInteger sPendingIntentRequestCode = new AtomicInteger(1000);
 
     private boolean mIsProfileOwner = false;
-    private DevicePolicyManager mPolicyManager = null;
     private IAppInstallCallback mPendingInstallCallback = null;
     private boolean mInstallCallbackDispatched = false;
     private BroadcastReceiver mPackageInstallerReceiver = null;
@@ -146,8 +143,7 @@ public class DummyActivity extends ComponentActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        mPolicyManager = getSystemService(DevicePolicyManager.class);
-        mIsProfileOwner = mPolicyManager.isProfileOwnerApp(getPackageName());
+        mIsProfileOwner = Utility.isHavenManagedProfile(this);
         if (mIsProfileOwner) {
             // If we are the profile owner, we enforce all our policies
             // so that we can make sure those are updated with our app
@@ -507,7 +503,7 @@ public class DummyActivity extends ComponentActivity {
 
     private void actionUninstallPackageQ() {
         String pkg = getIntent().getStringExtra("package");
-        if (pkg == null || pkg.isEmpty()) {
+        if (!Utility.isRemovableApp(this, pkg)) {
             appInstallFinished(Activity.RESULT_CANCELED);
             return;
         }
@@ -572,14 +568,12 @@ public class DummyActivity extends ComponentActivity {
             String[] packages = getIntent().getStringArrayExtra("linkedPackages");
             boolean[] packagesShouldFreeze = getIntent().getBooleanArrayExtra("linkedPackagesShouldFreeze");
 
-            for (int i = 0; i < packages.length; i++) {
-                // Unfreeze everything
-                mPolicyManager.setApplicationHidden(
-                        new ComponentName(this, HavenDeviceAdminReceiver.class),
-                        packages[i], false);
-                // Register freeze service
-                if (packagesShouldFreeze[i]) {
-                    registerAppToFreeze(packages[i]);
+            if (packages != null && packagesShouldFreeze != null
+                    && packages.length == packagesShouldFreeze.length) {
+                for (int i = 0; i < packages.length; i++) {
+                    if (Utility.setWorkAppHidden(this, packages[i], false) && packagesShouldFreeze[i]) {
+                        registerAppToFreeze(packages[i]);
+                    }
                 }
             }
         }
@@ -588,9 +582,11 @@ public class DummyActivity extends ComponentActivity {
         String packageName = getIntent().getStringExtra("packageName");
 
         // Unfreeze the app first
-        mPolicyManager.setApplicationHidden(
-                new ComponentName(this, HavenDeviceAdminReceiver.class),
-                packageName, false);
+        if (!Utility.setWorkAppHidden(this, packageName, false)) {
+            Toast.makeText(this, getString(R.string.launch_app_fail, packageName), Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
         // Query the start intent
         Intent launchIntent = getPackageManager().getLaunchIntentForPackage(packageName);
@@ -609,8 +605,10 @@ public class DummyActivity extends ComponentActivity {
     }
 
     private void registerAppToFreeze(String packageName) {
-        FreezeService.registerAppToFreeze(packageName);
-        startService(new Intent(this, FreezeService.class));
+        if (Utility.isRemovableApp(this, packageName)) {
+            FreezeService.registerAppToFreeze(packageName);
+            startService(new Intent(this, FreezeService.class));
+        }
     }
 
     private void actionPublicFreezeAll() {
@@ -626,20 +624,22 @@ public class DummyActivity extends ComponentActivity {
             startActivity(intent);
             finish();
         } else {
-            throw new RuntimeException("unimplemented");
+            finish();
         }
     }
 
     private void actionFreezeAllInList() {
         if (mIsProfileOwner) {
             String[] list = getIntent().getStringArrayExtra("list");
-            for (String pkg : list) {
-                mPolicyManager.setApplicationHidden(
-                        new ComponentName(this, HavenDeviceAdminReceiver.class),
-                        pkg, true);
+            boolean allFrozen = list != null;
+            if (list != null) {
+                for (String pkg : list) {
+                    allFrozen &= Utility.setWorkAppHidden(this, pkg, true);
+                }
             }
-            stopService(new Intent(this, FreezeService.class)); // Stop the auto-freeze service
-            Toast.makeText(this, R.string.freeze_all_success, Toast.LENGTH_SHORT).show();
+            stopService(new Intent(this, FreezeService.class));
+            Toast.makeText(this, allFrozen ? R.string.freeze_all_success : R.string.freeze_all_partial,
+                    Toast.LENGTH_SHORT).show();
             finish();
         } else {
             finish();

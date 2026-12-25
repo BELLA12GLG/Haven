@@ -75,7 +75,7 @@ public class ApplicationInfoWrapper implements Parcelable {
     }
 
     public boolean isSystem() {
-        return (mInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
+        return (mInfo.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
     }
 
     @Override

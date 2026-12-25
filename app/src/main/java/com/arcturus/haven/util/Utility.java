@@ -11,6 +11,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ShortcutInfo;
@@ -109,6 +110,56 @@ public class Utility {
         } catch (IllegalStateException e) {
             // If any exception is thrown, this means that the profile is not available
             return false;
+        }
+    }
+
+    public static boolean isHavenManagedProfile(Context context) {
+        UserManager users = context.getSystemService(UserManager.class);
+        DevicePolicyManager policies = context.getSystemService(DevicePolicyManager.class);
+        return users != null && users.isManagedProfile()
+                && policies != null && policies.isProfileOwnerApp(context.getPackageName());
+    }
+
+    @SuppressWarnings("deprecation")
+    public static boolean isRemovableApp(Context context, String packageName) {
+        if (packageName == null || packageName.isEmpty() || packageName.equals(context.getPackageName())) {
+            return false;
+        }
+        try {
+            ApplicationInfo app = context.getPackageManager()
+                    .getApplicationInfo(packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES);
+            return (app.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) == 0;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
+    public static boolean setWorkAppHidden(Context context, String packageName, boolean hidden) {
+        if (!isHavenManagedProfile(context) || packageName == null || packageName.isEmpty()
+                || packageName.equals(context.getPackageName())
+                || (hidden && !isRemovableApp(context, packageName))) {
+            return false;
+        }
+        DevicePolicyManager policies = context.getSystemService(DevicePolicyManager.class);
+        ComponentName admin = new ComponentName(context, HavenDeviceAdminReceiver.class);
+        try {
+            return policies.setApplicationHidden(admin, packageName, hidden)
+                    || policies.isApplicationHidden(admin, packageName) == hidden;
+        } catch (SecurityException | IllegalArgumentException | IllegalStateException e) {
+            return false;
+        }
+    }
+
+    public static void finishWorkProfileTransfer(Context context) {
+        if (!isHavenManagedProfile(context)) {
+            return;
+        }
+        try {
+            enforceWorkProfilePolicies(context);
+            SettingsManager.getInstance().applyAll();
+            hideMainActivityInManagedProfile(context);
+        } catch (SecurityException | IllegalStateException | UnsupportedOperationException e) {
+            android.util.Log.e("Haven", "Could not finish ownership transfer", e);
         }
     }
 
@@ -302,8 +353,10 @@ public class Utility {
         try {
             Process proc = Runtime.getRuntime().exec("getprop ro.miui.ui.version.name");
             BufferedReader reader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
-            String line = reader.readLine().trim();
-            return !line.isEmpty();
+            try (reader) {
+                String line = reader.readLine();
+                return line != null && !line.trim().isEmpty();
+            }
         } catch (Exception e) {
             return false;
         }

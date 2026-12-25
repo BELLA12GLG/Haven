@@ -50,6 +50,8 @@ public class SetupWizardActivity extends AppCompatActivity {
 
     private DevicePolicyManager mPolicyManager = null;
     private LocalStorageManager mStorage = null;
+    private static final String STATE_PROVISIONING_OUTCOME = "provisioning_outcome";
+    private String mProvisioningOutcome;
 
     private final ActivityResultLauncher<Void> mProvisionProfile =
             registerForActivityResult(new ProfileProvisionContract(), this::setupProfileCb);
@@ -77,6 +79,10 @@ public class SetupWizardActivity extends AppCompatActivity {
         setContentView(R.layout.activity_setup_wizard);
         mPolicyManager = getSystemService(DevicePolicyManager.class);
         mStorage = LocalStorageManager.getInstance();
+        if (savedInstanceState != null) {
+            mProvisioningOutcome = savedInstanceState.getString(STATE_PROVISIONING_OUTCOME);
+            return;
+        }
         // Don't use switchToFragment for the first time
         // because we don't want animation for the first fragment
         // (it would have nothing to animate upon, resulting in a black background)
@@ -86,6 +92,12 @@ public class SetupWizardActivity extends AppCompatActivity {
                         ACTION_RESUME_SETUP.equals(getIntent().getAction()) ?
                                 new ActionRequiredFragment() : new WelcomeFragment())
                 .commit();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        outState.putString(STATE_PROVISIONING_OUTCOME, mProvisioningOutcome);
+        super.onSaveInstanceState(outState);
     }
 
     @Override
@@ -122,10 +134,13 @@ public class SetupWizardActivity extends AppCompatActivity {
                 .append("Android: ").append(Build.VERSION.RELEASE).append(" / API ")
                 .append(Build.VERSION.SDK_INT).append("\n")
                 .append("Build: ").append(Build.DISPLAY).append("\n")
+                .append("Security patch: ").append(Build.VERSION.SECURITY_PATCH).append("\n")
+                .append("Provisioning outcome: ")
+                .append(mProvisioningOutcome == null ? "no result yet" : mProvisioningOutcome).append("\n")
                 .append("Managed users feature: ")
                 .append(packageManager.hasSystemFeature(PackageManager.FEATURE_MANAGED_USERS)).append("\n")
                 .append("Managed-profile provisioning allowed: ")
-                .append(mPolicyManager.isProvisioningAllowed(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE))
+                .append(isManagedProfileProvisioningAllowed())
                 .append("\n");
 
         ResolveInfo provisioningHandler = packageManager.resolveActivity(
@@ -140,12 +155,18 @@ public class SetupWizardActivity extends AppCompatActivity {
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            String roleHolder = mPolicyManager.getDevicePolicyManagementRoleHolderPackage();
-            report.append("Device policy role holder: ")
-                    .append(roleHolder == null ? "not configured" : roleHolder)
-                    .append(roleHolder != null && isPackageInstalled(roleHolder) ? " (installed)" :
-                            roleHolder == null ? "" : " (not installed)")
-                    .append('\n');
+            try {
+                String roleHolder = mPolicyManager == null
+                        ? null : mPolicyManager.getDevicePolicyManagementRoleHolderPackage();
+                report.append("Device policy role holder: ")
+                        .append(roleHolder == null ? "not configured" : roleHolder)
+                        .append(roleHolder != null && isPackageInstalled(roleHolder) ? " (installed)" :
+                                roleHolder == null ? "" : " (not installed)")
+                        .append('\n');
+            } catch (SecurityException | UnsupportedOperationException e) {
+                report.append("Device policy role holder: unavailable (")
+                        .append(e.getClass().getSimpleName()).append(")\n");
+            }
         }
 
         ProviderInfo partnerProvider = packageManager.resolveContentProvider(
@@ -170,8 +191,18 @@ public class SetupWizardActivity extends AppCompatActivity {
         }
     }
 
+    private boolean isManagedProfileProvisioningAllowed() {
+        try {
+            return mPolicyManager != null
+                    && mPolicyManager.isProvisioningAllowed(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE);
+        } catch (SecurityException | UnsupportedOperationException e) {
+            return false;
+        }
+    }
+
     private void setupProfile() {
-        if (!mPolicyManager.isProvisioningAllowed(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE)) {
+        if (!isManagedProfileProvisioningAllowed()) {
+            mProvisioningOutcome = "Android disallowed managed-profile provisioning";
             switchToFragment(new FailedFragment(), false);
             return;
         }
@@ -183,14 +214,15 @@ public class SetupWizardActivity extends AppCompatActivity {
 
         try {
             mProvisionProfile.launch(null);
-        } catch (ActivityNotFoundException e) {
-            // How could this fail???
+        } catch (ActivityNotFoundException | SecurityException e) {
+            mProvisioningOutcome = e.getClass().getSimpleName();
             switchToFragment(new FailedFragment(), false);
         }
     }
 
-    private void setupProfileCb(Boolean result) {
-        if (result) {
+    private void setupProfileCb(Integer resultCode) {
+        mProvisioningOutcome = "Android result code " + resultCode;
+        if (resultCode == RESULT_OK) {
             if (Utility.isWorkProfileAvailable(this)) {
                 // On Oreo and later versions, since we make use of the activity intent
                 // ACTION_PROVISIONING_SUCCESSFUL, the provisioning UI will not finish
@@ -240,7 +272,7 @@ public class SetupWizardActivity extends AppCompatActivity {
         }
     }
 
-    private static class ProfileProvisionContract extends ActivityResultContract<Void, Boolean> {
+    private static class ProfileProvisionContract extends ActivityResultContract<Void, Integer> {
         @NonNull
         @Override
         public Intent createIntent(@NonNull Context context, Void input) {
@@ -255,8 +287,8 @@ public class SetupWizardActivity extends AppCompatActivity {
         }
 
         @Override
-        public Boolean parseResult(int resultCode, @Nullable Intent intent) {
-            return resultCode == RESULT_OK;
+        public Integer parseResult(int resultCode, @Nullable Intent intent) {
+            return resultCode;
         }
     }
 

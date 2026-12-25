@@ -15,6 +15,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.RemoteException;
+import android.os.UserManager;
 
 import androidx.annotation.Nullable;
 import androidx.core.app.ServiceCompat;
@@ -187,50 +188,51 @@ public class HavenService extends Service {
 
         @Override
         public void uninstallApp(ApplicationInfoWrapper app, IAppInstallCallback callback) throws RemoteException {
-            if (!app.isSystem()) {
-                // Similarly, fire up DummyActivity to do uninstallation for us
-                Intent intent = new Intent(DummyActivity.UNINSTALL_PACKAGE);
-                intent.setComponent(new ComponentName(HavenService.this, DummyActivity.class));
-                intent.putExtra("package", app.getPackageName());
-
-                // Send the callback to the DummyActivity
-                Bundle callbackExtra = new Bundle();
-                callbackExtra.putBinder("callback", callback.asBinder());
-                intent.putExtra("callback", callbackExtra);
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                launchActivityForResult(intent, callback);
-            } else {
-                if (mIsProfileOwner) {
-                    // This is essentially the same as disabling the system app
-                    // There is no way to reverse the "enableSystemApp" operation here
-                    mPolicyManager.setApplicationHidden(
-                            mAdminComponent,
-                            app.getPackageName(), true);
-                    callback.callback(Activity.RESULT_OK);
-                } else {
-                    callback.callback(RESULT_CANNOT_INSTALL_SYSTEM_APP);
-                }
+            String packageName = app == null ? null : app.getPackageName();
+            if (!Utility.isRemovableApp(HavenService.this, packageName)) {
+                callback.callback(RESULT_CANNOT_INSTALL_SYSTEM_APP);
+                return;
             }
+
+            Intent intent = new Intent(DummyActivity.UNINSTALL_PACKAGE);
+            intent.setComponent(new ComponentName(HavenService.this, DummyActivity.class));
+            intent.putExtra("package", packageName);
+            Bundle callbackExtra = new Bundle();
+            callbackExtra.putBinder("callback", callback.asBinder());
+            intent.putExtra("callback", callbackExtra);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            launchActivityForResult(intent, callback);
         }
 
         @Override
-        public void freezeApp(ApplicationInfoWrapper app) {
-            if (!mIsProfileOwner)
-                throw new IllegalArgumentException("Cannot freeze app without being profile owner");
-
-            mPolicyManager.setApplicationHidden(
-                    mAdminComponent,
-                    app.getPackageName(), true);
+        public boolean freezeApp(ApplicationInfoWrapper app) {
+            return app != null && Utility.setWorkAppHidden(HavenService.this, app.getPackageName(), true);
         }
 
         @Override
-        public void unfreezeApp(ApplicationInfoWrapper app) {
-            if (!mIsProfileOwner)
-                throw new IllegalArgumentException("Cannot unfreeze app without being profile owner");
+        public boolean unfreezeApp(ApplicationInfoWrapper app) {
+            return app != null && Utility.setWorkAppHidden(HavenService.this, app.getPackageName(), false);
+        }
 
-            mPolicyManager.setApplicationHidden(
-                    mAdminComponent,
-                    app.getPackageName(), false);
+        @Override
+        public boolean isWorkProfileDebuggingAllowed() {
+            if (!Utility.isHavenManagedProfile(HavenService.this)) {
+                throw new SecurityException("Debugging policy requires an owned managed profile");
+            }
+            return !getSystemService(UserManager.class).hasUserRestriction(UserManager.DISALLOW_DEBUGGING_FEATURES);
+        }
+
+        @Override
+        public boolean setWorkProfileDebuggingAllowed(boolean allowed) {
+            if (!Utility.isHavenManagedProfile(HavenService.this)) {
+                throw new SecurityException("Debugging policy requires an owned managed profile");
+            }
+            if (allowed) {
+                mPolicyManager.clearUserRestriction(mAdminComponent, UserManager.DISALLOW_DEBUGGING_FEATURES);
+            } else {
+                mPolicyManager.addUserRestriction(mAdminComponent, UserManager.DISALLOW_DEBUGGING_FEATURES);
+            }
+            return isWorkProfileDebuggingAllowed() == allowed;
         }
 
         @Override
@@ -347,7 +349,7 @@ public class HavenService extends Service {
     public void onCreate() {
         mPolicyManager = getSystemService(DevicePolicyManager.class);
         mPackageManager = getPackageManager();
-        mIsProfileOwner = mPolicyManager.isProfileOwnerApp(getPackageName());
+        mIsProfileOwner = Utility.isHavenManagedProfile(this);
         mAdminComponent = new ComponentName(getApplicationContext(), HavenDeviceAdminReceiver.class);
     }
 
