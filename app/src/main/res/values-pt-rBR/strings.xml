@@ -125,11 +125,11 @@
     <string name="widget_icon_group_app_icon">Cortar de acesso</string>
     <string name="widget_icon_group_empty_hint">Escolha aplicativos nas configurações do widget</string>
     <string name="widget_vault_title">Haven - A caixa de segurança</string>
-    <string name="widget_vault_checking">Verificando o perfil...</string>
+    <string name="widget_vault_checking">Verificando o perfil…</string>
     <string name="widget_vault_open_button">- A caixa de segurança</string>
     <string name="widget_vault_freeze_button">Congelando</string>
     <string name="quick_settings_show_all">Mostre todas as configurações</string>
-    <string name="quick_settings_home_screen">Ecrã de inicio</string>
+    <string name="quick_settings_home_screen">Ecrã de início</string>
     <string name="quick_settings_highlight_notifications">Destaque os aplicativos que têm notificações ativas.</string>
     <string name="gesture_sheet_title">Gestos</string>
     <string name="gesture_assign_action_title">Assinar a acção a %1$s</string>
@@ -224,8 +224,8 @@
     <string name="setup_shizuku_title">Configurar um perfil de trabalho com Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Se um único perfil de trabalho existente não tiver um administrador, Haven Os perfis gerenciados por outro aplicativo são deixados em paz. Shizuku por via sem fio ou USB Debug antes de continuar.</string>
     <string name="setup_shizuku_continue">Continuar com Shizuku</string>
-    <string name="setup_shizuku_working">Verificar e configurar o perfil de trabalho...</string>
-    <string name="setup_shizuku_verifying">Conexão a Haven dentro do perfil de trabalho...</string>
+    <string name="setup_shizuku_working">Verificar e configurar o perfil de trabalho…</string>
+    <string name="setup_shizuku_verifying">Conexão a Haven dentro do perfil de trabalho…</string>
     <string name="setup_shizuku_unsupported">Esta rota de configuração requer Android 12 ou mais tarde e deve ser executado a partir da primeira Android Utilizador.</string>
     <string name="setup_shizuku_not_running">Não consegui ligar ShizukuComece ou reinicie, e tente novamente.</string>
     <string name="setup_shizuku_backend">Começa Shizuku V13 ou posterior, utilizando sem fio ou USB Descarga para esta configuração.</string>

@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Uygulama kısayolu</string>
     <string name="widget_icon_group_empty_hint">Widget ayarlarında uygulamaları seç</string>
     <string name="widget_vault_title">Haven Kafayı</string>
-    <string name="widget_vault_checking">Profili kontrol ediyorum...</string>
+    <string name="widget_vault_checking">Profili kontrol ediyorum…</string>
     <string name="widget_vault_open_button">Kafayı</string>
     <string name="widget_vault_freeze_button">Dondurma</string>
     <string name="quick_settings_show_all">Tüm ayarları göster</string>
@@ -214,7 +214,7 @@
     <string name="work_service_unavailable">Yeniden bağlan Haven Bu süreci devam ettirmek için aktif bir iş profili oluşturmak.</string>
     <string name="no_activity_for_link">Bu bağlantıyı hiçbir kurulmuş uygulama açamaz.</string>
     <string name="settings_work_debugging">İş profilleri (ADB ve Shizuku)</string>
-    <string name="settings_work_debugging_desc">İş profiline erişim kontrolü. Shizuku kurulum ve uygulama izinleri ayrı ayrı yönetilir Shizuku.</string>
+    <string name="settings_work_debugging_desc">İş profiline hata ayıklama erişimini denetler. Shizuku kurulumu ve uygulama izinleri Shizuku üzerinden yönetilir.</string>
     <string name="settings_work_debugging_warning">Yetkilendirilmiş ADB müşteriler ve Shizuku Bu uygulamaların iş uygulamalarına ve verilere erişiminin yükseltilmesi mümkün.</string>
     <string name="settings_work_debugging_failed">Android istenen iş profili debugging politikasını uygulamadı.</string>
     <string name="freeze_state_failed">Dondurma durumu değiştiremedi %1$s.</string>
@@ -223,8 +223,8 @@
     <string name="setup_shizuku_title">İş profilini oluştur Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Eğer mevcut bir iş profili bir yöneticisi yoksa, Haven Bu uygulamaların sahibi olmak ve uygulamalarını ve verilerini korumak için kullanılabilir. Shizuku kablosuz veya USB devam etmeden önce debugging.</string>
     <string name="setup_shizuku_continue">Devam edin Shizuku</string>
-    <string name="setup_shizuku_working">İş profilini kontrol etmek ve ayarlamak...</string>
-    <string name="setup_shizuku_verifying">Bağlantı Haven İş profilinin içinde...</string>
+    <string name="setup_shizuku_working">İş profilini kontrol etmek ve ayarlamak…</string>
+    <string name="setup_shizuku_verifying">Bağlantı Haven İş profilinin içinde…</string>
     <string name="setup_shizuku_unsupported">Bu kurulum yolu Android 12 veya daha sonra ve ilk sınıftan başlamak zorundadır. Android Kullanıcı.</string>
     <string name="setup_shizuku_not_running">Bağlanamadım . ShizukuBaşlatın ya da yeniden başlatın, sonra tekrar deneyin.</string>
     <string name="setup_shizuku_backend">Başlayın Shizuku V13 veya daha sonra kablosuz veya USB Bu ayar için debugging.</string>

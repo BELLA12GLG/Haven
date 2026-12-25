@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Cărtășeala aplicației</string>
     <string name="widget_icon_group_empty_hint">Alegeți aplicațiile în setările widget-urilor</string>
     <string name="widget_vault_title">Haven Seif</string>
-    <string name="widget_vault_checking">Verific profilul...</string>
+    <string name="widget_vault_checking">Verific profilul…</string>
     <string name="widget_vault_open_button">Seif</string>
     <string name="widget_vault_freeze_button">Frigorarea</string>
     <string name="quick_settings_show_all">Află toate setările</string>
@@ -224,8 +224,8 @@
     <string name="setup_shizuku_title">Configuraţi profilul de lucru cu Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Dacă un singur profil de lucru existent nu are administrator, Haven Profilele gestionate de o altă aplicaţie sunt lăsate în pace. Shizuku prin intermediul sistemului wireless sau USB debugging înainte de a continua.</string>
     <string name="setup_shizuku_continue">Continuă cu Shizuku</string>
-    <string name="setup_shizuku_working">Verificarea şi stabilirea profilului de lucru...</string>
-    <string name="setup_shizuku_verifying">Conectarea la Haven În interiorul profilului de lucru...</string>
+    <string name="setup_shizuku_working">Verificarea şi stabilirea profilului de lucru…</string>
+    <string name="setup_shizuku_verifying">Conectarea la Haven În interiorul profilului de lucru…</string>
     <string name="setup_shizuku_unsupported">Acest traseu de setare necesită Android 12 sau mai târziu și trebuie să se desfășoare de la primă Android utilizator.</string>
     <string name="setup_shizuku_not_running">Nu a putut să se conecteze la ShizukuÎncepe sau reîncepe, apoi încearcă din nou.</string>
     <string name="setup_shizuku_backend">Începeţi Shizuku V13 sau mai târziu, utilizând sisteme wireless sau USB debugging pentru această setare.</string>

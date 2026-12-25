@@ -223,8 +223,8 @@
     <string name="setup_shizuku_title">پروفایل کار رو با Shizuku</string>
     <string name="setup_shizuku_explanation">Haven می تواند یک پروفایل مدیریت شده ایجاد کند یا یکی را که در اختیار دارد تکمیل کند. اگر یک پروفایل کاری موجود دارای هیچ مدیر نیست، Haven می تواند مالکیت و نگهداری برنامه ها و داده های خود را. پروفایل های مدیریت شده توسط برنامه دیگری تنها باقی می ماند. شروع Shizuku از طریق بی سیم یا USB قبل از ادامه کار، دیبگ کردن</string>
     <string name="setup_shizuku_continue">ادامه بده Shizuku</string>
-    <string name="setup_shizuku_working">چک کردن و تنظیم پروفایل کار...</string>
-    <string name="setup_shizuku_verifying">اتصال به Haven داخل پروفایل کار...</string>
+    <string name="setup_shizuku_working">چک کردن و تنظیم پروفایل کار…</string>
+    <string name="setup_shizuku_verifying">اتصال به Haven داخل پروفایل کار…</string>
     <string name="setup_shizuku_unsupported">این مسیر راه اندازی نیاز به Android 12 یا بعد از آن و باید از ابتدا Android کاربر</string>
     <string name="setup_shizuku_not_running">نتونستم با Shizukuشروعش کن يا دوباره شروعش کن، بعد دوباره امتحان کن</string>
     <string name="setup_shizuku_backend">شروع کن Shizuku v13 یا بعد از آن با استفاده از سیم و یا USB براي اين ترتيبات، تخريبات</string>

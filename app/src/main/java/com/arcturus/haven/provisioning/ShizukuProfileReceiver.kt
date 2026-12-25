@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.UserManager
 import android.util.Log
+import androidx.core.content.edit
 import com.arcturus.haven.util.SettingsManager
 import com.arcturus.haven.util.Utility
 
@@ -33,7 +34,7 @@ class ShizukuProfileReceiver : BroadcastReceiver() {
             SettingsManager.getInstance().applyAll()
             Utility.enforceWorkProfilePolicies(context)
             Utility.hideMainActivityInManagedProfile(context)
-            state.edit().remove("pending").apply()
+            state.edit { remove("pending") }
             if (isOrderedBroadcast) resultCode = Activity.RESULT_OK
         } catch (e: RuntimeException) {
             Log.w("Haven", "Could not finish Shizuku work-profile setup", e)

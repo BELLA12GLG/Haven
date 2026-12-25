@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Pendekatan aplikasi</string>
     <string name="widget_icon_group_empty_hint">Pilih aplikasi dalam pengaturan widget</string>
     <string name="widget_vault_title">Haven Vault</string>
-    <string name="widget_vault_checking">Memverifikasi profil...</string>
+    <string name="widget_vault_checking">Memverifikasi profil…</string>
     <string name="widget_vault_open_button">Vault</string>
     <string name="widget_vault_freeze_button">Mengendarai</string>
     <string name="quick_settings_show_all">Tampilkan semua pengaturan</string>
@@ -222,8 +222,8 @@
     <string name="setup_shizuku_title">Mengaturan profil kerja dengan Shizuku</string>
     <string name="setup_shizuku_explanation">Haven dapat membuat profil yang dikelola atau menyelesaikan profil yang dimiliki. Jika satu profil kerja yang ada tidak memiliki administrator, Haven Profil yang dikelola oleh aplikasi lain dibiarkan sendirian. Mulai Shizuku melalui kabel atau USB debugging sebelum melanjutkan.</string>
     <string name="setup_shizuku_continue">Lanjutkan dengan Shizuku</string>
-    <string name="setup_shizuku_working">Memverifikasi dan mengatur profil kerja...</string>
-    <string name="setup_shizuku_verifying">Menghubungkan ke Haven di dalam profil pekerjaan...</string>
+    <string name="setup_shizuku_working">Memverifikasi dan mengatur profil kerja…</string>
+    <string name="setup_shizuku_verifying">Menghubungkan ke Haven di dalam profil pekerjaan…</string>
     <string name="setup_shizuku_unsupported">Jalur setup ini membutuhkan Android 12 atau lebih lanjut dan harus berjalan dari Android pengguna.</string>
     <string name="setup_shizuku_not_running">Tidak bisa terhubung ke ShizukuMulai atau restart, lalu coba lagi.</string>
     <string name="setup_shizuku_backend">Mulailah Shizuku V13 atau lebih baru menggunakan nirkabel atau USB debugging untuk pengaturan ini.</string>

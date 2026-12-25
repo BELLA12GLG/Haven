@@ -164,6 +164,5 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
         Shizuku.removeRequestPermissionResultListener(permissionListener)
         handler.removeCallbacks(permissionTimeout)
         disconnect()
-        super.onCleared()
     }
 }

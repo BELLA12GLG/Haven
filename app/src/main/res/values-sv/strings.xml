@@ -224,7 +224,7 @@
     <string name="setup_shizuku_explanation">Haven Om en enda befintlig arbetsprofil inte har någon administratör, kan den Haven Det är inte möjligt att använda en annan app för att ta över en annan app. Shizuku via trådlöst eller USB Debuggar innan du fortsätter.</string>
     <string name="setup_shizuku_continue">Fortsätt med Shizuku</string>
     <string name="setup_shizuku_working">- Jag kollar och ställer upp arbetsprofilen.</string>
-    <string name="setup_shizuku_verifying">Anslutning till Haven - I arbetsprofilen...</string>
+    <string name="setup_shizuku_verifying">Anslutning till Haven - I arbetsprofilen…</string>
     <string name="setup_shizuku_unsupported">Denna inställningsväg kräver Android 12 eller senare och skall löpa från primär Android användare.</string>
     <string name="setup_shizuku_not_running">Kan inte ansluta till ShizukuStart eller starta om, och försök igen.</string>
     <string name="setup_shizuku_backend">Börja Shizuku V13 eller senare med trådlösa eller USB Debuggar för detta inrättning.</string>

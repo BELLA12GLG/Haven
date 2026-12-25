@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Сорткоты приложений</string>
     <string name="widget_icon_group_empty_hint">Выберите приложения в настройках виджетов</string>
     <string name="widget_vault_title">Haven Складка</string>
-    <string name="widget_vault_checking">Проверяю профиль...</string>
+    <string name="widget_vault_checking">Проверяю профиль…</string>
     <string name="widget_vault_open_button">Складка</string>
     <string name="widget_vault_freeze_button">Заморозить</string>
     <string name="quick_settings_show_all">Показывать все настройки</string>
@@ -225,8 +225,8 @@
     <string name="setup_shizuku_title">Настройка профиля работы с Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Если у одного существующего профиля работы нет администратора, Haven Профили, управляемые другим приложением, оставляются наедине. Shizuku по беспроводной или USB дебъгажа перед продолжением.</string>
     <string name="setup_shizuku_continue">Продолжайте Shizuku</string>
-    <string name="setup_shizuku_working">Проверка и установка профиля работы...</string>
-    <string name="setup_shizuku_verifying">Подключение к Haven В профиле работы...</string>
+    <string name="setup_shizuku_working">Проверка и установка профиля работы…</string>
+    <string name="setup_shizuku_verifying">Подключение к Haven В профиле работы…</string>
     <string name="setup_shizuku_unsupported">Этот маршрут установки требует Android 12 и позже и должны быть запущены с первичной Android пользователь.</string>
     <string name="setup_shizuku_not_running">Не удалось подключить ShizukuНачните или перезапустите, а потом попробуйте снова.</string>
     <string name="setup_shizuku_backend">Начнём Shizuku v13 или позже, используя беспроводной или USB Дебгурирование для этой настройки.</string>

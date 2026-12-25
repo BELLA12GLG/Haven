@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Skrót aplikacji</string>
     <string name="widget_icon_group_empty_hint">Wybierz aplikacje w ustawieniach widgetów</string>
     <string name="widget_vault_title">Haven Skarbiec</string>
-    <string name="widget_vault_checking">Sprawdzam profil...</string>
+    <string name="widget_vault_checking">Sprawdzam profil…</string>
     <string name="widget_vault_open_button">Skarbiec</string>
     <string name="widget_vault_freeze_button">Zmrożenie</string>
     <string name="quick_settings_show_all">Wyświetlać wszystkie ustawienia</string>
@@ -225,8 +225,8 @@
     <string name="setup_shizuku_title">Ustaw profil pracy z Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Jeśli istniejący profil pracy nie ma administratora, Haven Profil zarządzany przez inną aplikację zostaje pozostawiony w spokoju. Shizuku w sieci bezprzewodowej lub USB debugowanie przed kontynuacją.</string>
     <string name="setup_shizuku_continue">/Wciąż Shizuku</string>
-    <string name="setup_shizuku_working">Sprawdzanie i ustawienie profilu pracy...</string>
-    <string name="setup_shizuku_verifying">łączenie do Haven wewnątrz profilu pracy...</string>
+    <string name="setup_shizuku_working">Sprawdzanie i ustawienie profilu pracy…</string>
+    <string name="setup_shizuku_verifying">łączenie do Haven wewnątrz profilu pracy…</string>
     <string name="setup_shizuku_unsupported">Ta trasa konfiguracji wymaga Android 12 lub później i musi biegać od pierwszej klasy Android użytkownika.</string>
     <string name="setup_shizuku_not_running">Nie mogłem się podłączyć do ShizukuZacznij lub uruchom ponownie, a potem spróbuj ponownie.</string>
     <string name="setup_shizuku_backend">Zacznij Shizuku w13 lub późniejsza, używając bezprzewodowych lub USB - Wykrywanie błędów.</string>

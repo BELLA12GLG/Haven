@@ -20,7 +20,7 @@
     <string name="setup_wizard_compatibility_text">Android настройка може поводитися по-різному на продавцях ROM. Якщо системний візід не може завершити, виберіть настройку з Shizuku Заховувати будь-який існуючий робочий профіль і його дані.</string>
     <string name="setup_wizard_ready">Готовий?</string>
     <string name="setup_wizard_ready_text">Виберіть Android системний візід або використання Shizuku створення або завершення профілю роботи.</string>
-    <string name="setup_wizard_please_wait">Будь ласка, чекайте...</string>
+    <string name="setup_wizard_please_wait">Будь ласка, чекайте…</string>
     <string name="setup_wizard_failed">Навантаження не вдалося</string>
     <string name="setup_wizard_failed_text">Android Установка не завершилася. Shizuku Проверяючи існуючий робочий профіль або копіюючи деталі, щоб побачити, де налаштування зупинилося.</string>
     <string name="setup_copy_diagnostics">Копіювати деталі</string>
@@ -29,11 +29,11 @@
     <string name="setup_wizard_action_required_text">Якщо Android просить вас завершити налаштування профілю роботи, натисніть повідомлення. Shizuku для перевірки і завершення існуючого профілю.</string>
     <string name="notifications_important">Haven Важливе</string>
     <string name="service_title">Haven Служба</string>
-    <string name="service_desc">Haven зараз працює ...</string>
+    <string name="service_desc">Haven зараз працює …</string>
     <string name="service_auto_freeze_title">Автомобільне замороження</string>
     <string name="service_auto_freeze_desc">Haven буде автоматично заморожувати додатки, запущені з \"Unfreeze &amp; Launch\" на наступному заході блокування екрану.</string>
     <string name="service_auto_freeze_now">Заморозіть зараз</string>
-    <string name="app_installing">Установка...</string>
+    <string name="app_installing">Установка…</string>
     <string name="fragment_profile_main">Основна</string>
     <string name="list_item_disabled">[Зморожений] %s</string>
     <string name="batch_operation">Виконання партій</string>
@@ -87,7 +87,7 @@
     <string name="settings_source_code">Кід джерела</string>
     <string name="settings_translate">Переведіть</string>
     <string name="settings_bug_report">Звіт про помилки / відстежувач проблем</string>
-    <string name="provision_finished">Haven Створення завершено. HavenЯкщо ... Haven якщо він не запускається автоматично, ви можете запустити його знову з вашого пускового.</string>
+    <string name="provision_finished">Haven Створення завершено. HavenЯкщо … Haven якщо він не запускається автоматично, ви можете запустити його знову з вашого пускового.</string>
     <string name="work_profile_not_found">Профіль роботи не знайшов. Будь ласка, перезавантажте додаток, щоб повторно надати профіль.</string>
     <string name="work_mode_disabled">Виглядає, що ви виключили режим роботи під час запуска HavenЯкщо ви вже включили його, будь ласка, почнете. Haven - Знову.</string>
     <string name="clone_success">Заяв \"%s\" клонований успішно</string>
@@ -121,7 +121,7 @@
     <string name="widget_icon_group_app_icon">Шорткоти додатків</string>
     <string name="widget_icon_group_empty_hint">Виберіть додатки в налаштуваннях віджету</string>
     <string name="widget_vault_title">Haven Складинка</string>
-    <string name="widget_vault_checking">Проверяю профіль...</string>
+    <string name="widget_vault_checking">Проверяю профіль…</string>
     <string name="widget_vault_open_button">Складинка</string>
     <string name="widget_vault_freeze_button">Заморозіть</string>
     <string name="quick_settings_show_all">Покажіть всі налаштування</string>
@@ -221,8 +221,8 @@
     <string name="setup_shizuku_title">Створюйте профіль роботи з Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Якщо один існуючий робочий профіль не має адміністратора, Haven Ви можете взяти власність і зберегти свої додатки та дані. Профілі, що управляються іншим додатком, залишаються на самоті. Shizuku через бездротовий або USB дебґерування перед продовженням.</string>
     <string name="setup_shizuku_continue">Продовжуйте Shizuku</string>
-    <string name="setup_shizuku_working">Проверяючи і налаштуючи профіль роботи...</string>
-    <string name="setup_shizuku_verifying">З\'єднання до Haven в профілі роботи...</string>
+    <string name="setup_shizuku_working">Проверяючи і налаштуючи профіль роботи…</string>
+    <string name="setup_shizuku_verifying">З\'єднання до Haven в профілі роботи…</string>
     <string name="setup_shizuku_unsupported">Цей маршрут встановлення вимагає Android 12 або пізніше і має бути запущено з первинної Android користувача.</string>
     <string name="setup_shizuku_not_running">Не змогли підключитися до ShizukuПочнете або перезапустите, а потім спробуйте ще раз.</string>
     <string name="setup_shizuku_backend">Почнете Shizuku v13 або пізніше, використовуючи бездротовий або USB дебґованість для цього налаштування.</string>

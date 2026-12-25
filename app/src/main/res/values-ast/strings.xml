@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">La aplicación ye un ataxu</string>
     <string name="widget_icon_group_empty_hint">Escueye aplicaciones nel setamientu de widget</string>
     <string name="widget_vault_title">Haven La bóveda</string>
-    <string name="widget_vault_checking">Envalórase\'l perfil...</string>
+    <string name="widget_vault_checking">Envalórase\'l perfil…</string>
     <string name="widget_vault_open_button">La bóveda</string>
     <string name="widget_vault_freeze_button">El fríu</string>
     <string name="quick_settings_show_all">Mostrar toles configuraciones</string>
@@ -223,8 +223,8 @@
     <string name="setup_shizuku_title">Establecer un perfil de trabayu con Shizuku</string>
     <string name="setup_shizuku_explanation">Haven El sistema de xestión de datos de datos de datos puede ser utilizáu pa crear un perfil administráu o completar un perfil que tien. Haven La so primer apaición foi nel estrenu de la cuarta temporada de la serie The Walking Dead, na que ganó\'l Globu d\'Oru en solitariu. Shizuku per vía inalámbrica o USB Debugging antes de continuar.</string>
     <string name="setup_shizuku_continue">Continuar con Shizuku</string>
-    <string name="setup_shizuku_working">La revisión y configuración del perfil de trabayu...</string>
-    <string name="setup_shizuku_verifying">Conectar a Haven Entra nel perfil de trabayu...</string>
+    <string name="setup_shizuku_working">La revisión y configuración del perfil de trabayu…</string>
+    <string name="setup_shizuku_verifying">Conectar a Haven Entra nel perfil de trabayu…</string>
     <string name="setup_shizuku_unsupported">Esta ruta de configuración requiere Android La so primer apaición foi en L\'Asociación de la Llingua Asturiana. Android Utilizador.</string>
     <string name="setup_shizuku_not_running">Nun se pudo conectar a ShizukuEmpieza o reinicia, y luego intenta otra vegada.</string>
     <string name="setup_shizuku_backend">Comienza Shizuku V13 o posterior usando dispositivos inalámbricos o USB La descomposición d\'esti configurador.</string>

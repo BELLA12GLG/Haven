@@ -121,7 +121,7 @@
     <string name="widget_icon_group_app_icon">طريق مختصر للتطبيق</string>
     <string name="widget_icon_group_empty_hint">اختر التطبيقات في إعدادات الويجيت</string>
     <string name="widget_vault_title">Haven الخزنة</string>
-    <string name="widget_vault_checking">التحقق من الملف الشخصي...</string>
+    <string name="widget_vault_checking">التحقق من الملف الشخصي…</string>
     <string name="widget_vault_open_button">الخزنة</string>
     <string name="widget_vault_freeze_button">تجميد</string>
     <string name="quick_settings_show_all">عرض جميع الإعدادات</string>
@@ -224,7 +224,7 @@
     <string name="setup_shizuku_explanation">Haven يمكن أن تقوم بإنشاء ملف تعريف مدير أو إكمال واحد تمتلكه. إذا لم يكن هناك مدير في ملف تعريف عمل واحد موجود، Haven يمكن أن تأخذ الملكية وتحتفظ بتطبيقاتها وبياناتها. يتم ترك الملفات الشخصية التي يديرها تطبيق آخر وحدها. ابدأ Shizuku عبر الهاتف اللاسلكي أو USB إعداد التحذير قبل الاستمرار</string>
     <string name="setup_shizuku_continue">استمر في Shizuku</string>
     <string name="setup_shizuku_working">التحقق من وضع الملف الشخصي للعمل</string>
-    <string name="setup_shizuku_verifying">الاتصال Haven داخل ملف العمل...</string>
+    <string name="setup_shizuku_verifying">الاتصال Haven داخل ملف العمل…</string>
     <string name="setup_shizuku_unsupported">هذه المسار الإعدادية تتطلب Android 12 أو بعد ذلك ويجب أن يبدأ من الابتدائي Android المستخدم</string>
     <string name="setup_shizuku_not_running">لم يتمكن من الاتصال Shizukuأبدأ أو إعادة تشغيله، ثم حاول مرة أخرى.</string>
     <string name="setup_shizuku_backend">أبدأ Shizuku v13 أو أحدث باستخدام الهواتف اللاسلكية أو USB إعدادات التحريف لهذا الإعداد</string>

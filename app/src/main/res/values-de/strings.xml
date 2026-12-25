@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">App-Abkürzung</string>
     <string name="widget_icon_group_empty_hint">Wählen Sie Apps in Widget-Einstellungen aus</string>
     <string name="widget_vault_title">Haven Gehege</string>
-    <string name="widget_vault_checking">Ich überprüfe das Profil...</string>
+    <string name="widget_vault_checking">Ich überprüfe das Profil…</string>
     <string name="widget_vault_open_button">Gehege</string>
     <string name="widget_vault_freeze_button">Einfrieren</string>
     <string name="quick_settings_show_all">Alle Einstellungen anzeigen</string>
@@ -223,8 +223,8 @@
     <string name="setup_shizuku_title">Einstellen Sie ein Arbeitsprofil mit Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Wenn ein einzelnes vorhandenes Arbeitsprofil keinen Administrator hat, Haven Die Profile, die von einer anderen App verwaltet werden, bleiben alleine. Shizuku über drahtlose oder USB Ablenkung vor der Weitergabe.</string>
     <string name="setup_shizuku_continue">Weiter mit Shizuku</string>
-    <string name="setup_shizuku_working">Überprüfen und das Arbeitsprofil einstellen...</string>
-    <string name="setup_shizuku_verifying">Verbindung zu Haven Innerhalb des Arbeitsprofils...</string>
+    <string name="setup_shizuku_working">Überprüfen und das Arbeitsprofil einstellen…</string>
+    <string name="setup_shizuku_verifying">Verbindung zu Haven Innerhalb des Arbeitsprofils…</string>
     <string name="setup_shizuku_unsupported">Diese Einstellungsroute erfordert Android 12 oder später und muss ab der primären Android Benutzer.</string>
     <string name="setup_shizuku_not_running">Ich konnte nicht mit ShizukuStarten Sie oder starten Sie es neu, dann versuchen Sie es noch einmal.</string>
     <string name="setup_shizuku_backend">Beginnen Sie Shizuku v13 oder höher mit drahtlosem oder USB Debuggen für diese Einstellung.</string>

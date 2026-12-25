@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Phương tiện tắt ứng dụng</string>
     <string name="widget_icon_group_empty_hint">Chọn ứng dụng trong cài đặt widget</string>
     <string name="widget_vault_title">Haven Thư phòng</string>
-    <string name="widget_vault_checking">Kiểm tra hồ sơ...</string>
+    <string name="widget_vault_checking">Kiểm tra hồ sơ…</string>
     <string name="widget_vault_open_button">Thư phòng</string>
     <string name="widget_vault_freeze_button">Tự đóng băng</string>
     <string name="quick_settings_show_all">hiển thị tất cả các cài đặt</string>
@@ -222,8 +222,8 @@
     <string name="setup_shizuku_title">Thiết lập hồ sơ làm việc với Shizuku</string>
     <string name="setup_shizuku_explanation">Haven có thể tạo ra một hồ sơ quản lý hoặc hoàn thành một hồ sơ mà nó sở hữu. Nếu một hồ sơ làm việc hiện có không có quản trị viên, Haven có thể chiếm quyền sở hữu và giữ lại ứng dụng và dữ liệu của mình. Shizuku qua không dây hoặc USB debugging trước khi tiếp tục.</string>
     <string name="setup_shizuku_continue">Tiếp tục với Shizuku</string>
-    <string name="setup_shizuku_working">Kiểm tra và thiết lập hồ sơ làm việc...</string>
-    <string name="setup_shizuku_verifying">Kết nối với Haven bên trong hồ sơ công việc...</string>
+    <string name="setup_shizuku_working">Kiểm tra và thiết lập hồ sơ làm việc…</string>
+    <string name="setup_shizuku_verifying">Kết nối với Haven bên trong hồ sơ công việc…</string>
     <string name="setup_shizuku_unsupported">Con đường thiết lập này đòi hỏi Android 12 hoặc sau và phải chạy từ tiểu học Android người dùng.</string>
     <string name="setup_shizuku_not_running">Không thể kết nối với ShizukuBắt đầu hoặc khởi động lại, rồi thử lại.</string>
     <string name="setup_shizuku_backend">Bắt đầu Shizuku v13 hoặc sau sử dụng không dây hoặc USB debugging cho thiết lập này.</string>

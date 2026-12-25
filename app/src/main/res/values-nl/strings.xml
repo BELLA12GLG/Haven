@@ -91,7 +91,7 @@
     <string name="settings_source_code">Broncode</string>
     <string name="settings_translate">Vertaal</string>
     <string name="settings_bug_report">Bug-rapport / probleemtracker</string>
-    <string name="provision_finished">Haven Installatie voltooid. HavenAls ... Haven Als het niet automatisch start, kan je het opnieuw starten vanaf je lancer.</string>
+    <string name="provision_finished">Haven Installatie voltooid. HavenAls … Haven Als het niet automatisch start, kan je het opnieuw starten vanaf je lancer.</string>
     <string name="work_profile_not_found">Werkprofiel niet gevonden. Start de app opnieuw om het profiel opnieuw te voorzien.</string>
     <string name="work_mode_disabled">Het lijkt erop dat u de werkmodus hebt uitgeschakeld tijdens het starten HavenAls je het nu hebt ingeschakeld, begin dan. Haven - Nogmaals.</string>
     <string name="clone_success">Aanvraag \"%s\" succesvol gekloned</string>
@@ -223,8 +223,8 @@
     <string name="setup_shizuku_title">Stel een werkprofiel op met Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Als een enkel bestaande werkprofiel geen beheerder heeft, Haven De app kan de eigenaar zijn en haar apps en gegevens bewaren. Shizuku via draadloos of USB Debuggen voordat je verder gaat.</string>
     <string name="setup_shizuku_continue">Ga door met Shizuku</string>
-    <string name="setup_shizuku_working">Het controleren en instellen van het werkprofiel...</string>
-    <string name="setup_shizuku_verifying">Verbinding tot Haven binnen het werkprofiel...</string>
+    <string name="setup_shizuku_working">Het controleren en instellen van het werkprofiel…</string>
+    <string name="setup_shizuku_verifying">Verbinding tot Haven binnen het werkprofiel…</string>
     <string name="setup_shizuku_unsupported">Deze opstelling routes vereisen Android 12 of later en moet vanaf de primaire Android gebruiker.</string>
     <string name="setup_shizuku_not_running">Kan niet aansluiten op ShizukuStart of herstarten, en probeer het dan weer.</string>
     <string name="setup_shizuku_backend">Begin Shizuku V13 of later met draadloos gebruik of USB Debuggen voor deze setup.</string>

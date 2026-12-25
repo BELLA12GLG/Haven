@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Извештај</string>
     <string name="widget_icon_group_empty_hint">Изаберете апликације у подешавањама виџетса</string>
     <string name="widget_vault_title">Haven Скривач</string>
-    <string name="widget_vault_checking">Проверујући профил...</string>
+    <string name="widget_vault_checking">Проверујући профил…</string>
     <string name="widget_vault_open_button">Скривач</string>
     <string name="widget_vault_freeze_button">Заморе</string>
     <string name="quick_settings_show_all">Покажите све подешавања</string>
@@ -224,8 +224,8 @@
     <string name="setup_shizuku_title">Постави профил рада са Shizuku</string>
     <string name="setup_shizuku_explanation">Haven може креирати управљани профил или завршити профил који поседује. Haven Профили које управља друга апликација остају сами. Shizuku преко безжичног или USB дебгурање пре него што настави.</string>
     <string name="setup_shizuku_continue">Продолжите са Shizuku</string>
-    <string name="setup_shizuku_working">Проверити и налазити профил рада...</string>
-    <string name="setup_shizuku_verifying">Сврзавање са Haven у профилу рада...</string>
+    <string name="setup_shizuku_working">Проверити и налазити профил рада…</string>
+    <string name="setup_shizuku_verifying">Сврзавање са Haven у профилу рада…</string>
     <string name="setup_shizuku_unsupported">Овај пут за постављање захтева Android 12 или касније и мора да се води од основне Android корисник.</string>
     <string name="setup_shizuku_not_running">Не могу се повезити са ShizukuПочни или поново почни, а онда покушај поново.</string>
     <string name="setup_shizuku_backend">Почни Shizuku V13 или касније користећи безжични или USB Дебаг за ову настройку.</string>

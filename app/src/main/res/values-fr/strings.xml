@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Récapitulatif de l\'application</string>
     <string name="widget_icon_group_empty_hint">Choisissez les applications dans les paramètres de widget</string>
     <string name="widget_vault_title">Haven - Le coffre-fort</string>
-    <string name="widget_vault_checking">Je vérifie le profil...</string>
+    <string name="widget_vault_checking">Je vérifie le profil…</string>
     <string name="widget_vault_open_button">- Le coffre-fort</string>
     <string name="widget_vault_freeze_button">Le gel</string>
     <string name="quick_settings_show_all">Afficher tous les paramètres</string>
@@ -224,8 +224,8 @@
     <string name="setup_shizuku_title">Configurer le profil de travail avec Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Un profil de travail unique n\'a pas d\'administrateur, mais il peut être utilisé pour créer un profil de travail. Haven Les profils gérés par une autre application sont laissés à l\'écart. Shizuku par voie sans fil ou USB débogage avant de continuer.</string>
     <string name="setup_shizuku_continue">Continuez avec Shizuku</string>
-    <string name="setup_shizuku_working">Je vérifie et je mets en place le profil du travail...</string>
-    <string name="setup_shizuku_verifying">Connexion à Haven à l\'intérieur du profil du travail...</string>
+    <string name="setup_shizuku_working">Je vérifie et je mets en place le profil du travail…</string>
+    <string name="setup_shizuku_verifying">Connexion à Haven à l\'intérieur du profil du travail…</string>
     <string name="setup_shizuku_unsupported">Cette route d\'installation nécessite Android 12 ou plus et doit être menée à partir du primaire Android l\'utilisateur.</string>
     <string name="setup_shizuku_not_running">Je n\'ai pas pu me connecter à ShizukuDémarre ou redémarrer, puis réessayer.</string>
     <string name="setup_shizuku_backend">Commencez Shizuku v13 ou ultérieurement en utilisant le réseau sans fil ou USB débogage pour cette configuration.</string>

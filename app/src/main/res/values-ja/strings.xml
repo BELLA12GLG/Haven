@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">アプリショートカット</string>
     <string name="widget_icon_group_empty_hint">widget 設定でアプリを選択する</string>
     <string name="widget_vault_title">Haven シェフ</string>
-    <string name="widget_vault_checking">プロフィールチェック...</string>
+    <string name="widget_vault_checking">プロフィールチェック…</string>
     <string name="widget_vault_open_button">シェフ</string>
     <string name="widget_vault_freeze_button">凍結する</string>
     <string name="quick_settings_show_all">すべての設定を表示</string>
@@ -222,8 +222,8 @@
     <string name="setup_shizuku_title">作業プロフィールを設定する Shizuku</string>
     <string name="setup_shizuku_explanation">Haven 管理されたプロフィールを作成したり,自分のプロフィールを完成させたりできます. Haven ソフトウェアの管理は,他のアプリによって管理されているプロフィールにのみ残されます. Shizuku ワイヤレスまたは USB 継続する前にデバッグする</string>
     <string name="setup_shizuku_continue">継続する Shizuku</string>
-    <string name="setup_shizuku_working">チェックとプロフィール設定...</string>
-    <string name="setup_shizuku_verifying">接続する Haven 職場のプロフィールの中...</string>
+    <string name="setup_shizuku_working">チェックとプロフィール設定…</string>
+    <string name="setup_shizuku_verifying">接続する Haven 職場のプロフィールの中…</string>
     <string name="setup_shizuku_unsupported">設定路線は Android 12歳以上の若者,初等教育から Android ユーザ</string>
     <string name="setup_shizuku_not_running">接続できなかった Shizuku起動するか再起動するか 再試してください</string>
     <string name="setup_shizuku_backend">スタート Shizuku V13 またはそれ以降の無線または USB 設定のデバッグを</string>

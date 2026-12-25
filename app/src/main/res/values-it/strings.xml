@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Appcutto di app</string>
     <string name="widget_icon_group_empty_hint">Scegliere le app nelle impostazioni dei widget</string>
     <string name="widget_vault_title">Haven - Cappella</string>
-    <string name="widget_vault_checking">Controllo del profilo...</string>
+    <string name="widget_vault_checking">Controllo del profilo…</string>
     <string name="widget_vault_open_button">- Cappella</string>
     <string name="widget_vault_freeze_button">Frigoramento</string>
     <string name="quick_settings_show_all">Visualizza tutte le impostazioni</string>
@@ -224,8 +224,8 @@
     <string name="setup_shizuku_title">Configurazione del profilo di lavoro con Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Se un singolo profilo di lavoro esistente non ha un amministratore, Haven Le app possono assumere la proprietà e conservare le proprie app e i propri dati. Shizuku tramite wireless o USB il debug prima di continuare.</string>
     <string name="setup_shizuku_continue">Continuare con Shizuku</string>
-    <string name="setup_shizuku_working">Controllare e configurare il profilo di lavoro...</string>
-    <string name="setup_shizuku_verifying">Connessione a Haven all\'interno del profilo di lavoro...</string>
+    <string name="setup_shizuku_working">Controllare e configurare il profilo di lavoro…</string>
+    <string name="setup_shizuku_verifying">Connessione a Haven all\'interno del profilo di lavoro…</string>
     <string name="setup_shizuku_unsupported">Questo percorso di configurazione richiede Android 12 o successivamente e deve essere eseguita dalla prima Android - l\'utente.</string>
     <string name="setup_shizuku_not_running">Non riuscivo a collegare ShizukuInizia o riavvi, poi prova di nuovo.</string>
     <string name="setup_shizuku_backend">Inizia Shizuku v13 o successive utilizzando dispositivi wireless o USB - Debug per questa configurazione.</string>

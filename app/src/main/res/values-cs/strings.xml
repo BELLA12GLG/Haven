@@ -126,7 +126,7 @@
     <string name="widget_icon_group_app_icon">Aplikační zkratka</string>
     <string name="widget_icon_group_empty_hint">Vyberte aplikace v nastavení widgetů</string>
     <string name="widget_vault_title">Haven Skříňka</string>
-    <string name="widget_vault_checking">Zkontroluji profil...</string>
+    <string name="widget_vault_checking">Zkontroluji profil…</string>
     <string name="widget_vault_open_button">Skříňka</string>
     <string name="widget_vault_freeze_button">Zmrazení</string>
     <string name="quick_settings_show_all">Ukázat všechny nastavení</string>
@@ -226,8 +226,8 @@
     <string name="setup_shizuku_title">Nastavte pracovní profil s Shizuku</string>
     <string name="setup_shizuku_explanation">Haven může vytvořit správný profil nebo dokončit svůj vlastní. Haven Profily spravované jinou aplikací jsou ponechány na pokoji. Shizuku přes bezdrátové nebo USB Odstraňování před pokračováním.</string>
     <string name="setup_shizuku_continue">Pokračujte Shizuku</string>
-    <string name="setup_shizuku_working">Zkontroluji a nastavuji pracovní profil...</string>
-    <string name="setup_shizuku_verifying">Připojení k Haven uvnitř pracovního profilu...</string>
+    <string name="setup_shizuku_working">Zkontroluji a nastavuji pracovní profil…</string>
+    <string name="setup_shizuku_verifying">Připojení k Haven uvnitř pracovního profilu…</string>
     <string name="setup_shizuku_unsupported">Tato nastavení trasy vyžaduje Android 12 nebo později a musí probíhat od primárního Android uživatel.</string>
     <string name="setup_shizuku_not_running">Nedokázal se připojit k ShizukuZačněte nebo znovu, pak to zkuste znovu.</string>
     <string name="setup_shizuku_backend">Začínáme Shizuku v13 nebo novější s bezdrátovým nebo USB Debugování pro tuto nastavení.</string>

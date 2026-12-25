@@ -223,8 +223,8 @@
     <string name="setup_shizuku_title">పని ప్రొఫైల్ను ఏర్పాటు చేయండి Shizuku</string>
     <string name="setup_shizuku_explanation">Haven ఒక నిర్వాహక ప్రొఫైల్ను సృష్టించవచ్చు లేదా దాని స్వంత ప్రొఫైల్ను పూర్తి చేయవచ్చు. Haven యాప్స్ మరియు డేటాను యాజమాన్యం చేసుకోవచ్చు. మరొక యాప్ నిర్వహించే ప్రొఫైల్స్ ఒంటరిగా ఉంటాయి. ప్రారంభించండి Shizuku వైర్లెస్ ద్వారా లేదా USB కొనసాగడానికి ముందు డిబగ్.</string>
     <string name="setup_shizuku_continue">కొనసాగించు Shizuku</string>
-    <string name="setup_shizuku_working">పని ప్రొఫైల్ తనిఖీ మరియు ఏర్పాటు ...</string>
-    <string name="setup_shizuku_verifying">కు కనెక్ట్ Haven పని ప్రొఫైల్ లోపల...</string>
+    <string name="setup_shizuku_working">పని ప్రొఫైల్ తనిఖీ మరియు ఏర్పాటు …</string>
+    <string name="setup_shizuku_verifying">కు కనెక్ట్ Haven పని ప్రొఫైల్ లోపల…</string>
     <string name="setup_shizuku_unsupported">ఈ సెటప్ మార్గం అవసరం Android 12 లేదా తరువాత మరియు ప్రాథమిక నుండి అమలు చేయాలి Android వాడుకరి.</string>
     <string name="setup_shizuku_not_running">కనెక్ట్ కాలేదు Shizuku. ప్రారంభించండి లేదా పునఃప్రారంభించుము, అప్పుడు మళ్ళీ ప్రయత్నించండి.</string>
     <string name="setup_shizuku_backend">ప్రారంభించండి Shizuku v13 లేదా తరువాత వైర్లెస్ లేదా USB ఈ సెటప్ కోసం డిబగ్.</string>

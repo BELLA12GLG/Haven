@@ -24,11 +24,11 @@
     <string name="setup_wizard_action_required_text">ஒருவேளை Android பணி சுயவிவர அமைப்பை முடிக்க உங்களைக் கேட்கிறது, அறிவிப்பைத் தட்டவும். Shizuku ஏற்கனவே உள்ள ஒரு சுயவிவரத்தை சரிபார்த்து முடிக்கவும்.</string>
     <string name="notifications_important">Haven முக்கியம்</string>
     <string name="service_title">Haven சேவை</string>
-    <string name="service_desc">Haven இப்போது இயங்குகிறது ...</string>
+    <string name="service_desc">Haven இப்போது இயங்குகிறது …</string>
     <string name="service_auto_freeze_title">தானியங்கி உறைதல் காத்திருக்கும்</string>
     <string name="service_auto_freeze_desc">Haven அடுத்த திரை பூட்டு நிகழ்வில் \"Unfreeze &amp; Launch\" இலிருந்து தொடங்கப்பட்ட பயன்பாடுகளை தானாக முடக்கும்.</string>
     <string name="service_auto_freeze_now">இப்போது குளிர்</string>
-    <string name="app_installing">நிறுவுதல்...</string>
+    <string name="app_installing">நிறுவுதல்…</string>
     <string name="fragment_profile_main">முதன்மை</string>
     <string name="fragment_profile_work">Haven</string>
     <string name="list_item_disabled">[முடக்கப்பட்ட] %s</string>
@@ -117,7 +117,7 @@
     <string name="widget_icon_group_app_icon">பயன்பாடு குறுக்குவழி</string>
     <string name="widget_icon_group_empty_hint">விட்ஜெட் அமைப்புகளில் பயன்பாடுகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="widget_vault_title">Haven காப்பகம்</string>
-    <string name="widget_vault_checking">சுயவிவரத்தை சரிபார்க்கிறது...</string>
+    <string name="widget_vault_checking">சுயவிவரத்தை சரிபார்க்கிறது…</string>
     <string name="widget_vault_open_button">காப்பகம்</string>
     <string name="widget_vault_freeze_button">குளிர்வித்தல்</string>
     <string name="quick_settings_show_all">அனைத்து அமைப்புகளையும் காண்பி</string>
@@ -215,8 +215,8 @@
     <string name="setup_shizuku_title">வேலை சுயவிவரத்தை அமைக்கவும் Shizuku</string>
     <string name="setup_shizuku_explanation">Haven ஒரு நிர்வகிக்கப்பட்ட சுயவிவரத்தை உருவாக்கலாம் அல்லது அது வைத்திருக்கும் ஒன்றை முடிக்கலாம். Haven மற்றொரு பயன்பாட்டால் நிர்வகிக்கப்படும் சுயவிவரங்கள் தனியாக விடப்படுகின்றன. தொடங்கு Shizuku கம்பியில்லா அல்லது USB தொடங்குவதற்கு முன்னர் பிழைத்திருத்தம்.</string>
     <string name="setup_shizuku_continue">தொடரவும் Shizuku</string>
-    <string name="setup_shizuku_working">வேலை சுயவிவரத்தை சரிபார்த்து அமைப்பது...</string>
-    <string name="setup_shizuku_verifying">இணைப்பு Haven வேலை சுயவிவரம் உள்ளே...</string>
+    <string name="setup_shizuku_working">வேலை சுயவிவரத்தை சரிபார்த்து அமைப்பது…</string>
+    <string name="setup_shizuku_verifying">இணைப்பு Haven வேலை சுயவிவரம் உள்ளே…</string>
     <string name="setup_shizuku_unsupported">இந்த அமைப்பு பாதை தேவை Android 12 அல்லது அதற்குப் பிறகான மற்றும் முதன்மை தொடக்கத்தில் இருந்து இயங்க வேண்டும் Android பயனர்.</string>
     <string name="setup_shizuku_not_running">இணைக்க முடியவில்லை Shizukuஅதைத் தொடங்கவும் அல்லது மறுதொடக்கம் செய்யவும், பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="setup_shizuku_backend">தொடங்கு Shizuku v13 அல்லது அதற்கு மேற்பட்ட வயர்லெஸ் அல்லது USB இந்த அமைப்புக்கு பிழைத்திருத்தம்.</string>

@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Σύντομο δρόμο εφαρμογής</string>
     <string name="widget_icon_group_empty_hint">Επιλέξτε εφαρμογές στις ρυθμίσεις widget</string>
     <string name="widget_vault_title">Haven Κωφιά</string>
-    <string name="widget_vault_checking">Ελέγχοντας το προφίλ...</string>
+    <string name="widget_vault_checking">Ελέγχοντας το προφίλ…</string>
     <string name="widget_vault_open_button">Κωφιά</string>
     <string name="widget_vault_freeze_button">Σπατάλη</string>
     <string name="quick_settings_show_all">Δείξε όλες τις ρυθμίσεις</string>
@@ -223,8 +223,8 @@
     <string name="setup_shizuku_title">Ετοιμάστε προφίλ εργασίας με Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Εάν ένα μόνο υπάρχον προφίλ εργασίας δεν έχει διαχειριστή, Haven Οι προφίλ που διαχειρίζεται μια άλλη εφαρμογή αφήνονται μόνοι τους. Shizuku μέσω ασύρματης ή USB Επομένως, η επιτροπή πρέπει να επιβεβαιώσει την επιτυχία της.</string>
     <string name="setup_shizuku_continue">Συνεχίστε με Shizuku</string>
-    <string name="setup_shizuku_working">Ελέγχοντας και ρυθμίζοντας το προφίλ εργασίας...</string>
-    <string name="setup_shizuku_verifying">Σύνδεση με Haven μέσα στο προφίλ εργασίας...</string>
+    <string name="setup_shizuku_working">Ελέγχοντας και ρυθμίζοντας το προφίλ εργασίας…</string>
+    <string name="setup_shizuku_verifying">Σύνδεση με Haven μέσα στο προφίλ εργασίας…</string>
     <string name="setup_shizuku_unsupported">Αυτή η διαδρομή εγκατάστασης απαιτεί Android 12 ή μετά και πρέπει να τρέχει από την πρωτοβάθμια Android χρήστης.</string>
     <string name="setup_shizuku_not_running">Δεν μπόρεσα να συνδεθώ με ShizukuΞεκινήστε ή ξαναρχίστε, και μετά δοκιμάστε ξανά.</string>
     <string name="setup_shizuku_backend">Ξεκινήστε Shizuku v13 ή νεότερες χρησιμοποιώντας ασύρματες ή USB Εποικοδομή για αυτή την εγκατάσταση.</string>

@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">קיצור הדרך של האפליקציה</string>
     <string name="widget_icon_group_empty_hint">בחר אפליקציות בהגדרות וויגטים</string>
     <string name="widget_vault_title">Haven קפאה</string>
-    <string name="widget_vault_checking">בודק פרופיל...</string>
+    <string name="widget_vault_checking">בודק פרופיל…</string>
     <string name="widget_vault_open_button">קפאה</string>
     <string name="widget_vault_freeze_button">קפוא</string>
     <string name="quick_settings_show_all">הראה את כל ההגדרות</string>
@@ -224,8 +224,8 @@
     <string name="setup_shizuku_title">להגדיר פרופיל עבודה עם Shizuku</string>
     <string name="setup_shizuku_explanation">Haven יכול ליצור פרופיל ניהול או לסיים אחד שהוא מחזיק. אם פרופיל עבודה קיים אחד אין מנהל, Haven ניתן לקחת את הבעלות ולהשאיר את האפליקציות והנתונים שלה. הפרופילים המניהולים על ידי אפליקציה אחרת נשארים לבד. Shizuku באמצעות אלחוטית או USB פיקוח פגיעות לפני המשך.</string>
     <string name="setup_shizuku_continue">המשך עם Shizuku</string>
-    <string name="setup_shizuku_working">לבדוק ולתקן את הפרופיל העבודה...</string>
-    <string name="setup_shizuku_verifying">חיבור Haven בתוך פרופיל העבודה...</string>
+    <string name="setup_shizuku_working">לבדוק ולתקן את הפרופיל העבודה…</string>
+    <string name="setup_shizuku_verifying">חיבור Haven בתוך פרופיל העבודה…</string>
     <string name="setup_shizuku_unsupported">מסלול ההקנה הזה דורש Android 12 או מאוחר יותר ועליי לנהל את המחזור הראשון Android משתמש.</string>
     <string name="setup_shizuku_not_running">לא יכול להתחבר Shizukuתתחילו או תחזירו, ואז תנסו שוב.</string>
     <string name="setup_shizuku_backend">התחל Shizuku v13 או מאוחר יותר באמצעות אלחוטי או USB פיתוח פתיחה עבור ההקנה הזאת.</string>

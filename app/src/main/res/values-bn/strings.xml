@@ -14,7 +14,7 @@
     <string name="setup_wizard_compatibility_text">Android যদি সিস্টেম উইজার্ড শেষ করতে না পারে, তাহলে সেটআপ নির্বাচন করুন Shizuku অথবা সেটআপ বিবরণ কপি করুন। বিদ্যমান কাজের প্রোফাইল এবং এর ডেটা রাখুন।</string>
     <string name="setup_wizard_ready">রেডি?</string>
     <string name="setup_wizard_ready_text">নির্বাচন করুন Android সিস্টেম উইজার্ড বা ব্যবহার Shizuku একটি কাজের প্রোফাইল তৈরি বা সমাপ্ত করতে।</string>
-    <string name="setup_wizard_please_wait">দয়া করে অপেক্ষা করুন...</string>
+    <string name="setup_wizard_please_wait">দয়া করে অপেক্ষা করুন…</string>
     <string name="setup_wizard_please_wait_text">আমরা Work Profile শুরু করার চেষ্টা করছি এবং সেট আপ করছি Haven আপনার ডিভাইসে।</string>
     <string name="setup_wizard_failed">সেটআপ ব্যর্থ</string>
     <string name="setup_wizard_failed_text">Android সেটআপ শেষ হয়নি। Shizuku একটি বিদ্যমান কাজের প্রোফাইল পরীক্ষা করতে বা সেটআপ কোথায় বন্ধ হয়েছে তা দেখতে বিবরণগুলি অনুলিপি করতে। একটি কাজের প্রোফাইল মুছে ফেলা হলে এর মধ্যে থাকা অ্যাপ্লিকেশন এবং ডেটা মুছে ফেলা হয়।</string>
@@ -24,11 +24,11 @@
     <string name="setup_wizard_action_required_text">যদি Android আপনাকে কাজের প্রোফাইল সেটআপ শেষ করতে বলে, বিজ্ঞপ্তিটি আলতো চাপুন। Shizuku একটি বিদ্যমান প্রোফাইল পরীক্ষা এবং শেষ করতে।</string>
     <string name="notifications_important">Haven গুরুত্বপূর্ণ</string>
     <string name="service_title">Haven সেবা</string>
-    <string name="service_desc">Haven এখন চলছে ...</string>
+    <string name="service_desc">Haven এখন চলছে …</string>
     <string name="service_auto_freeze_title">স্বয়ংক্রিয়ভাবে হিমায়িত হওয়া</string>
     <string name="service_auto_freeze_desc">Haven পরবর্তী স্ক্রিন লক ইভেন্টে \"Unfreeze &amp; Launch\" থেকে চালু হওয়া অ্যাপ্লিকেশনগুলি স্বয়ংক্রিয়ভাবে বন্ধ করবে।</string>
     <string name="service_auto_freeze_now">এখনই ঠান্ডা করো</string>
-    <string name="app_installing">ইনস্টল করা হচ্ছে...</string>
+    <string name="app_installing">ইনস্টল করা হচ্ছে…</string>
     <string name="fragment_profile_main">প্রধান</string>
     <string name="fragment_profile_work">Haven</string>
     <string name="list_item_disabled">[জমে যাওয়া] %s</string>
@@ -83,7 +83,7 @@
     <string name="settings_source_code">সোর্স কোড</string>
     <string name="settings_translate">অনুবাদ</string>
     <string name="settings_bug_report">বাগ রিপোর্ট / ইস্যু ট্র্যাকার</string>
-    <string name="provision_finished">Haven সেটআপ সম্পন্ন. এখন পুনরায় চালু Havenযদি ... Haven স্বয়ংক্রিয়ভাবে শুরু হয়নি, আপনি আপনার লঞ্চার থেকে এটি আবার চালু করতে পারেন.</string>
+    <string name="provision_finished">Haven সেটআপ সম্পন্ন. এখন পুনরায় চালু Havenযদি … Haven স্বয়ংক্রিয়ভাবে শুরু হয়নি, আপনি আপনার লঞ্চার থেকে এটি আবার চালু করতে পারেন.</string>
     <string name="work_profile_not_found">কাজের প্রোফাইল পাওয়া যায়নি. প্রোফাইলটি পুনরায় যোগ করার জন্য দয়া করে অ্যাপটি পুনরায় চালু করুন।</string>
     <string name="work_mode_disabled">দেখে মনে হচ্ছে আপনি শুরু করার সময় কাজ মোড নিষ্ক্রিয় Havenযদি আপনি এখনই এটি সক্ষম করেছেন, দয়া করে শুরু করুন Haven আবারও।</string>
     <string name="clone_success">আবেদন \"%s\" সফলভাবে ক্লোন করা হয়েছে</string>
@@ -117,7 +117,7 @@
     <string name="widget_icon_group_app_icon">অ্যাপ্লিকেশন শর্টকাট</string>
     <string name="widget_icon_group_empty_hint">উইজেট সেটিংসে অ্যাপ্লিকেশন নির্বাচন করুন</string>
     <string name="widget_vault_title">Haven ভোল্ট</string>
-    <string name="widget_vault_checking">প্রোফাইল চেক করা...</string>
+    <string name="widget_vault_checking">প্রোফাইল চেক করা…</string>
     <string name="widget_vault_open_button">ভোল্ট</string>
     <string name="widget_vault_freeze_button">হিমায়িত</string>
     <string name="quick_settings_show_all">সমস্ত সেটিংস প্রদর্শন করুন</string>
@@ -215,8 +215,8 @@
     <string name="setup_shizuku_title">কাজের প্রোফাইল সেট আপ করুন Shizuku</string>
     <string name="setup_shizuku_explanation">Haven একটি পরিচালিত প্রোফাইল তৈরি করতে পারে অথবা এটির মালিকানাধীন একটি সম্পূর্ণ করতে পারে। যদি একটি একক বিদ্যমান কাজের প্রোফাইলের কোনও প্রশাসক না থাকে, Haven অন্য অ্যাপের দ্বারা পরিচালিত প্রোফাইলগুলি একা ছেড়ে দেওয়া হয়। শুরু করুন Shizuku তারের মাধ্যমে অথবা USB চালিয়ে যাওয়ার আগে ডিবাগিং।</string>
     <string name="setup_shizuku_continue">সাথে চালিয়ে যান Shizuku</string>
-    <string name="setup_shizuku_working">কাজের প্রোফাইল চেক করা এবং সেট আপ করা...</string>
-    <string name="setup_shizuku_verifying">সংযোগ Haven কাজের প্রোফাইলের ভিতরে...</string>
+    <string name="setup_shizuku_working">কাজের প্রোফাইল চেক করা এবং সেট আপ করা…</string>
+    <string name="setup_shizuku_verifying">সংযোগ Haven কাজের প্রোফাইলের ভিতরে…</string>
     <string name="setup_shizuku_unsupported">এই সেটআপ রুট প্রয়োজন Android 12 বা তার পরে এবং প্রাথমিক থেকে চালানো উচিত Android ব্যবহারকারী।</string>
     <string name="setup_shizuku_not_running">সংযোগ করতে পারিনি Shizukuশুরু করো অথবা পুনরায় শুরু করো, তারপর আবার চেষ্টা করো।</string>
     <string name="setup_shizuku_backend">শুরু করুন Shizuku v13 বা তারপরে ওয়্যারলেস ব্যবহার করে বা USB এই সেটআপ জন্য ডিবাগিং.</string>

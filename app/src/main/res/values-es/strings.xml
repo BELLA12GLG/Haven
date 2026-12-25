@@ -125,7 +125,7 @@
     <string name="widget_icon_group_app_icon">Acortaje de aplicación</string>
     <string name="widget_icon_group_empty_hint">Seleccionar las aplicaciones en las configuraciones de widget</string>
     <string name="widget_vault_title">Haven El bóveda</string>
-    <string name="widget_vault_checking">Comprueba el perfil...</string>
+    <string name="widget_vault_checking">Comprueba el perfil…</string>
     <string name="widget_vault_open_button">El bóveda</string>
     <string name="widget_vault_freeze_button">Se congela</string>
     <string name="quick_settings_show_all">Muestre todas las configuraciones</string>
@@ -224,8 +224,8 @@
     <string name="setup_shizuku_title">Configurar el perfil de trabajo con Shizuku</string>
     <string name="setup_shizuku_explanation">Haven Si un solo perfil de trabajo existente no tiene administrador, Haven Los perfiles administrados por otra aplicación se dejan solos. Shizuku por vía inalámbrica o USB Desarrollo antes de continuar.</string>
     <string name="setup_shizuku_continue">Continúe con Shizuku</string>
-    <string name="setup_shizuku_working">Comprobar y configurar el perfil de trabajo...</string>
-    <string name="setup_shizuku_verifying">Conexión a Haven dentro del perfil de trabajo...</string>
+    <string name="setup_shizuku_working">Comprobar y configurar el perfil de trabajo…</string>
+    <string name="setup_shizuku_verifying">Conexión a Haven dentro del perfil de trabajo…</string>
     <string name="setup_shizuku_unsupported">Esta ruta de configuración requiere Android 12 o más tarde y debe correr desde la primaria Android el usuario.</string>
     <string name="setup_shizuku_not_running">No se pudo conectar a ShizukuEmpieza o reinicie, y luego vuelve a intentarlo.</string>
     <string name="setup_shizuku_backend">Comienza Shizuku v13 o posterior utilizando dispositivos inalámbricos o USB Desarrollo para esta configuración.</string>
