@@ -173,7 +173,6 @@
                 <action android:name="com.arcturus.haven.action.START_FILE_SHUTTLE" />
                 <action android:name="com.arcturus.haven.action.START_FILE_SHUTTLE_2" />
                 <action android:name="com.arcturus.haven.action.SYNCHRONIZE_PREFERENCE" />
-                <action android:name="com.arcturus.haven.action.PACKAGEINSTALLER_CALLBACK" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

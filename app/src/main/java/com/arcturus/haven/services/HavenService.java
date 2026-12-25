@@ -3,6 +3,7 @@ package com.arcturus.haven.services;
 import android.app.Activity;
 import android.app.Service;
 import android.app.admin.DevicePolicyManager;
+import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.RestrictionEntry;
@@ -19,6 +20,7 @@ import android.os.UserManager;
 
 import androidx.annotation.Nullable;
 import androidx.core.app.ServiceCompat;
+import androidx.core.content.IntentCompat;
 
 import com.arcturus.haven.R;
 import com.arcturus.haven.HavenApplication;
@@ -37,6 +39,7 @@ import java.util.stream.Collectors;
 
 public class HavenService extends Service {
     public static final int RESULT_CANNOT_INSTALL_SYSTEM_APP = 100001;
+    public static final int RESULT_PACKAGE_OPERATION_FAILED = 100002;
 
     private static final int NOTIFICATION_ID = 0x49a11;
     private DevicePolicyManager mPolicyManager = null;
@@ -174,7 +177,7 @@ public class HavenService extends Service {
             intent.setComponent(new ComponentName(HavenService.this, DummyActivity.class));
             // Generate a content Uri pointing to the Fd
             // DummyActivity is expected to release the Fd after finishing
-            Uri uri = FileProviderProxy.setUriForwardProxy(uriForwarder, "apk");
+            Uri uri = FileProviderProxy.setUriForwardProxy(uriForwarder);
             intent.putExtra("direct_install_apk", uri);
 
             // Send the callback to the DummyActivity
@@ -366,18 +369,19 @@ public class HavenService extends Service {
     }
 
     private void launchActivityForResult(Intent intent, IAppInstallCallback callback) {
-        if (mStartActivityProxy == null) {
-            FileProviderProxy.clearForwardProxy();
-            reportCancelled(callback);
-            return;
+        IStartActivityProxy proxy = mStartActivityProxy;
+        if (proxy != null) {
+            try {
+                DummyActivity.registerSameProcessRequest(intent);
+                proxy.startActivity(intent);
+                return;
+            } catch (RemoteException | ActivityNotFoundException | SecurityException | IllegalStateException e) {
+                // The target profile or its activity may be unavailable.
+            }
         }
-        try {
-            DummyActivity.registerSameProcessRequest(intent);
-            mStartActivityProxy.startActivity(intent);
-        } catch (RemoteException e) {
-            FileProviderProxy.clearForwardProxy();
-            reportCancelled(callback);
-        }
+        Uri uri = IntentCompat.getParcelableExtra(intent, "direct_install_apk", Uri.class);
+        FileProviderProxy.clearForwardProxy(uri);
+        reportCancelled(callback);
     }
 
     private void reportCancelled(IAppInstallCallback callback) {

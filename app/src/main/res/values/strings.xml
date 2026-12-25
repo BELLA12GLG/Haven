@@ -251,4 +251,5 @@
     <string name="settings_work_debugging_failed">Android did not apply the requested work-profile debugging policy.</string>
     <string name="freeze_state_failed">Could not change the freeze state of %1$s.</string>
     <string name="freeze_all_partial">Some work apps could not be frozen. Protected apps were skipped.</string>
+    <string name="app_operation_failed">Android could not complete the package operation.</string>
 </resources>

@@ -120,4 +120,5 @@
     <string name="settings_work_debugging_failed">Android 未应用所请求的工作资料调试策略。</string>
     <string name="freeze_state_failed">无法更改 %1$s 的冻结状态。</string>
     <string name="freeze_all_partial">部分工作应用无法冻结。受保护的应用已跳过。</string>
+    <string name="app_operation_failed">Android 无法完成应用安装或卸载操作。</string>
 </resources>

@@ -17,7 +17,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.RemoteException;
-import android.os.StrictMode;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -34,6 +34,7 @@ import androidx.core.content.ContextCompat;
 import com.arcturus.haven.R;
 import com.arcturus.haven.HavenApplication;
 import com.arcturus.haven.services.FreezeService;
+import com.arcturus.haven.services.HavenService;
 import com.arcturus.haven.services.IAppInstallCallback;
 import com.arcturus.haven.services.IFileShuttleService;
 import com.arcturus.haven.services.IFileShuttleServiceCallback;
@@ -48,7 +49,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -77,7 +77,7 @@ public class DummyActivity extends ComponentActivity {
     public static final String START_FILE_SHUTTLE = "com.arcturus.haven.action.START_FILE_SHUTTLE";
     public static final String START_FILE_SHUTTLE_2 = "com.arcturus.haven.action.START_FILE_SHUTTLE_2";
     public static final String SYNCHRONIZE_PREFERENCE = "com.arcturus.haven.action.SYNCHRONIZE_PREFERENCE";
-    public static final String PACKAGEINSTALLER_CALLBACK = "com.arcturus.haven.action.PACKAGEINSTALLER_CALLBACK";
+    private static final String PACKAGEINSTALLER_CALLBACK = "com.arcturus.haven.action.PACKAGEINSTALLER_CALLBACK";
 
     // Only these actions are allowed without a valid signature
     private static final List<String> ACTIONS_ALLOWED_WITHOUT_SIGNATURE = Arrays.asList(
@@ -138,6 +138,9 @@ public class DummyActivity extends ComponentActivity {
     private IAppInstallCallback mPendingInstallCallback = null;
     private boolean mInstallCallbackDispatched = false;
     private BroadcastReceiver mPackageInstallerReceiver = null;
+    private InstallationProgressListener mInstallProgress;
+    private int mInstallSessionId = -1;
+    private Uri mForwardedApk;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -232,11 +235,6 @@ public class DummyActivity extends ComponentActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
 
-        if (PACKAGEINSTALLER_CALLBACK.equals(intent.getAction())) {
-            handlePackageInstallerCallback(intent);
-            return;
-        }
-
         cancelPendingInstallOperation();
         setIntent(intent);
         init();
@@ -269,20 +267,26 @@ public class DummyActivity extends ComponentActivity {
                 try {
                     startActivity(pendingUserAction);
                 } catch (RuntimeException e) {
-                    appInstallFinished(Activity.RESULT_CANCELED);
+                    appInstallFinished(HavenService.RESULT_PACKAGE_OPERATION_FAILED);
                 }
             } else {
-                appInstallFinished(Activity.RESULT_CANCELED);
+                appInstallFinished(HavenService.RESULT_PACKAGE_OPERATION_FAILED);
             }
             return;
         }
+        mInstallSessionId = -1; // Package Installer has already finalized this session.
         appInstallFinished(mapPackageInstallerStatusToResult(status));
     }
 
     static int mapPackageInstallerStatusToResult(int status) {
-        return status == PackageInstaller.STATUS_SUCCESS
-                ? Activity.RESULT_OK
-                : Activity.RESULT_CANCELED;
+        switch (status) {
+            case PackageInstaller.STATUS_SUCCESS:
+                return Activity.RESULT_OK;
+            case PackageInstaller.STATUS_FAILURE_ABORTED:
+                return Activity.RESULT_CANCELED;
+            default:
+                return HavenService.RESULT_PACKAGE_OPERATION_FAILED;
+        }
     }
 
     static int buildPendingIntentFlags(int sdkInt) {
@@ -325,8 +329,7 @@ public class DummyActivity extends ComponentActivity {
     }
 
     private void cancelPendingInstallOperation() {
-        unregisterPackageInstallerReceiver();
-        FileProviderProxy.clearForwardProxy();
+        releaseInstallResources();
         dispatchInstallCallback(Activity.RESULT_CANCELED);
     }
 
@@ -408,93 +411,79 @@ public class DummyActivity extends ComponentActivity {
     }
 
     private void actionInstallPackage() {
-        Uri uri = null;
-        if (getIntent().hasExtra("package")) {
-            uri = Uri.fromParts("package", getIntent().getStringExtra("package"), null);
+        mForwardedApk = getParcelableUriExtra(getIntent(), "direct_install_apk");
+        String apkPath = getIntent().getStringExtra("apk");
+        Uri baseUri = mForwardedApk;
+        if (baseUri == null && apkPath != null && !apkPath.isEmpty()) {
+            baseUri = Uri.fromFile(new File(apkPath));
         }
-        StrictMode.VmPolicy policy = StrictMode.getVmPolicy();
-        if (getIntent().hasExtra("apk")) {
-            uri = Uri.fromFile(new File(getIntent().getStringExtra("apk")));
-        } else if (getIntent().hasExtra("direct_install_apk")) {
-            // Directly install an APK inside the profile
-            // The APK will be an Uri from our own FileProviderProxy
-            // which points to an opened Fd in another profile.
-            // We must close the Fd when we finish.
-            uri = getParcelableUriExtra(getIntent(), "direct_install_apk");
+        if (baseUri == null) {
+            appInstallFinished(HavenService.RESULT_PACKAGE_OPERATION_FAILED);
+            return;
         }
 
-        // A permissive VmPolicy must be set to work around
-        // the limitation on cross-application Uri
-        StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder().build());
-
+        PackageInstaller installer = getPackageManager().getPackageInstaller();
         try {
-            actionInstallPackageQ(uri, getIntent().getStringArrayExtra("split_apks"));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } finally {
-            // Restore the VmPolicy anyway
-            StrictMode.setVmPolicy(policy);
+            mInstallSessionId = installer.createSession(new PackageInstaller.SessionParams(
+                    PackageInstaller.SessionParams.MODE_FULL_INSTALL));
+            mInstallProgress = new InstallationProgressListener(this, installer, mInstallSessionId);
+            installer.registerSessionCallback(mInstallProgress);
+        } catch (IOException | RuntimeException e) {
+            Log.w("Haven", "Could not start the APK install session", e);
+            appInstallFinished(HavenService.RESULT_PACKAGE_OPERATION_FAILED);
+            return;
         }
+
+        String[] splitApks = getIntent().getStringArrayExtra("split_apks");
+        stageApks(installer, mInstallSessionId, baseUri, splitApks);
     }
 
-    // On Android Q, ACTION_INSTALL_PACKAGE has been deprecated.
-    // We have to switch to using PackageInstaller for the job, which isn't quite
-    // as elegant because now we really need to read the entire apk and write to it
-    // Keep this case only for Q for now.
-    private void actionInstallPackageQ(Uri uri, String[] split_apks) throws IOException {
-        PackageInstaller pi = getPackageManager().getPackageInstaller();
-        PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(
-                PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-        int sessionId = pi.createSession(params);
-
-        // Show the progress dialog first
-        pi.registerSessionCallback(new InstallationProgressListener(this, pi, sessionId));
-
-        PackageInstaller.Session session = pi.openSession(sessionId);
-        doInstallPackageQ(uri, split_apks, session, () -> {
-            if (isFinishing() || isDestroyed()) {
-                session.abandon();
+    private void stageApks(PackageInstaller installer, int sessionId, Uri baseUri, String[] splitApks) {
+        new Thread(() -> {
+            try (PackageInstaller.Session session = installer.openSession(sessionId)) {
+                copyApk(session, baseUri, "base.apk");
+                if (splitApks != null) {
+                    for (int i = 0; i < splitApks.length; i++) {
+                        copyApk(session, Uri.fromFile(new File(splitApks[i])), "split_" + i + ".apk");
+                    }
+                }
+            } catch (IOException | RuntimeException e) {
+                Log.w("Haven", "Could not stage all APK files", e);
+                runOnUiThread(() -> {
+                    if (mInstallSessionId == sessionId) {
+                        appInstallFinished(HavenService.RESULT_PACKAGE_OPERATION_FAILED);
+                    }
+                });
                 return;
             }
-            // We have finished piping the streams, show the progress as 10%
-            session.setStagingProgress(0.1f);
-
-            // Commit the session via a not-exported dynamic BroadcastReceiver so Android 14+ BAL
-            // restrictions do not block the PackageInstaller callback.
-            try {
-                session.commit(createPackageInstallerCallbackIntentSender());
-            } catch (RuntimeException e) {
-                appInstallFinished(Activity.RESULT_CANCELED);
-            }
-        });
+            runOnUiThread(() -> commitInstall(installer, sessionId));
+        }, "Haven APK staging").start();
     }
 
-    // The background part of the installation process on Q (reading APKs etc)
-    // that must be executed on another thread
-    // Put them in background to avoid stalling the UI thread
-    private void doInstallPackageQ(Uri baseUri, String[] split_apks, PackageInstaller.Session session, Runnable callback) {
-        ArrayList<Uri> uris = new ArrayList<>();
-        uris.add(baseUri);
-        if (split_apks != null && split_apks.length > 0) {
-            for (String apk : split_apks) {
-                uris.add(Uri.fromFile(new File(apk)));
+    private void copyApk(PackageInstaller.Session session, Uri uri, String name) throws IOException {
+        try (InputStream input = getContentResolver().openInputStream(uri)) {
+            if (input == null) {
+                throw new IOException("APK input stream unavailable");
+            }
+            try (OutputStream output = session.openWrite(name, 0, -1)) {
+                Utility.pipe(input, output);
+                session.fsync(output);
             }
         }
+    }
 
-        new Thread(() -> {
-            for (Uri uri : uris) {
-                try (InputStream is = getContentResolver().openInputStream(uri);
-                     OutputStream os = session.openWrite(UUID.randomUUID().toString(), 0, is.available())
-                ) {
-                    Utility.pipe(is, os);
-                    session.fsync(os);
-                } catch (IOException e) {
-
-                }
-            }
-
-            runOnUiThread(callback);
-        }).start();
+    private void commitInstall(PackageInstaller installer, int sessionId) {
+        if (mInstallSessionId != sessionId || isFinishing() || isDestroyed()) {
+            return;
+        }
+        try (PackageInstaller.Session session = installer.openSession(sessionId)) {
+            session.setStagingProgress(0.1f);
+            // A private broadcast keeps the result independent of background activity launch rules.
+            session.commit(createPackageInstallerCallbackIntentSender());
+        } catch (IOException | RuntimeException e) {
+            Log.w("Haven", "Could not commit the APK install session", e);
+            appInstallFinished(HavenService.RESULT_PACKAGE_OPERATION_FAILED);
+        }
     }
 
     private void actionUninstallPackage() {
@@ -511,20 +500,37 @@ public class DummyActivity extends ComponentActivity {
         try {
             pi.uninstall(pkg, createPackageInstallerCallbackIntentSender());
         } catch (SecurityException | IllegalArgumentException e) {
-            appInstallFinished(Activity.RESULT_CANCELED);
+            appInstallFinished(HavenService.RESULT_PACKAGE_OPERATION_FAILED);
         }
     }
 
     private void appInstallFinished(int resultCode) {
-        // Clear the fd anyway since we have finished installation.
-        // Because we might have been installing an APK opened from
-        // the other profile. We don't know, but just clean it.
-        unregisterPackageInstallerReceiver();
-        FileProviderProxy.clearForwardProxy();
+        releaseInstallResources();
         dispatchInstallCallback(resultCode);
 
         if (!isFinishing()) {
             finish();
+        }
+    }
+
+    private void releaseInstallResources() {
+        unregisterPackageInstallerReceiver();
+        FileProviderProxy.clearForwardProxy(mForwardedApk);
+        mForwardedApk = null;
+
+        if (mInstallProgress != null) {
+            mInstallProgress.close();
+            mInstallProgress = null;
+        }
+
+        int sessionId = mInstallSessionId;
+        mInstallSessionId = -1;
+        if (sessionId >= 0) {
+            try {
+                getPackageManager().getPackageInstaller().abandonSession(sessionId);
+            } catch (SecurityException | IllegalArgumentException | IllegalStateException e) {
+                // Android may already have finished the session.
+            }
         }
     }
 

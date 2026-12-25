@@ -37,6 +37,7 @@ import com.google.android.material.textfield.TextInputEditText;
 
 import com.arcturus.haven.R;
 import com.arcturus.haven.HavenApplication;
+import com.arcturus.haven.services.HavenService;
 import com.arcturus.haven.services.IAppInstallCallback;
 import com.arcturus.haven.services.IHavenService;
 import com.arcturus.haven.services.IStartActivityProxy;
@@ -459,10 +460,10 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void callback(int result) {
                     runOnUiThread(() -> {
-                        // The other side will have closed the Fd for us
-                        if (result == RESULT_OK)
-                            Toast.makeText(MainActivity.this,
-                                    R.string.install_app_to_profile_success, Toast.LENGTH_LONG).show();
+                        int message = result == RESULT_OK ? R.string.install_app_to_profile_success
+                                : result == HavenService.RESULT_PACKAGE_OPERATION_FAILED
+                                        ? R.string.app_operation_failed : R.string.app_operation_cancelled;
+                        Toast.makeText(MainActivity.this, message, Toast.LENGTH_LONG).show();
                     });
                 }
             });

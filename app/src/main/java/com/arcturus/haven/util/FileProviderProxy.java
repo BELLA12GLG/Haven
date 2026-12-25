@@ -7,37 +7,43 @@ import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
 
 import java.io.FileNotFoundException;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
-// A simple and naïve FileProvider which forwards content Uris
-// to a given Uri from another profile through UriForwardProxy
-// This class can, for now, only forward one Uri each time.
-// It forwards all requests to one Uri assigned through
-// static methods.
+// Exposes a read-only URI for each in-flight APK transfer.
 public class FileProviderProxy extends FileProvider {
     private static final String AUTHORITY_NAME = "com.arcturus.haven.files";
-    private static final String FORWARD_PATH_PREFIX = "/forward/"; // All content Uris pointing to this path indicates forwarded Fd.
-    private static UriForwardProxy sProxy = null;
+    private static final String FORWARD_PATH_PREFIX = "/forward/";
+    private static final Map<Uri, UriForwardProxy> PROXIES = new ConcurrentHashMap<>();
 
-    // Register the Uri to be forwarded
-    // Returns an automatically generated temporary Uri for this request
-    public static Uri setUriForwardProxy(UriForwardProxy proxy, String suffix) {
-        sProxy = proxy;
-        return Uri.parse("content://" + AUTHORITY_NAME + FORWARD_PATH_PREFIX + "temp." + suffix);
+    public static Uri setUriForwardProxy(UriForwardProxy proxy) {
+        Uri uri = Uri.parse("content://" + AUTHORITY_NAME + FORWARD_PATH_PREFIX + UUID.randomUUID() + ".apk");
+        PROXIES.put(uri, proxy);
+        return uri;
     }
 
-    // Close and delete the current forwarder
-    public static void clearForwardProxy() {
-        sProxy = null;
+    public static void clearForwardProxy(Uri uri) {
+        if (uri != null) {
+            PROXIES.remove(uri);
+        }
     }
 
     @Override
     public ParcelFileDescriptor openFile(@NonNull Uri uri, @NonNull String mode) throws FileNotFoundException {
-        if (uri.getPath().startsWith(FORWARD_PATH_PREFIX) && sProxy != null) {
-            // If we are now in the FORWARD_PATH_PREFIX
-            // We just forward the request to the UriForwardProxy
-            return sProxy.open(mode);
-        } else {
+        String path = uri.getPath();
+        if (path == null || !path.startsWith(FORWARD_PATH_PREFIX)) {
             return super.openFile(uri, mode);
         }
+
+        UriForwardProxy proxy = PROXIES.get(uri);
+        if (!"r".equals(mode) || proxy == null) {
+            throw new FileNotFoundException("APK transfer is unavailable");
+        }
+        ParcelFileDescriptor file = proxy.open(mode);
+        if (file == null) {
+            throw new FileNotFoundException("Could not open the transferred APK");
+        }
+        return file;
     }
 }

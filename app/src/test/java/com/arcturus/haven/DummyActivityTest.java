@@ -5,6 +5,8 @@ import android.app.PendingIntent;
 import android.content.pm.PackageInstaller;
 import android.os.Build;
 
+import com.arcturus.haven.services.HavenService;
+
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -18,12 +20,14 @@ public class DummyActivityTest {
     }
 
     @Test
-    public void mapPackageInstallerStatusToResult_mapsFailuresAndAbortsToCanceled() {
-        assertEquals(Activity.RESULT_CANCELED,
-                DummyActivity.mapPackageInstallerStatusToResult(PackageInstaller.STATUS_FAILURE));
+    public void mapPackageInstallerStatusToResult_distinguishesFailureAndCancellation() {
         assertEquals(Activity.RESULT_CANCELED,
                 DummyActivity.mapPackageInstallerStatusToResult(PackageInstaller.STATUS_FAILURE_ABORTED));
-        assertEquals(Activity.RESULT_CANCELED,
+        assertEquals(HavenService.RESULT_PACKAGE_OPERATION_FAILED,
+                DummyActivity.mapPackageInstallerStatusToResult(PackageInstaller.STATUS_FAILURE));
+        assertEquals(HavenService.RESULT_PACKAGE_OPERATION_FAILED,
+                DummyActivity.mapPackageInstallerStatusToResult(PackageInstaller.STATUS_FAILURE_INVALID));
+        assertEquals(HavenService.RESULT_PACKAGE_OPERATION_FAILED,
                 DummyActivity.mapPackageInstallerStatusToResult(PackageInstaller.STATUS_FAILURE_BLOCKED));
     }
 

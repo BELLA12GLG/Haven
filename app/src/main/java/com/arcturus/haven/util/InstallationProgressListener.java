@@ -22,7 +22,7 @@ public class InstallationProgressListener extends PackageInstaller.SessionCallba
     // Create a listener from an activity, and show a progress dialog for the sessionId
     // Only cares about the one sessionId provided here.
     // The caller is responsible for registering the callback;
-    // however, this class will remove itself once the session has been finished.
+    // the caller closes it when the install request is resolved.
     public InstallationProgressListener(Activity activity, PackageInstaller pi, int sessionId) {
         mActivity = activity;
         mPi = pi;
@@ -71,11 +71,11 @@ public class InstallationProgressListener extends PackageInstaller.SessionCallba
             return;
         }
 
-        mActivity.runOnUiThread(() -> {
-            if (mDialog.isShowing()) {
-                mDialog.dismiss();
-            }
-        });
+        mDialog.dismiss();
+    }
+
+    public void close() {
         mPi.unregisterSessionCallback(this);
+        mDialog.dismiss();
     }
 }

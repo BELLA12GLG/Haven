@@ -4452,7 +4452,11 @@ class HomeActivity : ComponentActivity() {
                     override fun callback(result: Int) {
                         runOnUiThread {
                             release()
-                            onResult(result)
+                            if (result == HavenService.RESULT_PACKAGE_OPERATION_FAILED) {
+                                toast(getString(R.string.app_operation_failed))
+                            } else {
+                                onResult(result)
+                            }
                         }
                     }
                 })
