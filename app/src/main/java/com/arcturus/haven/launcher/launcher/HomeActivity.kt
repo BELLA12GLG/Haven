@@ -4542,7 +4542,10 @@ class HomeActivity : ComponentActivity() {
                     add(getString(R.string.unfreeze_app) to { setVaultAppFrozen(item, false) })
                 } else {
                     add(getString(R.string.launch) to { launchVaultItem(item) })
-                    add(getString(R.string.freeze_app) to { setVaultAppFrozen(item, true) })
+                    if (!item.isSystem) {
+                        add(getString(R.string.suspend_work_app) to { suspendVaultApp(item) })
+                        add(getString(R.string.freeze_work_app_and_hide_icon) to { setVaultAppFrozen(item, true) })
+                    }
                 }
                 add(getString(R.string.work_policy_app_permissions) to {
                     withHavenProfileSession("op_permissions", getString(R.string.work_service_unavailable),
@@ -4584,7 +4587,8 @@ class HomeActivity : ComponentActivity() {
             if (item.isFrozen) {
                 add(ShortcutPopupItem(getString(R.string.unfreeze_and_launch), null) { launchVaultItem(item) })
             } else if (!item.isSystem) {
-                add(ShortcutPopupItem(getString(R.string.freeze_app), null) { setVaultAppFrozen(item, true) })
+                add(ShortcutPopupItem(getString(R.string.suspend_work_app), null) { suspendVaultApp(item) })
+                add(ShortcutPopupItem(getString(R.string.freeze_work_app_and_hide_icon), null) { setVaultAppFrozen(item, true) })
             }
             if (!item.isSystem || item.isAutoFreeze) {
                 add(ShortcutPopupItem(if (item.isAutoFreeze) "Auto-Freeze: On" else "Auto-Freeze: Off", null) {
@@ -4593,6 +4597,18 @@ class HomeActivity : ComponentActivity() {
             }
             add(ShortcutPopupItem("Add to Home", null) { addVaultShortcutToWorkspace(item) })
         })
+    }
+
+    private fun suspendVaultApp(item: VaultAppItem) {
+        withHavenProfileSession("op_suspend", getString(R.string.work_service_unavailable)) { work, _ ->
+            val changed = try {
+                work.suspendWorkApp(item.packageName)
+            } catch (_: RemoteException) {
+                false
+            }
+            toast(getString(if (changed) R.string.suspend_work_app_success else R.string.freeze_state_failed, item.label))
+            loadWorkProfileApps()
+        }
     }
 
     private fun setVaultAppFrozen(item: VaultAppItem, frozen: Boolean) {

@@ -593,7 +593,7 @@ public class DummyActivity extends ComponentActivity {
             if (packages != null && packagesShouldFreeze != null
                     && packages.length == packagesShouldFreeze.length) {
                 for (int i = 0; i < packages.length; i++) {
-                    if (Utility.setWorkAppHidden(this, packages[i], false) && packagesShouldFreeze[i]) {
+                    if (Utility.restoreWorkApp(this, packages[i]) && packagesShouldFreeze[i]) {
                         registerAppToFreeze(packages[i]);
                     }
                 }
@@ -604,7 +604,7 @@ public class DummyActivity extends ComponentActivity {
         String packageName = getIntent().getStringExtra("packageName");
 
         // Unfreeze the app first
-        if (!Utility.setWorkAppHidden(this, packageName, false)) {
+        if (!Utility.restoreWorkApp(this, packageName)) {
             Toast.makeText(this, getString(R.string.launch_app_fail, packageName), Toast.LENGTH_SHORT).show();
             finish();
             return;

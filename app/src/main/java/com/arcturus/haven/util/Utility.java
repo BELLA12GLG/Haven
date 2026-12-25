@@ -163,6 +163,29 @@ public class Utility {
         }
     }
 
+    public static boolean setWorkAppSuspended(Context context, String packageName, boolean suspended) {
+        if (!isHavenManagedProfile(context) || !isRemovableApp(context, packageName)) return false;
+        DevicePolicyManager policies = context.getSystemService(DevicePolicyManager.class);
+        ComponentName admin = new ComponentName(context, HavenDeviceAdminReceiver.class);
+        try {
+            return policies.setPackagesSuspended(admin, new String[]{packageName}, suspended).length == 0
+                    && context.getPackageManager().isPackageSuspended(packageName) == suspended;
+        } catch (PackageManager.NameNotFoundException | SecurityException
+                 | IllegalArgumentException | IllegalStateException e) {
+            return false;
+        }
+    }
+
+    public static boolean restoreWorkApp(Context context, String packageName) {
+        if (!setWorkAppHidden(context, packageName, false)) return false;
+        try {
+            return !context.getPackageManager().isPackageSuspended(packageName)
+                    || setWorkAppSuspended(context, packageName, false);
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
     @SuppressWarnings("deprecation")
     private static boolean getInstalledPackage(Context context, String packageName) {
         try {

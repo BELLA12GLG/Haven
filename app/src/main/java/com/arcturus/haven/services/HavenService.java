@@ -99,7 +99,8 @@ public class HavenService extends Service {
                         })
                         .map(ApplicationInfoWrapper::new)
                         .map((it) -> it.loadLabel(mPackageManager)
-                                .setHidden(isHidden(it.getPackageName())))
+                                .setHidden(isHidden(it.getPackageName())
+                                        || (mIsProfileOwner && (it.getInfo().flags & ApplicationInfo.FLAG_SUSPENDED) != 0)))
                         .sorted(java.util.Comparator
                                 .comparing(ApplicationInfoWrapper::getLabel, String.CASE_INSENSITIVE_ORDER)
                                 .thenComparing(ApplicationInfoWrapper::getPackageName))
@@ -235,8 +236,15 @@ public class HavenService extends Service {
         }
 
         @Override
+        public boolean suspendWorkApp(String packageName) {
+            if (!Utility.setWorkAppSuspended(HavenService.this, packageName, true)) return false;
+            cancelPendingAutoFreeze(java.util.Collections.singletonList(packageName));
+            return true;
+        }
+
+        @Override
         public boolean unfreezeApp(ApplicationInfoWrapper app) {
-            return app != null && Utility.setWorkAppHidden(HavenService.this, app.getPackageName(), false);
+            return app != null && Utility.restoreWorkApp(HavenService.this, app.getPackageName());
         }
 
         @Override

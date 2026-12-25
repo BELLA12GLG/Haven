@@ -256,4 +256,7 @@
     <string name="auto_freeze_no_eligible_apps">工作資料中沒有可凍結的應用程式。</string>
     <string name="auto_freeze_save">儲存選擇</string>
     <string name="auto_freeze_save_and_run">儲存並立即凍結</string>
+    <string name="suspend_work_app">停用（保留桌面圖示）</string>
+    <string name="freeze_work_app_and_hide_icon">凍結（隱藏桌面圖示）</string>
+    <string name="suspend_work_app_success">已停用「%s」</string>
 </resources>

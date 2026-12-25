@@ -297,4 +297,7 @@
     <string name="auto_freeze_no_eligible_apps">No eligible work apps.</string>
     <string name="auto_freeze_save">Save selection</string>
     <string name="auto_freeze_save_and_run">Save and freeze now</string>
+    <string name="suspend_work_app">Suspend (keep launcher icon)</string>
+    <string name="freeze_work_app_and_hide_icon">Freeze (hide launcher icon)</string>
+    <string name="suspend_work_app_success">Application “%s” suspended</string>
 </resources>

@@ -66,6 +66,7 @@ public class AppListFragment extends BaseFragment {
     private static final int MENU_ITEM_MANAGE_APP_RESTRICTIONS = 10010;
     private static final int MENU_ITEM_FREEZE_SELECTED = 10011;
     private static final int MENU_ITEM_PERMISSIONS = 10012;
+    private static final int MENU_ITEM_SUSPEND = 10013;
 
     private IHavenService mService = null;
     private boolean mIsRemote = false;
@@ -337,7 +338,8 @@ public class AppListFragment extends BaseFragment {
                 menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.unfreeze_and_launch);
             } else {
                 if (!mSelectedApp.isSystem()) {
-                    menu.add(Menu.NONE, MENU_ITEM_FREEZE, Menu.NONE, R.string.freeze_app);
+                    menu.add(Menu.NONE, MENU_ITEM_SUSPEND, Menu.NONE, R.string.suspend_work_app);
+                    menu.add(Menu.NONE, MENU_ITEM_FREEZE, Menu.NONE, R.string.freeze_work_app_and_hide_icon);
                 }
                 menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.launch);
             }
@@ -407,6 +409,18 @@ public class AppListFragment extends BaseFragment {
             case MENU_ITEM_FREEZE:
             case MENU_ITEM_UNFREEZE:
                 changeFreeze(mSelectedApp, item.getItemId() == MENU_ITEM_FREEZE);
+                return true;
+            case MENU_ITEM_SUSPEND:
+                boolean suspended;
+                try {
+                    suspended = mService.suspendWorkApp(mSelectedApp.getPackageName());
+                } catch (RemoteException | SecurityException ignored) {
+                    suspended = false;
+                }
+                Toast.makeText(requireContext(), getString(
+                        suspended ? R.string.suspend_work_app_success : R.string.freeze_state_failed,
+                        mSelectedApp.getLabel()), Toast.LENGTH_SHORT).show();
+                refresh();
                 return true;
             case MENU_ITEM_LAUNCH:
                 launchWorkApp(mSelectedApp);
