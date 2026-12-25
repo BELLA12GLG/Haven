@@ -300,4 +300,9 @@
     <string name="suspend_work_app">Suspend (keep launcher icon)</string>
     <string name="freeze_work_app_and_hide_icon">Freeze (hide launcher icon)</string>
     <string name="suspend_work_app_success">Application “%s” suspended</string>
+    <string name="shizuku_stop_work_app">Suspend and force stop (Shizuku)</string>
+    <string name="shizuku_stop_unavailable">Authorized ADB-mode Shizuku is unavailable.</string>
+    <string name="shizuku_stop_success">Suspended and confirmed stopped: %s</string>
+    <string name="shizuku_stop_unconfirmed">Suspended %s. Android did not confirm a force stop. Check work-profile debugging access.</string>
+    <string name="shizuku_stop_debugging_required">Enable work-profile debugging to use Shizuku force stop.</string>
 </resources>

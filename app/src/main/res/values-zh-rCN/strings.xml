@@ -266,4 +266,9 @@
     <string name="suspend_work_app">停用（保留桌面图标）</string>
     <string name="freeze_work_app_and_hide_icon">冻结（隐藏桌面图标）</string>
     <string name="suspend_work_app_success">已停用「%s」</string>
+    <string name="shizuku_stop_work_app">停用并强制停止（Shizuku）</string>
+    <string name="shizuku_stop_unavailable">已授权的 ADB 模式 Shizuku 当前不可用。</string>
+    <string name="shizuku_stop_success">已停用并确认强制停止「%s」。</string>
+    <string name="shizuku_stop_unconfirmed">已停用「%s」，但 Android 未确认强制停止。请检查工作资料的调试权限。</string>
+    <string name="shizuku_stop_debugging_required">请先允许工作资料调试，再通过 Shizuku 强制停止。</string>
 </resources>

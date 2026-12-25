@@ -70,6 +70,10 @@ public class ApplicationInfoWrapper implements Parcelable {
         return mIsHidden;
     }
 
+    public boolean isSuspended() {
+        return (mInfo.flags & ApplicationInfo.FLAG_SUSPENDED) != 0;
+    }
+
     public ApplicationInfo getInfo() {
         return mInfo;
     }

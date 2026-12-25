@@ -133,6 +133,29 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
         }
     }
 
+    @Synchronized
+    override fun forceStopWorkApp(targetPackage: String): Boolean {
+        checkCaller()
+        if (!Regex("""[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+""").matches(targetPackage)
+            || targetPackage == packageName) return false
+        return try {
+            check(command("am", "get-current-user", timeoutSeconds = 4).trim() == "0")
+            val profile = readUsers(timeoutSeconds = 4).single { it.isManagedProfile && it.parentId == 0 && !it.isUnavailable }
+            val owner = readOwners(timeoutSeconds = 4)[profile.id]
+            check(owner != null && isHavenOwner(owner))
+            val user = profile.id.toString()
+            val thirdPartyApps = command("pm", "list", "packages", "-3", "--user", user,
+                targetPackage, timeoutSeconds = 5)
+            check(thirdPartyApps.lineSequence().any { it.trim() == "package:$targetPackage" })
+            command("am", "force-stop", "--user", user, targetPackage, timeoutSeconds = 5).isBlank()
+        } catch (_: InterruptedException) {
+            Thread.currentThread().interrupt()
+            false
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     override fun destroy() {
         check(Binder.getCallingUid() == appUid || Binder.getCallingUid() == Process.myUid()) {
             "Unexpected provisioning service caller"
@@ -147,16 +170,16 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
         }
     }
 
-    private fun readUsers(): List<ProfileInventory.User> {
+    private fun readUsers(timeoutSeconds: Long = 25): List<ProfileInventory.User> {
         try {
-            return ProfileInventory.parseUsers(command("cmd", "user", "list", "-v", "--all"))
+            return ProfileInventory.parseUsers(command("cmd", "user", "list", "-v", "--all", timeoutSeconds = timeoutSeconds))
         } catch (_: IllegalArgumentException) {
             // Some vendor shells print a compact user list even when verbose output is requested.
         } catch (_: IllegalStateException) {
             // If the verbose option is unavailable, require compatible read-only diagnostics.
         }
-        val summary = command("pm", "list", "users")
-        return ProfileInventory.parseUserDump(summary, command("dumpsys", "user"))
+        val summary = command("pm", "list", "users", timeoutSeconds = timeoutSeconds)
+        return ProfileInventory.parseUserDump(summary, command("dumpsys", "user", timeoutSeconds = timeoutSeconds))
     }
 
     private fun verifyProfile(id: Int) {

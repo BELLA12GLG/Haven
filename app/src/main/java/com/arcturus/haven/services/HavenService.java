@@ -243,6 +243,19 @@ public class HavenService extends Service {
         }
 
         @Override
+        public boolean isWorkAppStopped(String packageName) {
+            requireManagedProfile();
+            if (!Utility.isRemovableApp(HavenService.this, packageName)) return false;
+            try {
+                ApplicationInfo info = mPackageManager.getApplicationInfo(packageName, 0);
+                return (info.flags & ApplicationInfo.FLAG_STOPPED) != 0
+                        && (info.flags & ApplicationInfo.FLAG_SUSPENDED) != 0;
+            } catch (PackageManager.NameNotFoundException ignored) {
+                return false;
+            }
+        }
+
+        @Override
         public boolean unfreezeApp(ApplicationInfoWrapper app) {
             return app != null && Utility.restoreWorkApp(HavenService.this, app.getPackageName());
         }

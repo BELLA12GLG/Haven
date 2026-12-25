@@ -34,6 +34,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.arcturus.haven.R;
+import com.arcturus.haven.provisioning.ShizukuAppStop;
 import com.arcturus.haven.services.IAppInstallCallback;
 import com.arcturus.haven.services.IGetAppsCallback;
 import com.arcturus.haven.services.ILoadIconCallback;
@@ -67,6 +68,7 @@ public class AppListFragment extends BaseFragment {
     private static final int MENU_ITEM_FREEZE_SELECTED = 10011;
     private static final int MENU_ITEM_PERMISSIONS = 10012;
     private static final int MENU_ITEM_SUSPEND = 10013;
+    private static final int MENU_ITEM_SHIZUKU_STOP = 10014;
 
     private IHavenService mService = null;
     private boolean mIsRemote = false;
@@ -343,6 +345,10 @@ public class AppListFragment extends BaseFragment {
                 }
                 menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.launch);
             }
+            if (!mSelectedApp.isSystem() && (!mSelectedApp.isHidden() || mSelectedApp.isSuspended())
+                    && ShizukuAppStop.isAvailable()) {
+                menu.add(Menu.NONE, MENU_ITEM_SHIZUKU_STOP, Menu.NONE, R.string.shizuku_stop_work_app);
+            }
             menu.add(Menu.NONE, MENU_ITEM_PERMISSIONS, Menu.NONE, R.string.work_policy_app_permissions);
             boolean autoFreezeEnabled = LocalStorageManager.getInstance().stringListContains(
                     LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
@@ -409,6 +415,12 @@ public class AppListFragment extends BaseFragment {
             case MENU_ITEM_FREEZE:
             case MENU_ITEM_UNFREEZE:
                 changeFreeze(mSelectedApp, item.getItemId() == MENU_ITEM_FREEZE);
+                return true;
+            case MENU_ITEM_SHIZUKU_STOP:
+                ShizukuAppStop.stop(requireActivity(), mService, mSelectedApp.getPackageName(),
+                        mSelectedApp.getLabel(), () -> {
+                            if (isAdded() && getView() != null) refresh();
+                        });
                 return true;
             case MENU_ITEM_SUSPEND:
                 boolean suspended;

@@ -40,4 +40,5 @@ interface IHavenService {
     int freezeWorkApps(in List<String> packageNames) = 27;
     void cancelPendingAutoFreeze(in List<String> packageNames) = 28;
     boolean suspendWorkApp(String packageName) = 29;
+    boolean isWorkAppStopped(String packageName) = 30;
 }

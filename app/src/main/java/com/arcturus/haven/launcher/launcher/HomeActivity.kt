@@ -161,6 +161,7 @@ import com.arcturus.haven.services.IHavenService
 import com.arcturus.haven.services.ILoadIconCallback
 import com.arcturus.haven.services.HavenService
 import com.arcturus.haven.ui.WorkAppPermissionSheet
+import com.arcturus.haven.provisioning.ShizukuAppStop
 import com.arcturus.haven.ui.DummyActivity
 import com.arcturus.haven.ui.MainActivity
 import com.arcturus.haven.ui.ManagedRestrictionsDialog
@@ -4547,6 +4548,10 @@ class HomeActivity : ComponentActivity() {
                         add(getString(R.string.freeze_work_app_and_hide_icon) to { setVaultAppFrozen(item, true) })
                     }
                 }
+                if (item.wrapper != null && !item.isSystem &&
+                    (!item.isFrozen || item.wrapper.isSuspended) && ShizukuAppStop.isAvailable()) {
+                    add(getString(R.string.shizuku_stop_work_app) to { stopVaultAppWithShizuku(item) })
+                }
                 add(getString(R.string.work_policy_app_permissions) to {
                     withHavenProfileSession("op_permissions", getString(R.string.work_service_unavailable),
                         releaseImmediately = false) { work, release ->
@@ -4597,6 +4602,16 @@ class HomeActivity : ComponentActivity() {
             }
             add(ShortcutPopupItem("Add to Home", null) { addVaultShortcutToWorkspace(item) })
         })
+    }
+
+    private fun stopVaultAppWithShizuku(item: VaultAppItem) {
+        withHavenProfileSession("op_shizuku_stop", getString(R.string.work_service_unavailable),
+            releaseImmediately = false) { work, release ->
+            ShizukuAppStop.stop(this, work, item.packageName, item.label, Runnable {
+                release()
+                if (!isFinishing && !isDestroyed) loadWorkProfileApps()
+            })
+        }
     }
 
     private fun suspendVaultApp(item: VaultAppItem) {
