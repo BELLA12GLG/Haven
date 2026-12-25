@@ -169,7 +169,7 @@ public class Utility {
         ComponentName admin = new ComponentName(context, HavenDeviceAdminReceiver.class);
         try {
             return policies.setPackagesSuspended(admin, new String[]{packageName}, suspended).length == 0
-                    && context.getPackageManager().isPackageSuspended(packageName) == suspended;
+                    && isInstalledAppSuspended(context, packageName) == suspended;
         } catch (PackageManager.NameNotFoundException | SecurityException
                  | IllegalArgumentException | IllegalStateException e) {
             return false;
@@ -179,11 +179,18 @@ public class Utility {
     public static boolean restoreWorkApp(Context context, String packageName) {
         if (!setWorkAppHidden(context, packageName, false)) return false;
         try {
-            return !context.getPackageManager().isPackageSuspended(packageName)
+            return !isInstalledAppSuspended(context, packageName)
                     || setWorkAppSuspended(context, packageName, false);
         } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean isInstalledAppSuspended(Context context, String packageName)
+            throws PackageManager.NameNotFoundException {
+        ApplicationInfo app = context.getPackageManager().getApplicationInfo(packageName, 0);
+        return (app.flags & ApplicationInfo.FLAG_SUSPENDED) != 0;
     }
 
     @SuppressWarnings("deprecation")
