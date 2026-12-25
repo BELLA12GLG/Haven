@@ -33,4 +33,9 @@ interface IHavenService {
     void setManagedApplicationRestrictions(String packageName, in Bundle restrictions);
     boolean isWorkProfileDebuggingAllowed();
     boolean setWorkProfileDebuggingAllowed(boolean allowed);
+    boolean isWorkProfilePolicyBlocked(String key);
+    boolean setWorkProfilePolicyBlocked(String key, boolean blocked);
+    Bundle getWorkProfilePermissionApps();
+    Bundle getWorkProfilePermissions(String packageName);
+    boolean setWorkProfilePermission(String packageName, String name, int state);
 }

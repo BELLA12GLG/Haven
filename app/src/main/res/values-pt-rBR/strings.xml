@@ -237,4 +237,25 @@
     <string name="setup_shizuku_stage_admin">Não conseguiu verificar ou atribuir o administrador de perfil.</string>
     <string name="setup_shizuku_stage_create">Não conseguiu criar ou iniciar o perfil de trabalho.</string>
     <string name="setup_shizuku_stage_finish">Não consegui ligar Haven - O perfil de trabalho.</string>
+    <string name="work_policy_title">Políticas do perfil de trabalho</string>
+    <string name="work_policy_screen_capture">Bloquear capturas e gravações da tela</string>
+    <string name="work_policy_camera">Bloquear a câmera</string>
+    <string name="work_policy_install_apps">Bloquear a instalação de apps</string>
+    <string name="work_policy_unknown_sources">Bloquear a instalação de fontes desconhecidas</string>
+    <string name="work_policy_uninstall_apps">Bloquear a desinstalação de apps</string>
+    <string name="work_policy_modify_accounts">Bloquear alterações nas contas</string>
+    <string name="work_policy_share_location">Bloquear o compartilhamento de localização</string>
+    <string name="work_policy_printing">Bloquear a impressão</string>
+    <string name="work_policy_cross_profile_copy">Bloquear a cópia do perfil de trabalho para o pessoal</string>
+    <string name="work_policy_share_into_profile">Bloquear o compartilhamento padrão para o perfil de trabalho</string>
+    <string name="work_policy_app_permissions">Permissões de apps</string>
+    <string name="work_policy_app_permissions_summary">Gerenciar permissões de execução dos apps de trabalho</string>
+    <string name="work_policy_no_apps">Nenhum app de trabalho disponível</string>
+    <string name="work_policy_no_permissions">Este app não declara permissões de execução.</string>
+    <string name="work_policy_default">Padrão do Android</string>
+    <string name="work_policy_grant">Conceder por política</string>
+    <string name="work_policy_deny">Negar por política</string>
+    <string name="work_policy_actual_granted">Concedida no momento</string>
+    <string name="work_policy_actual_denied">Negada no momento</string>
+    <string name="work_policy_failed">O Android não conseguiu aplicar essa alteração ao perfil de trabalho.</string>
 </resources>

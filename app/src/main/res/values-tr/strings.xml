@@ -236,4 +236,25 @@
     <string name="setup_shizuku_stage_admin">Profil yöneticisini doğrulayamadı veya atadı.</string>
     <string name="setup_shizuku_stage_create">İş profilini oluşturamadım ve başlatamadım.</string>
     <string name="setup_shizuku_stage_finish">Bağlanamadım. Haven İş profiline.</string>
+    <string name="work_policy_title">İş profili politikaları</string>
+    <string name="work_policy_screen_capture">Ekran görüntülerini ve ekran kaydını engelle</string>
+    <string name="work_policy_camera">Kamerayı engelle</string>
+    <string name="work_policy_install_apps">Uygulama yüklemeyi engelle</string>
+    <string name="work_policy_unknown_sources">Bilinmeyen kaynaklardan yüklemeyi engelle</string>
+    <string name="work_policy_uninstall_apps">Uygulamaları kaldırmayı engelle</string>
+    <string name="work_policy_modify_accounts">Hesap değişikliklerini engelle</string>
+    <string name="work_policy_share_location">Konum paylaşımını engelle</string>
+    <string name="work_policy_printing">Yazdırmayı engelle</string>
+    <string name="work_policy_cross_profile_copy">İş profilinden kişisel profile kopyalamayı engelle</string>
+    <string name="work_policy_share_into_profile">İş profiline varsayılan paylaşımı engelle</string>
+    <string name="work_policy_app_permissions">Uygulama izinleri</string>
+    <string name="work_policy_app_permissions_summary">İş uygulamalarının çalışma zamanı izinlerini yönet</string>
+    <string name="work_policy_no_apps">Kullanılabilir iş uygulaması yok</string>
+    <string name="work_policy_no_permissions">Bu uygulama çalışma zamanı izni bildirmiyor.</string>
+    <string name="work_policy_default">Android varsayılanı</string>
+    <string name="work_policy_grant">Politikayla izin ver</string>
+    <string name="work_policy_deny">Politikayla reddet</string>
+    <string name="work_policy_actual_granted">Şu anda izin veriliyor</string>
+    <string name="work_policy_actual_denied">Şu anda reddediliyor</string>
+    <string name="work_policy_failed">Android bu değişikliği iş profiline uygulayamadı.</string>
 </resources>

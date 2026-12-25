@@ -228,4 +228,25 @@
     <string name="setup_shizuku_stage_admin">சுயவிவர நிர்வாகியை சரிபார்க்கவோ அல்லது ஒதுக்கவோ முடியவில்லை.</string>
     <string name="setup_shizuku_stage_create">வேலை சுயவிவரத்தை உருவாக்கவோ தொடங்கவோ முடியவில்லை.</string>
     <string name="setup_shizuku_stage_finish">இணைக்க முடியவில்லை Haven வேலை சுயவிவரத்திற்கு.</string>
+    <string name="work_policy_title">பணிச் சுயவிவரக் கொள்கைகள்</string>
+    <string name="work_policy_screen_capture">திரைப்பிடிப்புகளையும் திரைப் பதிவையும் தடு</string>
+    <string name="work_policy_camera">கேமராவைத் தடு</string>
+    <string name="work_policy_install_apps">செயலிகளை நிறுவுவதைத் தடு</string>
+    <string name="work_policy_unknown_sources">அறியப்படாத மூலங்களிலிருந்து நிறுவுவதைத் தடு</string>
+    <string name="work_policy_uninstall_apps">செயலிகளை அகற்றுவதைத் தடு</string>
+    <string name="work_policy_modify_accounts">கணக்கு மாற்றங்களைத் தடு</string>
+    <string name="work_policy_share_location">இருப்பிடப் பகிர்வைத் தடு</string>
+    <string name="work_policy_printing">அச்சிடுவதைத் தடு</string>
+    <string name="work_policy_cross_profile_copy">பணிச் சுயவிவரத்திலிருந்து தனிப்பட்ட சுயவிவரத்திற்கு நகலெடுப்பதைத் தடு</string>
+    <string name="work_policy_share_into_profile">பணிச் சுயவிவரத்திற்கான இயல்புநிலைப் பகிர்வைத் தடு</string>
+    <string name="work_policy_app_permissions">செயலி அனுமதிகள்</string>
+    <string name="work_policy_app_permissions_summary">பணிச் செயலிகளின் இயக்கநேர அனுமதிகளை நிர்வகி</string>
+    <string name="work_policy_no_apps">பணிச் செயலிகள் எதுவும் இல்லை</string>
+    <string name="work_policy_no_permissions">இந்தச் செயலி இயக்கநேர அனுமதிகள் எதையும் அறிவிக்கவில்லை.</string>
+    <string name="work_policy_default">Android இயல்புநிலை</string>
+    <string name="work_policy_grant">கொள்கையின்படி அனுமதி</string>
+    <string name="work_policy_deny">கொள்கையின்படி மறு</string>
+    <string name="work_policy_actual_granted">தற்போது அனுமதிக்கப்பட்டுள்ளது</string>
+    <string name="work_policy_actual_denied">தற்போது மறுக்கப்பட்டுள்ளது</string>
+    <string name="work_policy_failed">பணிச் சுயவிவரத்தில் இந்த மாற்றத்தை Android பயன்படுத்த முடியவில்லை.</string>
 </resources>

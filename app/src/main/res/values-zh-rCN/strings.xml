@@ -234,4 +234,25 @@
     <string name="settings_experience_mode_title">体验模式</string>
     <string name="settings_experience_mode_pref_title">Haven 体验模式</string>
     <string name="mode_isolation_disabled_hint">仅启动器模式隐藏隔离功能。请在体验模式设置中启用。</string>
+    <string name="work_policy_title">工作资料策略</string>
+    <string name="work_policy_screen_capture">禁止截屏和录屏</string>
+    <string name="work_policy_camera">禁止使用相机</string>
+    <string name="work_policy_install_apps">禁止安装应用</string>
+    <string name="work_policy_unknown_sources">禁止从未知来源安装应用</string>
+    <string name="work_policy_uninstall_apps">禁止卸载应用</string>
+    <string name="work_policy_modify_accounts">禁止修改账号</string>
+    <string name="work_policy_share_location">禁止共享位置信息</string>
+    <string name="work_policy_printing">禁止打印</string>
+    <string name="work_policy_cross_profile_copy">禁止从工作资料复制到个人资料</string>
+    <string name="work_policy_share_into_profile">禁止默认向工作资料分享</string>
+    <string name="work_policy_app_permissions">应用权限</string>
+    <string name="work_policy_app_permissions_summary">管理工作应用的运行时权限</string>
+    <string name="work_policy_no_apps">没有可用的工作应用</string>
+    <string name="work_policy_no_permissions">此应用未声明运行时权限。</string>
+    <string name="work_policy_default">遵循 Android 默认设置</string>
+    <string name="work_policy_grant">通过策略授予</string>
+    <string name="work_policy_deny">通过策略拒绝</string>
+    <string name="work_policy_actual_granted">当前已授予</string>
+    <string name="work_policy_actual_denied">当前已拒绝</string>
+    <string name="work_policy_failed">Android 无法在工作资料中应用此更改。</string>
 </resources>

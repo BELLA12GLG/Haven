@@ -236,4 +236,25 @@
     <string name="setup_shizuku_stage_admin">Kan inte verifiera eller tilldela profiladministratören.</string>
     <string name="setup_shizuku_stage_create">Kan inte skapa eller starta arbetsprofilen.</string>
     <string name="setup_shizuku_stage_finish">- Jag kunde inte ansluta. Haven till arbetsprofilen.</string>
+    <string name="work_policy_title">Policyer för jobbprofilen</string>
+    <string name="work_policy_screen_capture">Blockera skärmbilder och skärminspelning</string>
+    <string name="work_policy_camera">Blockera kameran</string>
+    <string name="work_policy_install_apps">Blockera appinstallation</string>
+    <string name="work_policy_unknown_sources">Blockera installation från okända källor</string>
+    <string name="work_policy_uninstall_apps">Blockera avinstallation av appar</string>
+    <string name="work_policy_modify_accounts">Blockera kontoändringar</string>
+    <string name="work_policy_share_location">Blockera platsdelning</string>
+    <string name="work_policy_printing">Blockera utskrift</string>
+    <string name="work_policy_cross_profile_copy">Blockera kopiering från jobbprofilen till den privata profilen</string>
+    <string name="work_policy_share_into_profile">Blockera standarddelning till jobbprofilen</string>
+    <string name="work_policy_app_permissions">Appbehörigheter</string>
+    <string name="work_policy_app_permissions_summary">Hantera körningsbehörigheter för jobbappar</string>
+    <string name="work_policy_no_apps">Inga jobbappar är tillgängliga</string>
+    <string name="work_policy_no_permissions">Den här appen deklarerar inga körningsbehörigheter.</string>
+    <string name="work_policy_default">Androids standardinställning</string>
+    <string name="work_policy_grant">Bevilja enligt policy</string>
+    <string name="work_policy_deny">Neka enligt policy</string>
+    <string name="work_policy_actual_granted">Beviljad för närvarande</string>
+    <string name="work_policy_actual_denied">Nekad för närvarande</string>
+    <string name="work_policy_failed">Android kunde inte tillämpa ändringen i jobbprofilen.</string>
 </resources>

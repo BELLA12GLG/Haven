@@ -237,4 +237,25 @@
     <string name="setup_shizuku_stage_admin">לא הצליח לאמת או להקצות מנהל הפרופיל.</string>
     <string name="setup_shizuku_stage_create">לא יכול ליצור או להתחיל את הפרופיל העבודה.</string>
     <string name="setup_shizuku_stage_finish">לא יכולתי להתחבר. Haven לפרופיל העבודה.</string>
+    <string name="work_policy_title">כללי מדיניות בפרופיל העבודה</string>
+    <string name="work_policy_screen_capture">חסימת צילומי מסך והקלטות מסך</string>
+    <string name="work_policy_camera">חסימת המצלמה</string>
+    <string name="work_policy_install_apps">חסימת התקנת אפליקציות</string>
+    <string name="work_policy_unknown_sources">חסימת התקנה ממקורות לא מוכרים</string>
+    <string name="work_policy_uninstall_apps">חסימת הסרת אפליקציות</string>
+    <string name="work_policy_modify_accounts">חסימת שינויים בחשבונות</string>
+    <string name="work_policy_share_location">חסימת שיתוף מיקום</string>
+    <string name="work_policy_printing">חסימת הדפסה</string>
+    <string name="work_policy_cross_profile_copy">חסימת העתקה מפרופיל העבודה לפרופיל האישי</string>
+    <string name="work_policy_share_into_profile">חסימת שיתוף כברירת מחדל אל פרופיל העבודה</string>
+    <string name="work_policy_app_permissions">הרשאות אפליקציות</string>
+    <string name="work_policy_app_permissions_summary">ניהול הרשאות בזמן ריצה של אפליקציות עבודה</string>
+    <string name="work_policy_no_apps">אין אפליקציות עבודה זמינות</string>
+    <string name="work_policy_no_permissions">האפליקציה אינה מצהירה על הרשאות בזמן ריצה.</string>
+    <string name="work_policy_default">ברירת המחדל של Android</string>
+    <string name="work_policy_grant">מתן הרשאה לפי מדיניות</string>
+    <string name="work_policy_deny">דחיית הרשאה לפי מדיניות</string>
+    <string name="work_policy_actual_granted">מותר כרגע</string>
+    <string name="work_policy_actual_denied">אסור כרגע</string>
+    <string name="work_policy_failed">Android לא הצליח להחיל את השינוי בפרופיל העבודה.</string>
 </resources>

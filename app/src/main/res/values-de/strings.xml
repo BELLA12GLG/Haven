@@ -236,4 +236,25 @@
     <string name="setup_shizuku_stage_admin">Der Profiladministrator konnte nicht überprüft oder zugewiesen werden.</string>
     <string name="setup_shizuku_stage_create">Das Arbeitsprofil konnte nicht erstellt oder gestartet werden.</string>
     <string name="setup_shizuku_stage_finish">Ich konnte nicht verbinden. Haven - Das ist ein sehr wichtiger Punkt.</string>
+    <string name="work_policy_title">Richtlinien für das Arbeitsprofil</string>
+    <string name="work_policy_screen_capture">Screenshots und Bildschirmaufnahmen sperren</string>
+    <string name="work_policy_camera">Kamera sperren</string>
+    <string name="work_policy_install_apps">App-Installation sperren</string>
+    <string name="work_policy_unknown_sources">Installation aus unbekannten Quellen sperren</string>
+    <string name="work_policy_uninstall_apps">Deinstallation von Apps sperren</string>
+    <string name="work_policy_modify_accounts">Kontoänderungen sperren</string>
+    <string name="work_policy_share_location">Standortfreigabe sperren</string>
+    <string name="work_policy_printing">Drucken sperren</string>
+    <string name="work_policy_cross_profile_copy">Kopieren vom Arbeitsprofil ins persönliche Profil sperren</string>
+    <string name="work_policy_share_into_profile">Standardfreigabe ins Arbeitsprofil sperren</string>
+    <string name="work_policy_app_permissions">App-Berechtigungen</string>
+    <string name="work_policy_app_permissions_summary">Laufzeitberechtigungen für Arbeits-Apps verwalten</string>
+    <string name="work_policy_no_apps">Keine Arbeits-Apps verfügbar</string>
+    <string name="work_policy_no_permissions">Diese App deklariert keine Laufzeitberechtigungen.</string>
+    <string name="work_policy_default">Android-Standardeinstellung</string>
+    <string name="work_policy_grant">Per Richtlinie erlauben</string>
+    <string name="work_policy_deny">Per Richtlinie verweigern</string>
+    <string name="work_policy_actual_granted">Derzeit erlaubt</string>
+    <string name="work_policy_actual_denied">Derzeit verweigert</string>
+    <string name="work_policy_failed">Android konnte diese Änderung im Arbeitsprofil nicht anwenden.</string>
 </resources>

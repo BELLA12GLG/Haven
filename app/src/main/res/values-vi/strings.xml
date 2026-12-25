@@ -235,4 +235,25 @@
     <string name="setup_shizuku_stage_admin">Không thể xác minh hoặc gán người quản lý hồ sơ.</string>
     <string name="setup_shizuku_stage_create">Không thể tạo hoặc khởi động hồ sơ làm việc.</string>
     <string name="setup_shizuku_stage_finish">Không thể kết nối Haven đến hồ sơ công việc.</string>
+    <string name="work_policy_title">Chính sách hồ sơ công việc</string>
+    <string name="work_policy_screen_capture">Chặn chụp và ghi màn hình</string>
+    <string name="work_policy_camera">Chặn máy ảnh</string>
+    <string name="work_policy_install_apps">Chặn cài đặt ứng dụng</string>
+    <string name="work_policy_unknown_sources">Chặn cài đặt từ nguồn không xác định</string>
+    <string name="work_policy_uninstall_apps">Chặn gỡ cài đặt ứng dụng</string>
+    <string name="work_policy_modify_accounts">Chặn thay đổi tài khoản</string>
+    <string name="work_policy_share_location">Chặn chia sẻ vị trí</string>
+    <string name="work_policy_printing">Chặn in</string>
+    <string name="work_policy_cross_profile_copy">Chặn sao chép từ hồ sơ công việc sang hồ sơ cá nhân</string>
+    <string name="work_policy_share_into_profile">Chặn chia sẻ mặc định vào hồ sơ công việc</string>
+    <string name="work_policy_app_permissions">Quyền ứng dụng</string>
+    <string name="work_policy_app_permissions_summary">Quản lý quyền thời gian chạy của ứng dụng công việc</string>
+    <string name="work_policy_no_apps">Không có ứng dụng công việc nào</string>
+    <string name="work_policy_no_permissions">Ứng dụng này không khai báo quyền thời gian chạy.</string>
+    <string name="work_policy_default">Mặc định của Android</string>
+    <string name="work_policy_grant">Cấp theo chính sách</string>
+    <string name="work_policy_deny">Từ chối theo chính sách</string>
+    <string name="work_policy_actual_granted">Hiện được cấp</string>
+    <string name="work_policy_actual_denied">Hiện bị từ chối</string>
+    <string name="work_policy_failed">Android không thể áp dụng thay đổi này trong hồ sơ công việc.</string>
 </resources>

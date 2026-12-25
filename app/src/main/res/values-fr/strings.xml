@@ -237,4 +237,25 @@
     <string name="setup_shizuku_stage_admin">Ne peut pas vérifier ou attribuer l\'administrateur de profil.</string>
     <string name="setup_shizuku_stage_create">Ne peut pas créer ou démarrer le profil de travail.</string>
     <string name="setup_shizuku_stage_finish">Je n\' ai pas pu me connecter. Haven au profil de travail.</string>
+    <string name="work_policy_title">Règles du profil professionnel</string>
+    <string name="work_policy_screen_capture">Bloquer les captures et les enregistrements d’écran</string>
+    <string name="work_policy_camera">Bloquer l’appareil photo</string>
+    <string name="work_policy_install_apps">Bloquer l’installation d’applications</string>
+    <string name="work_policy_unknown_sources">Bloquer l’installation depuis des sources inconnues</string>
+    <string name="work_policy_uninstall_apps">Bloquer la désinstallation d’applications</string>
+    <string name="work_policy_modify_accounts">Bloquer la modification des comptes</string>
+    <string name="work_policy_share_location">Bloquer le partage de la position</string>
+    <string name="work_policy_printing">Bloquer l’impression</string>
+    <string name="work_policy_cross_profile_copy">Bloquer la copie du profil professionnel vers le profil personnel</string>
+    <string name="work_policy_share_into_profile">Bloquer le partage par défaut vers le profil professionnel</string>
+    <string name="work_policy_app_permissions">Autorisations des applications</string>
+    <string name="work_policy_app_permissions_summary">Gérer les autorisations d’exécution des applications professionnelles</string>
+    <string name="work_policy_no_apps">Aucune application professionnelle disponible</string>
+    <string name="work_policy_no_permissions">Cette application ne déclare aucune autorisation d’exécution.</string>
+    <string name="work_policy_default">Paramètre Android par défaut</string>
+    <string name="work_policy_grant">Accorder par une règle</string>
+    <string name="work_policy_deny">Refuser par une règle</string>
+    <string name="work_policy_actual_granted">Actuellement accordée</string>
+    <string name="work_policy_actual_denied">Actuellement refusée</string>
+    <string name="work_policy_failed">Android n’a pas pu appliquer cette modification au profil professionnel.</string>
 </resources>

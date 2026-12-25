@@ -184,7 +184,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void tryStartWorkServiceCb(ActivityResult result) {
         if (result.getResultCode() == RESULT_OK) {
-            // RESULT_OK is from DummyActivity. The work profile is enabled!
+            // The probe reached Haven in the active work profile.
             bindWorkService();
         } else {
             // In this case, the user has been presented with a prompt

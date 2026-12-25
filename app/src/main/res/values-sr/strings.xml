@@ -237,4 +237,25 @@
     <string name="setup_shizuku_stage_admin">Не могу да проверу или додељују администратора профила.</string>
     <string name="setup_shizuku_stage_create">Не могу да креирају или започете профил рада.</string>
     <string name="setup_shizuku_stage_finish">Не могу се повезити Haven на профилу рада.</string>
+    <string name="work_policy_title">Смернице радног профила</string>
+    <string name="work_policy_screen_capture">Блокирај снимке и снимање екрана</string>
+    <string name="work_policy_camera">Блокирај камеру</string>
+    <string name="work_policy_install_apps">Блокирај инсталирање апликација</string>
+    <string name="work_policy_unknown_sources">Блокирај инсталирање из непознатих извора</string>
+    <string name="work_policy_uninstall_apps">Блокирај деинсталирање апликација</string>
+    <string name="work_policy_modify_accounts">Блокирај измене налога</string>
+    <string name="work_policy_share_location">Блокирај дељење локације</string>
+    <string name="work_policy_printing">Блокирај штампање</string>
+    <string name="work_policy_cross_profile_copy">Блокирај копирање из радног у лични профил</string>
+    <string name="work_policy_share_into_profile">Блокирај подразумевано дељење у радни профил</string>
+    <string name="work_policy_app_permissions">Дозволе апликација</string>
+    <string name="work_policy_app_permissions_summary">Управљај дозволама за радне апликације током извршавања</string>
+    <string name="work_policy_no_apps">Нема доступних радних апликација</string>
+    <string name="work_policy_no_permissions">Ова апликација не декларише дозволе током извршавања.</string>
+    <string name="work_policy_default">Подразумевано подешавање Android-а</string>
+    <string name="work_policy_grant">Дозволи смерницом</string>
+    <string name="work_policy_deny">Одбиј смерницом</string>
+    <string name="work_policy_actual_granted">Тренутно дозвољено</string>
+    <string name="work_policy_actual_denied">Тренутно одбијено</string>
+    <string name="work_policy_failed">Android није могао да примени ову промену у радном профилу.</string>
 </resources>

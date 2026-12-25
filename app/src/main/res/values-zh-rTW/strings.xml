@@ -227,4 +227,25 @@
     <string name="setup_shizuku_failed">Haven 未能完成工作資料設定。請檢視下方階段，或複製詳情。</string>
     <string name="setup_shizuku_verify_failed">無法連線工作資料中的 Haven。請啟用工作資料，按提示解鎖後再試。</string>
     <string name="settings_shizuku_setup_summary">在系統設定未完成時建立或補全工作資料。</string>
+    <string name="work_policy_title">工作設定檔政策</string>
+    <string name="work_policy_screen_capture">禁止螢幕擷取和錄影</string>
+    <string name="work_policy_camera">禁止使用相機</string>
+    <string name="work_policy_install_apps">禁止安裝應用程式</string>
+    <string name="work_policy_unknown_sources">禁止從不明來源安裝應用程式</string>
+    <string name="work_policy_uninstall_apps">禁止解除安裝應用程式</string>
+    <string name="work_policy_modify_accounts">禁止變更帳戶</string>
+    <string name="work_policy_share_location">禁止分享位置資訊</string>
+    <string name="work_policy_printing">禁止列印</string>
+    <string name="work_policy_cross_profile_copy">禁止從工作設定檔複製到個人設定檔</string>
+    <string name="work_policy_share_into_profile">禁止預設分享至工作設定檔</string>
+    <string name="work_policy_app_permissions">應用程式權限</string>
+    <string name="work_policy_app_permissions_summary">管理工作應用程式的執行階段權限</string>
+    <string name="work_policy_no_apps">沒有可用的工作應用程式</string>
+    <string name="work_policy_no_permissions">此應用程式未宣告執行階段權限。</string>
+    <string name="work_policy_default">遵循 Android 預設設定</string>
+    <string name="work_policy_grant">透過政策授予</string>
+    <string name="work_policy_deny">透過政策拒絕</string>
+    <string name="work_policy_actual_granted">目前已授予</string>
+    <string name="work_policy_actual_denied">目前已拒絕</string>
+    <string name="work_policy_failed">Android 無法在工作設定檔中套用這項變更。</string>
 </resources>

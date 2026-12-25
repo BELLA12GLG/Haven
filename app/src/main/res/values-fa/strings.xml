@@ -236,4 +236,25 @@
     <string name="setup_shizuku_stage_admin">نتوانستم پروفایل مدیر رو تایید کنم و یا بهش اختصاص بدم</string>
     <string name="setup_shizuku_stage_create">نتوانستم پروفایل کار رو ایجاد کنم و شروع کنم</string>
     <string name="setup_shizuku_stage_finish">نتونستم ارتباط برقرار کنم Haven به پروفایل کار</string>
+    <string name="work_policy_title">خط‌مشی‌های نمایه کاری</string>
+    <string name="work_policy_screen_capture">مسدود کردن عکس‌برداری و ضبط صفحه</string>
+    <string name="work_policy_camera">مسدود کردن دوربین</string>
+    <string name="work_policy_install_apps">مسدود کردن نصب برنامه‌ها</string>
+    <string name="work_policy_unknown_sources">مسدود کردن نصب از منابع ناشناس</string>
+    <string name="work_policy_uninstall_apps">مسدود کردن حذف برنامه‌ها</string>
+    <string name="work_policy_modify_accounts">مسدود کردن تغییر حساب‌ها</string>
+    <string name="work_policy_share_location">مسدود کردن اشتراک‌گذاری مکان</string>
+    <string name="work_policy_printing">مسدود کردن چاپ</string>
+    <string name="work_policy_cross_profile_copy">مسدود کردن کپی از نمایه کاری به نمایه شخصی</string>
+    <string name="work_policy_share_into_profile">مسدود کردن اشتراک‌گذاری پیش‌فرض به نمایه کاری</string>
+    <string name="work_policy_app_permissions">مجوزهای برنامه‌ها</string>
+    <string name="work_policy_app_permissions_summary">مدیریت مجوزهای زمان اجرای برنامه‌های کاری</string>
+    <string name="work_policy_no_apps">هیچ برنامه کاری در دسترس نیست</string>
+    <string name="work_policy_no_permissions">این برنامه هیچ مجوز زمان اجرایی اعلام نکرده است.</string>
+    <string name="work_policy_default">پیش‌فرض Android</string>
+    <string name="work_policy_grant">اعطا بر اساس خط‌مشی</string>
+    <string name="work_policy_deny">رد بر اساس خط‌مشی</string>
+    <string name="work_policy_actual_granted">اکنون مجاز است</string>
+    <string name="work_policy_actual_denied">اکنون مجاز نیست</string>
+    <string name="work_policy_failed">Android نتوانست این تغییر را در نمایه کاری اعمال کند.</string>
 </resources>

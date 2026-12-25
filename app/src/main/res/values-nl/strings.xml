@@ -236,4 +236,25 @@
     <string name="setup_shizuku_stage_admin">De profielbeheerder kon niet worden geverifieerd of toegewezen.</string>
     <string name="setup_shizuku_stage_create">Het werkprofiel kon niet worden gemaakt of gestart.</string>
     <string name="setup_shizuku_stage_finish">Ik kon niet aansluiten . Haven - Het werkprofiel.</string>
+    <string name="work_policy_title">Beleid voor het werkprofiel</string>
+    <string name="work_policy_screen_capture">Screenshots en schermopnamen blokkeren</string>
+    <string name="work_policy_camera">Camera blokkeren</string>
+    <string name="work_policy_install_apps">Installatie van apps blokkeren</string>
+    <string name="work_policy_unknown_sources">Installatie uit onbekende bronnen blokkeren</string>
+    <string name="work_policy_uninstall_apps">Verwijdering van apps blokkeren</string>
+    <string name="work_policy_modify_accounts">Accountwijzigingen blokkeren</string>
+    <string name="work_policy_share_location">Locatie delen blokkeren</string>
+    <string name="work_policy_printing">Afdrukken blokkeren</string>
+    <string name="work_policy_cross_profile_copy">Kopiëren van werkprofiel naar persoonlijk profiel blokkeren</string>
+    <string name="work_policy_share_into_profile">Standaard delen naar het werkprofiel blokkeren</string>
+    <string name="work_policy_app_permissions">App-machtigingen</string>
+    <string name="work_policy_app_permissions_summary">Machtigingen tijdens uitvoering van werkapps beheren</string>
+    <string name="work_policy_no_apps">Geen werkapps beschikbaar</string>
+    <string name="work_policy_no_permissions">Deze app declareert geen machtigingen tijdens uitvoering.</string>
+    <string name="work_policy_default">Standaardinstelling van Android</string>
+    <string name="work_policy_grant">Toestaan via beleid</string>
+    <string name="work_policy_deny">Weigeren via beleid</string>
+    <string name="work_policy_actual_granted">Momenteel toegestaan</string>
+    <string name="work_policy_actual_denied">Momenteel geweigerd</string>
+    <string name="work_policy_failed">Android kon deze wijziging niet toepassen in het werkprofiel.</string>
 </resources>

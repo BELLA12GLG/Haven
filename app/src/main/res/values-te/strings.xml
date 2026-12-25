@@ -236,4 +236,25 @@
     <string name="setup_shizuku_stage_admin">ప్రొఫైల్ నిర్వాహకుడిని ధృవీకరించలేకపోయాము లేదా కేటాయించలేకపోయాము.</string>
     <string name="setup_shizuku_stage_create">పని ప్రొఫైల్ను సృష్టించలేకపోయాను లేదా ప్రారంభించలేకపోయాను.</string>
     <string name="setup_shizuku_stage_finish">కనెక్ట్ కాలేదు Haven పని ప్రొఫైల్కు.</string>
+    <string name="work_policy_title">కార్యాలయ ప్రొఫైల్ విధానాలు</string>
+    <string name="work_policy_screen_capture">స్క్రీన్‌షాట్‌లు, స్క్రీన్ రికార్డింగ్‌ను నిరోధించండి</string>
+    <string name="work_policy_camera">కెమెరాను నిరోధించండి</string>
+    <string name="work_policy_install_apps">యాప్ ఇన్‌స్టాలేషన్‌ను నిరోధించండి</string>
+    <string name="work_policy_unknown_sources">తెలియని మూలాల నుంచి ఇన్‌స్టాలేషన్‌ను నిరోధించండి</string>
+    <string name="work_policy_uninstall_apps">యాప్ తొలగింపును నిరోధించండి</string>
+    <string name="work_policy_modify_accounts">ఖాతా మార్పులను నిరోధించండి</string>
+    <string name="work_policy_share_location">స్థాన భాగస్వామ్యాన్ని నిరోధించండి</string>
+    <string name="work_policy_printing">ముద్రణను నిరోధించండి</string>
+    <string name="work_policy_cross_profile_copy">కార్యాలయ ప్రొఫైల్ నుంచి వ్యక్తిగత ప్రొఫైల్‌కు కాపీ చేయడాన్ని నిరోధించండి</string>
+    <string name="work_policy_share_into_profile">కార్యాలయ ప్రొఫైల్‌కు డిఫాల్ట్ భాగస్వామ్యాన్ని నిరోధించండి</string>
+    <string name="work_policy_app_permissions">యాప్ అనుమతులు</string>
+    <string name="work_policy_app_permissions_summary">కార్యాలయ యాప్‌ల రన్‌టైమ్ అనుమతులను నిర్వహించండి</string>
+    <string name="work_policy_no_apps">కార్యాలయ యాప్‌లు అందుబాటులో లేవు</string>
+    <string name="work_policy_no_permissions">ఈ యాప్ ఎలాంటి రన్‌టైమ్ అనుమతులను ప్రకటించలేదు.</string>
+    <string name="work_policy_default">Android డిఫాల్ట్</string>
+    <string name="work_policy_grant">విధానం ప్రకారం అనుమతించండి</string>
+    <string name="work_policy_deny">విధానం ప్రకారం తిరస్కరించండి</string>
+    <string name="work_policy_actual_granted">ప్రస్తుతం అనుమతించబడింది</string>
+    <string name="work_policy_actual_denied">ప్రస్తుతం తిరస్కరించబడింది</string>
+    <string name="work_policy_failed">Android ఈ మార్పును కార్యాలయ ప్రొఫైల్‌లో వర్తింపజేయలేకపోయింది.</string>
 </resources>

@@ -352,9 +352,6 @@ public class Utility {
     public static void enforceUserRestrictions(Context context) {
         DevicePolicyManager manager = context.getSystemService(DevicePolicyManager.class);
         ComponentName adminComponent = new ComponentName(context.getApplicationContext(), HavenDeviceAdminReceiver.class);
-        manager.clearUserRestriction(adminComponent, UserManager.DISALLOW_INSTALL_APPS);
-        manager.clearUserRestriction(adminComponent, UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES);
-        manager.clearUserRestriction(adminComponent, UserManager.DISALLOW_UNINSTALL_APPS);
 
         manager.addUserRestriction(adminComponent, UserManager.ALLOW_PARENT_PROFILE_APP_LINKING);
     }

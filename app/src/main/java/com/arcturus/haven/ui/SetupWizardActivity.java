@@ -70,7 +70,7 @@ public class SetupWizardActivity extends AppCompatActivity {
                 } else if (checkingExisting) {
                     mShizuku.beginAfterUnsuccessfulProbe();
                 } else {
-                    mShizuku.verificationFailed();
+                    mShizuku.retryProfileVerification();
                 }
             });
 
@@ -719,21 +719,16 @@ public class SetupWizardActivity extends AppCompatActivity {
         private void probeWhenAvailable(View view, long deadline) {
             if (getView() != view || mActivity == null) return;
             Intent probe = new Intent(DummyActivity.TRY_START_SERVICE);
-            try {
-                Utility.transferIntentToProfile(mActivity, probe);
-            } catch (IllegalStateException e) {
-                if (SystemClock.elapsedRealtime() < deadline) {
-                    view.postDelayed(() -> probeWhenAvailable(view, deadline), 500);
-                } else {
-                    mActivity.mShizuku.verificationFailed();
-                }
+            if (SystemClock.elapsedRealtime() >= deadline) {
+                mActivity.mShizuku.verificationFailed();
                 return;
             }
             mActivity.mShizuku.probeStarted();
             try {
+                Utility.transferIntentToProfile(mActivity, probe);
                 mActivity.mShizukuProbe.launch(probe);
-            } catch (ActivityNotFoundException | SecurityException e) {
-                mActivity.mShizuku.verificationFailed();
+            } catch (IllegalStateException | ActivityNotFoundException | SecurityException e) {
+                mActivity.mShizuku.retryProfileVerification();
             }
         }
     }

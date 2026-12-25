@@ -237,4 +237,25 @@
     <string name="setup_shizuku_stage_admin">Nu a putut verifica sau atribui administratorul profilului.</string>
     <string name="setup_shizuku_stage_create">Nu a putut crea sau începe profilul de lucru.</string>
     <string name="setup_shizuku_stage_finish">Nu am putut conecta. Haven la profilul de muncă.</string>
+    <string name="work_policy_title">Politici pentru profilul de serviciu</string>
+    <string name="work_policy_screen_capture">Blochează capturile și înregistrarea ecranului</string>
+    <string name="work_policy_camera">Blochează camera</string>
+    <string name="work_policy_install_apps">Blochează instalarea aplicațiilor</string>
+    <string name="work_policy_unknown_sources">Blochează instalarea din surse necunoscute</string>
+    <string name="work_policy_uninstall_apps">Blochează dezinstalarea aplicațiilor</string>
+    <string name="work_policy_modify_accounts">Blochează modificarea conturilor</string>
+    <string name="work_policy_share_location">Blochează partajarea locației</string>
+    <string name="work_policy_printing">Blochează imprimarea</string>
+    <string name="work_policy_cross_profile_copy">Blochează copierea din profilul de serviciu în cel personal</string>
+    <string name="work_policy_share_into_profile">Blochează partajarea implicită către profilul de serviciu</string>
+    <string name="work_policy_app_permissions">Permisiunile aplicațiilor</string>
+    <string name="work_policy_app_permissions_summary">Gestionează permisiunile de execuție ale aplicațiilor de serviciu</string>
+    <string name="work_policy_no_apps">Nu există aplicații de serviciu disponibile</string>
+    <string name="work_policy_no_permissions">Această aplicație nu declară permisiuni de execuție.</string>
+    <string name="work_policy_default">Valoare implicită Android</string>
+    <string name="work_policy_grant">Acordă prin politică</string>
+    <string name="work_policy_deny">Refuză prin politică</string>
+    <string name="work_policy_actual_granted">Acordată în prezent</string>
+    <string name="work_policy_actual_denied">Refuzată în prezent</string>
+    <string name="work_policy_failed">Android nu a putut aplica modificarea în profilul de serviciu.</string>
 </resources>

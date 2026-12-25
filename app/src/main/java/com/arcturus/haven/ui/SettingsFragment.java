@@ -21,6 +21,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.CheckBoxPreference;
 import androidx.preference.DropDownPreference;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -53,6 +54,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
 
     private SettingsManager mManager = SettingsManager.getInstance();
     private IHavenService mServiceWork = null;
+    private WorkProfilePreferences mWorkProfilePreferences;
 
     private CheckBoxPreference mPrefCrossProfileFileChooser = null;
     private CheckBoxPreference mPrefCrossProfilePicker = null;
@@ -79,6 +81,9 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         addPreferencesFromResource(R.xml.preferences_settings);
         Bundle extras = requireActivity().getIntent().getBundleExtra("extras");
         mServiceWork = IHavenService.Stub.asInterface(extras == null ? null : extras.getBinder("profile_service"));
+
+        PreferenceCategory policies = findPreference("settings_work_profile_policies");
+        mWorkProfilePreferences = new WorkProfilePreferences(this, mServiceWork, policies);
 
         // Set experience mode switcher
         Preference modePref = findPreference(SETTINGS_EXPERIENCE_MODE);
@@ -179,6 +184,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     public void onResume() {
         super.onResume();
         refreshWorkDebugging();
+        mWorkProfilePreferences.refresh();
 
         // Update all preferences that may change when returning
         // i.e. preferences that open another dialog for picking

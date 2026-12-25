@@ -239,6 +239,35 @@ public class HavenService extends Service {
         }
 
         @Override
+        public boolean isWorkProfilePolicyBlocked(String key) {
+            requireManagedProfile();
+            return WorkProfilePolicy.forKey(key).isBlocked(mPolicyManager, getSystemService(UserManager.class));
+        }
+
+        @Override
+        public boolean setWorkProfilePolicyBlocked(String key, boolean blocked) {
+            requireManagedProfile();
+            WorkProfilePolicy policy = WorkProfilePolicy.forKey(key);
+            policy.setBlocked(mPolicyManager, mAdminComponent, blocked);
+            return policy.isBlocked(mPolicyManager, getSystemService(UserManager.class)) == blocked;
+        }
+
+        @Override
+        public Bundle getWorkProfilePermissionApps() {
+            return workPermissions().apps();
+        }
+
+        @Override
+        public Bundle getWorkProfilePermissions(String packageName) {
+            return workPermissions().list(packageName);
+        }
+
+        @Override
+        public boolean setWorkProfilePermission(String packageName, String name, int state) {
+            return workPermissions().set(packageName, name, state);
+        }
+
+        @Override
         public boolean hasUsageStatsPermission() {
             return Utility.checkUsageStatsPermission(HavenService.this);
         }
@@ -347,6 +376,17 @@ public class HavenService extends Service {
             mPolicyManager.setApplicationRestrictions(mAdminComponent, packageName, restrictions);
         }
     };
+
+    private void requireManagedProfile() {
+        if (!Utility.isHavenManagedProfile(this)) {
+            throw new SecurityException("Policy management requires an owned managed profile");
+        }
+    }
+
+    private WorkProfilePermissions workPermissions() {
+        requireManagedProfile();
+        return new WorkProfilePermissions(this, mPolicyManager, mAdminComponent);
+    }
 
     @Override
     public void onCreate() {

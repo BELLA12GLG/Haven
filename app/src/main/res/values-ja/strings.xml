@@ -235,4 +235,25 @@
     <string name="setup_shizuku_stage_admin">プロフィール管理者を確認したり割り当てたりできませんでした.</string>
     <string name="setup_shizuku_stage_create">作業プロフィールを作成したり起動したりできませんでした.</string>
     <string name="setup_shizuku_stage_finish">接続できなかった Haven 職場のプロフィールに</string>
+    <string name="work_policy_title">仕事用プロファイルのポリシー</string>
+    <string name="work_policy_screen_capture">スクリーンショットと画面録画を禁止</string>
+    <string name="work_policy_camera">カメラを禁止</string>
+    <string name="work_policy_install_apps">アプリのインストールを禁止</string>
+    <string name="work_policy_unknown_sources">提供元不明のアプリのインストールを禁止</string>
+    <string name="work_policy_uninstall_apps">アプリのアンインストールを禁止</string>
+    <string name="work_policy_modify_accounts">アカウントの変更を禁止</string>
+    <string name="work_policy_share_location">位置情報の共有を禁止</string>
+    <string name="work_policy_printing">印刷を禁止</string>
+    <string name="work_policy_cross_profile_copy">仕事用から個人用プロファイルへのコピーを禁止</string>
+    <string name="work_policy_share_into_profile">仕事用プロファイルへの既定の共有を禁止</string>
+    <string name="work_policy_app_permissions">アプリの権限</string>
+    <string name="work_policy_app_permissions_summary">仕事用アプリの実行時権限を管理</string>
+    <string name="work_policy_no_apps">利用可能な仕事用アプリがありません</string>
+    <string name="work_policy_no_permissions">このアプリは実行時権限を宣言していません。</string>
+    <string name="work_policy_default">Android の既定値</string>
+    <string name="work_policy_grant">ポリシーで許可</string>
+    <string name="work_policy_deny">ポリシーで拒否</string>
+    <string name="work_policy_actual_granted">現在許可されています</string>
+    <string name="work_policy_actual_denied">現在拒否されています</string>
+    <string name="work_policy_failed">Android は仕事用プロファイルにこの変更を適用できませんでした。</string>
 </resources>

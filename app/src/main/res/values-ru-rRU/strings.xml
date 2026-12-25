@@ -238,4 +238,25 @@
     <string name="setup_shizuku_stage_admin">Не удалось проверить или назначить администратора профиля.</string>
     <string name="setup_shizuku_stage_create">Не удалось создать или запустить профиль работы.</string>
     <string name="setup_shizuku_stage_finish">Не удалось подключить Haven к профилю работы.</string>
+    <string name="work_policy_title">Политики рабочего профиля</string>
+    <string name="work_policy_screen_capture">Запретить снимки и запись экрана</string>
+    <string name="work_policy_camera">Запретить доступ к камере</string>
+    <string name="work_policy_install_apps">Запретить установку приложений</string>
+    <string name="work_policy_unknown_sources">Запретить установку из неизвестных источников</string>
+    <string name="work_policy_uninstall_apps">Запретить удаление приложений</string>
+    <string name="work_policy_modify_accounts">Запретить изменение аккаунтов</string>
+    <string name="work_policy_share_location">Запретить передачу геоданных</string>
+    <string name="work_policy_printing">Запретить печать</string>
+    <string name="work_policy_cross_profile_copy">Запретить копирование из рабочего профиля в личный</string>
+    <string name="work_policy_share_into_profile">Запретить передачу данных в рабочий профиль по умолчанию</string>
+    <string name="work_policy_app_permissions">Разрешения приложений</string>
+    <string name="work_policy_app_permissions_summary">Управление разрешениями, запрашиваемыми рабочими приложениями во время выполнения</string>
+    <string name="work_policy_no_apps">Нет доступных рабочих приложений</string>
+    <string name="work_policy_no_permissions">Приложение не объявляет разрешений, запрашиваемых во время выполнения.</string>
+    <string name="work_policy_default">Настройка Android по умолчанию</string>
+    <string name="work_policy_grant">Разрешить по политике</string>
+    <string name="work_policy_deny">Запретить по политике</string>
+    <string name="work_policy_actual_granted">Сейчас разрешено</string>
+    <string name="work_policy_actual_denied">Сейчас запрещено</string>
+    <string name="work_policy_failed">Android не удалось применить это изменение в рабочем профиле.</string>
 </resources>

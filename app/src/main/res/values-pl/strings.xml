@@ -238,4 +238,25 @@
     <string name="setup_shizuku_stage_admin">Nie udało się zweryfikować ani przypisać administratora profilu.</string>
     <string name="setup_shizuku_stage_create">Nie mogłem utworzyć lub uruchomić profilu pracy.</string>
     <string name="setup_shizuku_stage_finish">Nie mogłem się podłączyć Haven do profilu pracy.</string>
+    <string name="work_policy_title">Zasady profilu służbowego</string>
+    <string name="work_policy_screen_capture">Blokuj zrzuty ekranu i nagrywanie ekranu</string>
+    <string name="work_policy_camera">Blokuj aparat</string>
+    <string name="work_policy_install_apps">Blokuj instalowanie aplikacji</string>
+    <string name="work_policy_unknown_sources">Blokuj instalowanie z nieznanych źródeł</string>
+    <string name="work_policy_uninstall_apps">Blokuj odinstalowywanie aplikacji</string>
+    <string name="work_policy_modify_accounts">Blokuj zmiany na kontach</string>
+    <string name="work_policy_share_location">Blokuj udostępnianie lokalizacji</string>
+    <string name="work_policy_printing">Blokuj drukowanie</string>
+    <string name="work_policy_cross_profile_copy">Blokuj kopiowanie z profilu służbowego do osobistego</string>
+    <string name="work_policy_share_into_profile">Blokuj domyślne udostępnianie do profilu służbowego</string>
+    <string name="work_policy_app_permissions">Uprawnienia aplikacji</string>
+    <string name="work_policy_app_permissions_summary">Zarządzaj uprawnieniami aplikacji służbowych przyznawanymi w czasie działania</string>
+    <string name="work_policy_no_apps">Brak dostępnych aplikacji służbowych</string>
+    <string name="work_policy_no_permissions">Ta aplikacja nie deklaruje uprawnień przyznawanych w czasie działania.</string>
+    <string name="work_policy_default">Domyślne ustawienie Androida</string>
+    <string name="work_policy_grant">Przyznaj na podstawie zasad</string>
+    <string name="work_policy_deny">Odmów na podstawie zasad</string>
+    <string name="work_policy_actual_granted">Obecnie przyznane</string>
+    <string name="work_policy_actual_denied">Obecnie odrzucone</string>
+    <string name="work_policy_failed">Android nie mógł zastosować tej zmiany w profilu służbowym.</string>
 </resources>

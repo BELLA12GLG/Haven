@@ -239,4 +239,25 @@
     <string name="setup_shizuku_stage_admin">Nedokázal ověřit nebo přidělit správce profilu.</string>
     <string name="setup_shizuku_stage_create">Nedokázal vytvořit nebo zahájit pracovní profil.</string>
     <string name="setup_shizuku_stage_finish">Nedokázal se připojit. Haven k pracovnímu profilu.</string>
+    <string name="work_policy_title">Zásady pracovního profilu</string>
+    <string name="work_policy_screen_capture">Zablokovat snímky a záznam obrazovky</string>
+    <string name="work_policy_camera">Zablokovat fotoaparát</string>
+    <string name="work_policy_install_apps">Zablokovat instalaci aplikací</string>
+    <string name="work_policy_unknown_sources">Zablokovat instalaci z neznámých zdrojů</string>
+    <string name="work_policy_uninstall_apps">Zablokovat odinstalaci aplikací</string>
+    <string name="work_policy_modify_accounts">Zablokovat změny účtů</string>
+    <string name="work_policy_share_location">Zablokovat sdílení polohy</string>
+    <string name="work_policy_printing">Zablokovat tisk</string>
+    <string name="work_policy_cross_profile_copy">Zablokovat kopírování z pracovního do osobního profilu</string>
+    <string name="work_policy_share_into_profile">Zablokovat výchozí sdílení do pracovního profilu</string>
+    <string name="work_policy_app_permissions">Oprávnění aplikací</string>
+    <string name="work_policy_app_permissions_summary">Spravovat oprávnění pracovních aplikací za běhu</string>
+    <string name="work_policy_no_apps">Nejsou dostupné žádné pracovní aplikace</string>
+    <string name="work_policy_no_permissions">Tato aplikace nedeklaruje žádná oprávnění za běhu.</string>
+    <string name="work_policy_default">Výchozí nastavení Androidu</string>
+    <string name="work_policy_grant">Povolit zásadou</string>
+    <string name="work_policy_deny">Zamítnout zásadou</string>
+    <string name="work_policy_actual_granted">Aktuálně povoleno</string>
+    <string name="work_policy_actual_denied">Aktuálně zamítnuto</string>
+    <string name="work_policy_failed">Android nemohl tuto změnu použít v pracovním profilu.</string>
 </resources>

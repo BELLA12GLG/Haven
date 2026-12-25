@@ -161,7 +161,6 @@
             <intent-filter>
                 <action android:name="com.arcturus.haven.action.FINALIZE_PROVISION" />
                 <action android:name="com.arcturus.haven.action.START_SERVICE" />
-                <action android:name="com.arcturus.haven.action.TRY_START_SERVICE" />
                 <action android:name="com.arcturus.haven.action.INSTALL_PACKAGE" />
                 <action android:name="com.arcturus.haven.action.UNINSTALL_PACKAGE" />
                 <action android:name="com.arcturus.haven.action.UNFREEZE_AND_LAUNCH" />
@@ -173,6 +172,17 @@
                 <action android:name="com.arcturus.haven.action.START_FILE_SHUTTLE" />
                 <action android:name="com.arcturus.haven.action.START_FILE_SHUTTLE_2" />
                 <action android:name="com.arcturus.haven.action.SYNCHRONIZE_PREFERENCE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.WorkProfileProbeActivity"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.Haven.Translucent.NoTitleBar"
+            android:permission="com.arcturus.haven.permission.INTERNAL_PROFILE_IPC"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.arcturus.haven.action.TRY_START_SERVICE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

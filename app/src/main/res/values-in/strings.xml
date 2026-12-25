@@ -235,4 +235,25 @@
     <string name="setup_shizuku_stage_admin">Tidak bisa memverifikasi atau menetapkan administrator profil.</string>
     <string name="setup_shizuku_stage_create">Tidak bisa membuat atau memulai profil kerja.</string>
     <string name="setup_shizuku_stage_finish">Tidak bisa terhubung Haven profil pekerjaan.</string>
+    <string name="work_policy_title">Kebijakan profil kerja</string>
+    <string name="work_policy_screen_capture">Blokir tangkapan dan rekaman layar</string>
+    <string name="work_policy_camera">Blokir kamera</string>
+    <string name="work_policy_install_apps">Blokir pemasangan aplikasi</string>
+    <string name="work_policy_unknown_sources">Blokir pemasangan dari sumber tidak dikenal</string>
+    <string name="work_policy_uninstall_apps">Blokir penghapusan aplikasi</string>
+    <string name="work_policy_modify_accounts">Blokir perubahan akun</string>
+    <string name="work_policy_share_location">Blokir berbagi lokasi</string>
+    <string name="work_policy_printing">Blokir pencetakan</string>
+    <string name="work_policy_cross_profile_copy">Blokir penyalinan dari profil kerja ke profil pribadi</string>
+    <string name="work_policy_share_into_profile">Blokir berbagi secara default ke profil kerja</string>
+    <string name="work_policy_app_permissions">Izin aplikasi</string>
+    <string name="work_policy_app_permissions_summary">Kelola izin runtime untuk aplikasi kerja</string>
+    <string name="work_policy_no_apps">Tidak ada aplikasi kerja yang tersedia</string>
+    <string name="work_policy_no_permissions">Aplikasi ini tidak mendeklarasikan izin runtime.</string>
+    <string name="work_policy_default">Setelan default Android</string>
+    <string name="work_policy_grant">Izinkan melalui kebijakan</string>
+    <string name="work_policy_deny">Tolak melalui kebijakan</string>
+    <string name="work_policy_actual_granted">Saat ini diizinkan</string>
+    <string name="work_policy_actual_denied">Saat ini ditolak</string>
+    <string name="work_policy_failed">Android tidak dapat menerapkan perubahan ini di profil kerja.</string>
 </resources>

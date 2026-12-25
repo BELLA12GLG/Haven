@@ -268,4 +268,25 @@
     <string name="setup_shizuku_stage_admin">Could not verify or assign the profile administrator.</string>
     <string name="setup_shizuku_stage_create">Could not create or start the work profile.</string>
     <string name="setup_shizuku_stage_finish">Could not connect Haven to the work profile.</string>
+    <string name="work_policy_title">Work profile policies</string>
+    <string name="work_policy_screen_capture">Block screenshots and screen recording</string>
+    <string name="work_policy_camera">Block camera</string>
+    <string name="work_policy_install_apps">Block app installation</string>
+    <string name="work_policy_unknown_sources">Block unknown-source installation</string>
+    <string name="work_policy_uninstall_apps">Block app removal</string>
+    <string name="work_policy_modify_accounts">Block account changes</string>
+    <string name="work_policy_share_location">Block location sharing</string>
+    <string name="work_policy_printing">Block printing</string>
+    <string name="work_policy_cross_profile_copy">Block copying from work to personal</string>
+    <string name="work_policy_share_into_profile">Block default sharing into the work profile</string>
+    <string name="work_policy_app_permissions">App permissions</string>
+    <string name="work_policy_app_permissions_summary">Manage runtime permissions for work apps</string>
+    <string name="work_policy_no_apps">No work apps available</string>
+    <string name="work_policy_no_permissions">This app declares no runtime permissions.</string>
+    <string name="work_policy_default">Android default</string>
+    <string name="work_policy_grant">Grant by policy</string>
+    <string name="work_policy_deny">Deny by policy</string>
+    <string name="work_policy_actual_granted">Currently granted</string>
+    <string name="work_policy_actual_denied">Currently denied</string>
+    <string name="work_policy_failed">Android could not apply this change in the work profile.</string>
 </resources>

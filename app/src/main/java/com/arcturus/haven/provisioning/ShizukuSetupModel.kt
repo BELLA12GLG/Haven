@@ -32,6 +32,8 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
     private val args = Shizuku.UserServiceArgs(ComponentName(application, WorkProfileProvisioner::class.java))
         .tag("haven-work-profile").daemon(false).processNameSuffix("profile_setup").version(1)
     private var connection: ServiceConnection? = null
+    private var verificationDeadline = 0L
+    private val retryVerification = Runnable { publishVerification() }
     private val permissionRequest = 4107
     private val permissionTimeout = Runnable { fail(R.string.setup_shizuku_permission_denied) }
     private val permissionListener = object : Shizuku.OnRequestPermissionResultListener {
@@ -97,8 +99,9 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
                                 if (detail.isNotBlank()) append('\n').append(detail)
                             }
                             if (response.getBoolean("ok")) {
+                                verificationDeadline = SystemClock.elapsedRealtime() + 20000
                                 state.value = State(R.string.setup_shizuku_verifying, busy = true,
-                                    verifyUntil = SystemClock.elapsedRealtime() + 20000, diagnostic = diagnostic,
+                                    verifyUntil = verificationDeadline, diagnostic = diagnostic,
                                     stage = stageLabel(stage))
                             } else {
                                 fail(R.string.setup_shizuku_failed, diagnostic, stageLabel(stage))
@@ -129,6 +132,25 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
             stage = current.stage)
     }
 
+    fun retryProfileVerification() {
+        if (SystemClock.elapsedRealtime() < verificationDeadline) {
+            handler.removeCallbacks(retryVerification)
+            handler.postDelayed(retryVerification, 500)
+        } else {
+            verificationFailed()
+        }
+    }
+
+    private fun publishVerification() {
+        val current = state.value ?: return
+        if (SystemClock.elapsedRealtime() >= verificationDeadline) {
+            verificationFailed()
+            return
+        }
+        state.value = State(R.string.setup_shizuku_verifying, busy = true,
+            verifyUntil = verificationDeadline, diagnostic = current.diagnostic, stage = current.stage)
+    }
+
     fun beginAfterUnsuccessfulProbe() {
         state.value = State(R.string.setup_shizuku_explanation)
         begin()
@@ -149,6 +171,7 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
     private fun fail(@StringRes message: Int, diagnostic: String = "", @StringRes stage: Int = 0) {
         Shizuku.removeRequestPermissionResultListener(permissionListener)
         handler.removeCallbacks(permissionTimeout)
+        handler.removeCallbacks(retryVerification)
         disconnect()
         state.value = State(message, diagnostic = diagnostic, stage = stage)
     }
@@ -163,6 +186,7 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
     override fun onCleared() {
         Shizuku.removeRequestPermissionResultListener(permissionListener)
         handler.removeCallbacks(permissionTimeout)
+        handler.removeCallbacks(retryVerification)
         disconnect()
     }
 }

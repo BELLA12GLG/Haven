@@ -236,4 +236,25 @@
     <string name="setup_shizuku_stage_admin">لم يتمكن من التحقق من أو تعيين مدير الملفات الشخصية.</string>
     <string name="setup_shizuku_stage_create">لم يتمكن من إنشاء أو بدء ملف تعريف العمل</string>
     <string name="setup_shizuku_stage_finish">لم يتمكن من الاتصال Haven إلى ملف العمل</string>
+    <string name="work_policy_title">سياسات ملف العمل</string>
+    <string name="work_policy_screen_capture">حظر لقطات الشاشة وتسجيلها</string>
+    <string name="work_policy_camera">حظر الكاميرا</string>
+    <string name="work_policy_install_apps">حظر تثبيت التطبيقات</string>
+    <string name="work_policy_unknown_sources">حظر التثبيت من مصادر غير معروفة</string>
+    <string name="work_policy_uninstall_apps">حظر إزالة التطبيقات</string>
+    <string name="work_policy_modify_accounts">حظر تعديل الحسابات</string>
+    <string name="work_policy_share_location">حظر مشاركة الموقع</string>
+    <string name="work_policy_printing">حظر الطباعة</string>
+    <string name="work_policy_cross_profile_copy">حظر النسخ من ملف العمل إلى الملف الشخصي</string>
+    <string name="work_policy_share_into_profile">حظر المشاركة الافتراضية إلى ملف العمل</string>
+    <string name="work_policy_app_permissions">أذونات التطبيقات</string>
+    <string name="work_policy_app_permissions_summary">إدارة أذونات وقت التشغيل لتطبيقات العمل</string>
+    <string name="work_policy_no_apps">لا توجد تطبيقات عمل متاحة</string>
+    <string name="work_policy_no_permissions">لا يعلن هذا التطبيق عن أذونات وقت التشغيل.</string>
+    <string name="work_policy_default">إعداد Android الافتراضي</string>
+    <string name="work_policy_grant">سماح بموجب السياسة</string>
+    <string name="work_policy_deny">رفض بموجب السياسة</string>
+    <string name="work_policy_actual_granted">مسموح حاليًا</string>
+    <string name="work_policy_actual_denied">مرفوض حاليًا</string>
+    <string name="work_policy_failed">تعذّر على Android تطبيق هذا التغيير في ملف العمل.</string>
 </resources>

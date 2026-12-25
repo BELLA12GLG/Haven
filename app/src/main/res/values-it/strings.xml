@@ -237,4 +237,25 @@
     <string name="setup_shizuku_stage_admin">Non è stato possibile verificare o assegnare l\'amministratore del profilo.</string>
     <string name="setup_shizuku_stage_create">Non è stato possibile creare o avviare il profilo di lavoro.</string>
     <string name="setup_shizuku_stage_finish">Non riuscivo a collegarmi. Haven - al profilo di lavoro.</string>
+    <string name="work_policy_title">Criteri del profilo di lavoro</string>
+    <string name="work_policy_screen_capture">Blocca screenshot e registrazioni dello schermo</string>
+    <string name="work_policy_camera">Blocca la fotocamera</string>
+    <string name="work_policy_install_apps">Blocca l’installazione di app</string>
+    <string name="work_policy_unknown_sources">Blocca l’installazione da origini sconosciute</string>
+    <string name="work_policy_uninstall_apps">Blocca la disinstallazione delle app</string>
+    <string name="work_policy_modify_accounts">Blocca le modifiche agli account</string>
+    <string name="work_policy_share_location">Blocca la condivisione della posizione</string>
+    <string name="work_policy_printing">Blocca la stampa</string>
+    <string name="work_policy_cross_profile_copy">Blocca la copia dal profilo di lavoro a quello personale</string>
+    <string name="work_policy_share_into_profile">Blocca la condivisione predefinita verso il profilo di lavoro</string>
+    <string name="work_policy_app_permissions">Autorizzazioni delle app</string>
+    <string name="work_policy_app_permissions_summary">Gestisci le autorizzazioni di runtime delle app di lavoro</string>
+    <string name="work_policy_no_apps">Nessuna app di lavoro disponibile</string>
+    <string name="work_policy_no_permissions">Questa app non dichiara autorizzazioni di runtime.</string>
+    <string name="work_policy_default">Impostazione predefinita di Android</string>
+    <string name="work_policy_grant">Concedi tramite criterio</string>
+    <string name="work_policy_deny">Nega tramite criterio</string>
+    <string name="work_policy_actual_granted">Attualmente concessa</string>
+    <string name="work_policy_actual_denied">Attualmente negata</string>
+    <string name="work_policy_failed">Android non ha potuto applicare questa modifica al profilo di lavoro.</string>
 </resources>

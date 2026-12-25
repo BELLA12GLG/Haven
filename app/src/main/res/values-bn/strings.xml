@@ -228,4 +228,25 @@
     <string name="setup_shizuku_stage_admin">প্রোফাইল প্রশাসককে যাচাই বা নির্ধারণ করতে পারিনি।</string>
     <string name="setup_shizuku_stage_create">কাজ প্রোফাইল তৈরি বা শুরু করতে পারিনি।</string>
     <string name="setup_shizuku_stage_finish">সংযোগ করতে পারিনি Haven কাজের প্রোফাইল।</string>
+    <string name="work_policy_title">কর্ম প্রোফাইলের নীতি</string>
+    <string name="work_policy_screen_capture">স্ক্রিনশট ও স্ক্রিন রেকর্ডিং বন্ধ করুন</string>
+    <string name="work_policy_camera">ক্যামেরা বন্ধ করুন</string>
+    <string name="work_policy_install_apps">অ্যাপ ইনস্টল করা বন্ধ করুন</string>
+    <string name="work_policy_unknown_sources">অজানা উৎস থেকে ইনস্টল করা বন্ধ করুন</string>
+    <string name="work_policy_uninstall_apps">অ্যাপ সরানো বন্ধ করুন</string>
+    <string name="work_policy_modify_accounts">অ্যাকাউন্ট পরিবর্তন বন্ধ করুন</string>
+    <string name="work_policy_share_location">লোকেশন শেয়ার বন্ধ করুন</string>
+    <string name="work_policy_printing">প্রিন্ট করা বন্ধ করুন</string>
+    <string name="work_policy_cross_profile_copy">কর্ম প্রোফাইল থেকে ব্যক্তিগত প্রোফাইলে কপি করা বন্ধ করুন</string>
+    <string name="work_policy_share_into_profile">কর্ম প্রোফাইলে ডিফল্ট শেয়ারিং বন্ধ করুন</string>
+    <string name="work_policy_app_permissions">অ্যাপের অনুমতি</string>
+    <string name="work_policy_app_permissions_summary">কর্ম অ্যাপের রানটাইম অনুমতি পরিচালনা করুন</string>
+    <string name="work_policy_no_apps">কোনো কর্ম অ্যাপ উপলব্ধ নেই</string>
+    <string name="work_policy_no_permissions">এই অ্যাপটি কোনো রানটাইম অনুমতি ঘোষণা করেনি।</string>
+    <string name="work_policy_default">Android-এর ডিফল্ট</string>
+    <string name="work_policy_grant">নীতি অনুযায়ী অনুমতি দিন</string>
+    <string name="work_policy_deny">নীতি অনুযায়ী অনুমতি অস্বীকার করুন</string>
+    <string name="work_policy_actual_granted">বর্তমানে অনুমোদিত</string>
+    <string name="work_policy_actual_denied">বর্তমানে অননুমোদিত</string>
+    <string name="work_policy_failed">Android কর্ম প্রোফাইলে এই পরিবর্তন প্রয়োগ করতে পারেনি।</string>
 </resources>

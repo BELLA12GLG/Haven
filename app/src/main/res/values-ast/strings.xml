@@ -236,4 +236,25 @@
     <string name="setup_shizuku_stage_admin">Nun pudo verificar o asignar al administrador de perfil.</string>
     <string name="setup_shizuku_stage_create">Nun pudo crear o iniciar el perfil de trabayu.</string>
     <string name="setup_shizuku_stage_finish">Nun se pudo conectar. Haven El perfil de trabayu.</string>
+    <string name="work_policy_title">Polítiques del perfil de trabayu</string>
+    <string name="work_policy_screen_capture">Bloquiar les captures y grabaciones de pantalla</string>
+    <string name="work_policy_camera">Bloquiar la cámara</string>
+    <string name="work_policy_install_apps">Bloquiar la instalación d’aplicaciones</string>
+    <string name="work_policy_unknown_sources">Bloquiar la instalación d’oríxenes desconocíos</string>
+    <string name="work_policy_uninstall_apps">Bloquiar la desinstalación d’aplicaciones</string>
+    <string name="work_policy_modify_accounts">Bloquiar los cambios nes cuentes</string>
+    <string name="work_policy_share_location">Bloquiar la compartición de la ubicación</string>
+    <string name="work_policy_printing">Bloquiar la impresión</string>
+    <string name="work_policy_cross_profile_copy">Bloquiar la copia del perfil de trabayu al personal</string>
+    <string name="work_policy_share_into_profile">Bloquiar la compartición predeterminada col perfil de trabayu</string>
+    <string name="work_policy_app_permissions">Permisos d’aplicaciones</string>
+    <string name="work_policy_app_permissions_summary">Xestionar los permisos d’execución de les aplicaciones de trabayu</string>
+    <string name="work_policy_no_apps">Nun hai aplicaciones de trabayu disponibles</string>
+    <string name="work_policy_no_permissions">Esta aplicación nun declara permisos d’execución.</string>
+    <string name="work_policy_default">Valor predetermináu d’Android</string>
+    <string name="work_policy_grant">Conceder por política</string>
+    <string name="work_policy_deny">Denegar por política</string>
+    <string name="work_policy_actual_granted">Concedíu agora</string>
+    <string name="work_policy_actual_denied">Denegáu agora</string>
+    <string name="work_policy_failed">Android nun pudo aplicar esti cambéu nel perfil de trabayu.</string>
 </resources>

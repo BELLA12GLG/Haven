@@ -236,4 +236,25 @@
     <string name="setup_shizuku_stage_admin">Δεν μπόρεσαν να επαληθεύσουν ή να αναθέσουν τον διαχειριστή προφίλ.</string>
     <string name="setup_shizuku_stage_create">Δεν μπόρεσα να δημιουργήσω ή να ξεκινήσω το προφίλ εργασίας.</string>
     <string name="setup_shizuku_stage_finish">Δεν μπόρεσα να συνδεθώ. Haven στο προφίλ εργασίας.</string>
+    <string name="work_policy_title">Πολιτικές προφίλ εργασίας</string>
+    <string name="work_policy_screen_capture">Αποκλεισμός στιγμιότυπων και εγγραφής οθόνης</string>
+    <string name="work_policy_camera">Αποκλεισμός κάμερας</string>
+    <string name="work_policy_install_apps">Αποκλεισμός εγκατάστασης εφαρμογών</string>
+    <string name="work_policy_unknown_sources">Αποκλεισμός εγκατάστασης από άγνωστες πηγές</string>
+    <string name="work_policy_uninstall_apps">Αποκλεισμός απεγκατάστασης εφαρμογών</string>
+    <string name="work_policy_modify_accounts">Αποκλεισμός αλλαγών λογαριασμών</string>
+    <string name="work_policy_share_location">Αποκλεισμός κοινοποίησης τοποθεσίας</string>
+    <string name="work_policy_printing">Αποκλεισμός εκτύπωσης</string>
+    <string name="work_policy_cross_profile_copy">Αποκλεισμός αντιγραφής από το προφίλ εργασίας στο προσωπικό</string>
+    <string name="work_policy_share_into_profile">Αποκλεισμός προεπιλεγμένης κοινοποίησης στο προφίλ εργασίας</string>
+    <string name="work_policy_app_permissions">Δικαιώματα εφαρμογών</string>
+    <string name="work_policy_app_permissions_summary">Διαχείριση δικαιωμάτων χρόνου εκτέλεσης των εφαρμογών εργασίας</string>
+    <string name="work_policy_no_apps">Δεν υπάρχουν διαθέσιμες εφαρμογές εργασίας</string>
+    <string name="work_policy_no_permissions">Η εφαρμογή δεν δηλώνει δικαιώματα χρόνου εκτέλεσης.</string>
+    <string name="work_policy_default">Προεπιλογή Android</string>
+    <string name="work_policy_grant">Χορήγηση μέσω πολιτικής</string>
+    <string name="work_policy_deny">Άρνηση μέσω πολιτικής</string>
+    <string name="work_policy_actual_granted">Επιτρέπεται προς το παρόν</string>
+    <string name="work_policy_actual_denied">Δεν επιτρέπεται προς το παρόν</string>
+    <string name="work_policy_failed">Το Android δεν μπόρεσε να εφαρμόσει αυτήν την αλλαγή στο προφίλ εργασίας.</string>
 </resources>

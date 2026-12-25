@@ -234,4 +234,25 @@
     <string name="setup_shizuku_stage_admin">Не вдалося перевірити або приділити адміністратора профілю.</string>
     <string name="setup_shizuku_stage_create">Не змогли створити або запустити профіль роботи.</string>
     <string name="setup_shizuku_stage_finish">Не змогла підключитися Haven до професійного профілю.</string>
+    <string name="work_policy_title">Політики робочого профілю</string>
+    <string name="work_policy_screen_capture">Блокувати знімки та запис екрана</string>
+    <string name="work_policy_camera">Блокувати камеру</string>
+    <string name="work_policy_install_apps">Блокувати встановлення застосунків</string>
+    <string name="work_policy_unknown_sources">Блокувати встановлення з невідомих джерел</string>
+    <string name="work_policy_uninstall_apps">Блокувати видалення застосунків</string>
+    <string name="work_policy_modify_accounts">Блокувати зміни облікових записів</string>
+    <string name="work_policy_share_location">Блокувати поширення геоданих</string>
+    <string name="work_policy_printing">Блокувати друк</string>
+    <string name="work_policy_cross_profile_copy">Блокувати копіювання з робочого профілю до особистого</string>
+    <string name="work_policy_share_into_profile">Блокувати поширення в робочий профіль за замовчуванням</string>
+    <string name="work_policy_app_permissions">Дозволи застосунків</string>
+    <string name="work_policy_app_permissions_summary">Керувати дозволами на час виконання для робочих застосунків</string>
+    <string name="work_policy_no_apps">Немає доступних робочих застосунків</string>
+    <string name="work_policy_no_permissions">Цей застосунок не оголошує дозволів на час виконання.</string>
+    <string name="work_policy_default">Типове налаштування Android</string>
+    <string name="work_policy_grant">Надати за політикою</string>
+    <string name="work_policy_deny">Відхилити за політикою</string>
+    <string name="work_policy_actual_granted">Зараз надано</string>
+    <string name="work_policy_actual_denied">Зараз відхилено</string>
+    <string name="work_policy_failed">Android не вдалося застосувати цю зміну в робочому профілі.</string>
 </resources>

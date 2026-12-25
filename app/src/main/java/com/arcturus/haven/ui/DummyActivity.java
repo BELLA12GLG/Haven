@@ -203,10 +203,6 @@ public class DummyActivity extends ComponentActivity {
 
         if (START_SERVICE.equals(intent.getAction())) {
             actionStartService();
-        } else if (TRY_START_SERVICE.equals(intent.getAction())) {
-            // Confirm that the request reached Haven inside the managed profile.
-            setResult(mIsProfileOwner ? RESULT_OK : RESULT_CANCELED);
-            finish();
         } else if (INSTALL_PACKAGE.equals(intent.getAction())) {
             captureInstallCallback(intent);
             actionInstallPackage();
