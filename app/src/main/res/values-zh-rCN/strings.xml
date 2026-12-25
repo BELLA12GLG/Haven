@@ -256,7 +256,6 @@
     <string name="work_policy_group_privacy">隐私与设备</string>
     <string name="work_policy_group_apps">安装与账号</string>
     <string name="work_policy_group_sharing">跨资料共享</string>
-    <string name="work_app_more">更多</string>
     <string name="work_policy_loading">正在读取权限…</string>
     <string name="freeze_all_empty">尚未选择自动冻结的应用。</string>
     <string name="auto_freeze_choose_apps">选择自动冻结的应用</string>
@@ -271,4 +270,5 @@
     <string name="shizuku_stop_success">已停用并确认强制停止「%s」。</string>
     <string name="shizuku_stop_unconfirmed">已停用「%s」，但 Android 未确认强制停止。请检查工作资料的调试权限。</string>
     <string name="shizuku_stop_debugging_required">请先允许工作资料调试，再通过 Shizuku 强制停止。</string>
+    <string name="list_item_suspended">[已停用] %s</string>
 </resources>

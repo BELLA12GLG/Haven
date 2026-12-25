@@ -259,7 +259,6 @@
     <string name="work_policy_group_privacy">Privacy e dispositivo</string>
     <string name="work_policy_group_apps">Installazione e account</string>
     <string name="work_policy_group_sharing">Condivisione tra profili</string>
-    <string name="work_app_more">Altro</string>
     <string name="work_policy_loading">Caricamento autorizzazioni…</string>
     <string name="freeze_all_empty">Nessuna app selezionata per il blocco automatico.</string>
 </resources>

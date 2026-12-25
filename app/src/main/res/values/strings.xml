@@ -290,7 +290,6 @@
     <string name="work_policy_group_privacy">Privacy and device</string>
     <string name="work_policy_group_apps">Installation and accounts</string>
     <string name="work_policy_group_sharing">Cross-profile sharing</string>
-    <string name="work_app_more">More</string>
     <string name="work_policy_loading">Loading permissions…</string>
     <string name="freeze_all_empty">No apps are selected for auto-freeze.</string>
     <string name="auto_freeze_choose_apps">Choose apps for auto-freeze</string>
@@ -305,4 +304,5 @@
     <string name="shizuku_stop_success">Suspended and confirmed stopped: %s</string>
     <string name="shizuku_stop_unconfirmed">Suspended %s. Android did not confirm a force stop. Check work-profile debugging access.</string>
     <string name="shizuku_stop_debugging_required">Enable work-profile debugging to use Shizuku force stop.</string>
+    <string name="list_item_suspended">[Suspended] %s</string>
 </resources>

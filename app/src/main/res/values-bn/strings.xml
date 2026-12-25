@@ -250,7 +250,6 @@
     <string name="work_policy_group_privacy">গোপনীয়তা ও ডিভাইস</string>
     <string name="work_policy_group_apps">ইনস্টলেশন ও অ্যাকাউন্ট</string>
     <string name="work_policy_group_sharing">প্রোফাইলের মধ্যে শেয়ার</string>
-    <string name="work_app_more">আরও</string>
     <string name="work_policy_loading">অনুমতি লোড হচ্ছে…</string>
     <string name="freeze_all_empty">স্বয়ংক্রিয়ভাবে ফ্রিজ করার জন্য কোনো অ্যাপ বেছে নেওয়া হয়নি।</string>
 </resources>

@@ -383,12 +383,6 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
-    @Override
-    public void onContextMenuClosed(Menu menu) {
-        super.onContextMenuClosed(menu);
-        mUiViewModel.contextMenuClosed(mPager != null && mPager.getCurrentItem() == 1);
-    }
-
     @MainThread
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {

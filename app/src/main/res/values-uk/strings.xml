@@ -256,7 +256,6 @@
     <string name="work_policy_group_privacy">Конфіденційність і пристрій</string>
     <string name="work_policy_group_apps">Установлення й облікові записи</string>
     <string name="work_policy_group_sharing">Поширення між профілями</string>
-    <string name="work_app_more">Більше</string>
     <string name="work_policy_loading">Завантаження дозволів…</string>
     <string name="freeze_all_empty">Застосунки для автозаморожування не вибрано.</string>
 </resources>

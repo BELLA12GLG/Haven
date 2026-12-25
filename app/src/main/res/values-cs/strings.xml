@@ -261,7 +261,6 @@
     <string name="work_policy_group_privacy">Soukromí a zařízení</string>
     <string name="work_policy_group_apps">Instalace a účty</string>
     <string name="work_policy_group_sharing">Sdílení mezi profily</string>
-    <string name="work_app_more">Další</string>
     <string name="work_policy_loading">Načítání oprávnění…</string>
     <string name="freeze_all_empty">Pro automatické zmrazení nejsou vybrány žádné aplikace.</string>
 </resources>

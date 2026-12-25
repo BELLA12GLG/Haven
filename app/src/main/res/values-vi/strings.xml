@@ -257,7 +257,6 @@
     <string name="work_policy_group_privacy">Quyền riêng tư và thiết bị</string>
     <string name="work_policy_group_apps">Cài đặt và tài khoản</string>
     <string name="work_policy_group_sharing">Chia sẻ giữa các hồ sơ</string>
-    <string name="work_app_more">Thêm</string>
     <string name="work_policy_loading">Đang tải quyền…</string>
     <string name="freeze_all_empty">Chưa chọn ứng dụng để tự động đóng băng.</string>
 </resources>

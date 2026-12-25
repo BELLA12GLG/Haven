@@ -6,20 +6,15 @@ import androidx.lifecycle.ViewModel;
 
 /** Activity-scoped state shared by the main screen and its profile list fragments. */
 public final class MainUiViewModel extends ViewModel {
-    public enum EventType {
-        REFRESH_APPS,
-        CONTEXT_MENU_CLOSED
-    }
-
     private final MutableLiveData<String> mSearchQuery = new MutableLiveData<>("");
-    private final MutableLiveData<UiEvent> mEvents = new MutableLiveData<>();
+    private final MutableLiveData<RefreshRequest> mRefreshRequests = new MutableLiveData<>();
 
     public LiveData<String> searchQuery() {
         return mSearchQuery;
     }
 
-    public LiveData<UiEvent> events() {
-        return mEvents;
+    public LiveData<RefreshRequest> refreshRequests() {
+        return mRefreshRequests;
     }
 
     public void setSearchQuery(String query) {
@@ -27,29 +22,15 @@ public final class MainUiViewModel extends ViewModel {
     }
 
     public void refreshApps(boolean remoteProfile) {
-        postEvent(EventType.REFRESH_APPS, remoteProfile);
+        mRefreshRequests.setValue(new RefreshRequest(remoteProfile));
     }
 
-    public void contextMenuClosed(boolean remoteProfile) {
-        postEvent(EventType.CONTEXT_MENU_CLOSED, remoteProfile);
-    }
-
-    private void postEvent(EventType type, boolean remoteProfile) {
-        mEvents.setValue(new UiEvent(type, remoteProfile));
-    }
-
-    public static final class UiEvent {
-        private final EventType mType;
+    public static final class RefreshRequest {
         private final boolean mRemoteProfile;
         private boolean mHandled;
 
-        private UiEvent(EventType type, boolean remoteProfile) {
-            mType = type;
+        private RefreshRequest(boolean remoteProfile) {
             mRemoteProfile = remoteProfile;
-        }
-
-        public EventType type() {
-            return mType;
         }
 
         public boolean isRemoteProfile() {

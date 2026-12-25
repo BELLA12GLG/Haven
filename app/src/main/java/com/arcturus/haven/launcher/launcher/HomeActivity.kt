@@ -2423,7 +2423,7 @@ class HomeActivity : ComponentActivity() {
                                         className = launchable?.entry?.className,
                                         label = wrapper.label ?: launchable?.entry?.label ?: wrapper.packageName,
                                         icon = launchable?.icon ?: vaultIconBitmaps[wrapper.packageName] ?: vaultIconCache.load(wrapper.packageName),
-                                        isFrozen = wrapper.isHidden,
+                                        isFrozen = wrapper.isRestricted,
                                         isAutoFreeze = wrapper.packageName in autoFreezeSet,
                                         isSystem = wrapper.isSystem,
                                         launchableApp = launchable,
@@ -4549,7 +4549,7 @@ class HomeActivity : ComponentActivity() {
                     }
                 }
                 if (item.wrapper != null && !item.isSystem &&
-                    (!item.isFrozen || item.wrapper.isSuspended) && ShizukuAppStop.isAvailable()) {
+                    !item.wrapper.isHidden && ShizukuAppStop.isAvailable()) {
                     add(getString(R.string.shizuku_stop_work_app) to { stopVaultAppWithShizuku(item) })
                 }
                 add(getString(R.string.work_policy_app_permissions) to {

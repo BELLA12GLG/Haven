@@ -258,7 +258,6 @@
     <string name="work_policy_group_privacy">Integritet och enhet</string>
     <string name="work_policy_group_apps">Installation och konton</string>
     <string name="work_policy_group_sharing">Delning mellan profiler</string>
-    <string name="work_app_more">Mer</string>
     <string name="work_policy_loading">Läser in behörigheter…</string>
     <string name="freeze_all_empty">Inga appar har valts för automatisk frysning.</string>
 </resources>

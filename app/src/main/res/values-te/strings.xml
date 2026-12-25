@@ -258,7 +258,6 @@
     <string name="work_policy_group_privacy">గోప్యత మరియు పరికరం</string>
     <string name="work_policy_group_apps">ఇన్‌స్టాలేషన్ మరియు ఖాతాలు</string>
     <string name="work_policy_group_sharing">ప్రొఫైల్‌ల మధ్య భాగస్వామ్యం</string>
-    <string name="work_app_more">మరిన్ని</string>
     <string name="work_policy_loading">అనుమతులు లోడ్ అవుతున్నాయి…</string>
     <string name="freeze_all_empty">స్వయంచాలకంగా నిలిపివేయడానికి యాప్‌లు ఎంచుకోలేదు.</string>
 </resources>

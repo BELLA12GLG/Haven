@@ -259,7 +259,6 @@
     <string name="work_policy_group_privacy">Privacidade e dispositivo</string>
     <string name="work_policy_group_apps">Instalação e contas</string>
     <string name="work_policy_group_sharing">Compartilhamento entre perfis</string>
-    <string name="work_app_more">Mais</string>
     <string name="work_policy_loading">Carregando permissões…</string>
     <string name="freeze_all_empty">Nenhum app selecionado para congelamento automático.</string>
 </resources>

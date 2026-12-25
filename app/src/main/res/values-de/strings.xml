@@ -258,7 +258,6 @@
     <string name="work_policy_group_privacy">Datenschutz und Gerät</string>
     <string name="work_policy_group_apps">Installation und Konten</string>
     <string name="work_policy_group_sharing">Profilübergreifende Freigabe</string>
-    <string name="work_app_more">Mehr</string>
     <string name="work_policy_loading">Berechtigungen werden geladen…</string>
     <string name="freeze_all_empty">Keine Apps zum automatischen Einfrieren ausgewählt.</string>
 </resources>

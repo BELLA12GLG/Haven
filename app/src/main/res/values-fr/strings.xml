@@ -259,7 +259,6 @@
     <string name="work_policy_group_privacy">Confidentialité et appareil</string>
     <string name="work_policy_group_apps">Installation et comptes</string>
     <string name="work_policy_group_sharing">Partage entre profils</string>
-    <string name="work_app_more">Plus</string>
     <string name="work_policy_loading">Chargement des autorisations…</string>
     <string name="freeze_all_empty">Aucune application sélectionnée pour le gel automatique.</string>
 </resources>

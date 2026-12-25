@@ -152,7 +152,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
         // When an item should be displayed in selected state
         // (not necessarily when the user clicked on it; the view might have been recycled)
         void showSelectOrder(int pos) {
-            if (!mList.get(pos).isHidden()) {
+            if (!mList.get(pos).isRestricted()) {
                 setCardColor(R.color.selectedAppBackground);
             } else {
                 setCardColor(R.color.selectedAndDisabledAppBackground);
@@ -169,7 +169,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
 
         // Set the background when not in the selected state
         void setUnselectedBackground(int pos) {
-            if (!mList.get(pos).isHidden()) {
+            if (!mList.get(pos).isRestricted()) {
                 setCardColor(R.color.md_theme_surface);
             } else {
                 setCardColor(R.color.disabledAppBackground);
@@ -190,9 +190,9 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
                 ApplicationInfoWrapper info = mList.get(mIndex);
                 mPackage.setText(info.getPackageName());
 
-                if (info.isHidden()) {
-                    String label = String.format(mLabelDisabled, info.getLabel());
-                    mTitle.setText(label);
+                if (info.isRestricted()) {
+                    int format = info.isHidden() ? R.string.list_item_disabled : R.string.list_item_suspended;
+                    mTitle.setText(itemView.getContext().getString(format, info.getLabel()));
                 } else {
                     mTitle.setText(info.getLabel());
                 }
@@ -252,7 +252,6 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     private String mSearchQuery = null;
     private IHavenService mService;
     private Drawable mDefaultIcon;
-    private String mLabelDisabled;
     private Map<String, Bitmap> mIconCache = new HashMap<>();
     private ContextMenuHandler mContextMenuHandler = null;
     private ActionModeHandler mActionModeHandler = null;
@@ -365,6 +364,7 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
                 ApplicationInfoWrapper newItem = newList.get(newItemPosition);
                 return Objects.equals(oldItem.getLabel(), newItem.getLabel())
                         && oldItem.isHidden() == newItem.isHidden()
+                        && oldItem.isSuspended() == newItem.isSuspended()
                         && oldItem.getEnabled() == newItem.getEnabled();
             }
         });
@@ -380,9 +380,6 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
-        if (mLabelDisabled == null) {
-            mLabelDisabled = viewGroup.getContext().getString(R.string.list_item_disabled);
-        }
         LayoutInflater inflater = LayoutInflater.from(viewGroup.getContext());
         View view = inflater.inflate(R.layout.app_list_item, viewGroup, false);
         ViewHolder vh = new ViewHolder(view);

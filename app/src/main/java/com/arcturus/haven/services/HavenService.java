@@ -99,8 +99,7 @@ public class HavenService extends Service {
                         })
                         .map(ApplicationInfoWrapper::new)
                         .map((it) -> it.loadLabel(mPackageManager)
-                                .setHidden(isHidden(it.getPackageName())
-                                        || (mIsProfileOwner && (it.getInfo().flags & ApplicationInfo.FLAG_SUSPENDED) != 0)))
+                                .setHidden(isHidden(it.getPackageName())))
                         .sorted(java.util.Comparator
                                 .comparing(ApplicationInfoWrapper::getLabel, String.CASE_INSENSITIVE_ORDER)
                                 .thenComparing(ApplicationInfoWrapper::getPackageName))

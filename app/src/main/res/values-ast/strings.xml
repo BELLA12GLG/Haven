@@ -258,7 +258,6 @@
     <string name="work_policy_group_privacy">Privacidá y dispositivu</string>
     <string name="work_policy_group_apps">Instalación y cuentes</string>
     <string name="work_policy_group_sharing">Compartición ente perfiles</string>
-    <string name="work_app_more">Más</string>
     <string name="work_policy_loading">Cargando permisos…</string>
     <string name="freeze_all_empty">Nun hai aplicaciones escoyíes pa la conxelación automática.</string>
 </resources>

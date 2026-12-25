@@ -258,7 +258,6 @@
     <string name="work_policy_group_privacy">Privacy en apparaat</string>
     <string name="work_policy_group_apps">Installatie en accounts</string>
     <string name="work_policy_group_sharing">Delen tussen profielen</string>
-    <string name="work_app_more">Meer</string>
     <string name="work_policy_loading">Machtigingen laden…</string>
     <string name="freeze_all_empty">Geen apps geselecteerd voor automatisch bevriezen.</string>
 </resources>

@@ -250,7 +250,6 @@
     <string name="work_policy_group_privacy">தனியுரிமை மற்றும் சாதனம்</string>
     <string name="work_policy_group_apps">நிறுவல் மற்றும் கணக்குகள்</string>
     <string name="work_policy_group_sharing">சுயவிவரங்களுக்கு இடையிலான பகிர்வு</string>
-    <string name="work_app_more">மேலும்</string>
     <string name="work_policy_loading">அனுமதிகள் ஏற்றப்படுகின்றன…</string>
     <string name="freeze_all_empty">தானாக முடக்க எந்தச் செயலியும் தேர்ந்தெடுக்கப்படவில்லை.</string>
 </resources>

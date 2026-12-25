@@ -1,3 +1,10 @@
+1.0.6
+===
+
+- Added work-app suspension for launchers that keep suspended app icons visible.
+- Added an optional Shizuku action that suspends an eligible work app, force-stops it, and checks Android's stopped state. Standard suspension and freezing work without Shizuku.
+- Distinguished suspended apps from hidden apps in the work profile list and retired the old app context-menu callbacks.
+
 1.0.0
 ===
 
