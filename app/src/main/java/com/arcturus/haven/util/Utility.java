@@ -83,7 +83,7 @@ public class Utility {
         PackageManager pm = context.getPackageManager();
         List<ResolveInfo> info = pm.queryIntentActivities(intent, 0);
         Optional<ResolveInfo> i = info.stream()
-                .filter((r) -> !r.activityInfo.packageName.equals(context.getPackageName()))
+                .filter((r) -> "android".equals(r.activityInfo.packageName))
                 .findFirst();
         if (i.isPresent()) {
             intent.setComponent(new ComponentName(i.get().activityInfo.packageName, i.get().activityInfo.name));

@@ -206,6 +206,22 @@
             </intent-filter>
         </receiver>
 
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <receiver
+            android:name=".provisioning.ShizukuProfileReceiver"
+            android:exported="true"
+            android:permission="android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS">
+            <intent-filter>
+                <action android:name="android.app.action.PROFILE_OWNER_CHANGED" />
+            </intent-filter>
+        </receiver>
+
         <!-- A FileProvider that proxies opened Fd from the other profile -->
         <provider
             android:name="com.arcturus.haven.util.FileProviderProxy"

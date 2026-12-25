@@ -69,6 +69,8 @@ tasks.configureEach { task ->
 }
 
 dependencies {
+    implementation libs.shizuku.api
+    implementation libs.shizuku.provider
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation libs.androidx.activity
     implementation libs.androidx.annotation

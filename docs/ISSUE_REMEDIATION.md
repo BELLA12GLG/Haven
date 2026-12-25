@@ -10,7 +10,7 @@ evidence needed before calling a device-specific report resolved.
 | --- | --- |
 | #21, #30, #31, #39 | Settings uses a stable fragment container ID and opens even if the work-profile service has yet to connect. The fragment disables service-dependent controls when started without a service. The settings test covers launch and recreation. OEM-specific symptoms still require testing on the reported devices. |
 | #32 and #5 | The isolation manager exposes a work-profile ADB and Shizuku compatibility toggle using the profile owner's Android debugging policy. Confirm access with an already-authorized Shizuku client on the target ROM. |
-| #1 | Setup diagnostics include the Android security patch and provisioning outcome. AOSP's provisioning flow still depends on the vendor ROM's managed-profile support. Test against a current affected device and capture the copied report. |
+| #1 | Added an opt-in Shizuku fallback to create a managed profile or finish an eligible existing one. Android still enforces its owner and provisioning restrictions. Device validation on the affected ROM is pending. |
 | #22 and #37 | The current app accepts an Android-managed ownership transfer and recognizes the adopted profile. An old-package bridge release still requires the matching legacy signing key or signing lineage and validation on a legacy install. |
 | #40 | The README documents the separate F-Droid package entry needed for the new application ID. Publication depends on the F-Droid maintainer. |
 | Upstream PRs #34, #36 | Ported missing Russian translations and the weighted app-list layout that keeps the pager at its available height. |
@@ -22,6 +22,16 @@ with screen-off auto-freeze and the batch command. Verify protected apps have
 no freeze or uninstall action and exercise the settings gear with a paused or
 unavailable work profile. Use an emulator snapshot for tests that intentionally
 damage the work environment.
+
+### Shizuku fallback validation
+
+On an affected ROM, test a device with no managed profile, a single unfinished
+unowned or Haven-owned profile, and a profile owned by another app. Confirm a
+new profile appears exactly once, existing apps survive a retry, and a foreign
+administrator stays in place. Also test denied Shizuku permission, a paused
+profile and the shell debugging restriction that Android may apply when an
+owner is assigned. Verify actual work-tab connection and clone a harmless app
+after setup. The Shizuku wizard copies the failing stage and the Android result.
 
 ## Product decisions
 

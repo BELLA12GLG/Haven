@@ -1,0 +1,69 @@
+package com.arcturus.haven.provisioning
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ProfileInventoryTest {
+    @Test
+    fun detectsManagedProfileWithoutConfusingCloneProfile() {
+        val users = ProfileInventory.parseUsers(
+            """
+            3 users:
+
+            0: id=0, name=Owner, type=full.SYSTEM, flags=ADMIN|SYSTEM (running) (current)
+            1: id=10, name=Work, type=profile.MANAGED, flags=PROFILE (parentId=0) (running)
+            2: id=11, name=Cloned apps, type=profile.CLONE, flags=PROFILE (parentId=0)
+            """.trimIndent(),
+        )
+        assertEquals(10, users.single { it.isManagedProfile && it.parentId == 0 }.id)
+        assertFalse(users.last().isManagedProfile)
+    }
+
+    @Test
+    fun recognizesAndroid12ManagedUserFlags() {
+        val users = ProfileInventory.parseUsers(
+            """
+            2 users:
+            0: id=0, name=Owner, flags=ADMIN|SYSTEM (current)
+            1: id=10, name=Work, flags=MANAGED_PROFILE (parentId=0) (running)
+            """.trimIndent(),
+        )
+        assertFalse(users.first().isManagedProfile)
+        assertEquals(10, users.single { it.isManagedProfile && it.parentId == 0 }.id)
+    }
+
+    @Test
+    fun keepsPartialProfilesVisibleForFailSafeHandling() {
+        val users = ProfileInventory.parseUsers(
+            """
+            2 users:
+            0: id=0, name=Owner, type=full.SYSTEM, flags=SYSTEM
+            1: id=10, name=Work, type=profile.MANAGED, flags=PROFILE (parentId=0) (partial)
+            """.trimIndent(),
+        )
+        assertTrue(users.last().isUnavailable)
+    }
+
+    @Test
+    fun rejectsUnrecognizedOrTruncatedUserListing() {
+        assertThrows(IllegalArgumentException::class.java) {
+            ProfileInventory.parseUsers("Users:\n\tUserInfo{0:Owner:13} running")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            ProfileInventory.parseUsers("2 users:\n0: id=0, name=Owner, type=full.SYSTEM, flags=SYSTEM")
+        }
+    }
+
+    @Test
+    fun identifiesOwnerAndRejectsMalformedList() {
+        assertEquals(emptyMap<Int, String>(), ProfileInventory.parseOwners("no owners"))
+        assertEquals(
+            mapOf(12 to "com.example/.Admin"),
+            ProfileInventory.parseOwners("1 owner:\nUser 12: admin=com.example/.Admin,ProfileOwner"),
+        )
+        assertThrows(IllegalArgumentException::class.java) { ProfileInventory.parseOwners("about: no owners") }
+    }
+}

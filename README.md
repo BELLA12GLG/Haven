@@ -59,6 +59,26 @@ On first launch (`WelcomeModeActivity`), or at any time from Settings, you can c
 - **Theming & Appearance**: Ambient / Light / Dark themes, Wallpaper or custom accent colors, custom font selection (`LauncherTypography`), icon pack / adaptive shape / folder icon styling, and wallpaper options (scrollable, 3D tilt parallax, Android Photo Picker).
 - **Backup & Restore**: JSON export and import for workspace shortcuts and launcher settings (preserving device-bound widgets).
 
+## Creating a Work Profile with Shizuku
+
+On Android 12 or later, start Shizuku v13 or later using wireless or USB
+debugging. From Haven's setup wizard, choose **Set up work profile with
+Shizuku**. If the system wizard already ran, the same option is in the Isolation
+Manager's Settings. Authorize Haven if Shizuku prompts you.
+
+The fallback creates a profile for the primary Android user when none exists.
+With one existing managed profile, it can finish a profile Haven owns or assign
+Haven to an unowned one after you choose to continue. It preserves existing
+apps and data, and stops if Android reports another administrator, multiple
+managed profiles for that user, or an unrecognized result. Some vendor ROMs
+still block the Android shell provisioning APIs. Use the on-screen stage and
+**Copy diagnostics** to identify where the ROM stopped the operation.
+
+A new work profile starts with the apps selected by the system. If the work tab
+opens in Haven, install more apps from the work-profile store, or long-press an
+app in the personal tab and choose **Clone to work profile**. **Show All Apps**
+includes packages that the normal app-list filter hides.
+
 ## Screenshots
 
 *Isolation Manager views (`Isolation only` / two-tab manager mode):*

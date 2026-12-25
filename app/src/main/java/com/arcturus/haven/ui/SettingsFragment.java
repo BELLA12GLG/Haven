@@ -123,6 +123,13 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         mPrefPaymentStub = (CheckBoxPreference) findPreference(SETTINGS_PAYMENT_STUB);
         mPrefPaymentStub.setChecked(mManager.getPaymentStubEnabled());
         mPrefPaymentStub.setOnPreferenceChangeListener(this);
+        Preference shizukuSetup = findPreference("settings_shizuku_setup");
+        shizukuSetup.setVisible(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S);
+        shizukuSetup.setOnPreferenceClickListener(ignored -> {
+            startActivity(new Intent(requireContext(), SetupWizardActivity.class)
+                    .setAction(SetupWizardActivity.ACTION_SHIZUKU_SETUP));
+            return true;
+        });
         mPrefWorkDebugging = findPreference("settings_work_debugging");
         mPrefWorkDebugging.setOnPreferenceChangeListener(this);
 

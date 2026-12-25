@@ -1,8 +1,10 @@
 package com.arcturus.haven.ui;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContract;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,6 +12,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.app.admin.DevicePolicyManager;
 import android.content.ActivityNotFoundException;
@@ -23,6 +26,7 @@ import android.content.pm.ProviderInfo;
 import android.content.pm.ResolveInfo;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -35,6 +39,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.arcturus.haven.R;
 import com.arcturus.haven.core.HavenModePreferences;
 import com.arcturus.haven.launcher.launcher.HomeActivity;
+import com.arcturus.haven.provisioning.ShizukuSetupModel;
 import com.arcturus.haven.receivers.HavenDeviceAdminReceiver;
 import com.arcturus.haven.util.AuthenticationUtility;
 import com.arcturus.haven.util.LocalStorageManager;
@@ -46,12 +51,23 @@ public class SetupWizardActivity extends AppCompatActivity {
     // due to the user having not clicked on the notification yet (on Android 7 or lower).
     // TODO: When we remove support for Android 7, get rid of all of these nonsense :)
     public static final String ACTION_RESUME_SETUP = "com.arcturus.haven.RESUME_SETUP";
+    public static final String ACTION_SHIZUKU_SETUP = "com.arcturus.haven.SHIZUKU_SETUP";
     public static final String ACTION_PROFILE_PROVISIONED = "com.arcturus.haven.PROFILE_PROVISIONED";
 
     private DevicePolicyManager mPolicyManager = null;
     private LocalStorageManager mStorage = null;
     private static final String STATE_PROVISIONING_OUTCOME = "provisioning_outcome";
     private String mProvisioningOutcome;
+    private ShizukuSetupModel mShizuku;
+
+    private final ActivityResultLauncher<Intent> mShizukuProbe =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK && Utility.isWorkProfileAvailable(this)) {
+                    finishWithResult(true);
+                } else {
+                    mShizuku.verificationFailed();
+                }
+            });
 
     private final ActivityResultLauncher<Void> mProvisionProfile =
             registerForActivityResult(new ProfileProvisionContract(), this::setupProfileCb);
@@ -76,6 +92,7 @@ public class SetupWizardActivity extends AppCompatActivity {
             return;
         }
 
+        mShizuku = new ViewModelProvider(this).get(ShizukuSetupModel.class);
         setContentView(R.layout.activity_setup_wizard);
         mPolicyManager = getSystemService(DevicePolicyManager.class);
         mStorage = LocalStorageManager.getInstance();
@@ -89,8 +106,9 @@ public class SetupWizardActivity extends AppCompatActivity {
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.setup_wizard_container,
-                        ACTION_RESUME_SETUP.equals(getIntent().getAction()) ?
-                                new ActionRequiredFragment() : new WelcomeFragment())
+                        ACTION_SHIZUKU_SETUP.equals(getIntent().getAction()) ? new ShizukuFragment()
+                                : ACTION_RESUME_SETUP.equals(getIntent().getAction())
+                                        ? new ActionRequiredFragment() : new WelcomeFragment())
                 .commit();
     }
 
@@ -105,8 +123,13 @@ public class SetupWizardActivity extends AppCompatActivity {
         super.onNewIntent(intent);
         // DummyActivity will start this activity with an empty intent
         // once the provision is finalized
-        if (ACTION_PROFILE_PROVISIONED.equals(intent.getAction()) && Utility.isWorkProfileAvailable(this))
+        if (ACTION_PROFILE_PROVISIONED.equals(intent.getAction()) && Utility.isWorkProfileAvailable(this)) {
             finishWithResult(true);
+        } else if (ACTION_SHIZUKU_SETUP.equals(intent.getAction())
+                && !(getSupportFragmentManager().findFragmentById(R.id.setup_wizard_container)
+                        instanceof ShizukuFragment)) {
+            switchToFragment(new ShizukuFragment(), false);
+        }
     }
 
     private<T extends BaseWizardFragment> void switchToFragment(T fragment, boolean reverseAnimation) {
@@ -142,6 +165,11 @@ public class SetupWizardActivity extends AppCompatActivity {
                 .append("Managed-profile provisioning allowed: ")
                 .append(isManagedProfileProvisioningAllowed())
                 .append("\n");
+
+        ShizukuSetupModel.State shizukuState = mShizuku.getState().getValue();
+        if (shizukuState != null && !shizukuState.getDiagnostic().trim().isEmpty()) {
+            report.append("Shizuku: ").append(shizukuState.getDiagnostic()).append('\n');
+        }
 
         ResolveInfo provisioningHandler = packageManager.resolveActivity(
                 new Intent(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE),
@@ -363,6 +391,27 @@ public class SetupWizardActivity extends AppCompatActivity {
             });
         }
 
+        protected void showShizukuOption(View view) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                MaterialButton shizuku = view.findViewById(R.id.setup_wizard_shizuku);
+                shizuku.setVisibility(View.VISIBLE);
+                shizuku.setOnClickListener(ignored -> mActivity.switchToFragment(new ShizukuFragment(), false));
+            }
+        }
+
+        protected void showCopyDiagnostics(View view) {
+            MaterialButton copy = view.findViewById(R.id.setup_wizard_copy_diagnostics);
+            copy.setVisibility(View.VISIBLE);
+            copy.setOnClickListener(ignored -> {
+                ClipboardManager clipboard = requireContext().getSystemService(ClipboardManager.class);
+                if (clipboard != null) {
+                    clipboard.setPrimaryClip(ClipData.newPlainText(
+                            "Haven provisioning diagnostics", mActivity.getProvisioningDiagnostics()));
+                    Toast.makeText(requireContext(), R.string.setup_diagnostics_copied, Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
         protected void setProgressVisible(boolean visible) {
             mProgress.setVisibility(visible ? View.VISIBLE : View.GONE);
         }
@@ -475,6 +524,12 @@ public class SetupWizardActivity extends AppCompatActivity {
 
     public static class ReadyFragment extends TextWizardFragment {
         @Override
+        public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            showShizukuOption(view);
+        }
+
+        @Override
         protected int getLayoutResource() {
             return R.layout.fragment_setup_wizard_generic_text;
         }
@@ -554,6 +609,7 @@ public class SetupWizardActivity extends AppCompatActivity {
             super.onViewCreated(view, savedInstanceState);
             setProgressVisible(true);
             setNavigationVisible(false, false);
+            showShizukuOption(view);
         }
     }
 
@@ -584,16 +640,82 @@ public class SetupWizardActivity extends AppCompatActivity {
             super.onViewCreated(view, savedInstanceState);
             setNavigationVisible(false, true);
             mNextButton.setText(android.R.string.ok);
-            MaterialButton copyDiagnostics = view.findViewById(R.id.setup_wizard_copy_diagnostics);
-            copyDiagnostics.setVisibility(View.VISIBLE);
-            copyDiagnostics.setOnClickListener(ignored -> {
-                ClipboardManager clipboard = (ClipboardManager)
-                        requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
-                clipboard.setPrimaryClip(ClipData.newPlainText(
-                        "Haven provisioning diagnostics", mActivity.getProvisioningDiagnostics()));
-                Toast.makeText(requireContext(), R.string.setup_diagnostics_copied,
-                        Toast.LENGTH_SHORT).show();
+            showCopyDiagnostics(view);
+            showShizukuOption(view);
+        }
+    }
+
+    public static class ShizukuFragment extends TextWizardFragment {
+        @Override
+        protected int getLayoutResource() {
+            return R.layout.fragment_setup_wizard_generic_text;
+        }
+
+        @Override
+        protected int getTitleRes() {
+            return R.string.setup_shizuku_title;
+        }
+
+        @Override
+        protected int getTextRes() {
+            return R.string.setup_shizuku_explanation;
+        }
+
+        @Override
+        public void onNavigateBack() {
+            mActivity.finishWithResult(false);
+        }
+
+        @Override
+        public void onNavigateNext() {
+            mActivity.mShizuku.begin();
+        }
+
+        @Override
+        public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+            super.onViewCreated(view, savedInstanceState);
+            TextView text = view.findViewById(R.id.setup_wizard_generic_text);
+            OnBackPressedCallback blockBackWhileProvisioning = new OnBackPressedCallback(false) {
+                @Override
+                public void handleOnBackPressed() {
+                    // Keep the wizard visible until the current provisioning step finishes.
+                }
+            };
+            mActivity.getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), blockBackWhileProvisioning);
+            mBackButton.setText(android.R.string.cancel);
+            mNextButton.setText(R.string.setup_shizuku_continue);
+            mActivity.mShizuku.getState().observe(getViewLifecycleOwner(), state -> {
+                String diagnostic = state.getDiagnostic();
+                text.setText(diagnostic.trim().isEmpty() || state.getBusy()
+                        ? getString(state.getMessage()) : getString(state.getMessage()) + "\n\n" + diagnostic);
+                setProgressVisible(state.getBusy());
+                setNavigationVisible(!state.getBusy(), !state.getBusy());
+                blockBackWhileProvisioning.setEnabled(state.getBusy());
+                if (!state.getBusy() && !diagnostic.trim().isEmpty()) showCopyDiagnostics(view);
+                else view.findViewById(R.id.setup_wizard_copy_diagnostics).setVisibility(View.GONE);
+                if (state.getVerifyUntil() > 0) probeWhenAvailable(view, state.getVerifyUntil());
             });
+        }
+
+        private void probeWhenAvailable(View view, long deadline) {
+            if (getView() != view || mActivity == null) return;
+            Intent probe = new Intent(DummyActivity.TRY_START_SERVICE);
+            try {
+                Utility.transferIntentToProfile(mActivity, probe);
+            } catch (IllegalStateException e) {
+                if (SystemClock.elapsedRealtime() < deadline) {
+                    view.postDelayed(() -> probeWhenAvailable(view, deadline), 500);
+                } else {
+                    mActivity.mShizuku.verificationFailed();
+                }
+                return;
+            }
+            mActivity.mShizuku.probeStarted();
+            try {
+                mActivity.mShizukuProbe.launch(probe);
+            } catch (ActivityNotFoundException | SecurityException e) {
+                mActivity.mShizuku.verificationFailed();
+            }
         }
     }
 }

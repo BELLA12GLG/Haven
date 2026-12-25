@@ -24,3 +24,8 @@
 -keepclassmembers class * extends androidx.activity.ComponentActivity {
     public <init>(...);
 }
+
+# Shizuku constructs the binder in its own process.
+-keep class com.arcturus.haven.provisioning.WorkProfileProvisioner {
+    public <init>(android.content.Context);
+}

@@ -121,4 +121,16 @@
     <string name="freeze_state_failed">无法更改 %1$s 的冻结状态。</string>
     <string name="freeze_all_partial">部分工作应用无法冻结。受保护的应用已跳过。</string>
     <string name="app_operation_failed">Android 无法完成应用安装或卸载操作。</string>
+    <string name="setup_shizuku_title">通过 Shizuku 配置工作资料</string>
+    <string name="setup_shizuku_explanation">Haven 可以新建工作资料，或补全已由 Haven 管理的资料。如果只有一个工作资料且没有管理员，Haven 可以接管并保留其中的应用和数据。其他应用管理的资料会保留。继续前，请通过无线调试或 USB 调试启动 Shizuku。</string>
+    <string name="setup_shizuku_continue">使用 Shizuku 继续</string>
+    <string name="setup_shizuku_working">正在检查和配置工作资料…</string>
+    <string name="setup_shizuku_verifying">正在连接工作资料中的 Haven…</string>
+    <string name="setup_shizuku_unsupported">此配置方式需要 Android 12 或更高版本，并须从 Android 主用户运行。</string>
+    <string name="setup_shizuku_not_running">无法连接 Shizuku。请启动或重启 Shizuku 后重试。</string>
+    <string name="setup_shizuku_backend">请通过无线调试或 USB 调试启动 Shizuku 13 或更高版本。</string>
+    <string name="setup_shizuku_permission_denied">请在 Shizuku 的已授权应用列表中允许 Haven 后继续。</string>
+    <string name="setup_shizuku_failed">Android 中止了工作资料配置。重试前请查看下方的阶段信息。</string>
+    <string name="setup_shizuku_verify_failed">无法连接工作资料中的 Haven。请启用工作资料，若系统提示解锁请先解锁，然后重试。配置详情会显示 Android 已完成的阶段。</string>
+    <string name="settings_shizuku_setup_summary">系统配置流程未完成时，可创建或补全工作资料。</string>
 </resources>

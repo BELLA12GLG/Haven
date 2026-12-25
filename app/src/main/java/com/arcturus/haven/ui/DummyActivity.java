@@ -204,9 +204,8 @@ public class DummyActivity extends ComponentActivity {
         if (START_SERVICE.equals(intent.getAction())) {
             actionStartService();
         } else if (TRY_START_SERVICE.equals(intent.getAction())) {
-            // Dummy activity with dummy intent won't ever fail :)
-            // This is used for testing if work mode is disabled from MainActivity
-            setResult(RESULT_OK);
+            // Confirm that the request reached Haven inside the managed profile.
+            setResult(mIsProfileOwner ? RESULT_OK : RESULT_CANCELED);
             finish();
         } else if (INSTALL_PACKAGE.equals(intent.getAction())) {
             captureInstallCallback(intent);

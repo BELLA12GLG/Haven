@@ -252,4 +252,16 @@
     <string name="freeze_state_failed">Could not change the freeze state of %1$s.</string>
     <string name="freeze_all_partial">Some work apps could not be frozen. Protected apps were skipped.</string>
     <string name="app_operation_failed">Android could not complete the package operation.</string>
+    <string name="setup_shizuku_title">Set up work profile with Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven can create a managed profile or finish one it owns. If a single existing work profile has no administrator, Haven can take ownership and keep its apps and data. Profiles managed by another app are left alone. Start Shizuku via wireless or USB debugging before continuing.</string>
+    <string name="setup_shizuku_continue">Continue with Shizuku</string>
+    <string name="setup_shizuku_working">Checking and setting up the work profile…</string>
+    <string name="setup_shizuku_verifying">Connecting to Haven inside the work profile…</string>
+    <string name="setup_shizuku_unsupported">This setup route requires Android 12 or later and must run from the primary Android user.</string>
+    <string name="setup_shizuku_not_running">Could not connect to Shizuku. Start or restart it, then try again.</string>
+    <string name="setup_shizuku_backend">Start Shizuku v13 or later using wireless or USB debugging for this setup.</string>
+    <string name="setup_shizuku_permission_denied">Allow Haven in Shizuku’s authorized apps before continuing.</string>
+    <string name="setup_shizuku_failed">Android stopped work profile setup. Review the stage below before retrying.</string>
+    <string name="setup_shizuku_verify_failed">Haven could not connect to the work profile. Turn on the work profile or unlock it if prompted, then try again. The setup details identify the stage Android reached.</string>
+    <string name="settings_shizuku_setup_summary">Create or finish a work profile when the Android setup wizard is incomplete.</string>
 </resources>

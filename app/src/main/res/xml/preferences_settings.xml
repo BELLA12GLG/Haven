@@ -24,6 +24,11 @@
             android:title="@string/settings_block_contacts_searching"
             android:summary="@string/settings_block_contacts_searching_desc" />
 
+        <androidx.preference.Preference
+            android:key="settings_shizuku_setup"
+            android:title="@string/setup_shizuku_title"
+            android:summary="@string/settings_shizuku_setup_summary" />
+
         <androidx.preference.CheckBoxPreference
             android:key="settings_work_debugging"
             android:persistent="false"
