@@ -8,6 +8,7 @@ import android.os.Looper
 import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.ScrollView
@@ -41,10 +42,10 @@ internal object WorkAppPermissionSheet {
         freeze: Runnable?,
         more: Consumer<View>?,
         onDismiss: Runnable?,
-    ) {
+    ): BottomSheetDialog? {
         if (activity.isFinishing || activity.isDestroyed) {
             onDismiss?.run()
-            return
+            return null
         }
 
         // The launcher uses an AppCompat theme, while the permission sheet shares the
@@ -86,7 +87,12 @@ internal object WorkAppPermissionSheet {
             isFillViewport = false
         }
         content.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
-        dialog.setContentView(content)
+        val availableHeight = activity.findViewById<View>(android.R.id.content)?.height
+            ?.takeIf { it > 0 } ?: activity.resources.displayMetrics.heightPixels
+        // BottomSheetDialog attaches the content directly to its FrameLayout.
+        dialog.setContentView(content, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, minOf(dp(520), (availableHeight * .75f).toInt()),
+        ))
         dialog.setOnDismissListener { onDismiss?.run() }
 
         var busy = false
@@ -154,14 +160,12 @@ internal object WorkAppPermissionSheet {
                 }
             }
         }
-        val availableHeight = activity.findViewById<View>(android.R.id.content).height
-            .takeIf { it > 0 } ?: activity.resources.displayMetrics.heightPixels
-        content.layoutParams = android.view.ViewGroup.LayoutParams(-1, minOf(dp(520), (availableHeight * .75f).toInt()))
         rows.addView(text(activity.getString(R.string.work_policy_loading),
             com.google.android.material.R.style.TextAppearance_Material3_BodyMedium))
         dialog.show()
         dialog.behavior.state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
         load()
+        return dialog
     }
 
     private fun stateLabel(state: Int) = when (state) {

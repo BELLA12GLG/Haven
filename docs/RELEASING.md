@@ -63,6 +63,24 @@ key for each future update. A personal build signed with a new key cannot
 update an installation signed with the upstream release key or the previous
 debug key.
 
+### Publishing from GitHub Actions
+
+Configure the `haven-release` environment for the fork with two secrets and one
+variable. The CI key must be the same key used for local builds you intend to
+update in place.
+
+- `HAVEN_RELEASE_KEYSTORE_BASE64` is the base64-encoded PKCS#12 keystore
+  containing the `haven-personal` key.
+- `HAVEN_RELEASE_PASSWORD` is the key and keystore password. The personal
+  signing flow generates a 64-character hexadecimal password.
+- `HAVEN_RELEASE_CERT_SHA256` is the lowercase SHA-256 fingerprint of the
+  signing certificate, without separators. Store it as an environment variable.
+
+Dispatch **Android Release** on `main`. The workflow runs the Android checks,
+builds and verifies the signed APK, then publishes it and its checksum under the
+version tag. The tag must point to the exact source commit selected for the run.
+Keep the private key and password out of Git and keep a secure backup.
+
 ## Keeping a legacy work profile
 
 Haven 0.1.x used `io.github.kennethchoinfosec.haven`. Haven 1.x installs under

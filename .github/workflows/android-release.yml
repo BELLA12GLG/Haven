@@ -1,0 +1,149 @@
+name: Android Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: haven-android-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: haven-release
+    outputs:
+      version: ${{ steps.sign.outputs.version }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-37.0 build-tools;36.0.0 build-tools;37.0.0 emulator system-images;android-35;google_apis;x86_64"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run release checks
+        run: bash ./gradlew --no-daemon testDebugUnitTest assembleDebugAndroidTest lintDebug
+
+      - name: Open the work-app permission sheet on Android
+        shell: bash
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          sudo chmod a+rw /dev/kvm
+          printf 'no\n' | avdmanager create avd --force --name haven-release-test \
+            --package "system-images;android-35;google_apis;x86_64"
+          "$ANDROID_HOME/emulator/emulator" -avd haven-release-test -no-window -no-audio \
+            -no-boot-anim -no-snapshot -gpu swiftshader > "$RUNNER_TEMP/haven-emulator.log" 2>&1 &
+          emulator_pid=$!
+          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
+          timeout 300 bash -c 'adb wait-for-device; until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
+          adb shell input keyevent 82
+          bash ./gradlew --no-daemon connectedDebugAndroidTest \
+            -Pandroid.testInstrumentationRunnerArguments.class=com.arcturus.haven.ui.WorkAppPermissionSheetTest
+
+      - name: Build and verify signed APK
+        id: sign
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.HAVEN_RELEASE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.HAVEN_RELEASE_PASSWORD }}
+          EXPECTED_CERT: ${{ vars.HAVEN_RELEASE_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [[ -z "$KEYSTORE_B64" || -z "$KEYSTORE_PASSWORD" || ! "$EXPECTED_CERT" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::Configure the Haven release keystore, password and certificate fingerprint."
+            exit 1
+          fi
+          if [[ ! "$KEYSTORE_PASSWORD" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::The expected signing password is the 64-character hexadecimal password of the Haven personal key."
+            exit 1
+          fi
+
+          mkdir -p release
+          trap 'rm -f "$GITHUB_WORKSPACE/release/haven-personal.p12" "$GITHUB_WORKSPACE/release/keystore.properties"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > release/haven-personal.p12
+          {
+            printf 'storeFile=haven-personal.p12\nkeyAlias=haven-personal\n'
+            printf 'storePassword=%s\nkeyPassword=%s\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD"
+          } > release/keystore.properties
+          unset KEYSTORE_B64 KEYSTORE_PASSWORD
+
+          bash ./gradlew --no-daemon assembleRelease
+          apk=app/build/outputs/apk/release/app-release.apk
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          "$tools/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/haven-apk-cert.txt"
+          cert="$(awk '/certificate SHA-256 digest:/ { print $NF; exit }' "$RUNNER_TEMP/haven-apk-cert.txt")"
+          signers="$(awk '/Number of signers:/ { print $NF; exit }' "$RUNNER_TEMP/haven-apk-cert.txt")"
+          [[ "$cert" == "$EXPECTED_CERT" && "$signers" == 1 ]]
+          "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/haven-apk-badging.txt"
+          if grep -q '^application-debuggable' "$RUNNER_TEMP/haven-apk-badging.txt"; then
+            echo "::error::Release APK is debuggable."
+            exit 1
+          fi
+          version="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" "$RUNNER_TEMP/haven-apk-badging.txt")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mkdir -p dist
+          cp "$apk" "dist/Haven-$version.apk"
+          cd dist
+          sha256sum "Haven-$version.apk" > "Haven-$version.apk.sha256"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: haven-signed-release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: haven-signed-release
+          path: dist
+
+      - name: Publish the APK from the verified commit
+        working-directory: dist
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          apk="Haven-$VERSION.apk"
+          sha256sum --check "$apk.sha256"
+          tag="v$VERSION"
+          ref_path="repos/$GITHUB_REPOSITORY/git/ref/tags/$tag"
+          if ! tagged_sha="$(gh api "$ref_path" --jq .object.sha 2>/dev/null)"; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="refs/tags/$tag" -f sha="$SOURCE_SHA" >/dev/null
+            tagged_sha="$(gh api "$ref_path" --jq .object.sha)"
+          fi
+          if [[ "$tagged_sha" != "$SOURCE_SHA" ]]; then
+            echo "::error::Release tag already points to another source commit."
+            exit 1
+          fi
+          gh release create "$tag" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Haven $VERSION" --generate-notes
