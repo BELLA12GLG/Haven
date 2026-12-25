@@ -39,17 +39,46 @@ jobs:
 
       - name: Open the work-app permission sheet on Android
         shell: bash
-        timeout-minutes: 12
+        timeout-minutes: 15
         run: |
           set -euo pipefail
           sudo chmod a+rw /dev/kvm
+          emulator="$ANDROID_HOME/emulator/emulator"
+          "$emulator" -accel-check
+          adb start-server
           printf 'no\n' | avdmanager create avd --force --name haven-release-test \
             --package "system-images;android-35;google_apis;x86_64"
-          "$ANDROID_HOME/emulator/emulator" -avd haven-release-test -no-window -no-audio \
-            -no-boot-anim -no-snapshot -gpu swiftshader > "$RUNNER_TEMP/haven-emulator.log" 2>&1 &
+          export ANDROID_SERIAL=emulator-5554
+          emulator_log="$RUNNER_TEMP/haven-emulator.log"
+          "$emulator" -avd haven-release-test -port 5554 -accel on \
+            -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader \
+            -feature -Vulkan > "$emulator_log" 2>&1 &
           emulator_pid=$!
-          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
-          timeout 300 bash -c 'adb wait-for-device; until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
+          cleanup() {
+            local status=$?
+            if (( status != 0 )); then
+              tail -n 150 "$emulator_log" || true
+              timeout 5 adb devices -l || true
+            fi
+            kill "$emulator_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          boot_started=$SECONDS
+          boot_timeout=480
+          until [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]] &&
+            timeout 5 adb shell cmd package path android >/dev/null 2>&1; do
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then
+              echo "::error::Android emulator exited before boot completed."
+              exit 1
+            fi
+            if (( SECONDS - boot_started >= boot_timeout )); then
+              echo "::error::Android emulator did not finish booting within ${boot_timeout} seconds."
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "Android emulator booted in $((SECONDS - boot_started)) seconds."
           adb shell input keyevent 82
           bash ./gradlew --no-daemon connectedDebugAndroidTest \
             -Pandroid.testInstrumentationRunnerArguments.class=com.arcturus.haven.ui.WorkAppPermissionSheetTest
