@@ -114,10 +114,21 @@ public class Utility {
     }
 
     public static boolean isHavenManagedProfile(Context context) {
-        UserManager users = context.getSystemService(UserManager.class);
         DevicePolicyManager policies = context.getSystemService(DevicePolicyManager.class);
-        return users != null && users.isManagedProfile()
-                && policies != null && policies.isProfileOwnerApp(context.getPackageName());
+        if (policies == null || !policies.isProfileOwnerApp(context.getPackageName())) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            UserManager users = context.getSystemService(UserManager.class);
+            return users != null && users.isManagedProfile();
+        }
+        // On Android 9 and 10 this call verifies a managed profile. Policy writes
+        // use the local instance, so the parent profile is never modified here.
+        try {
+            return policies.getParentProfileInstance(new ComponentName(context, HavenDeviceAdminReceiver.class)) != null;
+        } catch (SecurityException e) {
+            return false;
+        }
     }
 
     @SuppressWarnings("deprecation")
