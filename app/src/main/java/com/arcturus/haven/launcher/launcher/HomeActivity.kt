@@ -2407,7 +2407,6 @@ class HomeActivity : ComponentActivity() {
                             } else mutableSetOf()
                             val autoFreezeSet = LocalStorageManager.getInstance()
                                 .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE).toSet()
-                            Utility.deleteMissingApps(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, list)
 
                             runOnUiThread {
                                 if (isFinishing || isDestroyed || !drawerShowingWorkAppsPage || request != workProfileAppsLoadVersion) {
@@ -2429,7 +2428,7 @@ class HomeActivity : ComponentActivity() {
                                         launchableApp = launchable,
                                         wrapper = wrapper,
                                     )
-                                }.sortedWith(compareBy<VaultAppItem> { it.isFrozen }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.label })
+                                }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.label })
 
                                 vaultItems = merged
                                 workProfileAppsState = if (merged.isEmpty()) WorkProfileAppLoadState.NO_APPS else WorkProfileAppLoadState.READY
@@ -4545,6 +4544,13 @@ class HomeActivity : ComponentActivity() {
                     add(getString(R.string.launch) to { launchVaultItem(item) })
                     add(getString(R.string.freeze_app) to { setVaultAppFrozen(item, true) })
                 }
+                add(getString(R.string.work_policy_app_permissions) to {
+                    withHavenProfileSession("op_permissions", getString(R.string.work_service_unavailable),
+                        releaseImmediately = false) { work, release ->
+                        WorkAppPermissionSheet.show(this@HomeActivity, work, item.packageName, item.label,
+                            Runnable { release() })
+                    }
+                })
                 add("${if (item.isAutoFreeze) "✓ " else ""}${getString(R.string.auto_freeze)}" to { toggleAutoFreeze(item) })
                 add("Add to Home" to { addVaultShortcutToWorkspace(item) })
                 add("${if (item.packageName in vaultCrossProfileWidgets) "✓ " else ""}${getString(R.string.allow_cross_profile_widgets)}" to { toggleCrossProfileWidget(item) })
@@ -4575,17 +4581,6 @@ class HomeActivity : ComponentActivity() {
         )
         popup.show()
         popup.updateShortcuts(buildList {
-            add(ShortcutPopupItem(getString(R.string.work_policy_app_permissions), null) {
-                withHavenProfileSession("op_permissions", getString(R.string.work_service_unavailable),
-                    releaseImmediately = false) { work, release ->
-                    val freeze = !item.isFrozen
-                    val change = if (freeze && item.isSystem) null else Runnable { setVaultAppFrozen(item, freeze) }
-                    WorkAppPermissionSheet.show(this@HomeActivity, work, item.packageName, item.label,
-                        Runnable { launchVaultItem(item) },
-                        if (freeze) R.string.freeze_app else R.string.unfreeze_app,
-                        change, null, Runnable { release() })
-                }
-            })
             if (item.isFrozen) {
                 add(ShortcutPopupItem(getString(R.string.unfreeze_and_launch), null) { launchVaultItem(item) })
             } else if (!item.isSystem) {
@@ -4625,8 +4620,19 @@ class HomeActivity : ComponentActivity() {
     private fun toggleAutoFreeze(item: VaultAppItem) {
         val storage = LocalStorageManager.getInstance()
         val currently = storage.stringListContains(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
-        if (currently) storage.removeFromStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
-        else storage.appendStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
+        if (currently) {
+            storage.removeFromStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
+            withHavenProfileSession("op_auto_freeze", getString(R.string.work_service_unavailable)) { work, _ ->
+                try {
+                    work.cancelPendingAutoFreeze(listOf(item.packageName))
+                } catch (_: RemoteException) {
+                    toast(getString(R.string.work_service_unavailable))
+                }
+            }
+        } else {
+            storage.appendStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
+            SettingsManager.getInstance().enableAutoFreezeService()
+        }
         vaultItems = vaultItems.map { if (it.packageName == item.packageName) it.copy(isAutoFreeze = !currently) else it }
         renderVaultHeader()
         renderDrawerApps(drawerSearch.text?.toString().orEmpty())
@@ -4697,6 +4703,8 @@ class HomeActivity : ComponentActivity() {
             invoke = { workService, callback -> workService.uninstallApp(wrapper, callback) },
         ) { result ->
             if (result == Activity.RESULT_OK) {
+                LocalStorageManager.getInstance().removeFromStringList(
+                    LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
                 vaultIconCache.delete(item.packageName)
                 toast(getString(R.string.uninstall_success, item.label))
                 loadWorkProfileApps()

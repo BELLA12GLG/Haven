@@ -42,9 +42,11 @@ import com.arcturus.haven.services.HavenService;
 import com.arcturus.haven.util.ApplicationInfoWrapper;
 import com.arcturus.haven.util.LocalStorageManager;
 import com.arcturus.haven.util.Utility;
+import com.arcturus.haven.util.SettingsManager;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -63,6 +65,7 @@ public class AppListFragment extends BaseFragment {
     private static final int MENU_ITEM_ALLOW_CROSS_PROFILE_INTERACTION = 10009;
     private static final int MENU_ITEM_MANAGE_APP_RESTRICTIONS = 10010;
     private static final int MENU_ITEM_FREEZE_SELECTED = 10011;
+    private static final int MENU_ITEM_PERMISSIONS = 10012;
 
     private IHavenService mService = null;
     private boolean mIsRemote = false;
@@ -125,13 +128,7 @@ public class AppListFragment extends BaseFragment {
         mList = view.findViewById(R.id.fragment_list_recycler_view);
         mSwipeRefresh = view.findViewById(R.id.fragment_swipe_refresh);
         mAdapter = new AppListAdapter(mService, mDefaultIcon);
-        mAdapter.setContextMenuHandler((info, viewAnchor) -> {
-            if (mIsRemote) {
-                showWorkApp(info);
-            } else {
-                showAppMenu(info, viewAnchor);
-            }
-        });
+        mAdapter.setContextMenuHandler(this::showAppMenu);
         if (mIsRemote) {
             // Allow multi-select actions if this is in the work profile
             // to allow things like multi-app unfreeze shortcuts
@@ -206,11 +203,6 @@ public class AppListFragment extends BaseFragment {
                         }
                     }
 
-                    if (mIsRemote) {
-                        Utility.deleteMissingApps(
-                                LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE,
-                                apps);
-                    }
                     runOnUiThread(() -> {
                         mSwipeRefresh.setRefreshing(false);
                         mAdapter.setData(apps);
@@ -283,14 +275,6 @@ public class AppListFragment extends BaseFragment {
         popup.show();
     }
 
-    private void showWorkApp(ApplicationInfoWrapper app) {
-        boolean freeze = !app.isHidden();
-        Runnable change = app.isSystem() && freeze ? null : () -> changeFreeze(app, freeze);
-        WorkAppPermissionSheet.show(requireActivity(), mService, app.getPackageName(), app.getLabel(),
-                () -> launchWorkApp(app), freeze ? R.string.freeze_app : R.string.unfreeze_app,
-                change, anchor -> showAppMenu(app, anchor), null);
-    }
-
     private void changeFreeze(ApplicationInfoWrapper app, boolean freeze) {
         boolean changed = false;
         try {
@@ -357,6 +341,13 @@ public class AppListFragment extends BaseFragment {
                 }
                 menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.launch);
             }
+            menu.add(Menu.NONE, MENU_ITEM_PERMISSIONS, Menu.NONE, R.string.work_policy_app_permissions);
+            boolean autoFreezeEnabled = LocalStorageManager.getInstance().stringListContains(
+                    LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
+            if (!mSelectedApp.isSystem() || autoFreezeEnabled) {
+                menu.add(Menu.NONE, MENU_ITEM_AUTO_FREEZE, Menu.NONE, R.string.auto_freeze)
+                        .setCheckable(true).setChecked(autoFreezeEnabled);
+            }
             // Cross-profile widget / packages settings is also limited to work profile
             MenuItem crossProfileWdiegt =
                     menu.add(Menu.NONE, MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET, Menu.NONE,
@@ -379,12 +370,6 @@ public class AppListFragment extends BaseFragment {
                         R.string.manage_app_restrictions);
             }
 
-            boolean autoFreezeEnabled = LocalStorageManager.getInstance().stringListContains(
-                    LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
-            if (!mSelectedApp.isSystem() || autoFreezeEnabled) {
-                menu.add(Menu.NONE, MENU_ITEM_AUTO_FREEZE, Menu.NONE, R.string.auto_freeze)
-                        .setCheckable(true).setChecked(autoFreezeEnabled);
-            }
             menu.add(Menu.NONE, MENU_ITEM_CREATE_UNFREEZE_SHORTCUT, Menu.NONE, R.string.create_unfreeze_shortcut);
         } else {
             menu.add(Menu.NONE, MENU_ITEM_CLONE, Menu.NONE, R.string.clone_to_work_profile);
@@ -429,6 +414,10 @@ public class AppListFragment extends BaseFragment {
             case MENU_ITEM_CREATE_UNFREEZE_SHORTCUT:
                 loadIconAndAddUnfreezeShortcut(mSelectedApp, null);
                 return true;
+            case MENU_ITEM_PERMISSIONS:
+                WorkAppPermissionSheet.show(requireActivity(), mService, mSelectedApp.getPackageName(),
+                        mSelectedApp.getLabel(), null);
+                return true;
             case MENU_ITEM_AUTO_FREEZE:
                 boolean orig = LocalStorageManager.getInstance().stringListContains(
                         LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
@@ -436,9 +425,15 @@ public class AppListFragment extends BaseFragment {
                 if (!orig) {
                     LocalStorageManager.getInstance().appendStringList(
                             LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
+                    SettingsManager.getInstance().enableAutoFreezeService();
                 } else {
                     LocalStorageManager.getInstance().removeFromStringList(
                             LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
+                    try {
+                        mService.cancelPendingAutoFreeze(Collections.singletonList(mSelectedApp.getPackageName()));
+                    } catch (RemoteException | SecurityException ignored) {
+                        Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show();
+                    }
                 }
                 return true;
             case MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET: {
@@ -513,6 +508,10 @@ public class AppListFragment extends BaseFragment {
 
     void installAppCallback(int result, ApplicationInfoWrapper app, boolean isInstall) {
         if (result == Activity.RESULT_OK) {
+            if (mIsRemote && !isInstall) {
+                LocalStorageManager.getInstance().removeFromStringList(
+                        LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, app.getPackageName());
+            }
             String message = getString(isInstall ? R.string.clone_success : R.string.uninstall_success);
             message = String.format(message, app.getLabel());
             Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();

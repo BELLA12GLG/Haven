@@ -38,4 +38,5 @@ interface IHavenService {
     boolean setWorkProfilePermission(String packageName, String name, int state) = 25;
     Bundle getWorkProfilePolicyStates() = 26;
     int freezeWorkApps(in List<String> packageNames) = 27;
+    void cancelPendingAutoFreeze(in List<String> packageNames) = 28;
 }

@@ -48,8 +48,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ExecutorService;
@@ -411,14 +409,6 @@ public class Utility {
         } catch (Exception e) {
             // We are stopping anyway
         }
-    }
-
-    // Delete apps that no longer exist from the auto freeze list
-    public static void deleteMissingApps(String pref, List<ApplicationInfoWrapper> apps) {
-        List<String> list = new ArrayList<>(
-                Arrays.asList(LocalStorageManager.getInstance().getStringList(pref)));
-        list.removeIf((it) -> apps.stream().noneMatch((x) -> x.getPackageName().equals(it)));
-        LocalStorageManager.getInstance().setStringList(pref, list.toArray(new String[]{}));
     }
 
     public static void createLauncherShortcut(Context context, Intent launchIntent, Icon icon, String id, String label) {

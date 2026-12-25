@@ -89,7 +89,8 @@ public class HavenService extends Service {
                         .stream()
                         .filter((it) -> !it.packageName.equals(getPackageName()))
                         .filter((it) -> {
-                            boolean isSystem = (it.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
+                            boolean isSystem = (it.flags & (ApplicationInfo.FLAG_SYSTEM
+                                    | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
                             boolean isHidden = isHidden(it.packageName);
                             boolean isInstalled = (it.flags & ApplicationInfo.FLAG_INSTALLED) != 0;
                             boolean canLaunch = mPackageManager.getLaunchIntentForPackage(it.packageName) != null;
@@ -99,16 +100,9 @@ public class HavenService extends Service {
                         .map(ApplicationInfoWrapper::new)
                         .map((it) -> it.loadLabel(mPackageManager)
                                 .setHidden(isHidden(it.getPackageName())))
-                        .sorted((x, y) -> {
-                            // Sort hidden apps at the last
-                            if (x.isHidden() && !y.isHidden()) {
-                                return 1;
-                            } else if (!x.isHidden() && y.isHidden()) {
-                                return -1;
-                            } else {
-                                return x.getLabel().compareTo(y.getLabel());
-                            }
-                        })
+                        .sorted(java.util.Comparator
+                                .comparing(ApplicationInfoWrapper::getLabel, String.CASE_INSENSITIVE_ORDER)
+                                .thenComparing(ApplicationInfoWrapper::getPackageName))
                         .collect(Collectors.toList());
 
                 try {
@@ -230,6 +224,14 @@ public class HavenService extends Service {
             }
             if (!FreezeService.hasPendingAppToFreeze()) stopService(new Intent(HavenService.this, FreezeService.class));
             return count;
+        }
+
+        @Override
+        public void cancelPendingAutoFreeze(List<String> packageNames) {
+            requireManagedProfile();
+            if (packageNames == null || packageNames.isEmpty()) return;
+            packageNames.forEach(FreezeService::removeFromQueue);
+            if (!FreezeService.hasPendingAppToFreeze()) stopService(new Intent(HavenService.this, FreezeService.class));
         }
 
         @Override

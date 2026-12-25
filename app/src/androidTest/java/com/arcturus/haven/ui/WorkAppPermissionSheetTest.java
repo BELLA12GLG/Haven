@@ -11,7 +11,6 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.runner.AndroidJUnit4;
 
-import com.arcturus.haven.R;
 import com.arcturus.haven.services.IHavenService;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
@@ -32,8 +31,7 @@ public class WorkAppPermissionSheetTest {
                         public Bundle getWorkProfilePermissions(String packageName) {
                             return new Bundle();
                         }
-                    }, "com.example.work", "Work app", () -> {}, R.string.freeze_app,
-                    () -> {}, anchor -> {}, null)));
+                    }, "com.example.work", "Work app", null)));
 
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             scenario.onActivity(activity -> {

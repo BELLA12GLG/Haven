@@ -19,7 +19,6 @@ import com.arcturus.haven.services.IHavenService
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import java.util.concurrent.Executors
-import java.util.function.Consumer
 import kotlin.math.roundToInt
 
 internal object WorkAppPermissionSheet {
@@ -37,10 +36,6 @@ internal object WorkAppPermissionSheet {
         service: IHavenService,
         packageName: String,
         appLabel: String,
-        launch: Runnable,
-        freezeLabel: Int,
-        freeze: Runnable?,
-        more: Consumer<View>?,
         onDismiss: Runnable?,
     ): BottomSheetDialog? {
         if (activity.isFinishing || activity.isDestroyed) {
@@ -64,23 +59,6 @@ internal object WorkAppPermissionSheet {
         content.addView(text(appLabel, com.google.android.material.R.style.TextAppearance_Material3_TitleLarge))
         content.addView(text(activity.getString(R.string.work_policy_app_permissions),
             com.google.android.material.R.style.TextAppearance_Material3_BodyMedium))
-        val actions = LinearLayout(dialog.context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.START
-        }
-        fun addAction(title: Int, action: (View) -> Unit) {
-            val button = MaterialButton(dialog.context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle)
-            button.setText(title)
-            button.maxLines = 2
-            button.setOnClickListener { action(it) }
-            actions.addView(button, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                .apply { marginEnd = dp(4) })
-        }
-        addAction(R.string.launch) { dialog.dismiss(); launch.run() }
-        if (freeze != null) addAction(freezeLabel) { dialog.dismiss(); freeze.run() }
-        if (more != null) addAction(R.string.work_app_more) { more.accept(it) }
-        content.addView(actions)
-
         val rows = LinearLayout(dialog.context).apply { orientation = LinearLayout.VERTICAL }
         val scroll = ScrollView(dialog.context).apply {
             addView(rows)

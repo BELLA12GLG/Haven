@@ -104,6 +104,10 @@ public class SettingsManager {
         syncSettingsToProfileBool(LocalStorageManager.PREF_AUTO_FREEZE_SERVICE, enabled);
     }
 
+    public void enableAutoFreezeService() {
+        if (!getAutoFreezeServiceEnabled()) setAutoFreezeServiceEnabled(true);
+    }
+
     // Get the enabled state of the auto freeze service
     public boolean getAutoFreezeServiceEnabled() {
         return mStorage.getBoolean(LocalStorageManager.PREF_AUTO_FREEZE_SERVICE);
