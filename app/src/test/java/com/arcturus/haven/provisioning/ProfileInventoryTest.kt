@@ -58,6 +58,36 @@ class ProfileInventoryTest {
     }
 
     @Test
+    fun crossChecksBasicListingWithAndroidUserDiagnostics() {
+        val basic = """
+            Users:
+              UserInfo{0:Owner:4c13} running
+              UserInfo{10:Work:1030} running
+              UserInfo{11:Clone:1030}
+        """.trimIndent()
+        val dump = """
+            Current user: 0
+            Users:
+              UserInfo{0:Owner:4c13} serialNo=0 isPrimary=true
+                Type: android.os.usertype.full.SYSTEM
+              UserInfo{10:Work:1030} serialNo=10 isPrimary=false parentId=0
+                Type: android.os.usertype.profile.MANAGED
+              UserInfo{11:Clone:1030} serialNo=11 isPrimary=false parentId=0
+                Type: android.os.usertype.profile.CLONE
+            Device owner id: -10000
+        """.trimIndent()
+        val users = ProfileInventory.parseUserDump(basic, dump)
+        assertEquals(10, users.single { it.isManagedProfile && it.parentId == 0 }.id)
+        assertFalse(users.last().isManagedProfile)
+        assertThrows(IllegalArgumentException::class.java) {
+            ProfileInventory.parseUserDump(basic, dump.replace("UserInfo{11:Clone", "UserInfo{12:Clone"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            ProfileInventory.parseUserDump(basic, dump.replace("Type: android.os.usertype.profile.MANAGED", "State: running"))
+        }
+    }
+
+    @Test
     fun identifiesOwnerAndRejectsMalformedList() {
         assertEquals(emptyMap<Int, String>(), ProfileInventory.parseOwners("no owners"))
         assertEquals(

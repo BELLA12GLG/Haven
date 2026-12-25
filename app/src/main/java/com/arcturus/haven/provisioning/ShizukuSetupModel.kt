@@ -24,6 +24,7 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
         val busy: Boolean = false,
         val verifyUntil: Long = 0,
         val diagnostic: String = "",
+        @StringRes val stage: Int = 0,
     )
 
     val state = MutableLiveData(State(R.string.setup_shizuku_explanation))
@@ -87,8 +88,9 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
                         disconnect()
                         result.onSuccess { response ->
                             if (response.getBoolean("created")) AuthenticationUtility.reset()
+                            val stage = response.getString("stage").orEmpty()
                             val diagnostic = buildString {
-                                append(response.getString("stage").orEmpty())
+                                append(stage)
                                 val profile = response.getInt("profile", -1)
                                 if (profile > 0) append(" (user ").append(profile).append(')')
                                 val detail = response.getString("detail").orEmpty()
@@ -96,9 +98,10 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
                             }
                             if (response.getBoolean("ok")) {
                                 state.value = State(R.string.setup_shizuku_verifying, busy = true,
-                                    verifyUntil = SystemClock.elapsedRealtime() + 20000, diagnostic = diagnostic)
+                                    verifyUntil = SystemClock.elapsedRealtime() + 20000, diagnostic = diagnostic,
+                                    stage = stageLabel(stage))
                             } else {
-                                fail(R.string.setup_shizuku_failed, diagnostic)
+                                fail(R.string.setup_shizuku_failed, diagnostic, stageLabel(stage))
                             }
                         }.onFailure { fail(R.string.setup_shizuku_failed, it.message.orEmpty()) }
                     }
@@ -122,18 +125,32 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
 
     fun probeStarted() {
         val current = state.value ?: return
-        state.value = State(R.string.setup_shizuku_verifying, busy = true, diagnostic = current.diagnostic)
+        state.value = State(R.string.setup_shizuku_verifying, busy = true, diagnostic = current.diagnostic,
+            stage = current.stage)
+    }
+
+    fun beginAfterUnsuccessfulProbe() {
+        state.value = State(R.string.setup_shizuku_explanation)
+        begin()
+    }
+
+    private fun stageLabel(stage: String) = when (stage) {
+        "verify-parent", "inspect-users" -> R.string.setup_shizuku_stage_users
+        "inspect-owners", "assign-profile-owner" -> R.string.setup_shizuku_stage_admin
+        "create-profile", "start-profile" -> R.string.setup_shizuku_stage_create
+        "install-haven", "prepare-profile", "finish-profile" -> R.string.setup_shizuku_stage_finish
+        else -> 0
     }
 
     fun verificationFailed() {
-        fail(R.string.setup_shizuku_verify_failed, state.value?.diagnostic.orEmpty())
+        fail(R.string.setup_shizuku_verify_failed, state.value?.diagnostic.orEmpty(), R.string.setup_shizuku_stage_finish)
     }
 
-    private fun fail(@StringRes message: Int, diagnostic: String = "") {
+    private fun fail(@StringRes message: Int, diagnostic: String = "", @StringRes stage: Int = 0) {
         Shizuku.removeRequestPermissionResultListener(permissionListener)
         handler.removeCallbacks(permissionTimeout)
         disconnect()
-        state.value = State(message, diagnostic = diagnostic)
+        state.value = State(message, diagnostic = diagnostic, stage = stage)
     }
 
     private fun disconnect() {

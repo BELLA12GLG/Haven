@@ -30,11 +30,7 @@
     <string name="setup_wizard_please_wait_text">Kami mencoba menginisialisasi Work Profile dan menyiapkan Haven di perangkat Anda.</string>
     <string name="setup_wizard_failed">Penyiapan gagal</string>
     <string name="setup_wizard_action_required">Diperlukan tindakan</string>
-    <string name="setup_wizard_action_required_text">Anda sekarang akan melihat notifikasi dari Haven. <b>Silakan klik notifikasi itu</b> untuk menyelesaikan proses penyiapan.
-\n
-\nJika Anda tidak melihat notifikasi, pastikan perangkat Anda tidak dalam mode Jangan Ganggu dan coba turunkan pusat notifikasi.
-\n
-\nUntuk menyetel ulang Haven dan memulai kembali, Anda dapat menghapus data Haven di Setelan.</string>
+    <string name="setup_wizard_action_required_text">Jika Android meminta Anda untuk menyelesaikan pengaturan profil kerja, ketuk pemberitahuan. Anda juga dapat menggunakan Shizuku untuk memeriksa dan menyelesaikan profil yang ada.</string>
     <string name="notifications_important">Penampungan Penting</string>
     <string name="service_title">Layanan Haven</string>
     <string name="service_desc">Haven sekarang berjalan …</string>
@@ -82,21 +78,9 @@
 \nIni akan memberi Haven daftar panjang izin di dalam profil, sebanding dengan Admin Perangkat, meskipun terbatas pada profil. Menjadi pengelola profil diperlukan untuk sebagian besar fungsi Haven.
 \n
 \nBeberapa fitur lanjutan Haven mungkin memerlukan lebih banyak izin <b>di luar</b> Profil Kerja. Saat dibutuhkan, Haven akan meminta izin tersebut secara terpisah saat Anda mengaktifkan fitur yang sesuai.</string>
-    <string name="setup_wizard_compatibility_text">Haven dikembangkan dan diuji pada turunan Android mirip AOSP. Ini termasuk AOSP (Proyek Sumber Terbuka Android), Google Android (pada Piksel), dan <b>kebanyakan ROM kustom sumber terbuka berbasis AOSP</b> seperti LineageOS. Jika ponsel Anda menjalankan salah satu turunan Android yang tercantum di atas, selamat! Haven mungkin akan berfungsi dengan benar di perangkat Anda.
-\n
-\nBeberapa vendor perangkat memperkenalkan penyesuaian yang sangat invasif ke dalam basis kode Android, yang mengakibatkan konflik, ketidakcocokan, dan perilaku yang tidak terduga. Beberapa ROM kustom juga dapat memperkenalkan perubahan yang merusak kompatibilitas, tetapi umumnya ini jarang terjadi dibandingkan dengan ketidakcocokan yang diperkenalkan oleh vendor ponsel.
-\n
-\nHaven hanyalah antarmuka ke fitur Work Profile yang disediakan oleh sistem. Jika fitur yang disediakan oleh sistem rusak atau tidak standar, <b>Haven tidak dapat secara ajaib menyelesaikan masalahnya sendiri</b>. Jika saat ini Anda menggunakan versi Android modifikasi vendor yang diketahui dapat merusak Profil Kerja, <b>Anda telah diperingatkan</b>. Anda tetap dapat melanjutkan, tetapi tidak ada jaminan bahwa Haven akan bertindak dengan benar dalam situasi seperti ini.</string>
-    <string name="setup_wizard_ready_text">Kami sekarang siap menyiapkan Haven untuk Anda. Jika perangkat Anda menjalankan Android 7 atau lebih rendah, pertama-tama pastikan bahwa perangkat Anda <b>tidak</b> dalam mode Jangan Ganggu, karena nanti Anda harus <b>mengeklik pemberitahuan</b> untuk menyelesaikan proses penyetelan.
-\n
-\nSaat Anda siap, klik \"Berikutnya\" untuk memulai proses penyiapan.</string>
-    <string name="setup_wizard_failed_text">Dengan menyesal kami memberi tahu Anda bahwa kami tidak dapat menyiapkan Haven untuk Anda.
-\n
-\nJika perangkat Anda sudah memiliki Profil Kerja, baik dari penginstalan Haven sebelumnya atau dari aplikasi lain, Anda harus menghapus profil tersebut di Pengaturan -&gt; Akun sebelum Haven dapat melanjutkan.
-\n
-\nJika tidak, jika Anda tidak membatalkan penyiapan secara manual, maka penyebab kegagalan biasanya karena sistem yang banyak dimodifikasi, atau konflik antara Haven dan pengelola Work Profile lainnya. Sayangnya, tidak banyak yang bisa kami lakukan terkait hal ini.
-\n
-\nKlik \"Selanjutnya\" untuk keluar.</string>
+    <string name="setup_wizard_compatibility_text">Android setup dapat berperilaku berbeda pada vendor ROM. Jika wizard sistem tidak dapat menyelesaikan, pilih setup dengan Shizuku atau menyalin detail setup. Simpan profil kerja yang ada dan data.</string>
+    <string name="setup_wizard_ready_text">Pilih yang Android sistem wizard atau penggunaan Shizuku untuk membuat atau menyelesaikan profil pekerjaan.</string>
+    <string name="setup_wizard_failed_text">Android Setup tidak selesai. Shizuku untuk memeriksa profil kerja yang ada atau menyalin detailnya untuk melihat di mana pengaturan berhenti.</string>
     <string name="show_all_warning">Memanipulasi aplikasi yang disembunyikan dari daftar dapat menyebabkan crash dan segala macam perilaku tak terduga. Namun, fitur ini dapat berguna saat ROM yang disesuaikan dengan vendor tidak mengaktifkan semua aplikasi sistem yang diperlukan di profil kerja secara default. Jika Anda melanjutkan, Anda sendirian.</string>
     <string name="settings_cross_profile_file_chooser_desc">Saat diaktifkan, Anda akan dapat menelusuri/melihat/memilih/menyalin file di Haven dari profil utama dan sebaliknya, HANYA melalui UI Dokumen (bernama File atau Dokumen di peluncur Anda) atau aplikasi dengan dukungan UI Dokumen (mereka hanya mendapatkan akses sementara ke file yang Anda pilih di Documents UI), sementara masih berkaitan dengan isolasi sistem file.</string>
     <string name="settings_dont_freeze_foreground_desc">JANGAN membekukan aplikasi latar depan (dengan aktivitas yang terlihat) saat Anda mengunci layar. Ini dapat berguna untuk aplikasi seperti pemutar musik, tetapi Anda harus membekukannya secara manual melalui \"Pintasan Pembekuan Batch\" setelahnya.</string>
@@ -109,4 +93,146 @@
     <string name="settings_payment_stub">Rintisan Layanan Pembayaran</string>
     <string name="settings_payment_stub_desc">Aktifkan layanan pembayaran NFC palsu di profil utama, sehingga opsi pembayaran nirsentuh di bawah Pengaturan - NFC diaktifkan untuk memungkinkan Anda memilih aplikasi pembayaran di dalam profil kerja. Ini mengatasi bug Android yang membuat aplikasi pembayaran di dalam profil kerja tidak dapat dipilih jika tidak ada yang tersedia di profil utama.</string>
     <string name="allow_cross_profile_interaction">Izinkan Interaksi Lintas Profil</string>
+    <string name="setup_wizard_back">Kembali</string>
+    <string name="setup_wizard_next">Selanjutnya</string>
+    <string name="setup_copy_diagnostics">Perincian salinan</string>
+    <string name="setup_diagnostics_copied">Detail penyediaan disalin.</string>
+    <string name="manage_app_restrictions">Mengelola pembatasan aplikasi</string>
+    <string name="settings_cross_profile_picker">Memungkinkan memilih file antara profil</string>
+    <string name="settings_cross_profile_picker_desc">Memungkinkan aplikasi untuk meminta file dari profil lain melalui AndroidAkses terbatas pada file yang Anda pilih dan mati secara default.</string>
+    <string name="managed_restrictions_title">Pembatasan yang dikelola: %1$s</string>
+    <string name="managed_restrictions_none">Aplikasi ini tidak mempublikasikan pembatasan yang dapat diedit.</string>
+    <string name="managed_restrictions_unsupported">Pembatasan ini menggunakan format beranggotakan yang Haven belum bisa mengedit.</string>
+    <string name="managed_restrictions_saved">Mengelola pembatasan aplikasi disimpan.</string>
+    <string name="managed_restrictions_save_failed">Tidak bisa menyimpan pembatasan aplikasi ini.</string>
+    <string name="managed_restrictions_load_failed">Tidak bisa memuat pembatasan yang dikelola untuk aplikasi ini.</string>
+    <string name="managed_restrictions_enabled">Pada</string>
+    <string name="managed_restrictions_disabled">Berhenti</string>
+    <string name="app_operation_cancelled">Operasi aplikasi dibatalkan atau tidak bisa dimulai.</string>
+    <string name="format_minutes">%d Minimal</string>
+    <string name="isolation_manager_title">Haven Pengelola Isolasi</string>
+    <string name="launcher_settings_title">Haven pengaturan</string>
+    <string name="icon_group_widget_description">4×4 sekelompok ikon aplikasi yang disusun di sekitar wallpaper Anda.</string>
+    <string name="battery_widget_description">Widget tingkat baterai responsif yang mengubah bentuk saat ukuran diubah.</string>
+    <string name="vault_widget_description">Status cepat, Haven Akses kubah, dan dengan satu ketuk Freeze All untuk aplikasi terisolasi.</string>
+    <string name="feed_title">Makanan Anda</string>
+    <string name="apps_title">Aplikasi</string>
+    <string name="folder_label">Folder</string>
+    <string name="accessibility_action_service_label">Haven tindakan sistem</string>
+    <string name="accessibility_action_service_description">Memungkinkan Haven untuk dibuka Android panel sistem, menunjukkan Recent, dan kunci layar ketika Anda memilih tindakan tersebut. Haven tidak mengambil konten layar atau bertindak pada pemberitahuan acara aksesibilitas.</string>
+    <string name="widget_battery_content_description">Tingkat baterai</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">Pendekatan aplikasi</string>
+    <string name="widget_icon_group_empty_hint">Pilih aplikasi dalam pengaturan widget</string>
+    <string name="widget_vault_title">Haven Vault</string>
+    <string name="widget_vault_checking">Memverifikasi profil...</string>
+    <string name="widget_vault_open_button">Vault</string>
+    <string name="widget_vault_freeze_button">Mengendarai</string>
+    <string name="quick_settings_show_all">Tampilkan semua pengaturan</string>
+    <string name="quick_settings_home_screen">Home Screen</string>
+    <string name="quick_settings_highlight_notifications">Menyorot aplikasi yang memiliki pemberitahuan aktif.</string>
+    <string name="gesture_sheet_title">Gerak-gerik</string>
+    <string name="gesture_assign_action_title">Menugaskan tindakan kepada %1$s</string>
+    <string name="gesture_back_widgets">‹ Widget</string>
+    <string name="icon_editor_title">Mengedit ikon</string>
+    <string name="icon_editor_pack_studio">Mengedit dengan Icon Pack Studio</string>
+    <string name="icon_group_config_title">Grup ikon</string>
+    <string name="icon_group_config_subtitle">Pilih hingga 16 aplikasi dan atur mereka dalam widget 4×4.</string>
+    <string name="icon_group_config_layout">Layout</string>
+    <string name="icon_group_config_add_to_home">Tambahkan ke Home</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="other">%1$d / %2$d dipilih</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">Pilih aplikasi · Bunga, Grid, Honeycomb atau Arch · 4×4</string>
+    <string name="widget_picker_calendar_sample">Kalender</string>
+    <string name="widget_picker_stack_title">Widget Stack</string>
+    <string name="widget_picker_stack_summary">Pindah antara widget · Horizontal atau vertikal</string>
+    <string name="widget_picker_battery_sizes">Responsif · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">Status profil · Buka Vault · Menggelung semua</string>
+    <string name="widget_picker_work_profile_label">Haven (Profil Kerja)</string>
+    <string name="home_weather_prompt">Tap untuk cuaca</string>
+    <string name="home_drawer_title">Semua aplikasi</string>
+    <string name="home_drawer_tab_personal">Pribadi</string>
+    <string name="home_drawer_tab_vault">Haven Vault</string>
+    <string name="vault_state_unprovisioned_title">Profil kerja tidak diatur</string>
+    <string name="vault_state_unprovisioned_subtitle">Buat profil kerja yang terisolasi untuk mengkloning dan membekukan aplikasi.</string>
+    <string name="vault_action_setup">Dilengkapi</string>
+    <string name="vault_state_pending_title">Setup pending</string>
+    <string name="vault_state_pending_subtitle">Ketuk pemberitahuan penyediaan atau pengaturan resume.</string>
+    <string name="vault_action_resume">Keterangan</string>
+    <string name="vault_state_paused_title">Profil kerja berhenti</string>
+    <string name="vault_state_paused_subtitle">Aplikasi terisolasi dan pekerjaan latar belakang ditangguhkan.</string>
+    <string name="vault_action_pause">Berhenti</string>
+    <string name="folder_empty_title">Folder ini kosong</string>
+    <string name="folder_empty_subtitle">Ketuk tombol \"+\" untuk mulai menambahkan ikon di sini</string>
+    <string name="folder_add_icon_title">Tambahkan ikon</string>
+    <string name="folder_add_all_apps">Semua aplikasi</string>
+    <string name="action_add">Tambahkan</string>
+    <string name="home_battery_label">Baterai</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">Stack kosong, ketuk untuk mengkonfigurasi</string>
+    <string name="widget_stack_intro">Tambahkan widget ke tumpukan, kemudian tekan dan seret untuk mengatur ulang mereka.</string>
+    <string name="widget_stack_scroll_orientation">Orientasi gulungan</string>
+    <string name="widget_stack_orientation_horizontal">Horizontal</string>
+    <string name="widget_stack_orientation_vertical">vertikal</string>
+    <string name="widget_stack_auto_rotate">Widget putar otomatis</string>
+    <string name="widget_stack_switch_interval">Interval switch ·  %1$dS.</string>
+    <string name="widget_stack_reset_on_return">Set ulang saat dikembalikan</string>
+    <string name="widget_stack_widgets_header">Widget · seret untuk mengatur ulang</string>
+    <string name="widget_stack_no_widgets">Belum ada widget. Gunakan Add widget untuk memilih satu.</string>
+    <string name="widget_resize_title">Berukuran ulang %1$s</string>
+    <string name="action_done">Terwujud</string>
+    <string name="settings_global_appearance">Penampilan global</string>
+    <string name="settings_edit_theme">Mengedit tema</string>
+    <string name="settings_launcher_theme_label">Tema peluncuran</string>
+    <string name="settings_adaptive_icons_title">Ikon adaptif</string>
+    <string name="settings_adaptive_icons_subtitle">Sesuai bentuk ikon Anda</string>
+    <string name="settings_shape_heading">Bentuk</string>
+    <string name="settings_folder_icons">Ikon folder</string>
+    <string name="settings_icon_pack_title">Paket ikon</string>
+    <string name="settings_font_preview_sample">Teres Launcher · Aa 123</string>
+    <string name="settings_icon_size_label">Ukuran ikon</string>
+    <string name="settings_dp_value">%1$d Dp</string>
+    <string name="settings_icon_size_cd">Ukuran ikon %1$d Dp</string>
+    <string name="settings_icon_size_summary">Mengubah ikon Home dan dock bersama.</string>
+    <string name="settings_double_tap_title">Ketuk ganda</string>
+    <string name="welcome_mode_title">Pilih cara Anda menggunakan Haven</string>
+    <string name="welcome_mode_subtitle">Pilih modul yang Anda inginkan aktif pada perangkat ini. Anda dapat beralih mode kapan saja di Setelan.</string>
+    <string name="welcome_mode_recommended">Disarankan</string>
+    <string name="welcome_mode_both_title">Peluncuran &amp; Isolasi</string>
+    <string name="welcome_mode_both_desc">Penggunaan Haven sebagai layar utama dan laci aplikasi Anda dengan built-in Haven Isolasi aplikasi kubah.</string>
+    <string name="welcome_mode_launcher_title">Peluncur saja</string>
+    <string name="welcome_mode_launcher_desc">Gunakan layar utama yang dapat disesuaikan, widget, gerakan, dan laci aplikasi cepat tanpa UI isolasi profil kerja.</string>
+    <string name="welcome_mode_isolation_title">Hanya isolasi</string>
+    <string name="welcome_mode_isolation_desc">Simpan layar utama Anda saat ini dan mengelola aplikasi terisolasi, pembekuan, dan File Shuttle di dalam Haven.</string>
+    <string name="welcome_mode_continue">Lanjutkan</string>
+    <string name="welcome_mode_apply">Aplikasi mode</string>
+    <string name="settings_experience_mode_title">Mode pengalaman</string>
+    <string name="settings_experience_mode_pref_title">Haven Mode pengalaman</string>
+    <string name="mode_isolation_disabled_hint">Fitur isolasi tersembunyi dalam mode hanya peluncur.</string>
+    <string name="work_service_unavailable">Berhubung kembali Haven untuk melanjutkan profil kerja aktif.</string>
+    <string name="no_activity_for_link">Tidak ada aplikasi yang terpasang yang bisa membuka tautan ini.</string>
+    <string name="settings_work_debugging">Memungkinkan debugging profil kerja (ADB dan Shizuku)</string>
+    <string name="settings_work_debugging_desc">Kontrol debugging akses ke profil kerja. Shizuku Permit pengaturan dan aplikasi dikelola secara terpisah di Shizuku.</string>
+    <string name="settings_work_debugging_warning">Berwenang ADB klien dan Shizuku aplikasi dapat mendapatkan akses yang lebih tinggi ke aplikasi kerja dan data. hanya memungkinkan ini jika Anda mempercayai perangkat dan aplikasi dengan akses debugging.</string>
+    <string name="settings_work_debugging_failed">Android tidak menerapkan kebijakan debugging profil kerja yang diminta.</string>
+    <string name="freeze_state_failed">Tidak bisa mengubah keadaan beku %1$s.</string>
+    <string name="freeze_all_partial">Beberapa aplikasi kerja tidak bisa dibekukan. Aplikasi yang dilindungi dihindari.</string>
+    <string name="app_operation_failed">Android tidak dapat menyelesaikan operasi paket.</string>
+    <string name="setup_shizuku_title">Mengaturan profil kerja dengan Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven dapat membuat profil yang dikelola atau menyelesaikan profil yang dimiliki. Jika satu profil kerja yang ada tidak memiliki administrator, Haven Profil yang dikelola oleh aplikasi lain dibiarkan sendirian. Mulai Shizuku melalui kabel atau USB debugging sebelum melanjutkan.</string>
+    <string name="setup_shizuku_continue">Lanjutkan dengan Shizuku</string>
+    <string name="setup_shizuku_working">Memverifikasi dan mengatur profil kerja...</string>
+    <string name="setup_shizuku_verifying">Menghubungkan ke Haven di dalam profil pekerjaan...</string>
+    <string name="setup_shizuku_unsupported">Jalur setup ini membutuhkan Android 12 atau lebih lanjut dan harus berjalan dari Android pengguna.</string>
+    <string name="setup_shizuku_not_running">Tidak bisa terhubung ke ShizukuMulai atau restart, lalu coba lagi.</string>
+    <string name="setup_shizuku_backend">Mulailah Shizuku V13 atau lebih baru menggunakan nirkabel atau USB debugging untuk pengaturan ini.</string>
+    <string name="setup_shizuku_permission_denied">Biarkan Haven di ShizukuAplikasi yang sah sebelum melanjutkan.</string>
+    <string name="setup_shizuku_failed">Haven tidak bisa menyelesaikan konfigurasi profil kerja. Lihatlah tahap di bawah ini atau salin detailnya.</string>
+    <string name="setup_shizuku_verify_failed">Haven tidak dapat terhubung ke profil kerja. Menyalakan profil kerja atau membuka kunci jika diminta, kemudian coba lagi. Detail pengaturan mengidentifikasi tahap Android sampai.</string>
+    <string name="settings_shizuku_setup_summary">Buat atau selesaikan profil kerja ketika Android Setup wizard tidak lengkap.</string>
+    <string name="setup_shizuku_stage_users">Tidak dapat memverifikasi Android daftar pengguna.</string>
+    <string name="setup_shizuku_stage_admin">Tidak bisa memverifikasi atau menetapkan administrator profil.</string>
+    <string name="setup_shizuku_stage_create">Tidak bisa membuat atau memulai profil kerja.</string>
+    <string name="setup_shizuku_stage_finish">Tidak bisa terhubung Haven profil pekerjaan.</string>
 </resources>

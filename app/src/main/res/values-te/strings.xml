@@ -10,9 +10,7 @@
     <string name="settings_translate">అనువాదం</string>
     <string name="setup_wizard_please_wait">దయచేసి వేచి ఉండండి…</string>
     <string name="list_item_disabled">[ఫ్రోజెన్] %s</string>
-    <string name="setup_wizard_ready_text">మేము ఇప్పుడు మీ కోసం షెల్టర్‌ని సెటప్ చేయడానికి సిద్ధంగా ఉన్నాము. మీ పరికరం Android 7 లేదా అంతకంటే తక్కువగా నడుస్తోంటే, మొదట మీ పరికరం \"Do Not Disturb\" మోడ్‌లో లేదని నిర్ధారించుకోండి, ఎందుకంటే మీరు సెటప్ ప్రక్రియను పూర్తి చేయడానికి తర్వాత ఒక నోటిఫికేషన్‌పై క్లిక్ చేయాలి.
-\n
-\nమీరు సిద్ధంగా ఉన్నప్పుడు, సెటప్ ప్రక్రియ ప్రారంభించడానికి \"తదుపరి\"పై క్లిక్ చేయండి.</string>
+    <string name="setup_wizard_ready_text">ఎంచుకోండి Android సిస్టమ్ విజర్డ్ లేదా ఉపయోగం Shizuku ఒక పని ప్రొఫైల్ను సృష్టించడం లేదా పూర్తి చేయడం.</string>
     <string name="settings_block_contacts_searching_desc">కార్య ప్రొఫైల్‌లోని సంప్రదింపులకు ప్రధాన ప్రొఫైల్ నుండి యాక్సెస్‌ను తిరస్కరించండి.</string>
     <string name="payment_stub_description">చెల్లింపు సేవ స్టబ్ (ఉపయోగించవద్దు)</string>
     <string name="setup_wizard_welcome_text">\"షెల్టర్\" అనేది ఇతర యాప్‌లను వేరుప్రొఫైల్‌లో నడపడంలో మీకు సహాయం చేసే యాప్. ఇది ఆండ్రాయిడ్‌లోని <b>వర్క్ ప్రొఫైల్</b> ఫీచర్‌ను ఉపయోగించడం ద్వారా పని చేస్తుంది.
@@ -30,11 +28,7 @@
     <string name="notifications_important">షెల్టర్ ముఖ్యమైనది</string>
     <string name="freeze_success">అనువర్తనం \"%s\" విజయవంతంగా ఫ్రిజ్ చేయబడింది</string>
     <string name="request_system_alert">షెల్టర్‌కు ఫైల్ షటిల్ సరిగ్గా పనిచేయడానికి <b>ఇతర యాప్‌లపై డ్రా చేయడం</b> అవసరం. \"ఓకే\" బటన్‌ను నొక్కిన తర్వాత డైలాగ్‌లో చూపించిన రెండు (వ్యక్తిగత / వర్క్) షెల్టర్ యాప్‌లకు ఈ అనుమతిని ఎనేబుల్ చేయండి. ఈ అనుమతి ఫైల్ షటిల్ సేవలను బ్యాక్‌గ్రౌండ్‌లో ప్రారంభించడానికి ఉపయోగించబడుతుంది.</string>
-    <string name="setup_wizard_action_required_text">మీరు ఇప్పుడు షెల్టర్ నుండి ఒక నోటిఫికేషన్‌ను చూడాలి. <b>దయచేసి ఆ నోటిఫికేషన్‌ను నొక్కండి</b> సెటప్ ప్రక్రియను ముగించడానికి.
-\n
-\nమీరు నోటిఫికేషన్‌ను చూడకపోతే, మీ పరికరం \"డో నాట్ డిస్టర్బ్\" మోడ్‌లో లేదు అని నిర్ధారించుకోండి మరియు నోటిఫికేషన్ సెంటర్‌ను కిందకి పుల్లండి.
-\n
-\nషెల్టర్‌ను రీసెట్ చేసి మళ్లీ ప్రారంభించడానికి, సెటింగ్స్‌లో షెల్టర్ యొక్క డేటాను క్లియర్ చేయవచ్చు.</string>
+    <string name="setup_wizard_action_required_text">ఒకప్పుడు Android మీరు పని ప్రొఫైల్ సెటప్ పూర్తి చేయమని అడుగుతుంది, నోటిఫికేషన్ నొక్కండి. మీరు కూడా ఉపయోగించవచ్చు Shizuku ఇప్పటికే ఉన్న ప్రొఫైల్ను తనిఖీ చేసి పూర్తిచేయడం.</string>
     <string name="create_freeze_all_shortcut">బ్యాచ్ ఫ్రీజ్ సత్వరం సృష్టించండి</string>
     <string name="clone_to_work_profile">షెల్టర్ (వర్క్ ప్రొఫైల్)కి క్లోన్ చేయండి</string>
     <string name="allow_cross_profile_widgets">ప్రధాన ప్రొఫైల్‌లో విజెట్‌లను అనుమతించండి</string>
@@ -47,13 +41,7 @@
     <string name="service_auto_freeze_title">ఆటో-ఫ్రీజ్ పెండింగ్‌లో ఉంది</string>
     <string name="allow_cross_profile_interaction">క్రాస్-ప్రొఫైల్ ఇంటరాక్షన్‌ను అనుమతించండి</string>
     <string name="settings_about">గురించి</string>
-    <string name="setup_wizard_failed_text">మేము మీ కోసం షెల్టర్‌ను సెటప్ చేయలేకపోయామని మీకు తెలియజేయడానికి మాకు దురదృష్టం ఉంది.
-\n
-\nమీ పరికరంలో ఇప్పటికే ఒక వర్క్ ప్రొఫైల్ ఉంటే, అది షెల్టర్ యొక్క గత ఇన్స్టాలేషన్ లేదా మరొక అనువర్తనంలోనూ, షెల్టర్ ముందుకు సాగడానికి ముందు దాన్ని సెటింగ్‌లలో -&gt; ఖాతా ద్వారా తొలగించాలి.
-\n
-\nలేకపోతే, మీరు సెటప్‌ను చేతితో రద్దు చేయకపోతే, సెటప్ విఫలమైన కారణం సాధారణంగా చాలా మార్పులు చేసిన సిస్టమ్ లేదా షెల్టర్ మరియు ఇతర వర్క్ ప్రొఫైల్ మేనేజర్ల మధ్య సంకర్షణగా ఉంటుంది. దురదృష్టవశాత్తు, దీనిపై మేము చేసేMuch చేయడం లేదు.
-\n
-\nమీరైతే \"తదుపరి\"పై క్లిక్ చేసి బయటకు వెళ్ళండి.</string>
+    <string name="setup_wizard_failed_text">Android సెటప్ పూర్తి కాలేదు. Shizuku ఒక పని ప్రొఫైల్ను తొలగించడం దానిలోని అనువర్తనాలు మరియు డేటాను తొలగిస్తుంది.</string>
     <string name="miui_cannot_clone">MIUIలో మరో ప్రొఫైలుకు నాన్-సిస్టమ్ యాప్‌లను క్లోన్ చేయడం ప్రస్తుతం సాధ్యం కాదు. దయచేసి మీ సిస్టమ్ యొక్క యాప్ స్టోర్ (ఉదాహరణకు, <b>ప్లే స్టోర్</b>)ని ఇతర ప్రొఫైలుకు క్లోన్ చేసి, అక్కడ నుండి యాప్‌లను ఇన్‌స్టాల్ చేయండి.</string>
     <string name="service_title">షెల్టర్ సేవ</string>
     <string name="batch_operation">బ్యాచ్ ఆపరేషన్</string>
@@ -88,11 +76,7 @@
     <string name="auto_freeze">ఆటో ఫ్రీజ్</string>
     <string name="service_desc">షెల్టర్ ఇప్పుడు నడుస్తోంది…</string>
     <string name="settings_auto_freeze_delay">ఆటో ఫ్రిజ్ ఆలస్యం</string>
-    <string name="setup_wizard_compatibility_text">షెల్టర్ AOSP లాంటి ఆండ్రాయిడ్ డెరివేటివ్‌లపై అభివృద్ధి చేయబడింది మరియు పరీక్షించబడింది. ఇందులో AOSP (ఆండ్రాయిడ్ ఓపెన్ సోర్స్ ప్రాజెక్ట్), Google Android (Pixelsపై), మరియు <b>LineageOS వంటి AOSP ఆధారిత ఓపెన్ సోర్స్ కస్టమ్ ROMలు</b> ఎక్కువగా ఉన్నాయి. మీ ఫోన్ పై ఉంచిన ఆండ్రాయిడ్ డెరివేటివ్‌లలో ఏదైనా ఉంటే, అభినందనలు! షెల్టర్ మీ పరికరంలో సరిగా పనిచేసే అవకాశం ఉంది.
-\n
-\nకొంతమంది పరికర తయారీదారులు ఆండ్రాయిడ్ కోడ్ బేస్‌లో చాలా దూకుడైన అనుకూలీకరణలు ప్రవేశపెడతారు, ఇది సంగర్షణలు, అనుకూలత సమస్యలు మరియు అనూహ్య ప్రవర్తనకు కారణమవుతుంది. కొంతమంది కస్టమ్ ROMలు కూడా అనుకూలతను విచ్ఛిన్నం చేసే మార్పులను ప్రవేశపెట్టవచ్చు, కానీ సాధారణంగా ఇవి ఫోన్ తయారీదారుల మార్పులతో పోలిస్తే చాలా అరుదుగా జరుగుతాయి.
-\n
-\nషెల్టర్ కేవలం సిస్టమ్ అందించే వర్క్ ప్రొఫైల్ ఫీచర్‌కు ఇన్టర్ఫేస్ మాత్రమే. సిస్టమ్ అందించే ఫీచర్ పనిచేయకపోతే లేదా ప్రామాణికం కాకపోతే, <b>షెల్టర్ స్వతహాగా ఆ సమస్యను పరిష్కరించలేము</b>. మీరు ప్రస్తుతం వర్క్ ప్రొఫైల్‌లను విరమించడానికి ప్రసిద్ధి చెందిన విక్రేత-మార్పుచేసిన ఆండ్రాయిడ్ వర్షన్‌ను ఉపయోగిస్తున్నట్లయితే, <b>మీకు హెచ్చరిక ఇచ్చాము</b>. అయినప్పటికీ మీరు కొనసాగవచ్చు, కానీ ఈ పరిస్థితులలో షెల్టర్ సరైన ప్రవర్తనకాని గ్యారంటీ లేదు.</string>
+    <string name="setup_wizard_compatibility_text">Android సెటప్ విక్రేత ROM లలో భిన్నంగా ప్రవర్తించగలదు. సిస్టమ్ విజర్డ్ పూర్తి చేయలేకపోతే, సెటప్ను ఎంచుకోండి Shizuku లేదా సెటప్ వివరాలను కాపీ చేయండి. ఏదైనా ఇప్పటికే ఉన్న పని ప్రొఫైల్ మరియు దాని డేటాను ఉంచండి.</string>
     <string name="request_usage_stats">షెల్టర్‌కు ఇది చేయడానికి <b>ఉపయోగం స్థితులు</b> అనుమతి అవసరం. \"ఓకే\" బటన్‌ను నొక్కిన తర్వాత డైలాగ్‌లో చూపిన రెండు షెల్టర్ యాప్‌లకు ఈ అనుమతిని ఎనేబుల్ చేయండి. అది చేయనట్లయితే, ఈ ఫీచర్ సరిగ్గా పనిచేయదు.</string>
     <string name="setup_wizard_permissions">అనుమతుల గురించి ఒక మాట</string>
     <string name="install_app_to_profile_success">వర్క్ ప్రొఫైల్‌లో అప్లికేషన్ ఇన్‌స్టాలేషన్ పూర్తి చేయబడింది.</string>
@@ -110,4 +94,146 @@
     <string name="show_all">అన్ని యాప్‌లను చూపించు</string>
     <string name="freeze_all_shortcut">ఫ్రీజ్ చేయండి</string>
     <string name="format_minutes">%d నిమిషాలు</string>
+    <string name="setup_wizard_back">తిరిగి</string>
+    <string name="setup_wizard_next">తదుపరి</string>
+    <string name="setup_copy_diagnostics">కాపీ వివరాలు</string>
+    <string name="setup_diagnostics_copied">సరఫరా వివరాలు కాపీ.</string>
+    <string name="manage_app_restrictions">అనువర్తన పరిమితులను నిర్వహించండి</string>
+    <string name="settings_cross_profile_picker">ప్రొఫైల్ల మధ్య ఫైల్ ఎంపికను అనుమతించండి</string>
+    <string name="settings_cross_profile_picker_desc">అనువర్తనాలు ఇతర ప్రొఫైల్ నుండి ఫైళ్ళను అభ్యర్థించడానికి అనుమతిస్తుంది Androidయాక్సెస్ మీరు ఎంచుకున్న ఫైళ్ళకు పరిమితం మరియు డిఫాల్ట్గా నిలిపివేయబడింది.</string>
+    <string name="managed_restrictions_title">నిర్వహణ పరిమితులుః %1$s</string>
+    <string name="managed_restrictions_none">ఈ యాప్ సవరించదగిన నిర్వహించదగిన పరిమితులను ప్రచురించదు.</string>
+    <string name="managed_restrictions_unsupported">ఈ పరిమితి ఒక నికర ఆకృతిని ఉపయోగిస్తుంది Haven ఇంకా సవరించలేను.</string>
+    <string name="managed_restrictions_saved">యాప్ పరిమితులను నిర్వహించడం సేవ్ చేయబడింది.</string>
+    <string name="managed_restrictions_save_failed">ఈ అనువర్తనం పరిమితులు సేవ్ చేయలేకపోయాము.</string>
+    <string name="managed_restrictions_load_failed">ఈ యాప్ కోసం నిర్వహించబడిన పరిమితులను లోడ్ చేయలేకపోయాము.</string>
+    <string name="managed_restrictions_enabled">పై</string>
+    <string name="managed_restrictions_disabled">ఆపివేయండి</string>
+    <string name="app_operation_cancelled">అప్లికేషన్ ఆపరేషన్ రద్దు చేయబడింది లేదా ప్రారంభించలేకపోయింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="isolation_manager_title">Haven ఐసోలేషన్ మేనేజర్</string>
+    <string name="launcher_settings_title">Haven సెట్టింగులు</string>
+    <string name="icon_group_widget_description">మీ వాల్పేపర్ చుట్టూ అమర్చిన 4×4 అనువర్తన చిహ్నాల సమూహం.</string>
+    <string name="battery_widget_description">బ్యాటరీ స్థాయి స్పందించే విడ్జెట్, ఇది పరిమాణం మార్చుకునేటప్పుడు ఆకారాన్ని మారుస్తుంది.</string>
+    <string name="vault_widget_description">త్వరిత స్థితి, Haven వాల్ట్ యాక్సెస్, మరియు ఒక నొక్కండి ఒంటరిగా అనువర్తనాలు కోసం అన్ని ఫ్రీజ్.</string>
+    <string name="feed_title">మీ ఫీడ్</string>
+    <string name="apps_title">అనువర్తనాలు</string>
+    <string name="folder_label">ఫోల్డర్</string>
+    <string name="accessibility_action_service_label">Haven వ్యవస్థ చర్యలు</string>
+    <string name="accessibility_action_service_description">అనుమతిస్తుంది Haven తెరవడానికి Android సిస్టమ్ ప్యానెల్లు, ఇటీవల చూపుటకు, మరియు మీరు ఆ చర్యలు ఎంచుకున్నప్పుడు స్క్రీన్ లాక్. Haven స్క్రీన్ కంటెంట్ను తిరిగి పొందడం లేదా యాక్సెస్ ఇవెంట్ నోటిఫికేషన్లపై చర్య తీసుకోవడం లేదు.</string>
+    <string name="widget_battery_content_description">బ్యాటరీ స్థాయి</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">యాప్ సత్వరమార్గం</string>
+    <string name="widget_icon_group_empty_hint">విడ్జెట్ సెట్టింగులలో అనువర్తనాలను ఎంచుకోండి</string>
+    <string name="widget_vault_title">Haven టోల్</string>
+    <string name="widget_vault_checking">ప్రొఫైల్ తనిఖీ.</string>
+    <string name="widget_vault_open_button">టోల్</string>
+    <string name="widget_vault_freeze_button">స్తంభింపచేయడం</string>
+    <string name="quick_settings_show_all">అన్ని సెట్టింగులను చూపించు</string>
+    <string name="quick_settings_home_screen">హోమ్ స్క్రీన్</string>
+    <string name="quick_settings_highlight_notifications">క్రియాశీల నోటిఫికేషన్లను కలిగి ఉన్న అనువర్తనాలను హైలైట్ చేయండి.</string>
+    <string name="gesture_sheet_title">సంజ్ఞలు</string>
+    <string name="gesture_assign_action_title">చర్యను కేటాయించడం %1$s</string>
+    <string name="gesture_back_widgets">‹ విడ్జెట్లు</string>
+    <string name="icon_editor_title">ఐకాన్ సవరించు</string>
+    <string name="icon_editor_pack_studio">ఐకాన్ ప్యాక్ స్టూడియోతో సవరించు</string>
+    <string name="icon_group_config_title">ఐకాన్ గ్రూప్</string>
+    <string name="icon_group_config_subtitle">16 అప్లికేషన్లను ఎంచుకుని, వాటిని 4×4 విడ్జెట్లో అమర్చండి.</string>
+    <string name="icon_group_config_layout">లేఅవుట్</string>
+    <string name="icon_group_config_add_to_home">హోమ్ కు జోడించండి</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="one">%1$d / %2$d ఎంపిక</item>
+        <item quantity="other">%1$d / %2$d ఎంపిక</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">అనువర్తనాలను ఎంచుకోండి · పువ్వు, గ్రిడ్, హనీకామ్ లేదా ఆర్క్ · 4×4</string>
+    <string name="widget_picker_calendar_sample">క్యాలెండర్</string>
+    <string name="widget_picker_stack_title">విడ్జెట్ స్టాక్</string>
+    <string name="widget_picker_stack_summary">విడ్జెట్ల మధ్య స్విప్ · క్షితిజ సమాంతర లేదా నిలువు</string>
+    <string name="widget_picker_battery_sizes">స్పందించే · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">ప్రొఫైల్ స్థితి · ఓపెన్ వాల్ట్ · అన్నీ ఫ్రీజ్ చేయండి</string>
+    <string name="widget_picker_work_profile_label">Haven (పని ప్రొఫైల్)</string>
+    <string name="home_weather_prompt">వాతావరణం కోసం ట్యాప్ చేయండి</string>
+    <string name="home_drawer_title">అన్ని అనువర్తనాలు</string>
+    <string name="home_drawer_tab_personal">వ్యక్తిగత</string>
+    <string name="home_drawer_tab_vault">Haven టోల్</string>
+    <string name="vault_state_unprovisioned_title">పని ప్రొఫైల్ను ఏర్పాటు చేయలేదు</string>
+    <string name="vault_state_unprovisioned_subtitle">అనువర్తనాలను క్లోన్ చేసి, ఫ్రీజ్ చేయడానికి వేరుచేయబడిన వర్క్ ప్రొఫైల్ను సృష్టించండి.</string>
+    <string name="vault_action_setup">ఏర్పాటు</string>
+    <string name="vault_state_pending_title">సెట్ అప్ వేచి</string>
+    <string name="vault_state_pending_subtitle">రిజర్వేషన్ నోటిఫికేషన్ లేదా పునఃప్రారంభం సెటప్ నొక్కండి.</string>
+    <string name="vault_action_resume">పునఃప్రారంభం</string>
+    <string name="vault_state_paused_title">పని ప్రొఫైల్ నిలుపుదల</string>
+    <string name="vault_state_paused_subtitle">వేరు వేరు యాప్లు, నేపథ్య ఉద్యోగాలు నిలిపివేయబడ్డాయి.</string>
+    <string name="vault_action_pause">విరామం</string>
+    <string name="folder_empty_title">ఈ ఫోల్డర్ ఖాళీగా ఉంది</string>
+    <string name="folder_empty_subtitle">ఇక్కడ చిహ్నాలను జోడించడం ప్రారంభించడానికి \"+\" బటన్ను నొక్కండి</string>
+    <string name="folder_add_icon_title">చిహ్నాన్ని జోడించండి</string>
+    <string name="folder_add_all_apps">అన్ని అనువర్తనాలు</string>
+    <string name="action_add">జోడించండి</string>
+    <string name="home_battery_label">బ్యాటరీ</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">ఖాళీ స్టాక్, కాన్ఫిగర్ చేయడానికి నొక్కండి</string>
+    <string name="widget_stack_intro">విడ్జెట్లను స్టాక్కు జోడించండి, ఆపై వాటిని క్రమం చేయడానికి నొక్కండి మరియు లాగండి.</string>
+    <string name="widget_stack_scroll_orientation">స్క్రోల్ దిశ</string>
+    <string name="widget_stack_orientation_horizontal">హారిజోంటల్</string>
+    <string name="widget_stack_orientation_vertical">నిలువు</string>
+    <string name="widget_stack_auto_rotate">ఆటో తిరిగే విడ్జెట్లు</string>
+    <string name="widget_stack_switch_interval">స్విచ్ ఇంటర్వెల్ ·  %1$dఎస్</string>
+    <string name="widget_stack_reset_on_return">తిరిగి వచ్చినప్పుడు రీసెట్</string>
+    <string name="widget_stack_widgets_header">విడ్జెట్లు · లాగండి క్రమం మార్చుటకు</string>
+    <string name="widget_stack_no_widgets">ఇంకా విడ్జెట్ లేదు. ఒకదాన్ని ఎంచుకోవడానికి Add విడ్జెట్ను ఉపయోగించండి.</string>
+    <string name="widget_resize_title">పరిమాణాన్ని మార్చు %1$s</string>
+    <string name="action_done">పూర్తి</string>
+    <string name="settings_global_appearance">ప్రపంచవ్యాప్త ప్రదర్శన</string>
+    <string name="settings_edit_theme">థీమ్ను సవరించు</string>
+    <string name="settings_launcher_theme_label">లాంచర్ థీమ్</string>
+    <string name="settings_adaptive_icons_title">అనుగుణ్య చిహ్నాలు</string>
+    <string name="settings_adaptive_icons_subtitle">మీ చిహ్నాలు ఆకారం అనుకూలీకరించు</string>
+    <string name="settings_shape_heading">ఆకారం</string>
+    <string name="settings_folder_icons">ఫోల్డర్ చిహ్నాలు</string>
+    <string name="settings_icon_pack_title">ఐకాన్ ప్యాక్</string>
+    <string name="settings_font_preview_sample">టెరెస్ లాంచర్ · Aa 123</string>
+    <string name="settings_icon_size_label">చిహ్నం పరిమాణం</string>
+    <string name="settings_dp_value">%1$d డిపి</string>
+    <string name="settings_icon_size_cd">చిహ్నం పరిమాణం %1$d డిపి</string>
+    <string name="settings_icon_size_summary">హోమ్ మరియు డాక్ చిహ్నాలను కలిసి మార్చండి.</string>
+    <string name="settings_double_tap_title">డబుల్ ట్యాప్</string>
+    <string name="welcome_mode_title">మీరు ఎలా ఉపయోగించాలో ఎంచుకోండి Haven</string>
+    <string name="welcome_mode_subtitle">ఈ పరికరంలో మీరు యాక్టివ్ కావాలనుకునే మాడ్యూళ్ళను ఎంచుకోండి. మీరు సెట్టింగులలో ఏ సమయంలోనైనా మోడ్లను మార్చవచ్చు.</string>
+    <string name="welcome_mode_recommended">సిఫార్సు</string>
+    <string name="welcome_mode_both_title">లాంచర్ &amp; ఐసోలేషన్</string>
+    <string name="welcome_mode_both_desc">ఉపయోగించడం Haven అంతర్నిర్మిత తో మీ హోమ్ స్క్రీన్ మరియు అనువర్తనం డ్రాయర్ Haven వాల్ట్ అనువర్తనం విడిగా.</string>
+    <string name="welcome_mode_launcher_title">లాంచర్ మాత్రమే</string>
+    <string name="welcome_mode_launcher_desc">పని ప్రొఫైల్ ఐసోలేషన్ UI లేకుండా అనుకూలీకరించదగిన హోమ్ స్క్రీన్, విడ్జెట్లు, జీస్టులు మరియు శీఘ్ర అనువర్తన డ్రాయర్ను ఉపయోగించండి.</string>
+    <string name="welcome_mode_isolation_title">ఒంటరిగా</string>
+    <string name="welcome_mode_isolation_desc">మీ ప్రస్తుత హోమ్ స్క్రీన్ను ఉంచండి మరియు అంతర్గత అనువర్తనాలను, ఫ్రీజింగ్ మరియు ఫైల్ షటిల్ను నిర్వహించండి Haven.</string>
+    <string name="welcome_mode_continue">కొనసాగింపు</string>
+    <string name="welcome_mode_apply">మోడ్ను అమలు చేయండి</string>
+    <string name="settings_experience_mode_title">అనుభవం మోడ్</string>
+    <string name="settings_experience_mode_pref_title">Haven అనుభవం మోడ్</string>
+    <string name="mode_isolation_disabled_hint">ఐసోలేషన్ ఫీచర్లు లాంచర్-మాత్రమే మోడ్లో దాగి ఉంటాయి. వాటిని ఎక్స్పీరియన్స్ మోడ్ సెట్టింగులలో ప్రారంభించండి.</string>
+    <string name="work_service_unavailable">పునఃసంసంధానం Haven ఒక క్రియాశీల పని ప్రొఫైల్ కొనసాగుతుంది.</string>
+    <string name="no_activity_for_link">ఇన్స్టాల్ చేసిన యాప్ ఈ లింక్ను తెరవదు.</string>
+    <string name="settings_work_debugging">పని ప్రొఫైల్ను డిబగ్ చేయడానికి అనుమతించు (ADB మరియు Shizuku)</string>
+    <string name="settings_work_debugging_desc">పని ప్రొఫైల్కు యాక్సెస్ డిబగ్ నియంత్రణలు. Shizuku సెటప్ మరియు అప్లికేషన్ అనుమతులు విడిగా నిర్వహించబడతాయి Shizuku.</string>
+    <string name="settings_work_debugging_warning">అధికారం ADB వినియోగదారులు మరియు Shizuku అనువర్తనాలు పని అనువర్తనాలు మరియు డేటాకు అధిక ప్రాప్యతను పొందవచ్చు. మీరు డిబగ్గింగ్ యాక్సెస్ ఉన్న పరికరం మరియు అనువర్తనాలను విశ్వసించినట్లయితే మాత్రమే దీన్ని ప్రారంభించవచ్చు.</string>
+    <string name="settings_work_debugging_failed">Android అభ్యర్థించిన వర్క్ ప్రొఫైల్ డిబగ్గింగ్ విధానాన్ని అమలు చేయలేదు.</string>
+    <string name="freeze_state_failed">మంచు స్థితిని మార్చలేకపోయింది %1$s.</string>
+    <string name="freeze_all_partial">కొన్ని పని అనువర్తనాలను స్తంభింపజేయలేకపోయాము. రక్షణాత్మక అనువర్తనాలను దాటవేయడం జరిగింది.</string>
+    <string name="app_operation_failed">Android ప్యాకేజీ ఆపరేషన్ను పూర్తి చేయలేకపోయింది.</string>
+    <string name="setup_shizuku_title">పని ప్రొఫైల్ను ఏర్పాటు చేయండి Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven ఒక నిర్వాహక ప్రొఫైల్ను సృష్టించవచ్చు లేదా దాని స్వంత ప్రొఫైల్ను పూర్తి చేయవచ్చు. Haven యాప్స్ మరియు డేటాను యాజమాన్యం చేసుకోవచ్చు. మరొక యాప్ నిర్వహించే ప్రొఫైల్స్ ఒంటరిగా ఉంటాయి. ప్రారంభించండి Shizuku వైర్లెస్ ద్వారా లేదా USB కొనసాగడానికి ముందు డిబగ్.</string>
+    <string name="setup_shizuku_continue">కొనసాగించు Shizuku</string>
+    <string name="setup_shizuku_working">పని ప్రొఫైల్ తనిఖీ మరియు ఏర్పాటు ...</string>
+    <string name="setup_shizuku_verifying">కు కనెక్ట్ Haven పని ప్రొఫైల్ లోపల...</string>
+    <string name="setup_shizuku_unsupported">ఈ సెటప్ మార్గం అవసరం Android 12 లేదా తరువాత మరియు ప్రాథమిక నుండి అమలు చేయాలి Android వాడుకరి.</string>
+    <string name="setup_shizuku_not_running">కనెక్ట్ కాలేదు Shizuku. ప్రారంభించండి లేదా పునఃప్రారంభించుము, అప్పుడు మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="setup_shizuku_backend">ప్రారంభించండి Shizuku v13 లేదా తరువాత వైర్లెస్ లేదా USB ఈ సెటప్ కోసం డిబగ్.</string>
+    <string name="setup_shizuku_permission_denied">అనుమతించు Haven లో Shizukuకొనసాగింపుకు ముందు అనుమతి పొందిన అనువర్తనాలు.</string>
+    <string name="setup_shizuku_failed">Haven పని ప్రొఫైల్ను కాన్ఫిగర్ చేయలేకపోయాము. దిగువ దశను సమీక్షించండి లేదా వివరాలను కాపీ చేయండి.</string>
+    <string name="setup_shizuku_verify_failed">Haven పని ప్రొఫైల్కు కనెక్ట్ కాలేదు. పని ప్రొఫైల్ను ఆన్ చేయండి లేదా దాన్ని అన్లాక్ చేయండి, అప్పుడు మళ్లీ ప్రయత్నించండి. సెటప్ వివరాలు దశను గుర్తించాయి Android చేరుకుంది.</string>
+    <string name="settings_shizuku_setup_summary">ఒక పని ప్రొఫైల్ను సృష్టించండి లేదా పూర్తి చేయండి Android సెటప్ విజర్డ్ అసంపూర్ణమైనది.</string>
+    <string name="setup_shizuku_stage_users">ఈ నివేదికను ధృవీకరించలేకపోయాను Android వాడుకరి జాబితా.</string>
+    <string name="setup_shizuku_stage_admin">ప్రొఫైల్ నిర్వాహకుడిని ధృవీకరించలేకపోయాము లేదా కేటాయించలేకపోయాము.</string>
+    <string name="setup_shizuku_stage_create">పని ప్రొఫైల్ను సృష్టించలేకపోయాను లేదా ప్రారంభించలేకపోయాను.</string>
+    <string name="setup_shizuku_stage_finish">కనెక్ట్ కాలేదు Haven పని ప్రొఫైల్కు.</string>
 </resources>

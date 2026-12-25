@@ -80,27 +80,162 @@
 \n
 \nNiektóre zaawansowane funkcje Havena mogą wymagać więcej uprawnień <b>poza</b> profilem roboczym. Gdy zajdzie taka potrzeba, Haven poprosi o uprawnienia konieczne do działania wybranej funkcji.</string>
     <string name="setup_wizard_compatibility">Kompatybilność</string>
-    <string name="setup_wizard_compatibility_text">Haven jest tworzony i testowany na pochodnych AOSP. Zaliczają się do nich: AOSP (Android Open Source Project), Google Android (na Pixelach oraz &lt;b&gt;większość opartych na AOSP otwartoźródłowych systemów,&lt;/b&gt; takich jak LineageOS. Jeśli na swoim telefonie masz jedną z wersji Androida wymienionych powyżej — gratulacje! Haven prawdopodobnie zadziała poprawnie na twoim urządzeniu.
-\n
-\nNiektórzy producenci urządzeń przeprowadzają bardzo inwazyjne zmiany w bazowym kodzie Androida, doprowadzając do konfliktów, niezgodności i nieprzewidywalnych zachowań. Niektóre systemy niezwiązane z producentami również mogą wprowadzać zmiany psujące kompatybilność, ale generalnie zdarza się to rzadziej niż problemy z modyfikacjami producentów.
-\n
-\nHaven jest zaledwie interfejsem dla profilu roboczego zapewnionego przez system. Jeśli funkcja dostarczona przez system jest popsuta lub niestandardowa, &lt;b&gt;Haven tego magicznie nie naprawi./b&gt; Jeśli używasz zmodyfikowanej przez producenta wersji Androida, która znana jest z psucia profili roboczych, &lt;b&gt;otrzymałeś/aś ostrzeżenie.&lt;/b&gt; Oczywiście, możesz kontynuować, ale nie ma żadnej gwarancji, że Haven będzie funkcjonować poprawnie w takich warunkach.</string>
-    <string name="setup_wizard_failed_text">Przykro nam, ale nie udało nam się skonfigurować Havena dla ciebie.
-\n
-\nJeśli nie anulowałeś konfiguracji ręcznie, powodem niepowodzenia jest najczęściej mocno zmodyfikowany system lub konflikt pomiędzy Havenem a innymi menadżerami profilu roboczego. Niestety nie możemy z tym nic zrobić.
-\n
-\nNaciśnij Dalej by wyjść.</string>
-    <string name="setup_wizard_ready_text">Jesteśmy gotowi by skonfigurować Havena dla ciebie. Najpierw upewnij się, że urządzenie <b>nie jest</b> w trybie Nie Przeszkadzać, ponieważ konieczne będzie <b>kliknięcie na powiadomienie</b> w celu zakończenia konfiguracji.
-\n
-\nGdy będziesz gotowy/a, naciśnij \"Dalej\" by rozpocząć proces konfiguracji.</string>
+    <string name="setup_wizard_compatibility_text">Android konfiguracja może zachowywać się inaczej na systemach ROM. Jeśli wizard systemu nie może skończyć, wybierz konfigurację z Shizuku Utrzymuj istniejący profil pracy i jego dane.</string>
+    <string name="setup_wizard_failed_text">Android - Wykorzystanie Shizuku Aby sprawdzić istniejący profil pracy lub skopiować szczegóły, aby zobaczyć, gdzie ustawienie się zatrzymało.</string>
+    <string name="setup_wizard_ready_text">Wybierz Android wizard systemu lub użycie Shizuku tworzenie lub zakończenie profilu pracy.</string>
     <string name="setup_wizard_please_wait">Proszę czekać…</string>
     <string name="setup_wizard_please_wait_text">Próbujemy przygotować profil roboczy i skonfigurować Haven na twoim urządzeniu.</string>
     <string name="setup_wizard_failed">Konfiguracja nieudana</string>
     <string name="setup_wizard_action_required">Wymagane działanie</string>
-    <string name="setup_wizard_action_required_text">Powinieneś teraz widzieć powiadomienie od Havena. <b>Naciśnij na to powiadomienie</b> by zakończyć proces konfiguracji.
-\n
-\nJeśli nie widzisz powiadomienia upewnij się, że nie masz włączonego trybu Nie Przeszkadzać lub spróbuj rozwinąć centrum powiadomień.
-\n
-\nBy zresetować Havena i zacząć od nowa możesz wyczyścić dane Havena w Ustawieniach.</string>
+    <string name="setup_wizard_action_required_text">Jeżeli Android poproszy, aby zakończyć konfigurację profilu pracy, kliknij powiadomienie. Shizuku sprawdzenie i zakończenie istniejącego profilu.</string>
     <string name="setup_wizard_ready">Gotowy/a?</string>
+    <string name="setup_wizard_back">Wracając</string>
+    <string name="setup_wizard_next">Następny</string>
+    <string name="payment_stub_description">Wykorzystanie usług płatniczych (nie używanie)</string>
+    <string name="setup_copy_diagnostics">Szczegóły kopiowane</string>
+    <string name="setup_diagnostics_copied">Dokładności dostarczania kopiowane.</string>
+    <string name="allow_cross_profile_interaction">Wystarczy włączyć aplikacje</string>
+    <string name="manage_app_restrictions">Zarządzanie ograniczeniami aplikacji</string>
+    <string name="settings_cross_profile_picker">Wystarczy wybór plików między profili</string>
+    <string name="settings_cross_profile_picker_desc">Pozwala aplikacjom na żądanie plików z innego profilu przez AndroidDostęp jest ograniczony do wybranych plików i jest domyślnie wyłączony.</string>
+    <string name="managed_restrictions_title">Zalecenia zarządzane: %1$s</string>
+    <string name="managed_restrictions_none">Ta aplikacja nie publikuje edytowanych ograniczeń zarządzanych.</string>
+    <string name="managed_restrictions_unsupported">W tym ograniczeniu wykorzystuje się format włożony, który Haven Nie mogę jeszcze edytować.</string>
+    <string name="managed_restrictions_saved">Zapisywane ograniczenia aplikacji.</string>
+    <string name="managed_restrictions_save_failed">Nie mogłem zapisać tych ograniczeń aplikacji.</string>
+    <string name="managed_restrictions_load_failed">Nie udało się założyć zarządzanych ograniczeń dla tej aplikacji.</string>
+    <string name="managed_restrictions_enabled">Włączony</string>
+    <string name="managed_restrictions_disabled">Wyłącz</string>
+    <string name="settings_payment_stub">Wykład płatności</string>
+    <string name="settings_payment_stub_desc">Włącz fałszywe NFC usługa płatnicza w profilu głównego, tak aby opcja \"płatności bezkontaktowe\" w ramach Ustawień - NFC W przypadku gdy użytkownik ma możliwość wyboru aplikacji płatniczej w profilu pracy, wprowadza się w ten sposób system, który umożliwia wybór aplikacji płatniczych w profilu pracy. Android błąd, który uniemożliwia wybór aplikacji płatniczej w profilu pracy, jeśli nie ma jej w profilu głównym.</string>
+    <string name="app_operation_cancelled">Operacja aplikacji została anulowana lub nie mogła zostać uruchomiona.</string>
+    <string name="format_minutes">%d min.</string>
+    <string name="isolation_manager_title">Haven Zarządca izolacji</string>
+    <string name="launcher_settings_title">Haven ustawienia</string>
+    <string name="icon_group_widget_description">Grupa ikon aplikacji 4×4 rozmieszczonych wokół tapety.</string>
+    <string name="battery_widget_description">Widget o poziomie akumulatora, który zmienia kształt w miarę jego przemiany.</string>
+    <string name="vault_widget_description">Szybki status, Haven Dostęp do sklepu i jedno naciśnięcie Freeze All dla izołowanych aplikacji.</string>
+    <string name="feed_title">Twoje żywność</string>
+    <string name="apps_title">Aplikacje</string>
+    <string name="folder_label">Pliki</string>
+    <string name="accessibility_action_service_label">Haven działania systemowe</string>
+    <string name="accessibility_action_service_description">Pozwala Haven otwierać Android w systemach, wyświetlać \"Recent\" i zamykać ekran, gdy wybierzesz te działania. Haven nie odbiera treści ekranu ani nie działa na podstawie powiadomień dotyczących zdarzeń dostępności.</string>
+    <string name="widget_battery_content_description">Poziom baterii</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">Skrót aplikacji</string>
+    <string name="widget_icon_group_empty_hint">Wybierz aplikacje w ustawieniach widgetów</string>
+    <string name="widget_vault_title">Haven Skarbiec</string>
+    <string name="widget_vault_checking">Sprawdzam profil...</string>
+    <string name="widget_vault_open_button">Skarbiec</string>
+    <string name="widget_vault_freeze_button">Zmrożenie</string>
+    <string name="quick_settings_show_all">Wyświetlać wszystkie ustawienia</string>
+    <string name="quick_settings_home_screen">Ekran główny</string>
+    <string name="quick_settings_highlight_notifications">Uwaga aplikacji, które mają aktywne powiadomienia.</string>
+    <string name="gesture_sheet_title">Żesty</string>
+    <string name="gesture_assign_action_title">Wydział działań do %1$s</string>
+    <string name="gesture_back_widgets">‹ Widgety</string>
+    <string name="icon_editor_title">Identyfikacja ikony</string>
+    <string name="icon_editor_pack_studio">Edycja za pomocą Icon Pack Studio</string>
+    <string name="icon_group_config_title">Grupa ikon</string>
+    <string name="icon_group_config_subtitle">Wybierz do 16 aplikacji i zorganizuj je w widżetu 4x4.</string>
+    <string name="icon_group_config_layout">Układ</string>
+    <string name="icon_group_config_add_to_home">Dodaj do domu</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="one">%1$d / %2$d wybrane</item>
+        <item quantity="few">%1$d / %2$d wybrane</item>
+        <item quantity="many">%1$d / %2$d wybrane</item>
+        <item quantity="other">%1$d / %2$d wybrane</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">Wybierz aplikacje · Kwiat, siatka, miód lub łuk · 4×4</string>
+    <string name="widget_picker_calendar_sample">Kalendarz</string>
+    <string name="widget_picker_stack_title">Wydatki</string>
+    <string name="widget_picker_stack_summary">Przewijanie między widgetami · Horyzontalne lub pionowe</string>
+    <string name="widget_picker_battery_sizes">Odpowiada · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">Status profilu · Otwórz skarbiec · Zamroż wszystkie</string>
+    <string name="widget_picker_work_profile_label">Haven (Profil pracy)</string>
+    <string name="home_weather_prompt">Uwaga na pogodę</string>
+    <string name="home_drawer_title">Wszystkie aplikacje</string>
+    <string name="home_drawer_tab_personal">Osobiste</string>
+    <string name="home_drawer_tab_vault">Haven Skarbiec</string>
+    <string name="vault_state_unprovisioned_title">Profil pracy nie ustawiony</string>
+    <string name="vault_state_unprovisioned_subtitle">Utwórz odizolowany profil pracy do klonowania i zamrożenia aplikacji.</string>
+    <string name="vault_action_setup">/Wyświetlać</string>
+    <string name="vault_state_pending_title">Wykład w oczekiwaniu</string>
+    <string name="vault_state_pending_subtitle">Kliknij powiadomienie o rezerwowaniu lub ustawienie przejścia.</string>
+    <string name="vault_action_resume">Przeczytaj</string>
+    <string name="vault_state_paused_title">Profil pracy wstrzymany</string>
+    <string name="vault_state_paused_subtitle">Izołowane aplikacje i prace w tle są zawieszone.</string>
+    <string name="vault_action_pause">Przestań</string>
+    <string name="folder_empty_title">Ten folder jest pusty</string>
+    <string name="folder_empty_subtitle">Kliknij przycisk \"+\" aby zacząć dodawać ikony tutaj</string>
+    <string name="folder_add_icon_title">Dodaj ikonę</string>
+    <string name="folder_add_all_apps">Wszystkie aplikacje</string>
+    <string name="action_add">Dodać</string>
+    <string name="home_battery_label">Bateria</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">Puste stack, naciśnij do konfiguracji</string>
+    <string name="widget_stack_intro">Dodaj widgety do stacka, a następnie naciśnij i przeciągnij, aby je przepisać.</string>
+    <string name="widget_stack_scroll_orientation">Orientacja światła</string>
+    <string name="widget_stack_orientation_horizontal">Wyrzuty</string>
+    <string name="widget_stack_orientation_vertical">Wersyjne</string>
+    <string name="widget_stack_auto_rotate">Automatyczne widżety</string>
+    <string name="widget_stack_switch_interval">Interval przełączania ·  %1$ds</string>
+    <string name="widget_stack_reset_on_return">Odresetowanie przy zwrocie</string>
+    <string name="widget_stack_widgets_header">Widgety · przeciągnij do ponownego zamówienia</string>
+    <string name="widget_stack_no_widgets">Nie ma jeszcze widgetów. Do wyboru użyj widget Add.</string>
+    <string name="widget_resize_title">Przeciwko %1$s</string>
+    <string name="action_done">/Wykonane</string>
+    <string name="settings_global_appearance">Globalny wygląd</string>
+    <string name="settings_edit_theme">Edycja tematu</string>
+    <string name="settings_launcher_theme_label">Tematyka uruchomienia</string>
+    <string name="settings_adaptive_icons_title">Ikony adaptacyjne</string>
+    <string name="settings_adaptive_icons_subtitle">/Prawicie sobie kształt ikon</string>
+    <string name="settings_shape_heading">Kształt</string>
+    <string name="settings_folder_icons">Ikony folderów</string>
+    <string name="settings_icon_pack_title">Zestaw ikon</string>
+    <string name="settings_font_preview_sample">Teres Launcher · Aa 123</string>
+    <string name="settings_icon_size_label">Wielkość ikony</string>
+    <string name="settings_dp_value">%1$d dp</string>
+    <string name="settings_icon_size_cd">Wielkość ikony %1$d dp</string>
+    <string name="settings_icon_size_summary">Zmienia ikonę Home i dok razem.</string>
+    <string name="settings_double_tap_title">Podwójne naciśnięcie</string>
+    <string name="welcome_mode_title">Wybierz sposób użycia Haven</string>
+    <string name="welcome_mode_subtitle">Wybierz moduły, które chcesz aktywować na tym urządzeniu.</string>
+    <string name="welcome_mode_recommended">Zalecana</string>
+    <string name="welcome_mode_both_title">Wyposażenie i izolacja</string>
+    <string name="welcome_mode_both_desc">Użycie Haven jako ekran główny i szufladę aplikacji z wbudowanym Haven - Izolacja aplikacji sklepowych.</string>
+    <string name="welcome_mode_launcher_title">Tylko wysyłka</string>
+    <string name="welcome_mode_launcher_desc">Użyj dostosowalnego ekranu głównego, widżetów, gestów i szybkiego szuflady aplikacji bez izolacji interfejsu profilu pracy.</string>
+    <string name="welcome_mode_isolation_title">Tylko izolacja</string>
+    <string name="welcome_mode_isolation_desc">Zachowaj aktualny ekran główny i zarządzaj odizolowanymi aplikacjami, zamrażaniem i przewozem plików w środku Haven.</string>
+    <string name="welcome_mode_continue">/Wciąż</string>
+    <string name="welcome_mode_apply">Wykorzystanie trybów</string>
+    <string name="settings_experience_mode_title">Tryb doświadczenia</string>
+    <string name="settings_experience_mode_pref_title">Haven tryb doświadczenia</string>
+    <string name="mode_isolation_disabled_hint">Funkcje izolacji są ukryte w trybie tylko uruchamiającego.</string>
+    <string name="work_service_unavailable">Połączenie Haven do aktywnego profilu pracy, aby kontynuować.</string>
+    <string name="no_activity_for_link">Żadna zainstalowana aplikacja nie może otworzyć tego linku.</string>
+    <string name="settings_work_debugging">Pozwalać na debugowanie profilu pracy (ADB i Shizuku)</string>
+    <string name="settings_work_debugging_desc">Kontrola dostępu do profilu pracy. Shizuku uprawnienia do konfiguracji i aplikacji są zarządzane oddzielnie w Shizuku.</string>
+    <string name="settings_work_debugging_warning">Właściwe ADB Klientów i Shizuku aplikacje mogą uzyskać większy dostęp do aplikacji pracy i danych.</string>
+    <string name="settings_work_debugging_failed">Android nie zastosowała żądanej polityki debugowania profilu pracy.</string>
+    <string name="freeze_state_failed">Nie mogło zmienić stanu zamrażania %1$s.</string>
+    <string name="freeze_all_partial">Niektóre aplikacje pracy nie mogły zostać zamrożone.</string>
+    <string name="app_operation_failed">Android nie mogło zakończyć operacji pakowania.</string>
+    <string name="setup_shizuku_title">Ustaw profil pracy z Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven Jeśli istniejący profil pracy nie ma administratora, Haven Profil zarządzany przez inną aplikację zostaje pozostawiony w spokoju. Shizuku w sieci bezprzewodowej lub USB debugowanie przed kontynuacją.</string>
+    <string name="setup_shizuku_continue">/Wciąż Shizuku</string>
+    <string name="setup_shizuku_working">Sprawdzanie i ustawienie profilu pracy...</string>
+    <string name="setup_shizuku_verifying">łączenie do Haven wewnątrz profilu pracy...</string>
+    <string name="setup_shizuku_unsupported">Ta trasa konfiguracji wymaga Android 12 lub później i musi biegać od pierwszej klasy Android użytkownika.</string>
+    <string name="setup_shizuku_not_running">Nie mogłem się podłączyć do ShizukuZacznij lub uruchom ponownie, a potem spróbuj ponownie.</string>
+    <string name="setup_shizuku_backend">Zacznij Shizuku w13 lub późniejsza, używając bezprzewodowych lub USB - Wykrywanie błędów.</string>
+    <string name="setup_shizuku_permission_denied">Pozwolić. Haven w Shizuku??autoryzowane aplikacje przed kontynuacją.</string>
+    <string name="setup_shizuku_failed">Haven nie udało się skonfigurować profilu pracy.</string>
+    <string name="setup_shizuku_verify_failed">Haven Nie mogłem podłączyć się do profilu pracy. Włącz profil pracy lub odblokować go, jeśli zostanie zapytany, a następnie spróbuj ponownie. Android - Dowiedziałem się.</string>
+    <string name="settings_shizuku_setup_summary">Tworzenie lub zakończenie profilu pracy Android Wizer konfiguracji jest niepełny.</string>
+    <string name="setup_shizuku_stage_users">Nie udało się zweryfikować Android Lista użytkowników.</string>
+    <string name="setup_shizuku_stage_admin">Nie udało się zweryfikować ani przypisać administratora profilu.</string>
+    <string name="setup_shizuku_stage_create">Nie mogłem utworzyć lub uruchomić profilu pracy.</string>
+    <string name="setup_shizuku_stage_finish">Nie mogłem się podłączyć Haven do profilu pracy.</string>
 </resources>

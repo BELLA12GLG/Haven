@@ -6,11 +6,7 @@
     <string name="request_storage_manager">Шелтеру је потребан приступ <b>свим датотекама</b> за Фајл шатл. Омогућите дозволу за <b>ОБЕ</b> (личне/радне) апликације за Шелтер које се приказују у дијалогу након што притиснете „ОК“.</string>
     <string name="request_usage_stats">Шелтеру је потребна дозвола за <b>статистику коришћења</b> да ово уради. Омогућите дозволу за <b>ОБЕ</b> апликације за Шелтер које се приказују у дијалогу након што притиснете „Ок“. Ако то не урадите, ова функција неће исправно радити.</string>
     <string name="request_system_alert">Шелтер мора да се <b>приказује преко других апликација</b> да би Фајл шатл функционисао исправно. Омогућите дозволу за <b>ОБЕ</b> (личне/радне) апликације за Шелтер које се приказују у дијалогу након што притиснете „ОК“. Ова дозвола се користи за покретање Фајл шатл услуга у позадини.</string>
-    <string name="setup_wizard_compatibility_text">Шелтер је развијен и тестиран на Андроид дериватима сличним АОСП-у. Ово укључује АОСП (Андроид Опен Сорс Проџект), Гугл Андроид (на Пикселу) и <b>већину прилагођених РОМ-ова отвореног кода заснованих на АОСП-у</b> као што је ЛиниеџОС. Ако Ваш телефон користи један од Андроид деривата наведених изнад, честитамо! Шелтер ће вероватно исправно радити на Вашем уређају.
-\n
-\nНеки произвођачи уређаја користе веома инвазивна прилагођавања базе Андроид кода, што доводи до сукоба, некомпатибилности и неочекиваног понашања. Неки прилагођени РОМ-ови такође могу да унесу промене које нарушавају компатибилност, али генерално то су ређе појаве у поређењу са некомпатибилностима које је увео произвођач телефона.
-\n
-\nШелтер је само интерфејс за функцију радног профила коју обезбеђује систем. Ако је функција коју пружа систем покварена или нестандардна, <b>Шелтер не може сам да реши проблем</b>. Ако тренутно користите верзију Андроид-а модификовану од стране добављача за коју је познато да крши радне профиле, <b>добили сте упозорење</b>. У сваком случају можете наставити, али не постоји гаранција да ће се Шелтер исправно понашати у овим околностима.</string>
+    <string name="setup_wizard_compatibility_text">Android ако системски водич не може завршити, одаберете подешавање са Shizuku или копирајте детаље подешавања.</string>
     <string name="payment_stub_description">Лажна услуга за плаћање (НЕ КОРИСТИТЕ)</string>
     <string name="first_run_alert_cancel">Здраво</string>
     <string name="first_run_alert_continue">Настави</string>
@@ -23,14 +19,8 @@
 \nПредлажемо да пажљиво прочитате све следеће странице.</string>
     <string name="setup_wizard_permissions">Неколико речи о дозволама</string>
     <string name="setup_wizard_compatibility">Компатибилност</string>
-    <string name="setup_wizard_ready_text">Сада смо спремни да Вам подесимо Шелтер. Ако Ваш уређај користи Андроид 7 или старију верзију, прво се уверите да Ваш уређај <b>није</b> у режиму Не узнемиравај, јер ћете морати да <b>кликнете на обавештење</b> касније да бисте завршили процес подешавања.
-\n
-\nКада будете спремни, кликните „Даље“ да бисте започели процес подешавања.</string>
-    <string name="setup_wizard_action_required_text">Сада би требало да видите обавештење од Шелтера. <b>Кликните на то обавештење</b> да бисте завршили процес подешавања.
-\n
-\nАко не видите обавештење, уверите се да Ваш уређај није у режиму Не узнемиравај и покушајте да повучете центар за обавештења надоле.
-\n
-\nДа бисте ресетовали Шелтер и почели испочетка, можете да обришете податке Шелтера у подешавањима.</string>
+    <string name="setup_wizard_ready_text">Изаберите Android системски помоћник или употреба Shizuku да креира или заврши профил рада.</string>
+    <string name="setup_wizard_action_required_text">Ако је Android Пита вас да завршите подешавање профила за рад, кликните на обавештење. Shizuku да се провери и заврши постојећи профил.</string>
     <string name="uninstall_fail_system_app">Није могуће деинсталирати системске апликације на профилу над којим Шелтер нема контролу.</string>
     <string name="setup_wizard_ready">Спремни?</string>
     <string name="setup_wizard_please_wait">Сачекајте…</string>
@@ -95,13 +85,7 @@
     <string name="show_all_warning">Манипулисање апликацијама које су скривене са листе може да изазове грешке и разне врсте неочекиваног понашања. Међутим, ова функција може бити корисна када неисправни РОМ-ови добављача не омогућавају све неопходне системске апликације у радном профилу подразумевано. Настављате на своју одговорност.</string>
     <string name="settings_cross_profile_file_chooser">Фајл шатл</string>
     <string name="setup_wizard_please_wait_text">Покушавамо да иницијализујемо радни профил и подесимо Шелтер на Вашем уређају.</string>
-    <string name="setup_wizard_failed_text">Са жаљењем Вас обавештавамо да нисмо били у могућности да Вам подесимо Шелтер.
-\n
-\nАко је Ваш уређај већ имао радни профил, било из претходне инсталације Шелтера или из друге апликације, мораћете да уклоните тај профил у Подешавања -&gt; Налог пре него што Шелтер може да настави.
-\n
-\nУ супротном, ако нисте ручно отказали подешавање, разлог за неуспех је најчешће због јако модификованог система или сукоба између Шелтера и других менаџера радног профила. Нажалост, не можемо много да урадимо по том питању.
-\n
-\nКликните „Даље“ да бисте изашли.</string>
+    <string name="setup_wizard_failed_text">Android Установа није завршена. Shizuku да проверите постојећи профил рада или копирате детаље како бисте видели где је поставка заустављена.</string>
     <string name="setup_wizard_permissions_text">Подразумевано, Шелтер неће тражити никакве појединачне дозволе. Међутим, када наставите са процесом подешавања, Шелтер ће покушати да подеси радни профил и тако постати <b>менаџер</b> наведеног профила.
 \n
 \nОво ће Шелтеру дати опсежну листу дозвола унутар профила, упоредиву са оном администратора уређаја, иако ограничена на профил. Бити менаџер профила је неопходно за већину функционалности Шелтера.
@@ -109,4 +93,148 @@
 \nНеке напредне функције Шелтера ће можда захтевати више дозвола <b>ван</b> радног профила. Када је потребно, Шелтер ће тражити те дозволе засебно када омогућите одговарајуће функције.</string>
     <string name="settings_cross_profile_file_chooser_desc">Када је омогућено, моћи ћете да разгледате / прегледате / бирате / копирате датотеке у Шелтеру са главног профила и обрнуто, САМО преко УИ докумената (названих Датотеке или Документи на вашем покретачу) или апликација са подршком УИ докумената (оне добијају само привремени приступ датотекама које одаберете у УИ докумената), док се даље одржава изолација система датотека.</string>
     <string name="settings_payment_stub_desc">Омогућите лажну НФЦ услугу плаћања у главном профилу, тако да опција бесконтактног плаћања у оквиру Подешавања - НФЦ постане омогућена да Вам дозволи да изаберете апликацију за плаћање унутар радног профила. Ово функционише око Андроид грешке која онемогућава одабир апликације за плаћање унутар радног профила ако ниједна није доступна у главном профилу.</string>
+    <string name="setup_wizard_back">Узад</string>
+    <string name="setup_wizard_next">Следећи</string>
+    <string name="setup_copy_diagnostics">Копирање детаља</string>
+    <string name="setup_diagnostics_copied">Детале о снабдевању копиране.</string>
+    <string name="manage_app_restrictions">Управљање ограничењима апликација</string>
+    <string name="settings_cross_profile_picker">Дозволите избор датотека између профила</string>
+    <string name="settings_cross_profile_picker_desc">Дозвоља апликацијама да траже датотеке из другог профила преко AndroidДоступ је ограничен на фајлове које изаберете и искључен је по умови.</string>
+    <string name="managed_restrictions_title">Управљани ограничења: %1$s</string>
+    <string name="managed_restrictions_none">Ова апликација не објављује уређивајуће управљање ограничења.</string>
+    <string name="managed_restrictions_unsupported">Ова ограничења користи уграђен формат који Haven још не могу да уредујем.</string>
+    <string name="managed_restrictions_saved">Ограничења апликације сачувана.</string>
+    <string name="managed_restrictions_save_failed">Не могу да спасем ове ограничења апликације.</string>
+    <string name="managed_restrictions_load_failed">Не могу да загрузим управљане ограничења за ову апликацију.</string>
+    <string name="managed_restrictions_enabled">На</string>
+    <string name="managed_restrictions_disabled">Избаци се.</string>
+    <string name="app_operation_cancelled">Операција апликације је отклана или није могла да се започне.</string>
+    <string name="format_minutes">%d минимум</string>
+    <string name="isolation_manager_title">Haven Управник изолације</string>
+    <string name="launcher_settings_title">Haven подешавања</string>
+    <string name="icon_group_widget_description">Група икона апликација распоређена око ватрине.</string>
+    <string name="battery_widget_description">Виџет за ниво батерије који мења облик док се премери.</string>
+    <string name="vault_widget_description">Брза стажа, Haven Доступ до трезор и замрзнути све са једном ударом за изоловане апликације.</string>
+    <string name="feed_title">Ваш фед</string>
+    <string name="apps_title">Апликације</string>
+    <string name="folder_label">Поставка</string>
+    <string name="accessibility_action_service_label">Haven системске акције</string>
+    <string name="accessibility_action_service_description">Дозвољава Haven да се отвори Android системске панеле, приказите Recents, и закључите екран када изаберете те акције. Haven не извлачи садржај екрана или не поступа на обавештења о догађајима доступности.</string>
+    <string name="widget_battery_content_description">Ниво батерије</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">Извештај</string>
+    <string name="widget_icon_group_empty_hint">Изаберете апликације у подешавањама виџетса</string>
+    <string name="widget_vault_title">Haven Скривач</string>
+    <string name="widget_vault_checking">Проверујући профил...</string>
+    <string name="widget_vault_open_button">Скривач</string>
+    <string name="widget_vault_freeze_button">Заморе</string>
+    <string name="quick_settings_show_all">Покажите све подешавања</string>
+    <string name="quick_settings_home_screen">Главни екран</string>
+    <string name="quick_settings_highlight_notifications">Изјачајте апликације које имају активне обавештења.</string>
+    <string name="gesture_sheet_title">Жест</string>
+    <string name="gesture_assign_action_title">Поручити акције %1$s</string>
+    <string name="gesture_back_widgets">‹ Виджети</string>
+    <string name="icon_editor_title">Икон редактирања</string>
+    <string name="icon_editor_pack_studio">Редактирајте са Икон Пак Студијом</string>
+    <string name="icon_group_config_title">Икона група</string>
+    <string name="icon_group_config_subtitle">Изаберите до 16 апликација и распоредбите их у 4×4 виджету.</string>
+    <string name="icon_group_config_layout">Уређење</string>
+    <string name="icon_group_config_add_to_home">Додајте до Дома</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="one">%1$d / %2$d изабрани</item>
+        <item quantity="few">%1$d / %2$d изабрани</item>
+        <item quantity="other">%1$d / %2$d изабрани</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">Изаберете апликације · Цветок, ретка, Медни кост или Арх · 4×4</string>
+    <string name="widget_picker_calendar_sample">Календар</string>
+    <string name="widget_picker_stack_title">Виджет Стак</string>
+    <string name="widget_picker_stack_summary">Свицајте између виджета · хоризонтални или вертикални</string>
+    <string name="widget_picker_battery_sizes">Реагиван · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">Статус профила · Отворено трезор · Сморози се све</string>
+    <string name="widget_picker_work_profile_label">Haven (Профил рада)</string>
+    <string name="home_weather_prompt">Улаз за временску ситуацију</string>
+    <string name="home_drawer_title">Све апликације</string>
+    <string name="home_drawer_tab_personal">Лични</string>
+    <string name="home_drawer_tab_vault">Haven Скривач</string>
+    <string name="vault_state_unprovisioned_title">Профил рада није постављен</string>
+    <string name="vault_state_unprovisioned_subtitle">Стварајте изолован Профил рада за клонирање и замрзљење апликација.</string>
+    <string name="vault_action_setup">Уставили су</string>
+    <string name="vault_state_pending_title">Устанак чека</string>
+    <string name="vault_state_pending_subtitle">Натискајте обавештење о резервисању или намену резюме.</string>
+    <string name="vault_action_resume">Резюме</string>
+    <string name="vault_state_paused_title">Профил рада пауза</string>
+    <string name="vault_state_paused_subtitle">Изоловане апликације и позадина послова су суспендовани.</string>
+    <string name="vault_action_pause">Пауза</string>
+    <string name="folder_empty_title">Овај пап је празан.</string>
+    <string name="folder_empty_subtitle">Натискајте дугме \"+\" да бисте почели да додате иконе овде</string>
+    <string name="folder_add_icon_title">Додајте икону</string>
+    <string name="folder_add_all_apps">СВИ АППИ</string>
+    <string name="action_add">Додавање</string>
+    <string name="home_battery_label">Батарје</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">Пуста стачка, натицајте да бисте конфигурирали</string>
+    <string name="widget_stack_intro">Додајте виджете у статак, а затим притиснете и превуците их да их реорганизујете.</string>
+    <string name="widget_stack_scroll_orientation">Ориентација свиткања</string>
+    <string name="widget_stack_orientation_horizontal">Горизонтални</string>
+    <string name="widget_stack_orientation_vertical">Вертикални</string>
+    <string name="widget_stack_auto_rotate">Автоматски ротирајући виджети</string>
+    <string name="widget_stack_switch_interval">Интервал премена ·  %1$dС.</string>
+    <string name="widget_stack_reset_on_return">Ресет при повратаку</string>
+    <string name="widget_stack_widgets_header">Виджети · превези се на реоредацију</string>
+    <string name="widget_stack_no_widgets">Још нема виджета. Користете Виджет додати да бисте изабрали један.</string>
+    <string name="widget_resize_title">Преосећи %1$s</string>
+    <string name="action_done">Свршено</string>
+    <string name="settings_global_appearance">Глобални изглед</string>
+    <string name="settings_edit_theme">Редактирање теме</string>
+    <string name="settings_launcher_theme_label">Тема за лансирање</string>
+    <string name="settings_adaptive_icons_title">Икони за прилагођавање</string>
+    <string name="settings_adaptive_icons_subtitle">Успособите облик икона</string>
+    <string name="settings_shape_heading">Форма</string>
+    <string name="settings_folder_icons">Икони папки</string>
+    <string name="settings_icon_pack_title">Икона пакова</string>
+    <string name="settings_font_preview_sample">ТЕРЕС ЛАНЧЕР · А 123</string>
+    <string name="settings_icon_size_label">Величина икона</string>
+    <string name="settings_dp_value">%1$d ДП</string>
+    <string name="settings_icon_size_cd">Величина икона %1$d ДП</string>
+    <string name="settings_icon_size_summary">Промените иконе Дома и дока заједно.</string>
+    <string name="settings_double_tap_title">Двојно утискање</string>
+    <string name="welcome_mode_title">Изаберете како користите Haven</string>
+    <string name="welcome_mode_subtitle">Изаберите модуле које желите да буде активно на овом уређају.</string>
+    <string name="welcome_mode_recommended">Препоручује се</string>
+    <string name="welcome_mode_both_title">Путница и изолација</string>
+    <string name="welcome_mode_both_desc">Употреба Haven као ваш хомо екран и санка апликација са уграђеним Haven Изолација апликација третма.</string>
+    <string name="welcome_mode_launcher_title">Само за ланчере</string>
+    <string name="welcome_mode_launcher_desc">Користите прилагодљиву хом-скрин, виджете, жесте и брз апп-схеатор без интерфейса изолације за радни профил.</string>
+    <string name="welcome_mode_isolation_title">Само изолација</string>
+    <string name="welcome_mode_isolation_desc">Држите свој тренутни хом екран и управљајте изолованим апликацијама, замрзљивањем и Файловом шатлом унутар Haven.</string>
+    <string name="welcome_mode_continue">Продолжите</string>
+    <string name="welcome_mode_apply">Примена режима</string>
+    <string name="settings_experience_mode_title">Мод искуства</string>
+    <string name="settings_experience_mode_pref_title">Haven режим искуства</string>
+    <string name="mode_isolation_disabled_hint">Изолационе функције су скривене у режиму само за ланчере.</string>
+    <string name="work_service_unavailable">Поново повезање Haven да настави активну радну профил.</string>
+    <string name="no_activity_for_link">Ниједна инсталирана апликација не може отворити ову линк.</string>
+    <string name="settings_work_debugging">Дозволите дебгурање радног профила (ADB и Shizuku)</string>
+    <string name="settings_work_debugging_desc">Контролира дебгурање доступа на профил рада. Shizuku Уређивање и дозволе апликације се управљају одвојено у Shizuku.</string>
+    <string name="settings_work_debugging_warning">Овластено ADB клијентима и Shizuku апликације могу добити повећани приступ пословним апликацијама и подацима. То се може омогућити само ако верујете у уређај и апликације са дебэг-ом пристаном.</string>
+    <string name="settings_work_debugging_failed">Android није примењивао захтев политику дебгурања радног профила.</string>
+    <string name="freeze_state_failed">Не могу да промене стање замрзања %1$s.</string>
+    <string name="freeze_all_partial">Неке апликације за рад нису биле замрзене.</string>
+    <string name="app_operation_failed">Android није могао да заврши операцију пакета.</string>
+    <string name="setup_shizuku_title">Постави профил рада са Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven може креирати управљани профил или завршити профил који поседује. Haven Профили које управља друга апликација остају сами. Shizuku преко безжичног или USB дебгурање пре него што настави.</string>
+    <string name="setup_shizuku_continue">Продолжите са Shizuku</string>
+    <string name="setup_shizuku_working">Проверити и налазити профил рада...</string>
+    <string name="setup_shizuku_verifying">Сврзавање са Haven у профилу рада...</string>
+    <string name="setup_shizuku_unsupported">Овај пут за постављање захтева Android 12 или касније и мора да се води од основне Android корисник.</string>
+    <string name="setup_shizuku_not_running">Не могу се повезити са ShizukuПочни или поново почни, а онда покушај поново.</string>
+    <string name="setup_shizuku_backend">Почни Shizuku V13 или касније користећи безжични или USB Дебаг за ову настройку.</string>
+    <string name="setup_shizuku_permission_denied">Дозволите Haven у ShizukuОторизована апликација пре него што настави.</string>
+    <string name="setup_shizuku_failed">Haven није успео да заврши конфигурацију профила рада.</string>
+    <string name="setup_shizuku_verify_failed">Haven Не могу се повезити са профилом рада. Уключите профил рада или отклучите га ако се натерате, а затим покушајте поново. Android Дошло је.</string>
+    <string name="settings_shizuku_setup_summary">Стварање или завршетак профила рада када се Android Уставник за подешавање је неполн.</string>
+    <string name="setup_shizuku_stage_users">Не могу да проверамо Android листа корисника.</string>
+    <string name="setup_shizuku_stage_admin">Не могу да проверу или додељују администратора профила.</string>
+    <string name="setup_shizuku_stage_create">Не могу да креирају или започете профил рада.</string>
+    <string name="setup_shizuku_stage_finish">Не могу се повезити Haven на профилу рада.</string>
 </resources>

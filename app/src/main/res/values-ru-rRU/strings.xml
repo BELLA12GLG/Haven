@@ -75,36 +75,20 @@
     <string name="setup_wizard_ready">Готовы?</string>
     <string name="setup_wizard_please_wait">Подождите…</string>
     <string name="setup_wizard_please_wait_text">Выполняется инициализация рабочего профиля и настройка Haven на вашем устройстве.</string>
-    <string name="setup_wizard_ready_text">Приготовления к установке Haven выполнены. Если ваше устройство работает на Android 7 и ниже, пожалуйста, убедитесь, что оно <b>не</b> в режиме \"Не беспокоить\". Вам позже потребуется <b>нажать на уведомление</b> для завершения процесса настройки.
-\n
-\nНажмите \"Далее\", чтобы начать процесс настройки.</string>
+    <string name="setup_wizard_ready_text">Выберите системный мастер Android или воспользуйтесь Shizuku, чтобы создать рабочий профиль или завершить его настройку.</string>
     <string name="setup_wizard_welcome_text">Haven – это приложение, которое поможет вам запускать другие приложения в изолированном профиле. Для этого используется функция Android <b>Рабочий профиль</b>.
 \n
 \nНажмите \"Далее\", чтобы узнать дополнительную информацию о Haven и выполнить установку.
 \n
 \nМы рекомендуем вам внимательно прочитать все следующие страницы.</string>
-    <string name="setup_wizard_failed_text">К сожалению, установить Haven невозможно.
-\n
-\nЕсли на вашем устройстве уже был рабочий профиль от предыдущей установки Haven или от другого приложения, вам придётся удалить этот профиль через «Настройки → Учётная запись», прежде чем Haven сможет начать работу.
-\n
-\nИли же, если вы сами не отменили установку, то причина сбоя чаще всего кроется в сильно модифицированной системе или конфликтом между Haven и другими менеджерами рабочих профилей. К сожалению, мы мало что можем с этим поделать.
-\n
-\nНажмите \"Далее\", чтобы выйти.</string>
-    <string name="setup_wizard_action_required_text">Сейчас вы должны увидеть уведомление от Haven. <b>Нажмите на это уведомление</b>, чтобы завершить процесс установки.
-\n
-\nЕсли вы не видите уведомление, убедитесь, что ваше устройство не находится в режиме \"Не беспокоить\", и попробуйте открыть панель уведомлений.
-\n
-\nЧтобы попробовать начать всё сначала, вы можете очистить данные Haven в настройках приложения.</string>
+    <string name="setup_wizard_failed_text">Настройка рабочего профиля не завершена. Попробуйте Shizuku или скопируйте сведения. При удалении рабочего профиля стираются его приложения и данные.</string>
+    <string name="setup_wizard_action_required_text">Если Android предложит завершить настройку, нажмите на уведомление. Также можно проверить и донастроить существующий рабочий профиль с помощью Shizuku.</string>
     <string name="setup_wizard_permissions_text">По умолчанию Haven не запрашивает никаких разрешений для себя. Однако, как только вы продолжите процесс настройки, Haven попытается установить рабочий профиль и, следовательно, стать <b>менеджером профиля</b>.
 \n
 \nЭто даст Haven обширный список прав внутри профиля, сравнимый с правами администратора устройства, хотя и ограниченный профилем. Быть менеджером профиля необходимо для большинства функций Haven.
 \n
 \nНекоторые расширенные функции Haven могут потребовать дополнительных разрешений <b>за пределами</b> рабочего профиля. При необходимости Haven запросит эти разрешения отдельно, когда вы включите соответствующие функции.</string>
-    <string name="setup_wizard_compatibility_text">Haven разрабатывается и тестируется на AOSP-подобных системах Android. Они включают в себя AOSP (Android Open Source Project), Google Android (на устройствах Pixel) и <b>большинство пользовательских ROM с открытым исходным кодом на базе AOSP</b>, таких как LineageOS. Если на вашем устройстве установлена одна из вышеперечисленных систем Android, поздравляем! Haven скорее всего будет правильно работать на вашем устройстве.
-\n
-\nНекоторые производители устройств вносят очень серьёзные изменения в кодовую базу Android, что приводит к конфликтам, несовместимости и неожиданному поведению. В некоторые пользовательские ROM также могут вноситься изменения, нарушающие совместимость, но, как правило, это более редкие случаи по сравнению с несовместимостью, вносимой производителем устройства.
-\n
-\nHaven – это всего лишь интерфейс к функции рабочего профиля, предоставляемой системой. Если функция, предоставляемая системой, не работает или реализована нестандартно, <b>Haven не сможет волшебным образом решить проблему самостоятельно</b>. Если вы используете модифицированную производителем версию Android, про которую известно, что в ней нарушены рабочие профили, <b>вас предупредили</b>. Вы можете продолжить установку в любом случае, но нет никакой гарантии, что Haven будет работать правильно в этих обстоятельствах.</string>
+    <string name="setup_wizard_compatibility_text">Изменения производителя могут повлиять на настройку. Если системный мастер не завершит работу, попробуйте Shizuku или скопируйте сведения. Сохраните существующие рабочие профили и их данные.</string>
     <string name="payment_stub_description">Заглушка платёжных сервисов (НЕ ИСПОЛЬЗОВАТЬ)</string>
     <string name="allow_cross_profile_interaction">Разрешить работу между профилями</string>
     <string name="settings_payment_stub_desc">Чтобы получить возможность выбрать платёжное приложение внутри рабочего профиля в Настройки - NFC, включите фальшивый платёжный сервис NFC в основном профиле. Это временное решение ошибки Android, из-за которой невозможно выбрать платёжное приложение внутри рабочего профиля, если в основном профиле таких нет.</string>
@@ -126,4 +110,132 @@
     <string name="managed_restrictions_disabled">Выкл.</string>
     <string name="app_operation_cancelled">Операция с приложением отменена или не удалось её запустить. Попробуйте ещё раз.</string>
     <string name="format_minutes">%d мин</string>
+    <string name="isolation_manager_title">Haven Управляющий изоляцией</string>
+    <string name="launcher_settings_title">Haven настройки</string>
+    <string name="icon_group_widget_description">Группа икон приложений 4×4 расположенных вокруг обоев.</string>
+    <string name="battery_widget_description">Реактивный виджет уровня батареи, который меняет форму по мере переразмера.</string>
+    <string name="vault_widget_description">Быстрый статус, Haven Доступ к хранилищу и замораживание всех в одном нажатии для отдельных приложений.</string>
+    <string name="feed_title">Твоя пища</string>
+    <string name="apps_title">Приложения</string>
+    <string name="folder_label">Складка</string>
+    <string name="accessibility_action_service_label">Haven системные действия</string>
+    <string name="accessibility_action_service_description">Разрешает Haven открыть Android системные панели, покажите \"Последние\" и закройте экран, когда вы выберете эти действия. Haven не получает контент экрана или не действует по уведомлениям о событиях доступности.</string>
+    <string name="widget_battery_content_description">Уровень батареи</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">Сорткоты приложений</string>
+    <string name="widget_icon_group_empty_hint">Выберите приложения в настройках виджетов</string>
+    <string name="widget_vault_title">Haven Складка</string>
+    <string name="widget_vault_checking">Проверяю профиль...</string>
+    <string name="widget_vault_open_button">Складка</string>
+    <string name="widget_vault_freeze_button">Заморозить</string>
+    <string name="quick_settings_show_all">Показывать все настройки</string>
+    <string name="quick_settings_home_screen">Главный экран</string>
+    <string name="quick_settings_highlight_notifications">Выделите приложение с активными уведомлениями.</string>
+    <string name="gesture_sheet_title">Жестовые действия</string>
+    <string name="gesture_assign_action_title">Признать действия %1$s</string>
+    <string name="gesture_back_widgets">‹ Виджеты</string>
+    <string name="icon_editor_title">Иконку редактирования</string>
+    <string name="icon_editor_pack_studio">Редактировать с помощью Icon Pack Studio</string>
+    <string name="icon_group_config_title">Группа икон</string>
+    <string name="icon_group_config_subtitle">Выберите до 16 приложений и разместите их в виджете 4×4.</string>
+    <string name="icon_group_config_layout">Размещение</string>
+    <string name="icon_group_config_add_to_home">Добавить к Дому</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="one">%1$d / %2$d выбранные</item>
+        <item quantity="few">%1$d / %2$d выбранные</item>
+        <item quantity="many">%1$d / %2$d выбранные</item>
+        <item quantity="other">%1$d / %2$d выбранные</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">Выберите приложения · Цветок, решетка, медный кусок или арка · 4×4</string>
+    <string name="widget_picker_calendar_sample">Календарь</string>
+    <string name="widget_picker_stack_title">Склад виджетов</string>
+    <string name="widget_picker_stack_summary">Прокрутить между виджетами · Горизонтальный или вертикальный</string>
+    <string name="widget_picker_battery_sizes">Реактивный · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">Статус профиля · Открытый хранилище · Заморозить все</string>
+    <string name="widget_picker_work_profile_label">Haven (Профиль работы)</string>
+    <string name="home_weather_prompt">Нажмите на погоду</string>
+    <string name="home_drawer_title">Все приложения</string>
+    <string name="home_drawer_tab_personal">Личный</string>
+    <string name="home_drawer_tab_vault">Haven Складка</string>
+    <string name="vault_state_unprovisioned_title">Профиль работы не установлен</string>
+    <string name="vault_state_unprovisioned_subtitle">Создать изолированный Профиль работы для клонирования и замораживания приложений.</string>
+    <string name="vault_action_setup">Установка</string>
+    <string name="vault_state_pending_title">Настройка в ожидании</string>
+    <string name="vault_state_pending_subtitle">Нажмите на уведомление о резервировании или настройку резюме.</string>
+    <string name="vault_action_resume">Продолжение</string>
+    <string name="vault_state_paused_title">Профиль работы остановлен</string>
+    <string name="vault_state_paused_subtitle">Изолированные приложения и фоновые работы приостановлены.</string>
+    <string name="vault_action_pause">Пауза</string>
+    <string name="folder_empty_title">Эта папка пуста .</string>
+    <string name="folder_empty_subtitle">Нажмите кнопку \"+\" для начала добавления икон здесь</string>
+    <string name="folder_add_icon_title">Добавить иконку</string>
+    <string name="folder_add_all_apps">Все приложения</string>
+    <string name="action_add">Добавить</string>
+    <string name="home_battery_label">Аккумулятор</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">Пустое стекло, нажмите для настройки</string>
+    <string name="widget_stack_intro">Добавьте виджеты к стеку, затем нажмите и перетащите их, чтобы перенаправить.</string>
+    <string name="widget_stack_scroll_orientation">Ориентация скрупуляции</string>
+    <string name="widget_stack_orientation_horizontal">Горизонтальные</string>
+    <string name="widget_stack_orientation_vertical">Вертикальная</string>
+    <string name="widget_stack_auto_rotate">Автоматические виджеты</string>
+    <string name="widget_stack_switch_interval">Переменный интервал ·  %1$dС.</string>
+    <string name="widget_stack_reset_on_return">Перезагрузка при возврате</string>
+    <string name="widget_stack_widgets_header">Виджеты · перетащить на перезагрузку</string>
+    <string name="widget_stack_no_widgets">Пока нет виджетов. Используйте виджет Добавить, чтобы выбрать один.</string>
+    <string name="widget_resize_title">Переоценка %1$s</string>
+    <string name="action_done">Сделано</string>
+    <string name="settings_global_appearance">Глобальный вид</string>
+    <string name="settings_edit_theme">Редактировать тему</string>
+    <string name="settings_launcher_theme_label">Тема запуска</string>
+    <string name="settings_adaptive_icons_title">Приспособляющие иконы</string>
+    <string name="settings_adaptive_icons_subtitle">Настраивайте форму своих икон</string>
+    <string name="settings_shape_heading">Форма</string>
+    <string name="settings_folder_icons">Иконки папки</string>
+    <string name="settings_icon_pack_title">Иконная упаковка</string>
+    <string name="settings_font_preview_sample">Тэрес Ланчер · Aa 123</string>
+    <string name="settings_icon_size_label">Размер иконы</string>
+    <string name="settings_dp_value">%1$d дп</string>
+    <string name="settings_icon_size_cd">Размер иконы %1$d дп</string>
+    <string name="settings_icon_size_summary">Изменить иконы Дома и дока вместе.</string>
+    <string name="settings_double_tap_title">Двойной крах</string>
+    <string name="welcome_mode_title">Выберите, как использовать Haven</string>
+    <string name="welcome_mode_subtitle">Выберите модули, которые вы хотите, чтобы они были активны на этом устройстве. Вы можете переключиться на режим в любое время в настройках.</string>
+    <string name="welcome_mode_recommended">Рекомендуется</string>
+    <string name="welcome_mode_both_title">Запускник и изоляция</string>
+    <string name="welcome_mode_both_desc">Использование Haven как ваш домашний экран и ящик приложений с встроенным Haven Изоляция хранилища.</string>
+    <string name="welcome_mode_launcher_title">Только для запуска</string>
+    <string name="welcome_mode_launcher_desc">Используйте настраиваемый домашний экран, виджеты, жесты и быстрый ящик приложений без изоляции интерфейса рабочего профиля.</string>
+    <string name="welcome_mode_isolation_title">Только изоляция</string>
+    <string name="welcome_mode_isolation_desc">Сохраняйте текущий домашний экран и управляйте отдельными приложениями, замораживанием и перемещением файлов внутри Haven.</string>
+    <string name="welcome_mode_continue">Продолжайте</string>
+    <string name="welcome_mode_apply">Применение режима</string>
+    <string name="settings_experience_mode_title">Режим опыта</string>
+    <string name="settings_experience_mode_pref_title">Haven режим опыта</string>
+    <string name="mode_isolation_disabled_hint">Функции изоляции скрыты в режиме только запуска.</string>
+    <string name="work_service_unavailable">Переключить Haven к активной работе, чтобы продолжить.</string>
+    <string name="no_activity_for_link">Ни одно установленное приложение не может открыть эту ссылку.</string>
+    <string name="settings_work_debugging">Разрешить дебюгирование профиля работы (ADB и Shizuku)</string>
+    <string name="settings_work_debugging_desc">Контроль дебъюгирования доступа к профилю работы. Shizuku Разрешения на установку и приложение управляются отдельно в Shizuku.</string>
+    <string name="settings_work_debugging_warning">Разрешенное ADB клиентов и Shizuku приложения могут получить повышенный доступ к рабочим приложениям и данным.</string>
+    <string name="settings_work_debugging_failed">Android не применяла запрошенную политику дебгурирования профиля работы.</string>
+    <string name="freeze_state_failed">Не смогла изменить состояние заморозки %1$s.</string>
+    <string name="freeze_all_partial">Некоторые рабочие приложения не могли быть заморожены.</string>
+    <string name="app_operation_failed">Android не смогла завершить упаковочную операцию.</string>
+    <string name="setup_shizuku_title">Настройка профиля работы с Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven Если у одного существующего профиля работы нет администратора, Haven Профили, управляемые другим приложением, оставляются наедине. Shizuku по беспроводной или USB дебъгажа перед продолжением.</string>
+    <string name="setup_shizuku_continue">Продолжайте Shizuku</string>
+    <string name="setup_shizuku_working">Проверка и установка профиля работы...</string>
+    <string name="setup_shizuku_verifying">Подключение к Haven В профиле работы...</string>
+    <string name="setup_shizuku_unsupported">Этот маршрут установки требует Android 12 и позже и должны быть запущены с первичной Android пользователь.</string>
+    <string name="setup_shizuku_not_running">Не удалось подключить ShizukuНачните или перезапустите, а потом попробуйте снова.</string>
+    <string name="setup_shizuku_backend">Начнём Shizuku v13 или позже, используя беспроводной или USB Дебгурирование для этой настройки.</string>
+    <string name="setup_shizuku_permission_denied">Позвольте Haven в Shizuku??авторизованные приложения перед продолжением.</string>
+    <string name="setup_shizuku_failed">Haven Не удалось закончить конфигурацию профиля работы.</string>
+    <string name="setup_shizuku_verify_failed">Haven Не удалось подключить к профилю работы. включите профиль работы или отключите его, если попробуете, затем попробуйте снова. Android Добралась.</string>
+    <string name="settings_shizuku_setup_summary">Создать или завершить профиль работы, когда Android Устройство Wizard неполный.</string>
+    <string name="setup_shizuku_stage_users">Не смогла проверить Android Список пользователей.</string>
+    <string name="setup_shizuku_stage_admin">Не удалось проверить или назначить администратора профиля.</string>
+    <string name="setup_shizuku_stage_create">Не удалось создать или запустить профиль работы.</string>
+    <string name="setup_shizuku_stage_finish">Не удалось подключить Haven к профилю работы.</string>
 </resources>

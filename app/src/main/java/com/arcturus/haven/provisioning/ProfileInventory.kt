@@ -4,6 +4,8 @@ internal object ProfileInventory {
     private val usersHeader = Regex("""(\d+) users?:""")
     private val userRow = Regex("""(\d+): id=(\d+), name=.*?(?:, type=([^,\s]+))?, flags=(.*)""")
     private val parent = Regex("""\(parentId=(\d+)\)""")
+    private val summaryRow = Regex("""UserInfo\{(\d+):.*:[\da-fA-F]+\}(.*)""")
+    private val dumpParent = Regex("""(?:\bparentId=|\bprofileGroupId:\s*)(\d+)""")
     private val ownerRow = Regex("""User\s+(\d+): admin=([^,\s]+)(.*)""")
 
     data class User(val id: Int, val type: String, val parentId: Int?, val flags: String) {
@@ -13,20 +15,63 @@ internal object ProfileInventory {
         } else {
             type.removePrefix("android.os.usertype.") == "profile.MANAGED"
         }
-        val isUnavailable get() = "(partial)" in flags || "(pre-created)" in flags || "(removing)" in flags
+        val isUnavailable get() = listOf("partial", "pre-created", "removing")
+            .any { "($it)" in flags || "<$it>" in flags }
     }
 
     fun parseUsers(output: String): List<User> {
         val lines = output.lineSequence().map(String::trim).filter(String::isNotEmpty).toList()
         val count = usersHeader.matchEntire(lines.firstOrNull().orEmpty())?.groupValues?.get(1)?.toIntOrNull()
-        require(count != null && count > 0 && lines.size == count + 1)
+        require(count != null && count > 0 && lines.size == count + 1) { "Unexpected verbose user list" }
         val users = lines.drop(1).mapIndexed { position, line ->
-            val match = requireNotNull(userRow.matchEntire(line))
+            val match = requireNotNull(userRow.matchEntire(line)) { "An Android user entry has an unknown format" }
             val (index, id, type, flags) = match.destructured
-            require(index.toInt() == position)
+            require(index.toInt() == position) { "The Android user list is out of sequence" }
             User(id.toInt(), type, parent.find(flags)?.groupValues?.get(1)?.toInt(), flags)
         }
-        require(users.map(User::id).distinct().size == users.size && users.any { it.id == 0 })
+        return verifyUsers(users)
+    }
+
+    fun parseUserDump(summary: String, dump: String): List<User> {
+        val summaryLines = summary.lineSequence().map(String::trim).filter(String::isNotEmpty).toList()
+        require(summaryLines.firstOrNull() == "Users:") { "Unexpected basic Android user list" }
+        val expectedIds = summaryLines.drop(1).map { line ->
+            requireNotNull(summaryRow.matchEntire(line)) { "A basic Android user entry has an unknown format" }
+                .groupValues[1].toInt()
+        }
+
+        val rows = dump.lineSequence().map(String::trimEnd).toList()
+        val header = rows.indexOfFirst { it.trim() == "Users:" }
+        require(header >= 0) { "Android user diagnostics have no Users section" }
+        val indentation = rows[header].indexOfFirst { !it.isWhitespace() }
+        val section = rows.drop(header + 1).takeWhile { line ->
+            line.isBlank() || line.indexOfFirst { !it.isWhitespace() } > indentation
+        }
+        val starts = section.indices.filter { summaryRow.matches(section[it].trim()) }
+        val users = starts.mapIndexed { index, start ->
+            val end = starts.getOrNull(index + 1) ?: section.size
+            val (id, attributes) = summaryRow.matchEntire(section[start].trim())!!.destructured
+            val details = section.subList(start + 1, end).map(String::trim)
+            val type = requireNotNull(details.firstOrNull { it.startsWith("Type:") }
+                ?.substringAfter(':')?.trim()?.takeIf(String::isNotEmpty)) {
+                "Android user diagnostics omit a user type"
+            }
+            val parentId = dumpParent.find(attributes)?.groupValues?.get(1)?.toIntOrNull()
+                ?: details.firstNotNullOfOrNull { dumpParent.find(it)?.groupValues?.get(1)?.toIntOrNull() }
+            User(id.toInt(), type, parentId, attributes)
+        }
+        val checked = verifyUsers(users)
+        require(expectedIds.distinct().size == expectedIds.size &&
+            checked.filterNot(User::isUnavailable).map(User::id).toSet() == expectedIds.toSet()) {
+            "Android user diagnostics disagree with the current user list"
+        }
+        return checked
+    }
+
+    private fun verifyUsers(users: List<User>): List<User> {
+        require(users.map(User::id).distinct().size == users.size && users.any { it.id == 0 }) {
+            "Android user listing omits the primary user or contains duplicate IDs"
+        }
         return users
     }
 
@@ -35,12 +80,12 @@ internal object ProfileInventory {
         if (lines.size == 1 && lines[0] in setOf("no owners", "0 owners:")) return emptyMap()
         val count = Regex("""(\d+) owners?:""").matchEntire(lines.firstOrNull().orEmpty())
             ?.groupValues?.get(1)?.toIntOrNull()
-        require(count != null && lines.size == count + 1)
+        require(count != null && lines.size == count + 1) { "Unexpected Android administrator list" }
         val entries = lines.drop(1).associate { line ->
-            val match = requireNotNull(ownerRow.matchEntire(line))
+            val match = requireNotNull(ownerRow.matchEntire(line)) { "An administrator entry has an unknown format" }
             match.groupValues[1].toInt() to match.groupValues[2]
         }
-        require(entries.size == count)
+        require(entries.size == count) { "The Android administrator list contains duplicate IDs" }
         return entries
     }
 }

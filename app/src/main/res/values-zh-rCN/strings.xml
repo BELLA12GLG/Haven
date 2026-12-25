@@ -80,57 +80,158 @@
     <string name="setup_wizard_please_wait_text">我们正在尝试初始化工作档案并在您的设备上设置 Haven。</string>
     <string name="setup_wizard_failed">安装失败</string>
     <string name="setup_wizard_action_required">需要采取的行动</string>
-    <string name="setup_wizard_ready_text">我们现在已准备好为您设置 Haven。如果您的设备运行的是 Android 7 或更低版本，请首先确保您的设备是 <b> 不是 </b> 请勿打扰模式，因为您需要 <b> 点击通知 </b> 稍后完成设置过程。
-\n
-\n准备好后，单击“下一步”开始设置过程。</string>
+    <string name="setup_wizard_ready_text">请选择 Android 系统向导，或通过 Shizuku 建立或补全工作资料。</string>
     <string name="setup_wizard_compatibility">兼容性</string>
     <string name="setup_wizard_ready">准备好？</string>
-    <string name="setup_wizard_permissions_text">默认情况下，Haven不会要求任何个人权限。然而，一旦你继续进行设置过程，Haven将尝试设置一个工作档案，并成为此档案的<b>档案管理员</b>。
-\n
-\n这将授予Haven在配置文件内的大量权限，与设备管理员的权限相当，尽管只限于配置文件内。为了实现Haven的大部分功能成为档案管理员是必要的。
-\n
-\nHaven 的一些高级功能可能需要更多权限<b>外部</b>工作资料。当需要时，Haven将在你启用相应的功能时单独要求这些权限。</string>
-    <string name="setup_wizard_failed_text">我们很遗憾地通知您，我们无法为您设置Haven。
-\n
-\n如果您的设备已经有工作配置文件，无论是之前安装的Haven所创建或者其他应用程序创建，您都必须在设置 -&gt; 帐户中删除该配置文件，然后 Haven 才能继续。
-\n
-\n如果您没有手动取消设置，那么失败的最常见原因是系统被大量修改，或者 Haven 与其他工作配置文件管理器之间存在冲突。 不幸的是，我们对此无能为力。
-\n
-\n单击下一步退出。</string>
-    <string name="setup_wizard_compatibility_text">Haven是在类似AOSP的安卓衍生品上开发和测试的。这包括AOSP（安卓开源项目），谷歌安卓（在Pixels上），以及<b>大多数基于AOSP的开源定制ROM</b>，如LineageOS。如果你的手机正在运行上面列出的安卓衍生品之一，那么恭喜你！Haven可能会正常工作。
-\n
-\nHaven可能会在你的设备上正确工作。 一些设备供应商在安卓代码库中引入了非常具有侵略性的定制，导致冲突、不兼容和意外行为。一些定制的ROM也会引入破坏兼容性的变化，但一般来说，与手机供应商引入的不兼容问题相比，这些情况更少发生。
-\n
-\nSheler只是一个进入系统所提供的工作档案功能的接口。如果系统提供的功能是坏的或不标准的，<b>Haven不可能自己神奇地解决这个问题</b>。如果你目前使用的是供应商修改过的Android版本，而该版本已知会破坏工作档案，<b>你已经被警告了</b>。你可以继续进行，但不能保证Haven在这些情况下的行为是正常的。</string>
-    <string name="setup_wizard_welcome_text">Haven 是一个帮助你在独立的配置文件中运行其他 App 的应用程序。它基于 Android 的<b>工作档案</b>功能实现。
-\n
-\n点击 \"下一步\"，我们将向你提供更多关于 Haven 的信息，并带领你完成设置。
-\n
-\n我们建议你仔细阅读以下所有的页面。</string>
-    <string name="setup_wizard_action_required_text">您现在应该会看到来自 Haven 的通知。 <b> 请点击该通知 </b> 完成设置过程。
-\n
-\n如果您没有看到通知，请确保您的设备未处于“请勿打扰”模式并尝试下拉通知中心。
-\n
-\n要重置 Haven 并重新开始，您可以在设置中清除 Haven 的数据。</string>
+    <string name="setup_wizard_permissions_text">配置时，Android 会将 Haven 设为工作资料管理员。Haven 可以管理该资料内的应用和设置。</string>
+    <string name="setup_wizard_failed_text">系统未完成配置。你可以通过 Shizuku 检查已有工作资料，或复制详情查看失败原因。移除工作资料会删除其中的应用和数据。</string>
+    <string name="setup_wizard_compatibility_text">部分厂商系统的工作资料配置流程与 Android 原生系统不同。若系统向导无法完成，请选择通过 Shizuku 配置，或复制诊断详情。已有工作资料中的应用和数据应保留。</string>
+    <string name="setup_wizard_welcome_text">Haven 可通过 Android 的&lt;b&gt;工作资料&lt;/b&gt;功能，在独立空间内运行应用。</string>
+    <string name="setup_wizard_action_required_text">如果 Android 提示完成工作资料设置，请点按相应通知。也可以通过 Shizuku 检查并补全已有资料。</string>
     <string name="work_service_unavailable">请重新连接到已启用的工作资料。</string>
     <string name="no_activity_for_link">没有可打开此链接的应用。</string>
     <string name="settings_work_debugging">允许工作资料调试（ADB 和 Shizuku）</string>
-    <string name="settings_work_debugging_desc">控制工作资料的调试访问。Shizuku 启动和应用授权在 Shizuku 中管理。</string>
+    <string name="settings_work_debugging_desc">控制调试工具访问工作资料的权限。Shizuku 的启动和应用授权在 Shizuku 中管理。</string>
     <string name="settings_work_debugging_warning">已授权的 ADB 客户端和 Shizuku 应用可能获得访问工作应用与数据的额外权限。仅在信任连接设备和调试应用时启用。</string>
-    <string name="settings_work_debugging_failed">Android 未应用所请求的工作资料调试策略。</string>
+    <string name="settings_work_debugging_failed">Android 未能应用工作资料调试策略。</string>
     <string name="freeze_state_failed">无法更改 %1$s 的冻结状态。</string>
-    <string name="freeze_all_partial">部分工作应用无法冻结。受保护的应用已跳过。</string>
+    <string name="freeze_all_partial">部分工作应用无法冻结。已跳过受保护的应用。</string>
     <string name="app_operation_failed">Android 无法完成应用安装或卸载操作。</string>
     <string name="setup_shizuku_title">通过 Shizuku 配置工作资料</string>
-    <string name="setup_shizuku_explanation">Haven 可以新建工作资料，或补全已由 Haven 管理的资料。如果只有一个工作资料且没有管理员，Haven 可以接管并保留其中的应用和数据。其他应用管理的资料会保留。继续前，请通过无线调试或 USB 调试启动 Shizuku。</string>
+    <string name="setup_shizuku_explanation">Haven 可以新建工作资料，或补全已由 Haven 管理的资料。如果只有一个未指定管理员的工作资料，Haven 可以接管它并保留其中的应用和数据。继续前，请通过无线调试或 USB 调试启动 Shizuku。</string>
     <string name="setup_shizuku_continue">使用 Shizuku 继续</string>
     <string name="setup_shizuku_working">正在检查和配置工作资料…</string>
     <string name="setup_shizuku_verifying">正在连接工作资料中的 Haven…</string>
     <string name="setup_shizuku_unsupported">此配置方式需要 Android 12 或更高版本，并须从 Android 主用户运行。</string>
     <string name="setup_shizuku_not_running">无法连接 Shizuku。请启动或重启 Shizuku 后重试。</string>
     <string name="setup_shizuku_backend">请通过无线调试或 USB 调试启动 Shizuku 13 或更高版本。</string>
-    <string name="setup_shizuku_permission_denied">请在 Shizuku 的已授权应用列表中允许 Haven 后继续。</string>
-    <string name="setup_shizuku_failed">Android 中止了工作资料配置。重试前请查看下方的阶段信息。</string>
-    <string name="setup_shizuku_verify_failed">无法连接工作资料中的 Haven。请启用工作资料，若系统提示解锁请先解锁，然后重试。配置详情会显示 Android 已完成的阶段。</string>
-    <string name="settings_shizuku_setup_summary">系统配置流程未完成时，可创建或补全工作资料。</string>
+    <string name="setup_shizuku_permission_denied">请在 Shizuku 的已授权应用中允许 Haven 后继续。</string>
+    <string name="setup_shizuku_failed">Haven 未能完成工作资料配置。请查看下方阶段，或复制详情。</string>
+    <string name="setup_shizuku_verify_failed">无法连接工作资料中的 Haven。请启用工作资料，按提示解锁后再试。</string>
+    <string name="settings_shizuku_setup_summary">在系统配置未完成时创建或补全工作资料。</string>
+    <string name="setup_copy_diagnostics">复制详情</string>
+    <string name="setup_diagnostics_copied">已复制工作资料配置详情。</string>
+    <string name="setup_shizuku_stage_users">无法验证 Android 用户清单。</string>
+    <string name="setup_shizuku_stage_admin">无法验证或设置工作资料管理员。</string>
+    <string name="setup_shizuku_stage_create">无法创建或启动工作资料。</string>
+    <string name="setup_shizuku_stage_finish">无法将 Haven 连接到工作资料。</string>
+    <string name="setup_wizard_back">返回</string>
+    <string name="setup_wizard_next">下一步</string>
+    <string name="payment_stub_description">支付服务占位项（请勿用来付款）</string>
+    <string name="allow_cross_profile_interaction">允许应用请求跨资料连接</string>
+    <string name="manage_app_restrictions">管理应用限制</string>
+    <string name="settings_cross_profile_picker">允许跨资料选择文件</string>
+    <string name="settings_cross_profile_picker_desc">允许应用通过 Android 系统选择器请求其他资料中的文件。仅授予对所选文件的访问权限，默认关闭。</string>
+    <string name="managed_restrictions_title">受管理的应用限制：%1$s</string>
+    <string name="managed_restrictions_none">此应用没有提供可编辑的受管理限制。</string>
+    <string name="managed_restrictions_unsupported">此限制使用 Haven 暂时无法编辑的嵌套格式。</string>
+    <string name="managed_restrictions_saved">已保存应用限制。</string>
+    <string name="managed_restrictions_save_failed">无法保存这些应用限制。</string>
+    <string name="managed_restrictions_load_failed">无法加载此应用的受管理限制。</string>
+    <string name="managed_restrictions_enabled">开启</string>
+    <string name="managed_restrictions_disabled">关闭</string>
+    <string name="settings_payment_stub">支付服务占位项</string>
+    <string name="settings_payment_stub_desc">在主用户中启用 NFC 支付服务占位项，以便在 Android 的 NFC 非接触式支付设置中选择工作资料内的付款应用。</string>
+    <string name="app_operation_cancelled">操作已取消或无法启动，请重试。</string>
+    <string name="format_minutes">%d 分钟</string>
+    <string name="isolation_manager_title">Haven 隔离管理器</string>
+    <string name="launcher_settings_title">Haven 设置</string>
+    <string name="icon_group_widget_description">由应用图标组成的 4×4 小组件。</string>
+    <string name="battery_widget_description">可随大小调整布局的电量小组件。</string>
+    <string name="vault_widget_description">快速查看状态、打开 Haven 隔离空间，并一键冻结所有隔离应用。</string>
+    <string name="feed_title">你的动态</string>
+    <string name="apps_title">应用</string>
+    <string name="folder_label">文件夹</string>
+    <string name="accessibility_action_service_label">Haven 系统操作</string>
+    <string name="accessibility_action_service_description">当你执行指定操作时，允许 Haven 打开 Android 系统面板、显示最近任务或锁定屏幕。Haven 不读取屏幕内容，也不处理无障碍事件通知。</string>
+    <string name="widget_battery_content_description">电量</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">应用快捷方式</string>
+    <string name="widget_icon_group_empty_hint">在小组件设置中选择应用</string>
+    <string name="widget_vault_title">Haven 隔离空间</string>
+    <string name="widget_vault_checking">正在检查工作资料…</string>
+    <string name="widget_vault_open_button">隔离空间</string>
+    <string name="widget_vault_freeze_button">冻结</string>
+    <string name="quick_settings_show_all">显示所有设置</string>
+    <string name="quick_settings_home_screen">主屏幕</string>
+    <string name="quick_settings_highlight_notifications">突出显示有未读通知的应用。</string>
+    <string name="gesture_sheet_title">手势</string>
+    <string name="gesture_assign_action_title">为“%1$s”指定操作</string>
+    <string name="gesture_back_widgets">‹ 小组件</string>
+    <string name="icon_editor_title">编辑图标</string>
+    <string name="icon_editor_pack_studio">使用 Icon Pack Studio 编辑</string>
+    <string name="icon_group_config_title">图标组</string>
+    <string name="icon_group_config_subtitle">最多选择 16 个应用，并在 4×4 小组件中排列。</string>
+    <string name="icon_group_config_layout">布局</string>
+    <string name="icon_group_config_add_to_home">添加到主屏幕</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="other">已选 %1$d / %2$d 个</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">选择应用 · 花形、网格、蜂窝或拱形 · 4×4</string>
+    <string name="widget_picker_calendar_sample">日历</string>
+    <string name="widget_picker_stack_title">小组件堆叠</string>
+    <string name="widget_picker_stack_summary">在小组件之间横向或纵向滑动</string>
+    <string name="widget_picker_battery_sizes">自适应 · 2×1、1×2、3×2</string>
+    <string name="widget_picker_vault_summary">工作资料状态 · 打开隔离空间 · 冻结全部</string>
+    <string name="widget_picker_work_profile_label">Haven（工作资料）</string>
+    <string name="home_weather_prompt">点按查看天气</string>
+    <string name="home_drawer_title">所有应用</string>
+    <string name="home_drawer_tab_personal">个人</string>
+    <string name="home_drawer_tab_vault">Haven 隔离空间</string>
+    <string name="vault_state_unprovisioned_title">尚未配置工作资料</string>
+    <string name="vault_state_unprovisioned_subtitle">创建独立的工作资料，以克隆和冻结应用。</string>
+    <string name="vault_action_setup">配置</string>
+    <string name="vault_state_pending_title">等待完成配置</string>
+    <string name="vault_state_pending_subtitle">点按配置通知，或继续配置。</string>
+    <string name="vault_action_resume">继续</string>
+    <string name="vault_state_paused_title">工作资料已暂停</string>
+    <string name="vault_state_paused_subtitle">隔离应用及其后台任务已暂停。</string>
+    <string name="vault_action_pause">暂停</string>
+    <string name="folder_empty_title">此文件夹为空</string>
+    <string name="folder_empty_subtitle">点按“+”添加图标</string>
+    <string name="folder_add_icon_title">添加图标</string>
+    <string name="folder_add_all_apps">所有应用</string>
+    <string name="action_add">添加</string>
+    <string name="home_battery_label">电量</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">堆叠为空，点按配置</string>
+    <string name="widget_stack_intro">添加小组件后，按住并拖动可调整顺序。</string>
+    <string name="widget_stack_scroll_orientation">滚动方向</string>
+    <string name="widget_stack_orientation_horizontal">横向</string>
+    <string name="widget_stack_orientation_vertical">纵向</string>
+    <string name="widget_stack_auto_rotate">自动切换小组件</string>
+    <string name="widget_stack_switch_interval">切换间隔 · %1$d 秒</string>
+    <string name="widget_stack_reset_on_return">返回时重置</string>
+    <string name="widget_stack_widgets_header">小组件 · 拖动排序</string>
+    <string name="widget_stack_no_widgets">尚无小组件，请选择“添加小组件”。</string>
+    <string name="widget_resize_title">调整 %1$s 的大小</string>
+    <string name="action_done">完成</string>
+    <string name="settings_global_appearance">全局外观</string>
+    <string name="settings_edit_theme">编辑主题</string>
+    <string name="settings_launcher_theme_label">启动器主题</string>
+    <string name="settings_adaptive_icons_title">自适应图标</string>
+    <string name="settings_adaptive_icons_subtitle">自定义图标形状</string>
+    <string name="settings_shape_heading">形状</string>
+    <string name="settings_folder_icons">文件夹图标</string>
+    <string name="settings_icon_pack_title">图标包</string>
+    <string name="settings_font_preview_sample">Haven 启动器 · Aa 123</string>
+    <string name="settings_icon_size_label">图标大小</string>
+    <string name="settings_dp_value">%1$d dp</string>
+    <string name="settings_icon_size_cd">图标大小 %1$d dp</string>
+    <string name="settings_icon_size_summary">同时调整主屏幕和快捷栏中的图标大小。</string>
+    <string name="settings_double_tap_title">双击</string>
+    <string name="welcome_mode_title">选择 Haven 的使用方式</string>
+    <string name="welcome_mode_subtitle">选择要在此设备上启用的功能，可随时在设置中切换。</string>
+    <string name="welcome_mode_recommended">推荐</string>
+    <string name="welcome_mode_both_title">启动器与隔离空间</string>
+    <string name="welcome_mode_both_desc">使用 Haven 的主屏幕和应用抽屉，并通过内置隔离空间管理工作应用。</string>
+    <string name="welcome_mode_launcher_title">仅启动器</string>
+    <string name="welcome_mode_launcher_desc">使用可自定义的主屏幕、小组件、手势和应用抽屉。</string>
+    <string name="welcome_mode_isolation_title">仅隔离空间</string>
+    <string name="welcome_mode_isolation_desc">保留当前主屏幕，通过 Haven 管理隔离应用、冻结和文件穿梭。</string>
+    <string name="welcome_mode_continue">继续</string>
+    <string name="welcome_mode_apply">应用模式</string>
+    <string name="settings_experience_mode_title">体验模式</string>
+    <string name="settings_experience_mode_pref_title">Haven 体验模式</string>
+    <string name="mode_isolation_disabled_hint">仅启动器模式隐藏隔离功能。请在体验模式设置中启用。</string>
 </resources>

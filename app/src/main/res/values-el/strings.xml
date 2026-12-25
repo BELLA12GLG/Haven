@@ -51,26 +51,10 @@
     <string name="clone_fail_system_app">Αδυναμία κλωνοποίησης εφαρμογών συστήματος σε ένα Προφίλ που δεν ελέγχεται από το Haven.</string>
     <string name="unsupported_launcher">Αδυναμία δημιουργίας συντομεύσεων. Επικοινώνησε με τον προγραμματιστή του Haven για περισσότερες πληροφορίες.</string>
     <string name="launch_app_fail">Αδυναμία εκκίνησης της εφαρμογής %s λόγω του ότι δεν υποστηρίζει γραφικό περιβάλλον (GUI).</string>
-    <string name="setup_wizard_action_required_text">Λογικά, πρέπει τώρα να βλέπεις μια ειδοποίηση από το Haven. <b>Χρειάζεται να επιλέξεις αυτή την ειδοποίηση</b> ώστε να ολοκληρωθεί η διαδικασία ενεργοποίησης.
-\n
-\nΑν δεν βλέπεις την ειδοποίηση, βεβαιώσου πως η συσκευή σου δεν είναι σε λειτουργία \"Μην ενοχλείτε\" και προσπαθήστε να τραβήξετε προς τα κάτω τη μπάρα ειδοποιήσεων.
-\n
-\nΓια να επαναφέρεις το Haven στην αρχική κατάσταση και να ξεκινήσεις από την αρχή, μπορείς να καθαρίσεις τα δεδομένα του από το μενού ρυθμίσεων της συσκευής.</string>
-    <string name="setup_wizard_compatibility_text">Το Haven έχει αναπτυχθεί και δοκιμαστεί σε συστήματα παράγωγα του Android. Αυτό περιλαμβάνει το AOSP (Android Open Source Project), το Google Android (πχ. Σε συσκευές Pixel) και <b> τα περισσότερα λειτουργικά συστήματα (ROM) ανοιχτού κώδικα που βασίζονται σε AOSP</b>, όπως το LineageOS. Εάν το τηλέφωνό σας χρησιμοποιεί ένα από τα παράγωγα Android που αναφέρονται παραπάνω, τότε συγχαρητήρια! Το Haven πιθανότατα θα λειτουργήσει σωστά στη συσκευή σας.
-\n
-\nΟρισμένοι κατασκευαστές συσκευών πραγματοποιούν πολύ επεμβατικές προσαρμογές στον κώδικα του Android, με αποτέλεσμα ασυμβατότητα με κάποιες εφαρμογές και απροσδόκητη συμπεριφορά. Ορισμένες προσαρμοσμένες ROM μπορεί επίσης να περιέχουν αλλαγές που μειώνουν τη συμβατότητα, αλλά γενικά αυτές είναι πιο σπάνιες σε σχέση με τις ασυμβατότητες που εισάγουν οι κατασκευαστές συσκευών.
-\n
-\nΤο Haven αποτελεί απλώς έναν μεσολαβητή που έχει το ρόλο διαχειριστή της λειτουργίας Προφίλ Εργασίας που παρέχεται από το σύστημα. Εάν η δυνατότητα αυτή, που παρέχεται από το σύστημα, δεν λειτουργεί σωστά ή είναι εφαρμοσμένη με ασυνήθιστο τρόπο, το <b>Το Haven δεν μπορεί να επιλύσει το πρόβλημα αυτό από μόνο του</b>. Εάν αυτήν τη στιγμή χρησιμοποιείς μια έκδοση Android που έχει τροποποιηθεί από τον προμηθευτή ώστε να εμποδίζει τη χρήση του Προφίλ Εργασίας, <b>θεωρούμε πως έχεις προειδοποιηθεί</b>. Μπορείς φυσικά να δοκιμάσεις να συνεχίσεις, αλλά δεν υπάρχει καμία εγγύηση ότι το Haven θα λειτουργήσει σωστά υπό αυτές τις συνθήκες.</string>
-    <string name="setup_wizard_ready_text">Είμαστε έτοιμοι να ενεργοποιήσουμε το Haven μαζί σου. Βεβαιώσου πρώτα πως η συσκευή σου <b>δεν</b> είναι σε λειτουργία \"Μην ενοχλείτε\", επειδή θα χρειαστεί να <b>πατήσεις σε μια ειδοποίηση</b> που θα εμφανιστεί, ώστε να ολοκληρωθεί η διαδικασία παραμετροποίησης.
-\n
-\nΌταν είσαι έτοιμος/η, πάτησε στο \"Επόμενο\", ώστε να ξεκινήσει η διαδικασία παραμετροποίησης.</string>
-    <string name="setup_wizard_failed_text">Δυστυχώς δεν ήταν δυνατό να ενεργοποιηθεί το Haven στη συσκευή σου
-\n
-\nΑν η συσκευή σου έχει ήδη ένα ενεργοποιημένο Προφίλ Εργασίας, είτε από προηγούμενη εγκατάσταση του Haven είτε από κάποια άλλη εφαρμογή, χρειάζεται αυτό να διαγραφεί από το μενού Ρυθμίσεις-&gt;Λογαριασμοί, ώστε το Haven να μπορέσει να συνεχίσει.
-\n
-\nΑλλιώς, αν δεν ακύρωσες τη διαδικασία ο ίδιος/η ίδια, τότε η αποτυχία ενεργοποίησης συνήθως σχετίζεται με την ύπαρξη ενός ιδιαίτερα τροποποιημένου συστήματος ή μιας ασυμβατότητας μεταξύ του Haven και άλλων εφαρμογών-διαχειριστών του Προφίλ Εργασίας. Δυστυχώς δεν υπάρχει κάποια συγκεκριμένη λύση γι\' αυτό.
-\n
-\nΠάτησε \"Επόμενο\" για έξοδο.</string>
+    <string name="setup_wizard_action_required_text">Αν Android Ζητά από εσάς να ολοκληρώσετε την εγκατάσταση προφίλ εργασίας, πατήστε την ειδοποίηση. Μπορείτε επίσης να χρησιμοποιήσετε Shizuku να ελέγξει και να ολοκληρώσει ένα υπάρχον προφίλ.</string>
+    <string name="setup_wizard_compatibility_text">Android Εάν ο μάνατζερ του συστήματος δεν μπορεί να ολοκληρώσει, επιλέξτε την εγκατάσταση με Shizuku Διατηρήστε οποιοδήποτε υπάρχον προφίλ εργασίας και τα δεδομένα του.</string>
+    <string name="setup_wizard_ready_text">Επιλέξτε το Android Σύστημα μάνατζερ ή χρήση Shizuku για τη δημιουργία ή την ολοκλήρωση προφίλ εργασίας.</string>
+    <string name="setup_wizard_failed_text">Android Η εγκατάσταση δεν ολοκληρώθηκε. Shizuku Για να ελέγξετε ένα υπάρχον προφίλ εργασίας ή να αντιγράψετε τις λεπτομέρειες για να δείτε πού σταμάτησε η εγκατάσταση.</string>
     <string name="settings_cross_profile_file_chooser_desc">Όταν είναι ενεργό, παρέχεται η δυνατότητα πρόσβασης/προβολής/επιλογής/αντιγραφής αρχείων του Προφίλ Εργασίας από το Κύριο Προφίλ και αντίστροφα Αυτό επιτυγχάνεται μέσω της λειτουργίας \"Documents UI\" (παρέχεται από την εφαρμογή \"Αρχεία\" ή \"Έγγραφα\" της συσκευής) ή μέσω εφαρμογών που υποστηρίζουν τη λειτουργία \"Documents UI\", ενώ παράλληλα διατηρείται η απομόνωση του συστήματος αρχείων μεταξύ των Προφίλ. Οι εφαρμογές που χρησιμοποιούνται για αυτή τη λειτουργία αποκτούν μόνο προσωρινή πρόσβαση στα αρχεία που επιλέγονται μέσω της λειτουργίας \"Documents UI\".</string>
     <string name="clone_to_work_profile">Κλωνοποίηση στο Haven (Προφίλ Εργασίας)</string>
     <string name="freeze_app">Πάγωσε</string>
@@ -105,4 +89,151 @@
     <string name="fragment_profile_work">Haven</string>
     <string name="list_item_disabled">[Παγωμένο] %s</string>
     <string name="service_auto_freeze_desc">Το Haven θα παγώσει αυτόματα εφαρμογές που εκκινούνται με την επιλογή \"Ξεπάγωσε και τρέξε\" την επόμενη φορά που θα κλειδώσει η οθόνη της συσκευής.</string>
+    <string name="setup_wizard_back">Πίσω</string>
+    <string name="setup_wizard_next">Επόμενο</string>
+    <string name="payment_stub_description">Στάμπ Υπηρεσίας Πληρωμής (ΔΕΝ Χρησιμοποιείται)</string>
+    <string name="setup_copy_diagnostics">Πληροφορίες αντιγραφής</string>
+    <string name="setup_diagnostics_copied">Επαναλήφθησαν λεπτομέρειες παροχής.</string>
+    <string name="allow_cross_profile_interaction">Επιτρέψτε τις αιτήσεις εφαρμογών που συνδέονται</string>
+    <string name="manage_app_restrictions">Διαχειρίστε τους περιορισμούς των εφαρμογών</string>
+    <string name="settings_cross_profile_picker">Επιτρέψτε την επιλογή αρχείων μεταξύ προφίλ</string>
+    <string name="settings_cross_profile_picker_desc">Επιτρέπει στις εφαρμογές να ζητούν αρχεία από το άλλο προφίλ μέσω AndroidΗ πρόσβαση είναι περιορισμένη σε αρχεία που επιλέγετε και είναι απενεργοποιημένη κατά προεπιλογή.</string>
+    <string name="managed_restrictions_title">Διαχειρισμένα περιοριστικά μέτρα: %1$s</string>
+    <string name="managed_restrictions_none">Αυτή η εφαρμογή δεν δημοσιεύει επεξεργαζόμενα നിയന്ത്രണങ്ങൾ.</string>
+    <string name="managed_restrictions_unsupported">Αυτό το περιορισμό χρησιμοποιεί μια σκεπασμένη μορφή που Haven Δεν μπορώ να επεξεργαστώ ακόμα.</string>
+    <string name="managed_restrictions_saved">Διαχειρίστηκε περιορισμούς εφαρμογής αποθηκευμένο.</string>
+    <string name="managed_restrictions_save_failed">Δεν μπορούσα να σώσω αυτά τα περιορισμένα εφαρμογές.</string>
+    <string name="managed_restrictions_load_failed">Δεν μπόρεσα να φορτώσω διαχειρισμένα περιορισμούς για αυτή την εφαρμογή.</string>
+    <string name="managed_restrictions_enabled">Επικοινωνία</string>
+    <string name="managed_restrictions_disabled">- Ασχολείστε.</string>
+    <string name="settings_payment_stub">Στάμπ Υπηρεσίας Πληρωμής</string>
+    <string name="settings_payment_stub_desc">Ενεργοποιήστε ψεύτικο NFC υπηρεσία πληρωμών στο κύριο προφίλ, ώστε η επιλογή \"διαβολές χωρίς επαφή\" στο πλαίσιο των ρυθμίσεων - NFC Η εφαρμογή αυτή λειτουργεί γύρω από ένα Android σφάλμα που καθιστά αδύνατη την επιλογή μιας εφαρμογής πληρωμής στο εσωτερικό του προφίλ εργασίας εάν δεν υπάρχει κανένας στο κύριο προφίλ.</string>
+    <string name="app_operation_cancelled">Η λειτουργία της εφαρμογής ακυρώθηκε ή δεν μπορούσε να ξεκινήσει.</string>
+    <string name="format_minutes">%d ελάχιστη</string>
+    <string name="isolation_manager_title">Haven Διαχειριστής απομόνωσης</string>
+    <string name="launcher_settings_title">Haven ρυθμίσεις</string>
+    <string name="icon_group_widget_description">Μια ομάδα εικονίδων εφαρμογών 4×4 που είναι διατεταγμένες γύρω από το τοπίο σας.</string>
+    <string name="battery_widget_description">Ένα ευαίσθητο widget επιπέδου μπαταρίας που αλλάζει σχήμα καθώς αναπροσαρμόζεται.</string>
+    <string name="vault_widget_description">Γρήγορη κατάσταση, Haven Πρόσβαση σε θυρίδα, και με ένα χτύπημα Freeze All για απομονωμένες εφαρμογές.</string>
+    <string name="feed_title">Η Τροφή σας</string>
+    <string name="apps_title">Εφαρμογές</string>
+    <string name="folder_label">Σελίδα</string>
+    <string name="accessibility_action_service_label">Haven δράσεις του συστήματος</string>
+    <string name="accessibility_action_service_description">Επιτρέπεται Haven να ανοίξει Android Τα συστήματα, δείξτε τα πρόσφατα και κλειδώστε την οθόνη όταν επιλέξετε αυτές τις ενέργειες. Haven δεν λαμβάνει περιεχόμενο οθόνης ή δεν ενεργεί σχετικά με τις κοινοποιήσεις για γεγονότα προσβασιμότητας.</string>
+    <string name="widget_battery_content_description">Επίπεδο μπαταρίας</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">Σύντομο δρόμο εφαρμογής</string>
+    <string name="widget_icon_group_empty_hint">Επιλέξτε εφαρμογές στις ρυθμίσεις widget</string>
+    <string name="widget_vault_title">Haven Κωφιά</string>
+    <string name="widget_vault_checking">Ελέγχοντας το προφίλ...</string>
+    <string name="widget_vault_open_button">Κωφιά</string>
+    <string name="widget_vault_freeze_button">Σπατάλη</string>
+    <string name="quick_settings_show_all">Δείξε όλες τις ρυθμίσεις</string>
+    <string name="quick_settings_home_screen">Επισκόπηση</string>
+    <string name="quick_settings_highlight_notifications">Υπογραμμίστε εφαρμογές που έχουν ενεργές ειδοποιήσεις.</string>
+    <string name="gesture_sheet_title">Κίνηματα</string>
+    <string name="gesture_assign_action_title">Επεμήθεια δράσης %1$s</string>
+    <string name="gesture_back_widgets">‹ Τα widgets</string>
+    <string name="icon_editor_title">Εξετάστε το εικόνα</string>
+    <string name="icon_editor_pack_studio">Ελέγχοντας με το Icon Pack Studio</string>
+    <string name="icon_group_config_title">Ομάδα εικόνων</string>
+    <string name="icon_group_config_subtitle">Επιλέξτε έως 16 εφαρμογές και τα οργανώστε στο widget 4×4.</string>
+    <string name="icon_group_config_layout">Διαρθρώσεις</string>
+    <string name="icon_group_config_add_to_home">Προσθήκη στο σπίτι</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="one">%1$d / %2$d επιλεγμένα</item>
+        <item quantity="other">%1$d / %2$d επιλεγμένα</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">Επιλέξτε εφαρμογές · Φουλούδι, Δισκοπή, Χανικέλα ή Πλάκα · 4×4</string>
+    <string name="widget_picker_calendar_sample">Καλενάριο</string>
+    <string name="widget_picker_stack_title">Στάκ widget</string>
+    <string name="widget_picker_stack_summary">Γυρίστε μεταξύ των widgets · Οριζόντια ή κάθετα</string>
+    <string name="widget_picker_battery_sizes">Απαντών · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">Κατάσταση προφίλ · Ανοίξτε Κωφιά · Κρύψετε όλα</string>
+    <string name="widget_picker_work_profile_label">Haven (Προφίλ εργασίας)</string>
+    <string name="home_weather_prompt">Χτύπημα για το καιρό</string>
+    <string name="home_drawer_title">Όλες οι εφαρμογές</string>
+    <string name="home_drawer_tab_personal">Προσωπικά</string>
+    <string name="home_drawer_tab_vault">Haven Κωφιά</string>
+    <string name="vault_state_unprovisioned_title">Προφίλ εργασίας δεν έχει ρυθμιστεί</string>
+    <string name="vault_state_unprovisioned_subtitle">Δημιουργήστε ένα απομονωμένο Προφίλ Εργασίας για να κλωνοποιήσετε και να παγώσετε εφαρμογές.</string>
+    <string name="vault_action_setup">Ετοιμάζεται</string>
+    <string name="vault_state_pending_title">Ετοιμασία</string>
+    <string name="vault_state_pending_subtitle">Τεμπήστε στην ειδοποίηση παροχής ή στη ρύθμιση αναδρομής.</string>
+    <string name="vault_action_resume">Επαναλήψιμο</string>
+    <string name="vault_state_paused_title">Επανακοπή προφίλ εργασίας</string>
+    <string name="vault_state_paused_subtitle">Απομονωμένες εφαρμογές και εργασίες υπόβαθρου αναστέλλονται.</string>
+    <string name="vault_action_pause">Παύση</string>
+    <string name="folder_empty_title">Αυτό το φάκελο είναι άδειο .</string>
+    <string name="folder_empty_subtitle">Τεμπήστε το κουμπί \"+\" για να αρχίσετε να προσθέτετε εικονίδια εδώ</string>
+    <string name="folder_add_icon_title">Προσθήκη εικόνας</string>
+    <string name="folder_add_all_apps">ΟΛΟΙ οι εφαρμογές</string>
+    <string name="action_add">Προσθήκη</string>
+    <string name="home_battery_label">Πυρηνική</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">Χωρίς σκελετού, πατήστε για να ρυθμίσετε</string>
+    <string name="widget_stack_intro">Προσθέστε τα widgets στη στάκ, στη συνέχεια πατήστε και σύρετε για να τα ξανακατατάταξε.</string>
+    <string name="widget_stack_scroll_orientation">Προσανατολισμός περιγραφής</string>
+    <string name="widget_stack_orientation_horizontal">Οριζόντια</string>
+    <string name="widget_stack_orientation_vertical">Σκυτική</string>
+    <string name="widget_stack_auto_rotate">Ειδικά τα widget</string>
+    <string name="widget_stack_switch_interval">Διαστήματα διακόπτωσης ·  %1$dΣ</string>
+    <string name="widget_stack_reset_on_return">Επαναφορά κατά την επιστροφή</string>
+    <string name="widget_stack_widgets_header">Widgets · σύρετε για να επανακαταταστήσετε</string>
+    <string name="widget_stack_no_widgets">Δεν υπάρχουν ακόμα widgets. Χρησιμοποιήστε Add widget για να επιλέξετε ένα.</string>
+    <string name="widget_resize_title">Μεταξύ των %1$s</string>
+    <string name="action_done">Τελείωσε</string>
+    <string name="settings_global_appearance">Παγκόσμια εμφάνιση</string>
+    <string name="settings_edit_theme">Τροποποίηση θεματικού</string>
+    <string name="settings_launcher_theme_label">Θέμα εκτόξευσης</string>
+    <string name="settings_adaptive_icons_title">Εναποκρινόμενα εικόνα</string>
+    <string name="settings_adaptive_icons_subtitle">Προσαρμόστε το σχήμα των εικόνων σας</string>
+    <string name="settings_shape_heading">Σχήμα</string>
+    <string name="settings_folder_icons">Εικόνες φακέλων</string>
+    <string name="settings_icon_pack_title">Πακέτο εικόνων</string>
+    <string name="settings_font_preview_sample">Teres Launcher · Α 123</string>
+    <string name="settings_icon_size_label">Μέγεθος εικόνας</string>
+    <string name="settings_dp_value">%1$d Δρ.</string>
+    <string name="settings_icon_size_cd">Μέγεθος εικόνας %1$d Δρ.</string>
+    <string name="settings_icon_size_summary">Αλλαγές Home και dock εικονίδια μαζί.</string>
+    <string name="settings_double_tap_title">Δυοπλή κούρσα</string>
+    <string name="welcome_mode_title">Επιλέξτε τον τρόπο χρήσης Haven</string>
+    <string name="welcome_mode_subtitle">Επιλέξτε τις ενότητες που θέλετε ενεργοποιημένες σε αυτή τη συσκευή.</string>
+    <string name="welcome_mode_recommended">Συνιστώμενη</string>
+    <string name="welcome_mode_both_title">Εκτόξευσης και απομόνωσης</string>
+    <string name="welcome_mode_both_desc">Χρήση Haven ως οθόνη του σπιτιού σας και συρτάρι εφαρμογών με ενσωματωμένη Haven Απομόνωση εφαρμογών.</string>
+    <string name="welcome_mode_launcher_title">Μόνο για το εκτόξευμα</string>
+    <string name="welcome_mode_launcher_desc">Χρησιμοποιήστε την προσαρμόσιμη οθόνη αρχής, τα widget, τις χειρονομίες και το γρήγορο συρτάρι εφαρμογών χωρίς UI απομόνωσης προφίλ εργασίας.</string>
+    <string name="welcome_mode_isolation_title">Μόνο απομόνωση</string>
+    <string name="welcome_mode_isolation_desc">Κρατήστε την τρέχουσα οθόνη σας και διαχειρίστε απομονωμένες εφαρμογές, παγώσεις και διαμετακόμιση αρχείων μέσα Haven.</string>
+    <string name="welcome_mode_continue">Συνεχίστε</string>
+    <string name="welcome_mode_apply">Εφαρμόστε τη λειτουργία</string>
+    <string name="settings_experience_mode_title">Κατάσταση εμπειρίας</string>
+    <string name="settings_experience_mode_pref_title">Haven κατάσταση εμπειρίας</string>
+    <string name="mode_isolation_disabled_hint">Οι λειτουργίες απομόνωσης είναι κρυμμένες στη λειτουργία μόνο του εκτόξευσης.</string>
+    <string name="work_service_unavailable">Ανασύνδεση Haven Επενδύσεις</string>
+    <string name="no_activity_for_link">Καμία εγκατεστημένη εφαρμογή δεν μπορεί να ανοίξει αυτό το σύνδεσμο.</string>
+    <string name="settings_work_debugging">Επιτρέψτε την απορρόφηση του προφίλ εργασίας (ADB και Shizuku)</string>
+    <string name="settings_work_debugging_desc">Ελέγχουν την πρόσβαση αποσυνθηκών στο προφίλ εργασίας. Shizuku Οι άδειες εγκατάστασης και εφαρμογής διαχειρίζονται χωριστά στο Shizuku.</string>
+    <string name="settings_work_debugging_warning">Επιτρέπεται ADB πελάτες και Shizuku Οι εφαρμογές μπορούν να αποκτήσουν αυξημένη πρόσβαση σε εφαρμογές εργασίας και δεδομένα.</string>
+    <string name="settings_work_debugging_failed">Android δεν εφαρμόζει την ζητούμενη πολιτική απορρίψεως του προφίλ εργασίας.</string>
+    <string name="freeze_state_failed">Δεν μπόρεσαν να αλλάξουν την κατάσταση ψύξης του %1$s.</string>
+    <string name="freeze_all_partial">Μερικές εφαρμογές εργασίας δεν μπορούσαν να παγώσουν.</string>
+    <string name="app_operation_failed">Android δεν μπορούσε να ολοκληρώσει την αποστολή συσκευασίας.</string>
+    <string name="setup_shizuku_title">Ετοιμάστε προφίλ εργασίας με Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven Εάν ένα μόνο υπάρχον προφίλ εργασίας δεν έχει διαχειριστή, Haven Οι προφίλ που διαχειρίζεται μια άλλη εφαρμογή αφήνονται μόνοι τους. Shizuku μέσω ασύρματης ή USB Επομένως, η επιτροπή πρέπει να επιβεβαιώσει την επιτυχία της.</string>
+    <string name="setup_shizuku_continue">Συνεχίστε με Shizuku</string>
+    <string name="setup_shizuku_working">Ελέγχοντας και ρυθμίζοντας το προφίλ εργασίας...</string>
+    <string name="setup_shizuku_verifying">Σύνδεση με Haven μέσα στο προφίλ εργασίας...</string>
+    <string name="setup_shizuku_unsupported">Αυτή η διαδρομή εγκατάστασης απαιτεί Android 12 ή μετά και πρέπει να τρέχει από την πρωτοβάθμια Android χρήστης.</string>
+    <string name="setup_shizuku_not_running">Δεν μπόρεσα να συνδεθώ με ShizukuΞεκινήστε ή ξαναρχίστε, και μετά δοκιμάστε ξανά.</string>
+    <string name="setup_shizuku_backend">Ξεκινήστε Shizuku v13 ή νεότερες χρησιμοποιώντας ασύρματες ή USB Εποικοδομή για αυτή την εγκατάσταση.</string>
+    <string name="setup_shizuku_permission_denied">Επιτρέψτε Haven σε ShizukuΟι εγκεκριμένες εφαρμογές πριν προχωρήσουμε.</string>
+    <string name="setup_shizuku_failed">Haven Δεν μπόρεσα να ολοκληρώσω τη διαμόρφωση του προφίλ εργασίας.</string>
+    <string name="setup_shizuku_verify_failed">Haven Δεν μπόρεσαν να συνδεθούν με το προφίλ εργασίας. Ενεργοποιήστε το προφίλ της εργασίας ή άνοιξε το αν ζητηθεί, και στη συνέχεια προσπαθήστε ξανά. Android - Έφτασα.</string>
+    <string name="settings_shizuku_setup_summary">Δημιουργία ή ολοκλήρωση προφίλ εργασίας όταν η Android Ο μάγος εγκατάστασης είναι ελλιπές.</string>
+    <string name="setup_shizuku_stage_users">Δεν μπόρεσα να επαληθεύσω Android λίστα χρηστών.</string>
+    <string name="setup_shizuku_stage_admin">Δεν μπόρεσαν να επαληθεύσουν ή να αναθέσουν τον διαχειριστή προφίλ.</string>
+    <string name="setup_shizuku_stage_create">Δεν μπόρεσα να δημιουργήσω ή να ξεκινήσω το προφίλ εργασίας.</string>
+    <string name="setup_shizuku_stage_finish">Δεν μπόρεσα να συνδεθώ. Haven στο προφίλ εργασίας.</string>
 </resources>

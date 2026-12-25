@@ -81,28 +81,160 @@
 \n
 \nVă sugerăm să citiți cu atenție toate paginile următoare.</string>
     <string name="setup_wizard_ready">Pregatit?</string>
-    <string name="setup_wizard_compatibility_text">Haven este dezvoltat și testat pe derivate Android asemănătoare AOSP. Aceasta include AOSP (Android Open Source Project), Google Android (pe Pixels) și <b>majoritatea ROM-urilor personalizate open source bazate pe AOSP</b>, cum ar fi LineageOS. Dacă telefonul dvs. rulează unul dintre derivatele Android enumerate mai sus, atunci felicitări! Adăpostul va funcționa probabil corect pe dispozitivul dvs.
-\n
-\nUnii furnizori de dispozitive introduc personalizări foarte invazive în baza de coduri Android, ducând la conflicte, incompatibilități și comportament neașteptat. Unele ROM-uri personalizate pot introduce, de asemenea, modificări care distrug compatibilitatea, dar, în general, acestea sunt apariții mai rare în comparație cu incompatibilitățile introduse de furnizorul de telefoane.
-\n
-\nHaven este doar o interfață în caracteristica Profil de lucru oferită de sistem. Dacă funcția furnizată de sistem este defectă sau nu este standard, <b>Haven nu ar putea rezolva problema în mod magic</b>. Dacă utilizați în prezent o versiune Android modificată de furnizor despre care se știe că încalcă Profilurile de lucru, <b>ai fost avertizat</b>. Puteți continua oricum, dar nu există nicio garanție că Haven se va comporta corect în aceste circumstanțe.</string>
+    <string name="setup_wizard_compatibility_text">Android setup se poate comporta diferit pe vendor ROM-uri. Shizuku Păstrează orice profil de lucru existent și datele sale.</string>
     <string name="setup_wizard_failed">Configurarea a eșuat</string>
     <string name="setup_wizard_action_required">Actiune necesară</string>
-    <string name="setup_wizard_action_required_text">Acum ar trebui să vedeți o notificare de la Haven. <b>Faceți clic pe notificarea respectivă</b> pentru a finaliza procesul de configurare.
-\n
-\nDacă nu vedeți notificarea, asigurați-vă că dispozitivul nu este în modul Nu deranjați și încercați să trageți în jos centrul de notificări.
-\n
-\nPentru a reseta Haven și a începe de la capăt, puteți șterge datele Haven din Setări.</string>
-    <string name="setup_wizard_ready_text">Acum suntem gata să configuram Haven pentru tine. Dacă dispozitivul dvs. rulează Android 7 sau o versiune anterioară, asigurați-vă mai întâi că dispozitivul dvs. <b>nu</b> este în modul Nu deranja, deoarece va trebui să <b>dați clic pe o notificare</b> mai târziu pentru a finaliza procesul de configurare.
-\n
-\nCând sunteți gata, faceți clic pe „Următorul” pentru a începe procesul de configurare.</string>
+    <string name="setup_wizard_action_required_text">Dacă Android Vă cere să terminați setarea profilului de lucru, apăsați pe notificare. Shizuku pentru a verifica și finaliza un profil existent.</string>
+    <string name="setup_wizard_ready_text">Alegeţi Android sistem wizard sau utilizare Shizuku să creeze sau să finalizeze un profil de lucru.</string>
     <string name="setup_wizard_please_wait">Vă rugăm așteptați…</string>
     <string name="setup_wizard_please_wait_text">Încercăm să inițializam Profilul de lucru și să setăm Haven pe dispozitivul dvs.</string>
-    <string name="setup_wizard_failed_text">Ne pare rău să vă informăm că nu am putut configura Haven pentru dvs.
-\n
-\nDacă dispozitivul dvs. avea deja un Profil de serviciu, fie dintr-o instalare anterioară a Haven, fie dintr-o altă aplicație, va trebui să eliminați acel profil din Setări -&gt; Cont înainte ca Haven să poată continua.
-\n
-\nÎn caz contrar, dacă nu ați anulat manual configurarea, atunci motivul eșecului este cel mai frecvent din cauza unui sistem puternic modificat sau a unui conflict între Haven și alți manageri de profil de lucru. Din păcate, nu am putea face mare lucru în acest sens.
-\n
-\nFaceți clic pe „Next” pentru a ieși.</string>
+    <string name="setup_wizard_failed_text">Android Instalarea nu s- a terminat. Shizuku pentru a verifica un profil de lucru existent sau pentru a copia detaliile pentru a vedea unde a încetat setarea.</string>
+    <string name="setup_wizard_back">Înapoi</string>
+    <string name="setup_wizard_next">Următorul</string>
+    <string name="payment_stub_description">Stub de servicii de plată (nu se utilizează)</string>
+    <string name="setup_copy_diagnostics">Detalii de copie</string>
+    <string name="setup_diagnostics_copied">Detalii de furnizare copiate.</string>
+    <string name="allow_cross_profile_interaction">Permiteți cererile de aplicații conectate</string>
+    <string name="manage_app_restrictions">Gestionarea restricțiilor aplicațiilor</string>
+    <string name="settings_cross_profile_picker">Permite selectarea fișierului între profile</string>
+    <string name="settings_cross_profile_picker_desc">Permite aplicațiilor să solicite fișiere din celălalt profil prin AndroidAccesul este limitat la fişierele alese şi este dezactivat prin default.</string>
+    <string name="managed_restrictions_title">Restricții gestionate: %1$s</string>
+    <string name="managed_restrictions_none">Această aplicație nu publică restricții gestionate editabile.</string>
+    <string name="managed_restrictions_unsupported">Această restricţie foloseşte un format închis care Haven Nu pot edita încă.</string>
+    <string name="managed_restrictions_saved">Restricții de aplicație gestionate salvat.</string>
+    <string name="managed_restrictions_save_failed">Nu am putut salva aceste restricţii de aplicaţie.</string>
+    <string name="managed_restrictions_load_failed">Nu am putut încărca restricții gestionate pentru această aplicație.</string>
+    <string name="managed_restrictions_enabled">În</string>
+    <string name="managed_restrictions_disabled">- Nu !</string>
+    <string name="settings_payment_stub">Serviciul de plată</string>
+    <string name="settings_payment_stub_desc">Activaţi o falsă NFC Serviciul de plată în profilul principal, astfel încât opțiunea \" plăți fără contact\" în Settings - NFC În acest mod, utilizatorul poate alege o aplicaţie de plată în profilul de lucru. Android bug care face imposibilă selectarea unei aplicații de plată în interiorul profilului de lucru dacă nu există nici una în profilul principal.</string>
+    <string name="app_operation_cancelled">Operaţiunea aplicaţiei a fost anulată sau nu a putut fi iniţiată.</string>
+    <string name="format_minutes">%d min.</string>
+    <string name="isolation_manager_title">Haven Manager de izolare</string>
+    <string name="launcher_settings_title">Haven setări</string>
+    <string name="icon_group_widget_description">Un grup de icoane de aplicații 4×4 aranjate în jurul tapetului.</string>
+    <string name="battery_widget_description">Un widget de nivel de baterie care schimbă forma pe măsură ce este redimensionat.</string>
+    <string name="vault_widget_description">Statutul rapid, Haven Accesul la seif şi îngheţarea tuturor aplicaţiilor cu o singură apăsare.</string>
+    <string name="feed_title">Făcând-o</string>
+    <string name="apps_title">Aplicații</string>
+    <string name="folder_label">Ordinea</string>
+    <string name="accessibility_action_service_label">Haven acțiuni de sistem</string>
+    <string name="accessibility_action_service_description">Permite Haven să deschidă Android Panouri de sistem, arată Recents, și blochează ecranul atunci când alegeți aceste acțiuni. Haven nu recuperează conținutul ecranului sau nu acționează la notificările privind evenimentele de accesibilitate.</string>
+    <string name="widget_battery_content_description">Nivelul bateriei</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">Cărtășeala aplicației</string>
+    <string name="widget_icon_group_empty_hint">Alegeți aplicațiile în setările widget-urilor</string>
+    <string name="widget_vault_title">Haven Seif</string>
+    <string name="widget_vault_checking">Verific profilul...</string>
+    <string name="widget_vault_open_button">Seif</string>
+    <string name="widget_vault_freeze_button">Frigorarea</string>
+    <string name="quick_settings_show_all">Află toate setările</string>
+    <string name="quick_settings_home_screen">Ecranul de la domiciliu</string>
+    <string name="quick_settings_highlight_notifications">Alunecă aplicațiile care au notificări active.</string>
+    <string name="gesture_sheet_title">Gesturi</string>
+    <string name="gesture_assign_action_title">Acțiunea este atribuită %1$s</string>
+    <string name="gesture_back_widgets">‹ Widgeturi</string>
+    <string name="icon_editor_title">Modificaţi icoana</string>
+    <string name="icon_editor_pack_studio">Edita cu Icon Pack Studio</string>
+    <string name="icon_group_config_title">Grupul de icoane</string>
+    <string name="icon_group_config_subtitle">Alege până la 16 aplicații și le aranjează în widgetul 4×4.</string>
+    <string name="icon_group_config_layout">Descriere</string>
+    <string name="icon_group_config_add_to_home">Adăugați la Home</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="one">%1$d / %2$d selectate</item>
+        <item quantity="few">%1$d / %2$d selectate</item>
+        <item quantity="other">%1$d / %2$d selectate</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">Alegeți aplicațiile · Flower, Grid, Honeycomb sau Arch · 4×4</string>
+    <string name="widget_picker_calendar_sample">Calendar</string>
+    <string name="widget_picker_stack_title">Stack de widgeturi</string>
+    <string name="widget_picker_stack_summary">Schimbarea între widget-uri · Horizontal sau vertical</string>
+    <string name="widget_picker_battery_sizes">Reactiv · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">Statutul profilului · Deschide seiful · îngheţă totul</string>
+    <string name="widget_picker_work_profile_label">Haven (Profilul de lucru)</string>
+    <string name="home_weather_prompt">Fă-ţi cunoştinţă de vreme</string>
+    <string name="home_drawer_title">Toate aplicațiile</string>
+    <string name="home_drawer_tab_personal">Personal</string>
+    <string name="home_drawer_tab_vault">Haven Seif</string>
+    <string name="vault_state_unprovisioned_title">Profilul de lucru nu este stabilit</string>
+    <string name="vault_state_unprovisioned_subtitle">Creează un profil de lucru izolat pentru a clona și congela aplicațiile.</string>
+    <string name="vault_action_setup">Înfiinţată</string>
+    <string name="vault_state_pending_title">Încercare de instalare</string>
+    <string name="vault_state_pending_subtitle">Aplicați notificarea de rezervare sau setarea de reînnoire.</string>
+    <string name="vault_action_resume">Reviul</string>
+    <string name="vault_state_paused_title">Profilul de lucru oprit</string>
+    <string name="vault_state_paused_subtitle">Aplicaţiile izolate şi slujbele de fond sunt suspendate.</string>
+    <string name="vault_action_pause">Pauza</string>
+    <string name="folder_empty_title">Acest dosar este gol</string>
+    <string name="folder_empty_subtitle">Apăsați pe butonul \"+\" pentru a începe să adaugați icoane aici</string>
+    <string name="folder_add_icon_title">Adăugați icoana</string>
+    <string name="folder_add_all_apps">Toate aplicaţiile</string>
+    <string name="action_add">Adăugați</string>
+    <string name="home_battery_label">Baterie</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">Stac gol, apăsați pentru a configura</string>
+    <string name="widget_stack_intro">Adăugați widget-uri la pile, apoi apăsați și trageți pentru a le reordona.</string>
+    <string name="widget_stack_scroll_orientation">Orientația scrollului</string>
+    <string name="widget_stack_orientation_horizontal">Orizontală</string>
+    <string name="widget_stack_orientation_vertical">Verticale</string>
+    <string name="widget_stack_auto_rotate">Widget-uri de rotare automată</string>
+    <string name="widget_stack_switch_interval">Intervalul de schimbare ·  %1$dde la</string>
+    <string name="widget_stack_reset_on_return">Retranspunere la returnare</string>
+    <string name="widget_stack_widgets_header">Widget · trage pentru a reordona</string>
+    <string name="widget_stack_no_widgets">Nu există widget-uri încă. Folosește Add widget pentru a alege unul.</string>
+    <string name="widget_resize_title">Răspunde %1$s</string>
+    <string name="action_done">Făcut</string>
+    <string name="settings_global_appearance">Apariția globală</string>
+    <string name="settings_edit_theme">Editează tema</string>
+    <string name="settings_launcher_theme_label">Tema lansatorului</string>
+    <string name="settings_adaptive_icons_title">Iconuri adaptative</string>
+    <string name="settings_adaptive_icons_subtitle">Personalizează forma icoanelor</string>
+    <string name="settings_shape_heading">Forma</string>
+    <string name="settings_folder_icons">Iconele de dosare</string>
+    <string name="settings_icon_pack_title">Pack de icoane</string>
+    <string name="settings_font_preview_sample">Teres Launcher · Aa 123</string>
+    <string name="settings_icon_size_label">Dimensiunea icoanei</string>
+    <string name="settings_dp_value">%1$d de la</string>
+    <string name="settings_icon_size_cd">Dimensiunea icoanei %1$d de la</string>
+    <string name="settings_icon_size_summary">Schimbă Home și icoanele de doc împreună.</string>
+    <string name="settings_double_tap_title">Duală apăsare</string>
+    <string name="welcome_mode_title">Alegeţi modul în care utilizaţi Haven</string>
+    <string name="welcome_mode_subtitle">Alege modulurile pe care vrei să le activezi pe acest dispozitiv.</string>
+    <string name="welcome_mode_recommended">Recomandate</string>
+    <string name="welcome_mode_both_title">Lanţator şi izolare</string>
+    <string name="welcome_mode_both_desc">Utilizarea Haven ca ecranul de la domiciliu și sertarul de aplicații cu încorporate Haven Izolarea aplicaţiei de la seif.</string>
+    <string name="welcome_mode_launcher_title">Doar lansator</string>
+    <string name="welcome_mode_launcher_desc">Utilizați ecranul de pornire personalizabil, widget-urile, gesturile și sertarul de aplicații rapid fără UI de izolare a profilului de lucru.</string>
+    <string name="welcome_mode_isolation_title">Numai izolarea</string>
+    <string name="welcome_mode_isolation_desc">Păstrați ecranul de pornire actual și gestionați aplicații izolate, congelare, și Fișiere Shuttle în interior Haven.</string>
+    <string name="welcome_mode_continue">Continuă</string>
+    <string name="welcome_mode_apply">Aplicarea modului</string>
+    <string name="settings_experience_mode_title">Modul experienței</string>
+    <string name="settings_experience_mode_pref_title">Haven mod de experiență</string>
+    <string name="mode_isolation_disabled_hint">Caracteristicile de izolare sunt ascunse în modul doar pentru lansator.</string>
+    <string name="work_service_unavailable">Reconectarea Haven să continue să lucreze activ.</string>
+    <string name="no_activity_for_link">Nici o aplicație instalată nu poate deschide acest link.</string>
+    <string name="settings_work_debugging">Permite depurarea de profil de lucru (ADB și Shizuku)</string>
+    <string name="settings_work_debugging_desc">Controlează accesul de debugging la profilul de lucru. Shizuku Permisiunile de setare și aplicații sunt gestionate separat în Shizuku.</string>
+    <string name="settings_work_debugging_warning">Autoritate ADB clienţilor şi Shizuku aplicațiile pot obține acces crescut la aplicațiile de lucru și la datele.</string>
+    <string name="settings_work_debugging_failed">Android nu a aplicat politica de debugging a profilului de lucru solicitat.</string>
+    <string name="freeze_state_failed">Nu a putut schimba starea de înghețare a %1$s.</string>
+    <string name="freeze_all_partial">Unele aplicaţii de lucru nu puteau fi îngheţate.</string>
+    <string name="app_operation_failed">Android nu a putut finaliza operaţiunea de ambalare.</string>
+    <string name="setup_shizuku_title">Configuraţi profilul de lucru cu Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven Dacă un singur profil de lucru existent nu are administrator, Haven Profilele gestionate de o altă aplicaţie sunt lăsate în pace. Shizuku prin intermediul sistemului wireless sau USB debugging înainte de a continua.</string>
+    <string name="setup_shizuku_continue">Continuă cu Shizuku</string>
+    <string name="setup_shizuku_working">Verificarea şi stabilirea profilului de lucru...</string>
+    <string name="setup_shizuku_verifying">Conectarea la Haven În interiorul profilului de lucru...</string>
+    <string name="setup_shizuku_unsupported">Acest traseu de setare necesită Android 12 sau mai târziu și trebuie să se desfășoare de la primă Android utilizator.</string>
+    <string name="setup_shizuku_not_running">Nu a putut să se conecteze la ShizukuÎncepe sau reîncepe, apoi încearcă din nou.</string>
+    <string name="setup_shizuku_backend">Începeţi Shizuku V13 sau mai târziu, utilizând sisteme wireless sau USB debugging pentru această setare.</string>
+    <string name="setup_shizuku_permission_denied">Permiteţi-mi. Haven în ShizukuAplicaţiile autorizate înainte de a continua.</string>
+    <string name="setup_shizuku_failed">Haven nu a putut termina configurarea profilului de lucru.</string>
+    <string name="setup_shizuku_verify_failed">Haven Nu a putut să se conecteze la profilul de lucru. Acţionaţi profilul de lucru sau desblocaţi-l dacă este solicitat, apoi încercaţi din nou. Detaliile de setare identifică etapa Android - Am ajuns.</string>
+    <string name="settings_shizuku_setup_summary">Crearea sau finalizarea unui profil de lucru atunci când Android - Învăţătorul de setare este incomplet.</string>
+    <string name="setup_shizuku_stage_users">Nu a putut verifica Android lista utilizatorilor.</string>
+    <string name="setup_shizuku_stage_admin">Nu a putut verifica sau atribui administratorul profilului.</string>
+    <string name="setup_shizuku_stage_create">Nu a putut crea sau începe profilul de lucru.</string>
+    <string name="setup_shizuku_stage_finish">Nu am putut conecta. Haven la profilul de muncă.</string>
 </resources>

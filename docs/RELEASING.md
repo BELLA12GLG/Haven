@@ -55,6 +55,14 @@ Its certificate SHA-256 digest is:
 Future releases under `com.arcturus.haven` must keep using this signing
 identity or provide a supported signing lineage to preserve in-place updates.
 
+## Personal fork releases
+
+A personal release can use a separate signing key. Keep that keystore and its
+configuration outside Git and back them up securely. Use the same personal
+key for each future update. A personal build signed with a new key cannot
+update an installation signed with the upstream release key or the previous
+debug key.
+
 ## Keeping a legacy work profile
 
 Haven 0.1.x used `io.github.kennethchoinfosec.haven`. Haven 1.x installs under

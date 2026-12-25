@@ -57,11 +57,7 @@
     <string name="unfreeze_success">\"%s\" uygulaması başarıyla aktifleştirildi</string>
     <string name="unsupported_launcher">Ana ekran uygulamanıza kısayol eklenemiyor. Detaylı bilgi için lütfen geliştirici ile iletişime geçin.</string>
     <string name="continue_anyway">Devam et</string>
-    <string name="setup_wizard_compatibility_text">Haven, AOSP gibi Android türevleri için geliştirilmiştir. Bu türevlere AOSP (Android Open Source Project), Google Android (Pixel model cihazlarda) ve LineageOS gibi <b>AOSP-tabanlı açık kaynak ROM\'ların çoğu</b> dahildir. Eğer telefonunuzda bu Android türevlerinden biri yüklüyse Haven büyük ihtimalle sorunsuz bir şekilde çalışacaktır.
-\n
-\nBazı cihaz üreticilerinin Android\'in temel koduna koyduğu aşırı müdahaleci özelleştirmeler cihazda çakışmalara, uyumsuzluklara ve beklenmeyen hatalara yol açabilir. Bazı özel ROM\'lar da uyumluluğu bozan değişikliklere sahip olabilir ancak bu durum telefon üreticilerinden kaynaklanan hatalara göre daha nadir görülür.
-\n
-\nHaven, sistemin sağladığı İş Profili özelliği için kullanılabilen bir arayüzden ibarettir. Sistem tarafından sağlanan bu özellik standart dışı ise veya hatalar barındırıyorsa, <b>Haven bu sorunlara kendi başına çözüm getiremez</b>. İş Profili özelliğini bozduğu bilinen üretici sürümü bir Android kullanıyorsanız <b>bu uyarıyı dikkate almanızı tavsiye ederiz</b>. Haven, bu koşullar altında düzgün çalışacağını garanti etmez.</string>
+    <string name="setup_wizard_compatibility_text">Android Sistem Sihirbazı tamamlayamıyorsa, Shizuku Ya da kurulum ayrıntılarını kopyalayın.</string>
     <string name="settings_block_contacts_searching_desc">Ana profilin iş profiline bağlı olan rehbere erişimini engelle.</string>
     <string name="service_auto_freeze_title">Bekleyen otomatik dondurma</string>
     <string name="service_auto_freeze_desc">Ekranınızı kilitlediğinizde \"Aktifleştir &amp; Çalıştır\" seçeneği üzerinden başlatılan uygulamalar otomatik olarak dondurulacaktır.</string>
@@ -76,26 +72,14 @@
 \n\"İleri\" seçeneğine tıklarsanız sizi Haven ve kurulum süreci hakkında detaylı bir şekilde bilgilendireceğiz.
 \n
 \nTüm bilgileri dikkatlice okumanızı tavsiye ederiz.</string>
-    <string name="setup_wizard_failed_text">Üzgünüz, Haven kurulumu başarısız.
-\n
-\nCihazınızda eski bir Haven sürümünün veya başka bir uygulamanın oluşturduğu bir İş Profili varsa devam etmek için lütfen bu profili kaldırın (İş Profiline \"Ayarlar -&gt; Hesap\" menüsünden ulaşabilirsiniz).
-\n
-\nEğer eski bir İş Profiliniz yoksa ve kurulumu iptal etmediyseniz, kurulumun başarısız olmasının sebebi yüksek ihtimalle Haven ile başka bir İş Profili yöneticisinin çakışması veya sisteminizin büyük ölçüde değiştirilmiş olmasıdır. Haven bu tip sorunları maalesef kendi başına çözemez.
-\n
-\nÇıkmak için \"İleri\" seçeneğine tıklayın.</string>
+    <string name="setup_wizard_failed_text">Android Kurulum bitmedi. Shizuku Bir iş profili çıkarmak, içinde bulunan uygulamaları ve verileri silmektedir.</string>
     <string name="setup_wizard_permissions_text">Haven, çalışmak için herhangi bir izne ihityaç duymaz ancak kurulum sürecini başlattığınızda Haven bir İş Profili oluşturmayı deneyecek ve bu İş Profilinin <b>profil yöneticisi</b> olacaktır.
 \n
 \nProfil yöneticisi, bir Cihaz Yöneticisi kadar kapsamlı yetkilere sahiptir fakat bu yetkiler sadece yönetilen profil için geçerlidir. Bu yetkiler Haven\'ın sorunsuz bir şekilde çalışması için gereklidir.
 \n
 \nHaven, bazı gelişmiş özellikler için iş profili <b>dışında</b> başka izinlere ihtiyaç duyabilir. Bu özellikleri kullandığınız zaman Haven sizden bu izinleri isteyecektir.</string>
-    <string name="setup_wizard_ready_text">Kurulum için hazırlık tamamlandı. Eğer cihazınızın Android sürümü 7 veya daha eskiyse devam etmeden önce lütfen cihazınızın Rahatsız Etmeyin modunda <b>olmadığından</b> emin olun çünkü kurulumun son aşamasında <b>bir bildirime tıklamanız</b> gerekiyor.
-\n
-\nHazır olduğunuzda kurulum sürecini başlatmak için \"İleri\" seçeneğine tıklayın.</string>
-    <string name="setup_wizard_action_required_text">Haven tarafından size bir bildirim yollandı. Kurulumu tamamlamak için <b>lütfen bu bildirime tıklayın</b>.
-\n
-\nEğer bir bildirim gelmediyse, lütfen cihazınızın Rahatsız Etmeyin modunda olmadığından emin olun ve bildirim çekmecenize bakın.
-\n
-\nKurulum sürecine baştan başlamak isterseniz lütfen uygulama verilerini sıfırlayın ve uygulamayı yeniden başlatın.</string>
+    <string name="setup_wizard_ready_text">Seç Android Sistem sihirbazı veya kullanımı Shizuku Bir iş profili oluşturmak veya tamamlamak için.</string>
+    <string name="setup_wizard_action_required_text">Eğer Android İş profilini kurmayı tamamlamanızı istediğinde, bildirime dokunun. Shizuku Var olan bir profil kontrol etmek ve tamamlamak için.</string>
     <string name="setup_wizard_please_wait_text">İş Profili oluşturuluyor ve Haven kurulumu yapılıyor.</string>
     <string name="settings_dont_freeze_foreground">Önplandaki Uygulamalar Dondurulmasın</string>
     <string name="provision_finished">Kurulum tamamlandı. Haven yeniden başlatılıyor. Eğer otomatik başlatma gerçekleşmezse, lütfen Haven\'ı ana ekran uygulamanız üzerinden tekrar başlatın.</string>
@@ -105,4 +89,151 @@
     <string name="request_storage_manager">Dosya Köprüsü özelliğini kullanmak için Haven\'ın <b>Tüm Dosyalara</b> erişmesi gerekiyor. Lütfen \"Tamam\" seçeneğine tıkladıktan sonra <b>İKİ Haven UYGULAMASINA DA</b> (Kişisel / İş) bu izni verin.</string>
     <string name="request_system_alert">Dosya Köprüsü özelliğinin düzgün bir şekilde çalışabilmesi için Haven\'ın <b>Diğer Uygulamalar Üzerinde Göster</b> iznine ihtiyacı var. Lütfen \"Tamam\" seçeneğine tıkladıktan sonra <b>İKİ Haven UYGULAMASINA DA</b> (Kişisel / İş) bu izni verin. Söz konusu izin, Dosya Köprüsü hizmetlerini arkaplanda başlatmak için kullanılır.</string>
     <string name="request_usage_stats">Bu özelliği kullanmak için Haven\'ın <b>Kullanım Erişimi</b> iznine ihtiyacı var. Lütfen \"Tamam\" seçeneğine tıkladıktan sonra <b>İKİ Haven UYGULAMASINA DA</b> (Kişisel / İş) bu izni verin, aksi takdirde söz konusu özellik düzgün bir şekilde çalışmayabilir.</string>
+    <string name="setup_wizard_back">Geri dön .</string>
+    <string name="setup_wizard_next">Sonraki .</string>
+    <string name="payment_stub_description">Ödeme Hizmetleri (KÜNTÜRMEME)</string>
+    <string name="setup_copy_diagnostics">Kopya detayları</string>
+    <string name="setup_diagnostics_copied">- Verim detayları kopyalandı.</string>
+    <string name="allow_cross_profile_interaction">Bağlı uygulama isteklerini izin verin</string>
+    <string name="manage_app_restrictions">Uygulama kısıtlamalarını yönet</string>
+    <string name="settings_cross_profile_picker">Profiller arasında dosya seçimini etkinleştir</string>
+    <string name="settings_cross_profile_picker_desc">Uygulamaların diğer profilden dosyaları talep etmesine izin verir AndroidGiriş seçtiğiniz dosyalara sınırlıdır ve varsayılan olarak kapatılır.</string>
+    <string name="managed_restrictions_title">Yönetilen kısıtlamalar: %1$s</string>
+    <string name="managed_restrictions_none">Bu uygulama düzenlenebilir yönetilebilir kısıtlamalar yayınlamaz.</string>
+    <string name="managed_restrictions_unsupported">Bu kısıtlama , bir yuva biçimini kullanır . Haven Henüz düzenleyemiyorum.</string>
+    <string name="managed_restrictions_saved">Uygulama kısıtlamaları kaydedildi.</string>
+    <string name="managed_restrictions_save_failed">Bu uygulama kısıtlamalarını kaydetemedim.</string>
+    <string name="managed_restrictions_load_failed">Bu uygulama için yönetilen kısıtlamaları yükleyemedim.</string>
+    <string name="managed_restrictions_enabled">- Evet .</string>
+    <string name="managed_restrictions_disabled">- Çık .</string>
+    <string name="settings_payment_stub">Ödeme Hizmetleri</string>
+    <string name="settings_payment_stub_desc">Sahte bir etkinleştir NFC Ana profilde ödeme hizmeti, böylece Settings\'deki \"kontaktsız ödeme\" seçeneği - NFC Bu, iş profili içinde bir ödeme uygulamasını seçmenizi sağlar. Android Ana profilde mevcut olmayan iş profili içinde ödeme uygulamasının seçilmesi imkansız hale getiren bir hata.</string>
+    <string name="app_operation_cancelled">Uygulama işlevi iptal edildi veya başlatılamadı.</string>
+    <string name="format_minutes">%d Min.</string>
+    <string name="isolation_manager_title">Haven İzolasyon Yöneticisi</string>
+    <string name="launcher_settings_title">Haven ayarları</string>
+    <string name="icon_group_widget_description">Duvar kağıdınız etrafında yerleştirilen 4×4 uygulama simgeleri.</string>
+    <string name="battery_widget_description">Boyut değiştirildiğinde şeklini değiştiren yanıtlayıcı bir pil seviyesinin widget.</string>
+    <string name="vault_widget_description">Hızlı durum. Haven Kapalı erişim ve tek dokunarak tüm uygulamaları dondur.</string>
+    <string name="feed_title">Beslenme</string>
+    <string name="apps_title">Uygulamalar</string>
+    <string name="folder_label">Dizin</string>
+    <string name="accessibility_action_service_label">Haven Sistem eylemleri</string>
+    <string name="accessibility_action_service_description">İzin verir Haven Açmak için Android Sistem panelleri, Recent\'leri göster ve bu eylemleri seçtiğinizde ekranı kilitleyin. Haven Ekran içeriğini geri almaz veya erişilebilirlik olayı bildirimlerine göre hareket etmez.</string>
+    <string name="widget_battery_content_description">Batarya seviyesi</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">Uygulama kısayolu</string>
+    <string name="widget_icon_group_empty_hint">Widget ayarlarında uygulamaları seç</string>
+    <string name="widget_vault_title">Haven Kafayı</string>
+    <string name="widget_vault_checking">Profili kontrol ediyorum...</string>
+    <string name="widget_vault_open_button">Kafayı</string>
+    <string name="widget_vault_freeze_button">Dondurma</string>
+    <string name="quick_settings_show_all">Tüm ayarları göster</string>
+    <string name="quick_settings_home_screen">Ana ekran</string>
+    <string name="quick_settings_highlight_notifications">Etkin bildirimlere sahip uygulamaları vurgulayın.</string>
+    <string name="gesture_sheet_title">İşaretler</string>
+    <string name="gesture_assign_action_title">İşleri %1$s</string>
+    <string name="gesture_back_widgets">‹ Widgetler</string>
+    <string name="icon_editor_title">Düzenleme simgesi</string>
+    <string name="icon_editor_pack_studio">Icon Pack Studio ile düzenle</string>
+    <string name="icon_group_config_title">İkon grubu</string>
+    <string name="icon_group_config_subtitle">16 uygulamayı seçin ve 4×4 widgetinde düzenleyin.</string>
+    <string name="icon_group_config_layout">Yapılandırma</string>
+    <string name="icon_group_config_add_to_home">Ev Ekle</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="one">%1$d / %2$d seçilmiş</item>
+        <item quantity="other">%1$d / %2$d seçilmiş</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">Uygulamaları seçin · Çiçek, Çubuğ, Balçak veya Ark · 4×4</string>
+    <string name="widget_picker_calendar_sample">Takvim</string>
+    <string name="widget_picker_stack_title">Widget Stack</string>
+    <string name="widget_picker_stack_summary">Widgetler arasında kaydır · Düz veya dikey</string>
+    <string name="widget_picker_battery_sizes">Cevaplı · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">Profil Durumu · Açık Kapalı · Hepsini Dondur</string>
+    <string name="widget_picker_work_profile_label">Haven (İş Profili)</string>
+    <string name="home_weather_prompt">Hava durumu için kullan</string>
+    <string name="home_drawer_title">Tüm uygulamalar</string>
+    <string name="home_drawer_tab_personal">Kişisel</string>
+    <string name="home_drawer_tab_vault">Haven Kafayı</string>
+    <string name="vault_state_unprovisioned_title">İş profilleri kurulmamış</string>
+    <string name="vault_state_unprovisioned_subtitle">Kullanımları klonlamak ve dondurmak için ayrı bir İş Profili oluşturun.</string>
+    <string name="vault_action_setup">- Yapılandır .</string>
+    <string name="vault_state_pending_title">Kurulum bekliyor</string>
+    <string name="vault_state_pending_subtitle">Kayıt bildirimine veya devam kurulumuna dokunun.</string>
+    <string name="vault_action_resume">Özetleme</string>
+    <string name="vault_state_paused_title">İş profili duraklandı</string>
+    <string name="vault_state_paused_subtitle">Ayrı uygulamalar ve arka plan işleri askıya alındı.</string>
+    <string name="vault_action_pause">Durum</string>
+    <string name="folder_empty_title">Bu klasör boş .</string>
+    <string name="folder_empty_subtitle">Burada simge eklemeye başlamak için \"+\" düğmesine dokunun</string>
+    <string name="folder_add_icon_title">İkon Ekle</string>
+    <string name="folder_add_all_apps">Tüm Uygulamalar</string>
+    <string name="action_add">Ekle</string>
+    <string name="home_battery_label">Batarya</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">Boş yığın, yapılandırmaya dokun</string>
+    <string name="widget_stack_intro">Yüklüğe widgetler ekleyin, sonra onları yeniden düzenlemek için basın ve sürükleyin.</string>
+    <string name="widget_stack_scroll_orientation">Çelişki yönlendirici</string>
+    <string name="widget_stack_orientation_horizontal">Düzsel</string>
+    <string name="widget_stack_orientation_vertical">Dikiş</string>
+    <string name="widget_stack_auto_rotate">Otomatik döngüye girme widgetleri</string>
+    <string name="widget_stack_switch_interval">Değişme aralığı ·  %1$dS</string>
+    <string name="widget_stack_reset_on_return">Geri dönüşte yeniden ayarlama</string>
+    <string name="widget_stack_widgets_header">Widgets · sürükle yeniden düzenleme</string>
+    <string name="widget_stack_no_widgets">Henüz widget yok. Birini seçmek için Add widget kullanın.</string>
+    <string name="widget_resize_title">Yeniden boyutlandır %1$s</string>
+    <string name="action_done">Tamamlandı</string>
+    <string name="settings_global_appearance">Küresel görünüm</string>
+    <string name="settings_edit_theme">Tema düzenle</string>
+    <string name="settings_launcher_theme_label">Başlatıcı Tema</string>
+    <string name="settings_adaptive_icons_title">Adapte İkonları</string>
+    <string name="settings_adaptive_icons_subtitle">İkonların şeklini özelleştir</string>
+    <string name="settings_shape_heading">Şekil</string>
+    <string name="settings_folder_icons">Dizin simgeler</string>
+    <string name="settings_icon_pack_title">İkon paketleri</string>
+    <string name="settings_font_preview_sample">Teres Launcher · Aa 123</string>
+    <string name="settings_icon_size_label">İkon boyutu</string>
+    <string name="settings_dp_value">%1$d Dp</string>
+    <string name="settings_icon_size_cd">İkon boyutu %1$d Dp</string>
+    <string name="settings_icon_size_summary">Home ve dok simgeleri birlikte değiştirir.</string>
+    <string name="settings_double_tap_title">Çift dokunuş</string>
+    <string name="welcome_mode_title">Kullanım yöntemini seçin Haven</string>
+    <string name="welcome_mode_subtitle">Bu cihazda aktif olmak istediğiniz modülleri seçin. Ayarlar\'da her zaman mod değiştirebilirsiniz.</string>
+    <string name="welcome_mode_recommended">Önerilen</string>
+    <string name="welcome_mode_both_title">Başlatıcı ve İzolasyon</string>
+    <string name="welcome_mode_both_desc">Kullanım Haven Ekran ve uygulama çekmecesinizin içinde yerleştirilmiş Haven - Kulübü izole etme.</string>
+    <string name="welcome_mode_launcher_title">Sadece fırlatıcı</string>
+    <string name="welcome_mode_launcher_desc">İş profili izole UI olmadan özelleştirilebilir ana ekranı, widgetleri, hareketleri ve hızlı uygulama çekmecesini kullanın.</string>
+    <string name="welcome_mode_isolation_title">Yalnızca izolasyon</string>
+    <string name="welcome_mode_isolation_desc">Şu anki ana ekranınızı koruyun ve içerde ayrı uygulamaları, dondurma ve Dosya Şuttle\'u yönetin Haven.</string>
+    <string name="welcome_mode_continue">Devam et .</string>
+    <string name="welcome_mode_apply">Uygulama modusu</string>
+    <string name="settings_experience_mode_title">Deneyim modusu</string>
+    <string name="settings_experience_mode_pref_title">Haven deneyim modusu</string>
+    <string name="mode_isolation_disabled_hint">İzolasyon özellikleri sadece Başlatıcı modunda gizlenir.</string>
+    <string name="work_service_unavailable">Yeniden bağlan Haven Bu süreci devam ettirmek için aktif bir iş profili oluşturmak.</string>
+    <string name="no_activity_for_link">Bu bağlantıyı hiçbir kurulmuş uygulama açamaz.</string>
+    <string name="settings_work_debugging">İş profilleri (ADB ve Shizuku)</string>
+    <string name="settings_work_debugging_desc">İş profiline erişim kontrolü. Shizuku kurulum ve uygulama izinleri ayrı ayrı yönetilir Shizuku.</string>
+    <string name="settings_work_debugging_warning">Yetkilendirilmiş ADB müşteriler ve Shizuku Bu uygulamaların iş uygulamalarına ve verilere erişiminin yükseltilmesi mümkün.</string>
+    <string name="settings_work_debugging_failed">Android istenen iş profili debugging politikasını uygulamadı.</string>
+    <string name="freeze_state_failed">Dondurma durumu değiştiremedi %1$s.</string>
+    <string name="freeze_all_partial">Bazı iş uygulamaları dondurulmadı. Korunan uygulamalar atladı.</string>
+    <string name="app_operation_failed">Android paket işlemini tamamlayamadı.</string>
+    <string name="setup_shizuku_title">İş profilini oluştur Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven Eğer mevcut bir iş profili bir yöneticisi yoksa, Haven Bu uygulamaların sahibi olmak ve uygulamalarını ve verilerini korumak için kullanılabilir. Shizuku kablosuz veya USB devam etmeden önce debugging.</string>
+    <string name="setup_shizuku_continue">Devam edin Shizuku</string>
+    <string name="setup_shizuku_working">İş profilini kontrol etmek ve ayarlamak...</string>
+    <string name="setup_shizuku_verifying">Bağlantı Haven İş profilinin içinde...</string>
+    <string name="setup_shizuku_unsupported">Bu kurulum yolu Android 12 veya daha sonra ve ilk sınıftan başlamak zorundadır. Android Kullanıcı.</string>
+    <string name="setup_shizuku_not_running">Bağlanamadım . ShizukuBaşlatın ya da yeniden başlatın, sonra tekrar deneyin.</string>
+    <string name="setup_shizuku_backend">Başlayın Shizuku V13 veya daha sonra kablosuz veya USB Bu ayar için debugging.</string>
+    <string name="setup_shizuku_permission_denied">İzin ver . Haven İçinde Shizuku?? devam etmeden önce yetkili uygulamalar.</string>
+    <string name="setup_shizuku_failed">Haven İş profilini yapılandırmayı bitiremedim. Aşağıdaki aşamayı gözden geçirin veya detayları kopyalayın.</string>
+    <string name="setup_shizuku_verify_failed">Haven İş profili ile bağlantı kuramadı. İş profili açın veya istese kilitlensin, sonra tekrar deneyin. Android - Yetişmiş.</string>
+    <string name="settings_shizuku_setup_summary">İş profili oluşturmak veya tamamlamak Android Kurulum sihirbazı eksik.</string>
+    <string name="setup_shizuku_stage_users">Verilebilmiyor Android Kullanıcı listesini.</string>
+    <string name="setup_shizuku_stage_admin">Profil yöneticisini doğrulayamadı veya atadı.</string>
+    <string name="setup_shizuku_stage_create">İş profilini oluşturamadım ve başlatamadım.</string>
+    <string name="setup_shizuku_stage_finish">Bağlanamadım. Haven İş profiline.</string>
 </resources>

@@ -18,23 +18,9 @@
 \nاین به Haven تعداد زیادی دسترسی را در داخل پروفایل میدهد، چیزی مشابه Device Admin، اما محدود به آن پروفایل. Profile manager بودن برای اکثر قابلیت‌های Haven ضروری است.
 \n
 \nبرخی قابلیت‌های ویژه‌ی Haven ممکن از دسترسی‎‌هایی <b>خارج از</b> آن Work Profile را احتیاج داشته باشند. در صورت نیاز و زمانی که قابلیت‌های ویژه را روشن می‌کنید، Haven برای این دسترسی‌ها به صورت مجزا درخواستی ارسال میکند.</string>
-    <string name="setup_wizard_compatibility_text">شلتر روی نسخه‌های نظیر AOSP اندروید توسعه داده و تست شده است. این شامل AOSP (پروژه‌ی متن باز اندروید)، اندروید گوگل (روی پیکسل ها)، و <b>اکثر کاستوم رام‌های بر پایه‌ی AOSP و متن‌ باز</b> مانند LineageOS می‌باشد. اگر دستگاه شما روی یکی از نسخه‌های ذکر شده از اندروید اجرا می‌شود، تبریک میگیم! احتمالا Haven روی دستگاه به درستی کار خواهد کرد.
-\n
-\nبعضی تولیدکنندگان دستگاه‌ها شخصی‌سازی های شدیدی روی پایه‌ی اندروید انجام می‌دهند که نتیجه‌ی آن وجود ناسازگاری‌ها و عملکرد غیرعادی می‌شود. بعضی کاستوم رام ها هم می‌توانند تغییرات سازگاری‌شکنی اعمال کرده باشند، اما به طور کلی این‌ها نسبت به تغییرات اعمال شده توسط تولیدکنندگان نادرتر هستند.
-\n
-\nشلتر صرفا یک سازه روی قابلیت Work Profile است که سیستم ارائه می‌دهد. <b>اگر قابلیت ارائه‌شده خراب یا غیر استاندارد باشد، Haven نمی‌تواند به تنهایی مشکل را حل کند</b>. اگر از یک نسخه‌ای از اندروید که توسط تولیدکننده دستکاری شده است استفاده میکنید که قابلیت Work Profiles را از کار انداخته است، <b>به شما اخطار داده شد</b>. البته می‌توانید به هر حال به استفاده ادامه دهید، اما ضمانتی نیست که Haven در این شرایط به‌طور عادی عمل کند.</string>
-    <string name="setup_wizard_failed_text">متاسفانه باید بگوییم که امکان راه‌اندازی Haven برا شما نیست.
-\n
-\nاگر دستگاه شما توسط یک نسخه‎‌ی قبل یا برنامه‌ای دیگر از قبل یک Work Profile داشته است، باید آن را در بخش تنظیمات -&gt; حساب حذف کنید.
-\n
-\nدر غیر این صورت، اگر شما شخصا راه‌اندازی را قطع نکردید مشکل احتمال زیاد به خاطر یک سیستم با تغییرات شدید یا یک ناسازگاری بین Haven و دیگر مدیریت‌کنندگان Work Profile است. متاسفانه کاری از دست ما بر نمی‌آید.
-\n
-\nبرای خروج روی \"بعدی\" کلیک کنید.</string>
-    <string name="setup_wizard_action_required_text">شما الآن باید یک پیغام (نوتیفیکیشن) از Haven ببینید. <b>لطفا روی آن پیغام کلیک کرده</b> تا فرایند راه‌اندازی پایان یابد.
-\n
-\nاگر این پیغام را نمی‌بینید، مطمئن شوید که دستگاه شما روی حالت Do Not Disturb نبوده و سعی کنید بخش پیغام‌ها را به پایین بکشید.
-\n
-\nجهت بازگردانی Haven و شروع از اول می‌توانید داده‌های برنامه را در تتظیمات پاک کنید.</string>
+    <string name="setup_wizard_compatibility_text">Android تنظیم می تواند در ROM های فروشنده متفاوت رفتار کند. اگر دستیار سیستم نمی تواند تمام شود، تنظیم با Shizuku یا جزئیات تنظیمات را کپی کنید. هر پروفایل کاری موجود و داده های آن را نگه دارید.</string>
+    <string name="setup_wizard_failed_text">Android نصب تموم نشده Shizuku برای بررسی یک پروفایل کاری موجود یا کپی کردن جزئیات برای دیدن جایی که تنظیم متوقف شده است. حذف یک پروفایل کاری برنامه ها و داده های موجود را حذف می کند.</string>
+    <string name="setup_wizard_action_required_text">اگر Android از شما می خواهد که تنظیم پروفایل کار را تمام کنید، به اطلاعیه ضربه بزنید. Shizuku برای بررسی و تکمیل یک پروفایل موجود.</string>
     <string name="service_auto_freeze_desc">Haven برنامه‌های باز شده از \"شکستن قفل و باز کردن\" را در دستور قفل صفحه‌ی بعدی به طور خودکار قفل می‌کند.</string>
     <string name="create_freeze_all_shortcut">ساخت میانبر قفل گروهی</string>
     <string name="install_app_to_profile">نصب APK داخل شلتر</string>
@@ -51,9 +37,7 @@
     <string name="setup_wizard_permissions">صحبتی درباره‌ی دسترسی ها</string>
     <string name="setup_wizard_compatibility">سازگاری</string>
     <string name="setup_wizard_ready">آماده‌اید؟</string>
-    <string name="setup_wizard_ready_text">اکنون آماده‌ی راه‌اندازی Haven برای شما هستیم. اگر دستگاه شما دارای اندروید 7 یا کمتر است، مطمئن شوید که حالت Do Not Disturb روشن <b>نیست</b>، زیرا در ادامه لازم است <b>روی یک پیغام (نوتیفیکشن) کلیک کنید</b> تا مراحل راه‌اندازی تکمیل شوند.
-\n
-\nهروقت آماده بودید، روی \"بعدی\" کلیک کنید تا پروسه‎‌ی آماده‌سازی را شروع کنیم.</string>
+    <string name="setup_wizard_ready_text">انتخاب کن Android دستیار سیستم یا استفاده Shizuku برای ایجاد یا تکمیل پروفایل کاری.</string>
     <string name="setup_wizard_please_wait">لطفا صبر کنید…</string>
     <string name="setup_wizard_please_wait_text">در حال تلاش برای راه اندازی Work Profile و Haven روی دستگاه شما هستیم.</string>
     <string name="setup_wizard_failed">راه‌اندازی به مشکل خورد</string>
@@ -105,4 +89,151 @@
     <string name="request_system_alert">شلتر نیازمند <b>نمایش روی دیگر برنامه‌ها</b> است تا شاتل فایل به درستی عمل کند. لطفا پس از زدن روی \"Ok\" در دیالوگ نمایش داده شده این دسترسی را برای <b>هر دوی</b> برنامه‌های شلتر فعال کنید. این دسترسی امکان راه‌اندازی سرویس‌های شاتل فایل در پس زمینه را میدهد.</string>
     <string name="miui_cannot_clone">کپی کردن برنامه‌های سیستمی به پروفایل دیگر در حال حاضر در MIUI امکان‌پذیر نیست. لطفا اپلیکیشن فروشگاه برنامه‌های سیستم خود (مانند <b>Play Store</b>) را به یک پروفایل دیگر کپی کنید سپس برنامه‌ها را از آنجا نصب کنید.</string>
     <string name="continue_anyway">ادامه دادن</string>
+    <string name="setup_wizard_back">برگرد</string>
+    <string name="setup_wizard_next">بعدش</string>
+    <string name="payment_stub_description">سرویس پرداخت (استفاده نکردن)</string>
+    <string name="setup_copy_diagnostics">جزئیات کپی</string>
+    <string name="setup_diagnostics_copied">جزئیات تهیه شده کپی شده</string>
+    <string name="allow_cross_profile_interaction">اجازه دادن درخواست های اپلیکیشن متصل</string>
+    <string name="manage_app_restrictions">مدیریت محدودیت های اپلیکیشن</string>
+    <string name="settings_cross_profile_picker">اجازه انتخاب فایل بین پروفایل ها را بدهید</string>
+    <string name="settings_cross_profile_picker_desc">اجازه می دهد تا اپلیکیشن ها از طریق پروفایل دیگر فایل های Android. . . . . رسائي به پرونده هاي انتخاب شده محدود شده و بطور پيش فرض خاموش شده</string>
+    <string name="managed_restrictions_title">محدودیت های مدیریت شده: %1$s</string>
+    <string name="managed_restrictions_none">این برنامه محدودیت های مدیریت شده قابل ویرایش را منتشر نمی کند.</string>
+    <string name="managed_restrictions_unsupported">این محدودیت از یک قالب سرپوش استفاده می کند که Haven هنوز نميتونم تصميم بدم</string>
+    <string name="managed_restrictions_saved">محدودیت های برنامه مدیریت شده ذخیره شده است.</string>
+    <string name="managed_restrictions_save_failed">نتونستم اين محدودیت هاي برنامه رو حفظ کنم</string>
+    <string name="managed_restrictions_load_failed">نتوانستم محدودیت های مدیریت شده را برای این اپلیکیشن بارگذاری کنم.</string>
+    <string name="managed_restrictions_enabled">در</string>
+    <string name="managed_restrictions_disabled">خاموش</string>
+    <string name="settings_payment_stub">خدمات پرداخت</string>
+    <string name="settings_payment_stub_desc">جعلي را فعال کن NFC سرویس پرداخت در پروفایل اصلی، به طوری که گزینه \"پرداخت بدون تماس\" در Settings - NFC این امکان را برای شما فراهم می کند تا یک برنامه پرداخت را در پروفایل کار انتخاب کنید. Android خطا که انتخاب یک برنامه پرداخت در پروفایل کار را غیرممکن می کند اگر در پروفایل اصلی موجود نباشد.</string>
+    <string name="app_operation_cancelled">آپراتيشن اين اپل كسر يا نتونست شروع شود. لطفاً دوباره امتحان كنيد.</string>
+    <string name="format_minutes">%d دقیقه</string>
+    <string name="isolation_manager_title">Haven مدیر تعزیر</string>
+    <string name="launcher_settings_title">Haven تنظیمات</string>
+    <string name="icon_group_widget_description">یک گروه 4×4 از آیکون های اپلیکیشن در اطراف دیالوگ شما قرار گرفته است.</string>
+    <string name="battery_widget_description">یک ویجت سطح باتری پاسخگو که شکل را با تغییر اندازه تغییر می دهد.</string>
+    <string name="vault_widget_description">وضعیت سریع Haven دسترسی به قفسه و یک ضربه تمام برنامه ها را منجمد کنید</string>
+    <string name="feed_title">خوراک شما</string>
+    <string name="apps_title">اپلیکیشن ها</string>
+    <string name="folder_label">پوشه</string>
+    <string name="accessibility_action_service_label">Haven اقدامات سیستم</string>
+    <string name="accessibility_action_service_description">اجازه می دهد Haven باز کردن Android پنل های سیستم، نمایش \"استفاده های اخیر\" و قفل کردن صفحه زمانی که شما این اقدامات را انتخاب می کنید. Haven محتوای صفحه نمایش را باز نمی گیرد و یا در اطلاعیه های رویداد دسترسی عمل نمی کند.</string>
+    <string name="widget_battery_content_description">سطح باتری</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">راه کوتاه اپلیکیشن</string>
+    <string name="widget_icon_group_empty_hint">برنامه ها را در تنظیمات ابزارک انتخاب کنید</string>
+    <string name="widget_vault_title">Haven خزانه</string>
+    <string name="widget_vault_checking">پروفایل رو چک میکنم</string>
+    <string name="widget_vault_open_button">خزانه</string>
+    <string name="widget_vault_freeze_button">یخ زده</string>
+    <string name="quick_settings_show_all">تمام تنظیمات را نشان دهید</string>
+    <string name="quick_settings_home_screen">صفحه اصلی</string>
+    <string name="quick_settings_highlight_notifications">برنامه هایی را که اطلاعیه های فعال دارند برجسته کنید.</string>
+    <string name="gesture_sheet_title">حرکات</string>
+    <string name="gesture_assign_action_title">اقدام را به %1$s</string>
+    <string name="gesture_back_widgets">‹ ابزارک ها</string>
+    <string name="icon_editor_title">آیکون ویرایش</string>
+    <string name="icon_editor_pack_studio">با آیکون پیک استودیو ویرایش کنید</string>
+    <string name="icon_group_config_title">گروه آیکون</string>
+    <string name="icon_group_config_subtitle">تا 16 برنامه را انتخاب کنید و آنها را در ابزار 4 × 4 تنظیم کنید.</string>
+    <string name="icon_group_config_layout">طرح</string>
+    <string name="icon_group_config_add_to_home">اضافه کردن به خانه</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="one">%1$d / %2$d انتخاب شده</item>
+        <item quantity="other">%1$d / %2$d انتخاب شده</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">برنامه های انتخاب شده · گل، شبکه، عسل یا آرچ · 4×4</string>
+    <string name="widget_picker_calendar_sample">تقویم</string>
+    <string name="widget_picker_stack_title">دسته ابزارک</string>
+    <string name="widget_picker_stack_summary">بین ابزارها حرکت کنید · افقی یا عمودی</string>
+    <string name="widget_picker_battery_sizes">پاسخگویی · 2×1، 1×2، 2×2، 3×2</string>
+    <string name="widget_picker_vault_summary">وضعیت پروفایل · پوشه باز · همه چیز را منجمد کنید</string>
+    <string name="widget_picker_work_profile_label">Haven (پروفیل کار)</string>
+    <string name="home_weather_prompt">برای هواشناسی استفاده کنید</string>
+    <string name="home_drawer_title">تمام اپلیکیشن ها</string>
+    <string name="home_drawer_tab_personal">شخصی</string>
+    <string name="home_drawer_tab_vault">Haven خزانه</string>
+    <string name="vault_state_unprovisioned_title">پروفایل کار تنظیم نشده</string>
+    <string name="vault_state_unprovisioned_subtitle">یک پروفایل کاری جداگانه برای کلر و منجمد کردن برنامه ها ایجاد کنید.</string>
+    <string name="vault_action_setup">آماده شده</string>
+    <string name="vault_state_pending_title">راه اندازی منتظر</string>
+    <string name="vault_state_pending_subtitle">روی اطلاعیه ذخیره سازی یا تنظیم مجدد کلیک کنید.</string>
+    <string name="vault_action_resume">ادامه مطلب</string>
+    <string name="vault_state_paused_title">پروفایل کار متوقف شده</string>
+    <string name="vault_state_paused_subtitle">برنامه های جداگانه و شغل های پس زمینه متوقف شده اند.</string>
+    <string name="vault_action_pause">توقف</string>
+    <string name="folder_empty_title">این پوشه خالی است</string>
+    <string name="folder_empty_subtitle">دکمه \"+\" را فشار دهید تا شروع به اضافه کردن آیکون ها کنید</string>
+    <string name="folder_add_icon_title">آیکون اضافه کنید</string>
+    <string name="folder_add_all_apps">تمام اپلیکیشن ها</string>
+    <string name="action_add">اضافه کردن</string>
+    <string name="home_battery_label">باتری</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">دسته خالی، برای تنظیم کردن ضربه بزنید</string>
+    <string name="widget_stack_intro">ويدجيت ها رو به ستک اضافه کن بعد فشار بده و کش کن تا دوباره ترتيبشون بده</string>
+    <string name="widget_stack_scroll_orientation">جهت گیری در حال نوسازی</string>
+    <string name="widget_stack_orientation_horizontal">افقی</string>
+    <string name="widget_stack_orientation_vertical">عمودی</string>
+    <string name="widget_stack_auto_rotate">ابزار خودکار چرخش</string>
+    <string name="widget_stack_switch_interval">فاصله تغییر  %1$ds</string>
+    <string name="widget_stack_reset_on_return">پس از بازگشت</string>
+    <string name="widget_stack_widgets_header">ابزارک ها · کشیدن تا تنظیم مجدد</string>
+    <string name="widget_stack_no_widgets">هنوز ابزارک وجود ندارد. برای انتخاب یکی از آنها از ابزارک اضافه کنید.</string>
+    <string name="widget_resize_title">اندازه اش را تغییر بده %1$s</string>
+    <string name="action_done">تمام شد</string>
+    <string name="settings_global_appearance">ظاهر جهانی</string>
+    <string name="settings_edit_theme">قالب ویرایش</string>
+    <string name="settings_launcher_theme_label">موضوع راه اندازی</string>
+    <string name="settings_adaptive_icons_title">آیکون های سازنده</string>
+    <string name="settings_adaptive_icons_subtitle">شکل آیکون ها را سفارشی کنید</string>
+    <string name="settings_shape_heading">شکل</string>
+    <string name="settings_folder_icons">آیکون های پوشه</string>
+    <string name="settings_icon_pack_title">بسته ای از آیکون</string>
+    <string name="settings_font_preview_sample">تراس لانچر · آ 123</string>
+    <string name="settings_icon_size_label">اندازه آیکون</string>
+    <string name="settings_dp_value">%1$d دپ</string>
+    <string name="settings_icon_size_cd">اندازه آیکون %1$d دپ</string>
+    <string name="settings_icon_size_summary">آیکون های Home و dock را با هم تغییر دهید.</string>
+    <string name="settings_double_tap_title">دوتا ضربه</string>
+    <string name="welcome_mode_title">انتخاب کنید که چگونه استفاده می کنید Haven</string>
+    <string name="welcome_mode_subtitle">ماژول هایی را که می خواهید فعال در این دستگاه انتخاب کنید. می توانید هر زمان در تنظیمات حالت را تغییر دهید.</string>
+    <string name="welcome_mode_recommended">توصیه می شود</string>
+    <string name="welcome_mode_both_title">راه اندازی و جداسازی</string>
+    <string name="welcome_mode_both_desc">استفاده Haven به عنوان صفحه اصلی و کشوی اپلیکیشن شما با ساخت و ساز Haven -آپس هاي گودام رو جدا کن</string>
+    <string name="welcome_mode_launcher_title">فقط از راه اندازی</string>
+    <string name="welcome_mode_launcher_desc">از صفحه اصلی، ابزارها، حرکات و کشوی سریع برنامه بدون استفاده از پروفایل کاری استفاده کنید.</string>
+    <string name="welcome_mode_isolation_title">تنها از جداسازی</string>
+    <string name="welcome_mode_isolation_desc">صفحه اصلی فعلی خود را نگه دارید و برنامه های جداگانه، منجمد شدن و شاتل فایل را در داخل مدیریت کنید Haven.</string>
+    <string name="welcome_mode_continue">ادامه بده</string>
+    <string name="welcome_mode_apply">حالت اعمال</string>
+    <string name="settings_experience_mode_title">حالت تجربه</string>
+    <string name="settings_experience_mode_pref_title">Haven حالت تجربه</string>
+    <string name="mode_isolation_disabled_hint">ویژگی های انزوا در حالت فقط لانچر پنهان شده است. آنها را در تنظیمات حالت تجربه فعال کنید.</string>
+    <string name="work_service_unavailable">دوباره وصل Haven به یک پروفایل کار فعال ادامه دهید.</string>
+    <string name="no_activity_for_link">هیچ اپلیکیشن نصب شده ای نمی تواند این لینک را باز کند.</string>
+    <string name="settings_work_debugging">اجازه دادن به تخفیف پروفایل کار (ADB و Shizuku)</string>
+    <string name="settings_work_debugging_desc">کنترل دسترسی به پروفایل کار Shizuku تنظیم و مجوزهای برنامه به طور جداگانه در Shizuku.</string>
+    <string name="settings_work_debugging_warning">مجاز ADB مشتریان و Shizuku برنامه ها ممکن است دسترسی بیشتر به برنامه های کاری و داده ها داشته باشند. این امکان را فقط در صورتی فراهم کنید که به دستگاه و برنامه های دارای دسترسی به اشکال زدایی اعتماد داشته باشید.</string>
+    <string name="settings_work_debugging_failed">Android سیاست های دیبگینگ پروفایل کاری که درخواست شده را اعمال نکرده است.</string>
+    <string name="freeze_state_failed">نتونستم حالت یخ زده شدن %1$s.</string>
+    <string name="freeze_all_partial">بعضی از برنامه های کاری نمی توانستند منجمد شوند. برنامه های محافظت شده از آنها استفاده نمی شد.</string>
+    <string name="app_operation_failed">Android نتونستم عملیات بسته بندی رو تموم کنم</string>
+    <string name="setup_shizuku_title">پروفایل کار رو با Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven می تواند یک پروفایل مدیریت شده ایجاد کند یا یکی را که در اختیار دارد تکمیل کند. اگر یک پروفایل کاری موجود دارای هیچ مدیر نیست، Haven می تواند مالکیت و نگهداری برنامه ها و داده های خود را. پروفایل های مدیریت شده توسط برنامه دیگری تنها باقی می ماند. شروع Shizuku از طریق بی سیم یا USB قبل از ادامه کار، دیبگ کردن</string>
+    <string name="setup_shizuku_continue">ادامه بده Shizuku</string>
+    <string name="setup_shizuku_working">چک کردن و تنظیم پروفایل کار...</string>
+    <string name="setup_shizuku_verifying">اتصال به Haven داخل پروفایل کار...</string>
+    <string name="setup_shizuku_unsupported">این مسیر راه اندازی نیاز به Android 12 یا بعد از آن و باید از ابتدا Android کاربر</string>
+    <string name="setup_shizuku_not_running">نتونستم با Shizukuشروعش کن يا دوباره شروعش کن، بعد دوباره امتحان کن</string>
+    <string name="setup_shizuku_backend">شروع کن Shizuku v13 یا بعد از آن با استفاده از سیم و یا USB براي اين ترتيبات، تخريبات</string>
+    <string name="setup_shizuku_permission_denied">اجازه بده Haven در Shizukuقبل از ادامه برنامه های مجاز</string>
+    <string name="setup_shizuku_failed">Haven نمی توانستم پروفایل کار را پیکربندی کنم. مرحله زیر را بررسی کنید یا جزئیات را کپی کنید.</string>
+    <string name="setup_shizuku_verify_failed">Haven نمی توانستم با پروفایل کار ارتباط برقرار کنم. پروفایل کار را روشن کنید یا اگر خواسته شود باز کنید، سپس دوباره امتحان کنید. جزئیات تنظیم مرحله را شناسایی می کند Android دستش رسید</string>
+    <string name="settings_shizuku_setup_summary">ایجاد یا تکمیل یک پروفایل کاری زمانی که Android راهنماي راه اندازی نامکمل است.</string>
+    <string name="setup_shizuku_stage_users">نتونستم تایید کنم Android لیست کاربران</string>
+    <string name="setup_shizuku_stage_admin">نتوانستم پروفایل مدیر رو تایید کنم و یا بهش اختصاص بدم</string>
+    <string name="setup_shizuku_stage_create">نتوانستم پروفایل کار رو ایجاد کنم و شروع کنم</string>
+    <string name="setup_shizuku_stage_finish">نتونستم ارتباط برقرار کنم Haven به پروفایل کار</string>
 </resources>

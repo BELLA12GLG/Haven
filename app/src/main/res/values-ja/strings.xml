@@ -79,30 +79,160 @@
     <string name="setup_wizard_action_required">操作が必要です</string>
     <string name="setup_wizard_welcome">Havenへようこそ</string>
     <string name="settings_dont_freeze_foreground_desc">画面をロックしたときに、フォアグラウンドのアプリ（アクティビティが表示されているもの）を凍結しない。これは音楽プレーヤーなどのアプリには便利ですが、その後「バッチフリーズ・ショートカット」を使って手動で凍結する必要があります。</string>
-    <string name="setup_wizard_ready_text">これで、Havenの設定が完了しました。Android 7以下の端末の場合、セットアッププロセスを完了させるには、後で<b>通知をタップ</b>する必要があるため、まずお使いのデバイスが<b>サイレントモードになっていない</b>ことを確認してください。
-\n
-\n準備ができたら、「次へ」をタップして、セットアッププロセスを開始します。</string>
+    <string name="setup_wizard_ready_text">Android の設定ウィザードを使うか、Shizuku で仕事用プロファイルを作成または設定してください。</string>
     <string name="setup_wizard_permissions">権限についてひとこと</string>
-    <string name="setup_wizard_action_required_text">これで、Havenからの通知が表示されるはずです。<b>通知をタップして</b>、セットアッププロセスを終了してください。
-\n
-\n通知が表示されない場合は、デバイスが「サイレントモード」になっていないことを確認し、通知センターを下げてみてください。
-\n
-\nHavenをリセットして最初からやり直すには、「設定」でHavenのデータを消去してください。</string>
+    <string name="setup_wizard_action_required_text">Android から設定の完了を求められたら、通知をタップしてください。Shizuku で既存の仕事用プロファイルを確認し、設定を完了することもできます。</string>
     <string name="setup_wizard_permissions_text">デフォルトでは、Havenは個々の権限を要求しません。しかし、セットアッププロセスを進めると、Havenは仕事用プロファイルを設定しようとします。設定が完了すると、そのプロファイルの<b>プロファイルマネージャー</b>になります。
 \n
 \nこれにより、Havenには、プロファイル内に限定されてはいるものの、デバイス管理者に匹敵する幅広い権限が与えられます。プロファイルマネージャーになることは、Havenのほとんどの機能に必要です。
 \n
 \nHavenの高度な機能の中には、仕事用プロファイル<b>以外</b>のより多くの権限を必要とするものがあります。必要な場合は、あなたが対応する機能を有効したときに、Havenはそれらの権限を別途要求します。</string>
-    <string name="setup_wizard_compatibility_text">Havenは、AOSPライクなAndroid派生機種で開発・テストされています。これには、AOSP（Android Open Source Project）、Google Android（Pixel）、およびLineageOSなどの<b>ほとんどのAOSPベースのオープンソース・カスタムROM</b>が含まれます。お使いの携帯電話が上記のAndroid派生機種のいずれかを搭載しているのであれば、おめでとうございます。シェルターはおそらくあなたの端末で正しく動作するでしょう。
-\n
-\n一部の端末ベンダーは、Androidのコードベースに非常に侵襲的なカスタマイズを導入しているため、競合や非互換性、予期せぬ動作が発生することがあります。また、カスタムROMの中には、互換性を壊すような変更を加えるものもありますが、一般的には、端末ベンダーが導入した非互換性に比べれば、そのようなことはほとんどありません。
-\n
-\nHavenは、システムが提供する機能のインターフェイスに過ぎません。システムが提供する機能が壊れていたり、非標準であったりした場合、<b>Haven は魔法のように独自に問題を解決することはできません。</b>仕事用プロファイルが壊れることが知られているベンダー修正の Android バージョンを現在使用している場合は、<b>警告</b>されます。いずれにしても続行しても構いませんが、このような状況下でシェルターが正しく動作するという保証はありません。</string>
-    <string name="setup_wizard_failed_text">Havenのセットアップを行うことができませんでした。
-\n
-\nお使いのデバイスに、以前にHavenをインストールしたことがある場合や、他のアプリケーションで作成した仕事用プロファイルがすでに設定されている場合は、Havenの設定を始める前に、「設定」→「アカウント」→「仕事用」でそのプロファイルを削除する必要があります。
-\n
-\nそうでなければ、あなたが途中でセットアップをキャンセルしたわけではない場合、失敗の原因は、システムが大きく変更されているか、Havenと他の仕事用プロファイルマネージャーとの間で競合が発生していることがほとんどです。残念ながら、これに対してできることはあまりありません。
-\n
-\nNext \"をタップして終了します。</string>
+    <string name="setup_wizard_compatibility_text">メーカーによる変更が設定に影響する場合があります。システムの設定を完了できない場合は、Shizuku を試すか、詳細をコピーしてください。既存の仕事用プロファイルとデータは保持してください。</string>
+    <string name="setup_wizard_failed_text">仕事用プロファイルの設定が完了していません。Shizuku を試すか、詳細をコピーしてください。仕事用プロファイルを削除すると、そのアプリとデータが消去されます。</string>
+    <string name="setup_wizard_back">戻る</string>
+    <string name="setup_wizard_next">次は</string>
+    <string name="payment_stub_description">支払サービススタブ (使用しない)</string>
+    <string name="setup_copy_diagnostics">詳細をコピー</string>
+    <string name="setup_diagnostics_copied">配備詳細をコピーした</string>
+    <string name="allow_cross_profile_interaction">接続されたアプリの要求を許可する</string>
+    <string name="manage_app_restrictions">アプリの制限管理</string>
+    <string name="settings_cross_profile_picker">プロフィール間でファイル選択を許可する</string>
+    <string name="settings_cross_profile_picker_desc">ファイルを他のプロファイルから要求するアプリを Android選択したファイルに制限され,デフォルトでオフです.</string>
+    <string name="managed_restrictions_title">管理制限: %1$s</string>
+    <string name="managed_restrictions_none">このアプリは編集可能な管理制限を公開していません.</string>
+    <string name="managed_restrictions_unsupported">この制限は, Haven まだ編集できない</string>
+    <string name="managed_restrictions_saved">アプリの管理制限が保存されました.</string>
+    <string name="managed_restrictions_save_failed">制限を保存できなかった</string>
+    <string name="managed_restrictions_load_failed">このアプリの管理制限をロードできませんでした.</string>
+    <string name="managed_restrictions_enabled">オン</string>
+    <string name="managed_restrictions_disabled">消える</string>
+    <string name="settings_payment_stub">支払サービス スタブ</string>
+    <string name="settings_payment_stub_desc">偽装を有効にする NFC 決算の\"コンタクトレス決済\"オプションは, NFC 作業プロフィール内での支払いアプリを選択できるようにします. Android 主なプロフィールで利用できない場合,ワークプロフィール内の支払いアプリを選択することが不可能になるバグ.</string>
+    <string name="app_operation_cancelled">アプリの操作はキャンセルされたり,起動できなかったりします.もう一度お試しください.</string>
+    <string name="format_minutes">%d 年間</string>
+    <string name="isolation_manager_title">Haven 隔離管理者</string>
+    <string name="launcher_settings_title">Haven 設定</string>
+    <string name="icon_group_widget_description">壁紙に並べられた 4×4 アプリアイコンのグループです</string>
+    <string name="battery_widget_description">バッテリーレベルが反応するウィジェットで,サイズが変更されるにつれて形を変えることができます.</string>
+    <string name="vault_widget_description">速報 Haven フォール アクセスと 一点点点击で 孤立したアプリをすべて凍結します</string>
+    <string name="feed_title">食物</string>
+    <string name="apps_title">アプリ</string>
+    <string name="folder_label">フォルダ</string>
+    <string name="accessibility_action_service_label">Haven システムアクション</string>
+    <string name="accessibility_action_service_description">許可する Haven 開く Android 画面をロックして,そのアクションを選択します. Haven 画面コンテンツを回収したり,アクセス可能性イベントの通知に動かない.</string>
+    <string name="widget_battery_content_description">バッテリーレベル</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">アプリショートカット</string>
+    <string name="widget_icon_group_empty_hint">widget 設定でアプリを選択する</string>
+    <string name="widget_vault_title">Haven シェフ</string>
+    <string name="widget_vault_checking">プロフィールチェック...</string>
+    <string name="widget_vault_open_button">シェフ</string>
+    <string name="widget_vault_freeze_button">凍結する</string>
+    <string name="quick_settings_show_all">すべての設定を表示</string>
+    <string name="quick_settings_home_screen">ホームスクリーン</string>
+    <string name="quick_settings_highlight_notifications">活性通知を持つアプリを強調します.</string>
+    <string name="gesture_sheet_title">行動</string>
+    <string name="gesture_assign_action_title">行動を割り当て %1$s</string>
+    <string name="gesture_back_widgets">‹ ウィジェット</string>
+    <string name="icon_editor_title">アイコンを編集する</string>
+    <string name="icon_editor_pack_studio">Icon Pack Studioで編集する</string>
+    <string name="icon_group_config_title">アイコングループ</string>
+    <string name="icon_group_config_subtitle">16つのアプリを選んで 4×4 ウィジェットに配置します</string>
+    <string name="icon_group_config_layout">レイアウト</string>
+    <string name="icon_group_config_add_to_home">家庭に追加</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="other">%1$d / %2$d 選択した</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">アプリを選択する · フロー,グリッド,ハニーコムまたはアーチ · 4×4</string>
+    <string name="widget_picker_calendar_sample">暦</string>
+    <string name="widget_picker_stack_title">ウィジェットスタック</string>
+    <string name="widget_picker_stack_summary">ワイジットの間をスイップする ·水平または垂直</string>
+    <string name="widget_picker_battery_sizes">対応する · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">プロフィール状態 · オープン・ヴォール · すべてを凍結する</string>
+    <string name="widget_picker_work_profile_label">Haven (ワークプロフィール)</string>
+    <string name="home_weather_prompt">天気をチェックする</string>
+    <string name="home_drawer_title">すべてのアプリ</string>
+    <string name="home_drawer_tab_personal">個人</string>
+    <string name="home_drawer_tab_vault">Haven シェフ</string>
+    <string name="vault_state_unprovisioned_title">作業プロフィール設定されていない</string>
+    <string name="vault_state_unprovisioned_subtitle">アプリをクローンして凍結するため,孤立したワークプロファイルを作成します.</string>
+    <string name="vault_action_setup">設定</string>
+    <string name="vault_state_pending_title">設定が待っています</string>
+    <string name="vault_state_pending_subtitle">預金通知またはリニューアセットをタップします.</string>
+    <string name="vault_action_resume">履歴書</string>
+    <string name="vault_state_paused_title">作業プロフィール停止</string>
+    <string name="vault_state_paused_subtitle">孤立したアプリや背景の仕事も中止になりました</string>
+    <string name="vault_action_pause">休憩</string>
+    <string name="folder_empty_title">このフォルダは空いている</string>
+    <string name="folder_empty_subtitle">\"+\"ボタンを押して,アイコンを追加します</string>
+    <string name="folder_add_icon_title">アイコンを追加</string>
+    <string name="folder_add_all_apps">すべてのアプリ</string>
+    <string name="action_add">追加</string>
+    <string name="home_battery_label">バッテリー</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">設定する際にタップする</string>
+    <string name="widget_stack_intro">スタックにウィジェットを追加して,再編をするために押してドラッグします.</string>
+    <string name="widget_stack_scroll_orientation">スロールの方向</string>
+    <string name="widget_stack_orientation_horizontal">横向</string>
+    <string name="widget_stack_orientation_vertical">縦</string>
+    <string name="widget_stack_auto_rotate">自動回転ウィジェット</string>
+    <string name="widget_stack_switch_interval">切り替え間隔 ·  %1$dについて</string>
+    <string name="widget_stack_reset_on_return">返品時にリセット</string>
+    <string name="widget_stack_widgets_header">widgets · ドラッグして再編</string>
+    <string name="widget_stack_no_widgets">ウィジェットはまだありません. 追加ウィジェットを使用して,その1つを選択してください.</string>
+    <string name="widget_resize_title">サイズを変更する %1$s</string>
+    <string name="action_done">完成した</string>
+    <string name="settings_global_appearance">世界上での外観</string>
+    <string name="settings_edit_theme">テーマ編集</string>
+    <string name="settings_launcher_theme_label">打ち上げ者テーマ</string>
+    <string name="settings_adaptive_icons_title">適応アイコン</string>
+    <string name="settings_adaptive_icons_subtitle">アイコンの形をカスタマイズする</string>
+    <string name="settings_shape_heading">形状</string>
+    <string name="settings_folder_icons">フォルダーアイコン</string>
+    <string name="settings_icon_pack_title">アイコンパック</string>
+    <string name="settings_font_preview_sample">テレス・ランチャー · Aa 123</string>
+    <string name="settings_icon_size_label">アイコンサイズ</string>
+    <string name="settings_dp_value">%1$d 固定リンク</string>
+    <string name="settings_icon_size_cd">アイコンサイズ %1$d 固定リンク</string>
+    <string name="settings_icon_size_summary">家庭とドックアイコンを一緒に変更します.</string>
+    <string name="settings_double_tap_title">双重タップ</string>
+    <string name="welcome_mode_title">選択する方法 Haven</string>
+    <string name="welcome_mode_subtitle">このデバイスでアクティブにしたいモジュールを選択します.設定でいつでもモードを切り替えることができます.</string>
+    <string name="welcome_mode_recommended">推奨</string>
+    <string name="welcome_mode_both_title">打ち上げ機と隔離機</string>
+    <string name="welcome_mode_both_desc">使用 Haven 組み込みのアプリの引き出しとホームスクリーンとして Haven シェフアプリの隔離</string>
+    <string name="welcome_mode_launcher_title">打ち上げ機のみ</string>
+    <string name="welcome_mode_launcher_desc">作業プロフィール分離 UI のないカスタマイズ可能なホームスクリーン,ウィジェット,ジェスチャー,そして高速アプリドラウアを使用します.</string>
+    <string name="welcome_mode_isolation_title">孤立のみ</string>
+    <string name="welcome_mode_isolation_desc">現在のホームスクリーンを保持し,内部で孤立したアプリ,フリーズ,ファイルシャトルを管理します Haven.</string>
+    <string name="welcome_mode_continue">継続する</string>
+    <string name="welcome_mode_apply">適用モード</string>
+    <string name="settings_experience_mode_title">体験モード</string>
+    <string name="settings_experience_mode_pref_title">Haven 体験モード</string>
+    <string name="mode_isolation_disabled_hint">隔離機能は,起動機のみモードで隠されています. 体験モード設定で有効にします.</string>
+    <string name="work_service_unavailable">接続を直す Haven 継続する活動的なプロフィールに</string>
+    <string name="no_activity_for_link">インストールされたアプリはこのリンクを開くことはできません.</string>
+    <string name="settings_work_debugging">作業プロフィールデバッグを許可する (ADB 及び Shizuku)</string>
+    <string name="settings_work_debugging_desc">作業プロフィールへのアクセスデバッグを制御する. Shizuku 設定とアプリの許可は,別々に管理されます Shizuku.</string>
+    <string name="settings_work_debugging_warning">許可 ADB 顧客と Shizuku 作業アプリやデータへのアクセスが向上する可能性があります. デバイスやデバッグアクセス可能なアプリを信頼すればのみ,この機能を有効にします.</string>
+    <string name="settings_work_debugging_failed">Android 要求されたワークプロフィールデバッグポリシーを適用しなかった.</string>
+    <string name="freeze_state_failed">凍結状態を変えることができなかった %1$s.</string>
+    <string name="freeze_all_partial">保護されたアプリは 飛ばされた</string>
+    <string name="app_operation_failed">Android パッケージ操作を完了できなかった.</string>
+    <string name="setup_shizuku_title">作業プロフィールを設定する Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven 管理されたプロフィールを作成したり,自分のプロフィールを完成させたりできます. Haven ソフトウェアの管理は,他のアプリによって管理されているプロフィールにのみ残されます. Shizuku ワイヤレスまたは USB 継続する前にデバッグする</string>
+    <string name="setup_shizuku_continue">継続する Shizuku</string>
+    <string name="setup_shizuku_working">チェックとプロフィール設定...</string>
+    <string name="setup_shizuku_verifying">接続する Haven 職場のプロフィールの中...</string>
+    <string name="setup_shizuku_unsupported">設定路線は Android 12歳以上の若者,初等教育から Android ユーザ</string>
+    <string name="setup_shizuku_not_running">接続できなかった Shizuku起動するか再起動するか 再試してください</string>
+    <string name="setup_shizuku_backend">スタート Shizuku V13 またはそれ以降の無線または USB 設定のデバッグを</string>
+    <string name="setup_shizuku_permission_denied">許す Haven 中 Shizuku続行する前に 許可されたアプリです</string>
+    <string name="setup_shizuku_failed">Haven 作業プロフィールを設定できませんでした. 下の段階をチェックしてください.</string>
+    <string name="setup_shizuku_verify_failed">Haven 作業プロフィールに接続できませんでした.作業プロフィールをオンにしたり,要求された場合,ロックを解き放す.再試してください.設定詳細はステージを識別します Android 到着した</string>
+    <string name="settings_shizuku_setup_summary">作業プロフィールを作成または完成する Android 設定ウィザードが不完全です</string>
+    <string name="setup_shizuku_stage_users">確認できなかった Android ユーザーリスト</string>
+    <string name="setup_shizuku_stage_admin">プロフィール管理者を確認したり割り当てたりできませんでした.</string>
+    <string name="setup_shizuku_stage_create">作業プロフィールを作成したり起動したりできませんでした.</string>
+    <string name="setup_shizuku_stage_finish">接続できなかった Haven 職場のプロフィールに</string>
 </resources>

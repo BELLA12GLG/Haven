@@ -59,11 +59,16 @@ public class SetupWizardActivity extends AppCompatActivity {
     private static final String STATE_PROVISIONING_OUTCOME = "provisioning_outcome";
     private String mProvisioningOutcome;
     private ShizukuSetupModel mShizuku;
+    private boolean mCheckingExistingProfile;
 
     private final ActivityResultLauncher<Intent> mShizukuProbe =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                boolean checkingExisting = mCheckingExistingProfile;
+                mCheckingExistingProfile = false;
                 if (result.getResultCode() == RESULT_OK && Utility.isWorkProfileAvailable(this)) {
                     finishWithResult(true);
+                } else if (checkingExisting) {
+                    mShizuku.beginAfterUnsuccessfulProbe();
                 } else {
                     mShizuku.verificationFailed();
                 }
@@ -98,6 +103,7 @@ public class SetupWizardActivity extends AppCompatActivity {
         mStorage = LocalStorageManager.getInstance();
         if (savedInstanceState != null) {
             mProvisioningOutcome = savedInstanceState.getString(STATE_PROVISIONING_OUTCOME);
+            mCheckingExistingProfile = savedInstanceState.getBoolean("checking_existing_profile");
             return;
         }
         // Don't use switchToFragment for the first time
@@ -115,6 +121,7 @@ public class SetupWizardActivity extends AppCompatActivity {
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         outState.putString(STATE_PROVISIONING_OUTCOME, mProvisioningOutcome);
+        outState.putBoolean("checking_existing_profile", mCheckingExistingProfile);
         super.onSaveInstanceState(outState);
     }
 
@@ -668,7 +675,16 @@ public class SetupWizardActivity extends AppCompatActivity {
 
         @Override
         public void onNavigateNext() {
-            mActivity.mShizuku.begin();
+            Intent probe = new Intent(DummyActivity.TRY_START_SERVICE);
+            try {
+                Utility.transferIntentToProfile(mActivity, probe);
+                mActivity.mCheckingExistingProfile = true;
+                mActivity.mShizuku.probeStarted();
+                mActivity.mShizukuProbe.launch(probe);
+            } catch (IllegalStateException | ActivityNotFoundException | SecurityException e) {
+                mActivity.mCheckingExistingProfile = false;
+                mActivity.mShizuku.beginAfterUnsuccessfulProbe();
+            }
         }
 
         @Override
@@ -686,8 +702,11 @@ public class SetupWizardActivity extends AppCompatActivity {
             mNextButton.setText(R.string.setup_shizuku_continue);
             mActivity.mShizuku.getState().observe(getViewLifecycleOwner(), state -> {
                 String diagnostic = state.getDiagnostic();
-                text.setText(diagnostic.trim().isEmpty() || state.getBusy()
-                        ? getString(state.getMessage()) : getString(state.getMessage()) + "\n\n" + diagnostic);
+                String message = getString(state.getMessage());
+                if (!state.getBusy() && state.getStage() != 0) {
+                    message += "\n\n" + getString(state.getStage());
+                }
+                text.setText(message);
                 setProgressVisible(state.getBusy());
                 setNavigationVisible(!state.getBusy(), !state.getBusy());
                 blockBackWhileProvisioning.setEnabled(state.getBusy());

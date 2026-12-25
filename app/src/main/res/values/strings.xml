@@ -10,21 +10,21 @@
 
     <!-- Setup Wizard -->
     <string name="setup_wizard_welcome">Welcome to Haven</string>
-    <string name="setup_wizard_welcome_text">Haven is an application to help you run other applications in an isolated profile. It does so by making use of the <b>Work Profile</b> feature of Android.\n\nClick \"Next\", and we will provide you with more information about Haven, and guide you through the setup process.\n\nWe suggest that you read through all of the following pages carefully.</string>
+    <string name="setup_wizard_welcome_text">Haven uses Android Work Profiles to run selected apps in a separate space.</string>
     <string name="setup_wizard_permissions">A word on permissions</string>
-    <string name="setup_wizard_permissions_text">By default, Haven will not ask for any individual permissions. However, once you proceed with the setup process, Haven will try to set up a Work Profile and hence become the <b>profile manager</b> of said profile.\n\nThis will grant Haven an extensive list of permissions inside the profile, comparable to that of a Device Admin, albeit confined to the profile. Being the profile manager is necessary for most of Haven\'s functionality.\n\nSome advanced features of Haven may require more permissions <b>outside</b> the Work Profile. When needed, Haven will ask for those permissions separately when you enable the corresponding features.</string>
+    <string name="setup_wizard_permissions_text">During setup, Android makes Haven the work profile administrator. Haven can manage apps and settings inside that profile.</string>
     <string name="setup_wizard_compatibility">Compatibility</string>
-    <string name="setup_wizard_compatibility_text">Haven is developed and tested on AOSP-like Android derivatives. This includes AOSP (Android Open Source Project), Google Android (on Pixels), and <b>most AOSP-based open-source custom ROMs</b> such as LineageOS. If your phone is running one of the Android derivatives listed above, then congratulations! Haven is probably going to work correctly on your device.\n\nSome device vendors introduce very invasive customizations into the Android code base, resulting in conflicts, incompatibility and unexpected behavior. Some custom ROMs can also introduce compatibility-breaking changes, but generally these are rarer occurrences compared to phone vendor-introduced incompatibilities.\n\nHaven is merely an interface into the Work Profile feature provided by the system. If the feature provided by the system is broken or non-standard, <b>Haven could not magically resolve the issue on its own</b>. If you are currently using a vendor-modified Android version that is known to break Work Profiles, <b>you have been warned</b>. You may proceed anyway, but there is no guarantee that Haven would behave correctly under these circumstances.</string>
+    <string name="setup_wizard_compatibility_text">Android setup can behave differently on vendor ROMs. If the system wizard cannot finish, choose setup with Shizuku or copy the setup details. Keep any existing work profile and its data.</string>
     <string name="setup_wizard_ready">Ready?</string>
-    <string name="setup_wizard_ready_text">We are now ready to set up Haven for you. If your device is running Android 7 or lower, please first ensure that your device is <b>not</b> in Do Not Disturb mode, because you will need to <b>click on a notification</b> later to finalize the setup process.\n\nWhen you are ready, click on \"Next\" to begin the setup process.</string>
+    <string name="setup_wizard_ready_text">Choose the Android system wizard or use Shizuku to create or finish a work profile.</string>
     <string name="setup_wizard_please_wait">Please wait…</string>
     <string name="setup_wizard_please_wait_text">We are trying to initialize Work Profile and set up Haven on your device.</string>
     <string name="setup_wizard_failed">Setup failed</string>
-    <string name="setup_wizard_failed_text">We were unable to set up Haven.\n\nIf this device already has a work profile from Haven or another management app, remove it in Settings before trying again. On custom ROMs, setup can also fail when the system provisioning role holder or related setup components are missing. Tap Copy details to collect device and provisioning-handler information. Include it, and a provisioning logcat if available, when reporting the problem.\n\nTap OK to exit.</string>
+    <string name="setup_wizard_failed_text">Android setup did not finish. Use Shizuku to check an existing work profile or copy the details to see where setup stopped. Removing a work profile deletes the apps and data inside it.</string>
     <string name="setup_copy_diagnostics">Copy details</string>
     <string name="setup_diagnostics_copied">Provisioning details copied.</string>
     <string name="setup_wizard_action_required">Action required</string>
-    <string name="setup_wizard_action_required_text">You should now be seeing a notification from Haven. <b>Please click on that notification</b> to finish the setup process.\n\nIf you do not see the notification, make sure your device is not in Do Not Disturb mode and try pulling down the notification center.\n\nTo reset Haven and start over, you can clear the data of Haven in Settings.</string>
+    <string name="setup_wizard_action_required_text">If Android asks you to finish work profile setup, tap the notification. You can also use Shizuku to check and finish an existing profile.</string>
 
     <!-- Notifications -->
     <string name="notifications_important">Haven Important</string>
@@ -261,7 +261,11 @@
     <string name="setup_shizuku_not_running">Could not connect to Shizuku. Start or restart it, then try again.</string>
     <string name="setup_shizuku_backend">Start Shizuku v13 or later using wireless or USB debugging for this setup.</string>
     <string name="setup_shizuku_permission_denied">Allow Haven in Shizuku’s authorized apps before continuing.</string>
-    <string name="setup_shizuku_failed">Android stopped work profile setup. Review the stage below before retrying.</string>
+    <string name="setup_shizuku_failed">Haven could not finish configuring the work profile. Review the stage below or copy the details.</string>
     <string name="setup_shizuku_verify_failed">Haven could not connect to the work profile. Turn on the work profile or unlock it if prompted, then try again. The setup details identify the stage Android reached.</string>
     <string name="settings_shizuku_setup_summary">Create or finish a work profile when the Android setup wizard is incomplete.</string>
+    <string name="setup_shizuku_stage_users">Could not verify the Android user list.</string>
+    <string name="setup_shizuku_stage_admin">Could not verify or assign the profile administrator.</string>
+    <string name="setup_shizuku_stage_create">Could not create or start the work profile.</string>
+    <string name="setup_shizuku_stage_finish">Could not connect Haven to the work profile.</string>
 </resources>

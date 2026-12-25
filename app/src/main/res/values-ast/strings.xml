@@ -13,29 +13,15 @@
 \nCalca «Siguiente» pa consiguir más información tocante a Haven y guiate pel procesu de configuración.
 \n
 \nSuxerímoste que lleas con atención les páxines que vienen darréu.</string>
-    <string name="setup_wizard_compatibility_text">Haven desendólcase pa y pruébase en derivaos d\'Android asemeyaos a AOSP. Estos derivaos inclúin a AOSP (Android Open Source Project), Google Android (en móviles Pixel) y <b>la mayoría de ROMs personalizaes basaes n\'AOSP</b> como LineageOS. Si esti preséu executa un deriváu d\'estos, entós ye mui probable que Haven funcione correutamente.
-\n
-\nDalgunos fabricantes y ROMs personalizaes introducen cambeos invasivos nel códigu d\'Android qu\'orixinen conflictos, incompatibilidaes y comportamientos inesperaos. Sicasí, nel casu de les ROMs personalizaes, ye raro que xurdan fallos.
-\n
-\nHaven ye namás una interfaz pa la carauterística «Perfil de trabayu» fornida pol sistema. Si esta carauterística la forne un sistema incompatible o que nun ye estándar, <b>Haven nun pue funcionar máxicamente</b>. Si uses una versión d\'Android modificada pol fabricante y conocida por nun ser compatible con «Perfil de trabayu», <b>sentímoslo</b>. Pues siguir si quies, mas nun hai garantíes de que Haven se comporte correutamente baxo estes circunstancies.</string>
+    <string name="setup_wizard_compatibility_text">Android La configuración puede comportase de manera distinta en ROMs vendedores. Si\'l asistente del sistema nun puede terminar, elixe la configuración con Shizuku O copia los detalles de la configuración.</string>
     <string name="setup_wizard_ready">Prepárate</string>
-    <string name="setup_wizard_ready_text">Yá pues configurar Haven. Asegúrate primero de que\'l preséu <b>nun</b> ta nel mou «Nun molestar» porque tienes de <b>calcar nun avisu</b> namás finar el procesu de configuración.
-\n
-\nCuando quieras, calca «Siguiente» pa comenzar el procesu de configuración.</string>
+    <string name="setup_wizard_ready_text">Escueye la Android L\'asistiente o usu del sistema Shizuku Crear o completar un perfil de trabayu.</string>
     <string name="setup_wizard_please_wait">Espera…</string>
     <string name="setup_wizard_please_wait_text">Tamos aniciando\'l perfil de trabayu y configurando Haven nel preséu.</string>
     <string name="setup_wizard_failed">La configuración falló</string>
-    <string name="setup_wizard_failed_text">Llamentamos informate de que nun fuimos a configurar Haven.
-\n
-\nSi nun encaboxesti la configuración, entós el problema ye qu\'hai incompatibilidaes col sistema o hai conflictos ente Haven y otros xestores del perfil de trabayu. Desafortunadamente, nun podemos facer muncho más.
-\n
-\nCalca «Siguiente» pa colar.</string>
+    <string name="setup_wizard_failed_text">Android La configuración nun terminó. Shizuku El Profil de Trabayu ye\'l Profil de Trabayao de la páxina web.</string>
     <string name="setup_wizard_action_required">Cuasi acabemos</string>
-    <string name="setup_wizard_action_required_text">Agora habríes ver un avisu de Haven.<b>Calca nel avisu</b> pa finar el procesu de configuración, por favor.
-\n
-\nSi nun ves esti avisu, asegúrate de que\'l preséu nun ta nel mou «Nun molestar» y espande\'l centru d\'avisos.
-\n
-\nPa reafitar Haven y volver comenzar, pues llimpiar los datos de Haven n\'Axustes.</string>
+    <string name="setup_wizard_action_required_text">Si Android El programa de programación de la programación de programación de programaciones de programación de programes de programación de programas de programación de proyectos de programación de Programación de Programación d\'Información y de Programación de Programes de Programación de programación d\'información de programación pa la programación de programas d\'informaciones de programación. Shizuku En casu d\'un perfil esistente.</string>
     <string name="notifications_important">Avisu importante</string>
     <string name="service_title">Serviciu d\'aislamientu</string>
     <string name="service_desc">Haven ta n\'execución…</string>
@@ -103,4 +89,151 @@
 \nEsto concede a Haven una llista estensa de permisos dientro del perfil, comparable al d\'un xestor del preséu, magar que aislaos nesi perfil. Ser el xestor del perfil ye un requirimientu pa la mayoría de funciones de Haven.
 \n
 \nDalgunes carauterístiques de Haven puen riquir más permisos <b>fuera</b> del perfil de trabayu. Cuando seya\'l momentu, Haven va pidir esos permisos per separtao al activar les carauterístiques correspondientes.</string>
+    <string name="setup_wizard_back">El so fíu, el so fíu,</string>
+    <string name="setup_wizard_next">El siguiente</string>
+    <string name="payment_stub_description">El serviciu de pagamientu (NO USO)</string>
+    <string name="setup_copy_diagnostics">Los detalles de copia</string>
+    <string name="setup_diagnostics_copied">Los detalles de la provisión copiáronse.</string>
+    <string name="allow_cross_profile_interaction">Permitir les solicitúes de les aplicaciones conectadas</string>
+    <string name="manage_app_restrictions">Gestionar restricciones d\'aplicaciones</string>
+    <string name="settings_cross_profile_picker">Permitir la selección de archivos ente los perfiles</string>
+    <string name="settings_cross_profile_picker_desc">Permite que les aplicaciones soliciten archivos del otru perfil a través de AndroidL\'accesu ye limitáu a archivos que escoyer y ye desactiváu por defeutu.</string>
+    <string name="managed_restrictions_title">Les restricciones xestionadas: %1$s</string>
+    <string name="managed_restrictions_none">Esta aplicación nun publica restricciones editables y xestionables.</string>
+    <string name="managed_restrictions_unsupported">Esta restricción utiliza un formatu nediáu que Haven Nun puedo editar.</string>
+    <string name="managed_restrictions_saved">Gestionar les restricciones de les aplicaciones guardada.</string>
+    <string name="managed_restrictions_save_failed">Nun podía guardar estes restricciones de les aplicaciones.</string>
+    <string name="managed_restrictions_load_failed">Nun pudo cargar restricciones xestionadas pa esta aplicación.</string>
+    <string name="managed_restrictions_enabled">En</string>
+    <string name="managed_restrictions_disabled">El so nome ye \"Castor\".</string>
+    <string name="settings_payment_stub">El serviciu de pagamientu</string>
+    <string name="settings_payment_stub_desc">Activu un falso NFC El sistema de pago de la personalidá ye un sistema de pago de datos. NFC La función de pago ye la de la aplicación de pago que se utiliza pa realizar un trabayu. Android El sistema de pago de la persona que se realiza la tarea de realizar un trabayu o un trabayu, ye un error que faen imposible la selección d\'una aplicación de pago nel perfil de trabayu si nun hai una disponible nel perfil principal.</string>
+    <string name="app_operation_cancelled">La operación de la aplicación foi cancelada o nun pudo iniciase.</string>
+    <string name="format_minutes">%d Minutos</string>
+    <string name="isolation_manager_title">Haven Gestión d\'isolación</string>
+    <string name="launcher_settings_title">Haven configuración</string>
+    <string name="icon_group_widget_description">Un grupu de iconos de les aplicaciones 4×4 arrodiada alredor del so papel de pantalla.</string>
+    <string name="battery_widget_description">Un widget de nivel de batería responsive que cambia de forma a medida que se redimensionen.</string>
+    <string name="vault_widget_description">El status rápido, Haven El so usu ye de la so propia aplicación.</string>
+    <string name="feed_title">El so alimentu</string>
+    <string name="apps_title">Les aplicaciones</string>
+    <string name="folder_label">Carpeta</string>
+    <string name="accessibility_action_service_label">Haven Acciones del sistema</string>
+    <string name="accessibility_action_service_description">Permite Haven pa abrir Android Los paneles del sistema, amosar recientes, y bloquear la pantalla cuando escoyeres esas acciones. Haven La información de la Comisión sobre la información de la información de la páxina web de la Unión Europea ye una información que se publicará en forma de documentación.</string>
+    <string name="widget_battery_content_description">Nivel de batería</string>
+    <string name="widget_battery_placeholder">—%%</string>
+    <string name="widget_icon_group_app_icon">La aplicación ye un ataxu</string>
+    <string name="widget_icon_group_empty_hint">Escueye aplicaciones nel setamientu de widget</string>
+    <string name="widget_vault_title">Haven La bóveda</string>
+    <string name="widget_vault_checking">Envalórase\'l perfil...</string>
+    <string name="widget_vault_open_button">La bóveda</string>
+    <string name="widget_vault_freeze_button">El fríu</string>
+    <string name="quick_settings_show_all">Mostrar toles configuraciones</string>
+    <string name="quick_settings_home_screen">La pantalla de la casa</string>
+    <string name="quick_settings_highlight_notifications">Destacar aplicaciones que tienen notificaciones actives.</string>
+    <string name="gesture_sheet_title">Los gestos</string>
+    <string name="gesture_assign_action_title">Asumir acciones a %1$s</string>
+    <string name="gesture_back_widgets">‹ Widgets</string>
+    <string name="icon_editor_title">Edición d\' ícono</string>
+    <string name="icon_editor_pack_studio">Editáu col Icon Pack Studio</string>
+    <string name="icon_group_config_title">El grupu d\'icones</string>
+    <string name="icon_group_config_subtitle">Escolleer hasta 16 aplicaciones y arreglar-yos nel widget 4×4.</string>
+    <string name="icon_group_config_layout">L\' esquema</string>
+    <string name="icon_group_config_add_to_home">Atener a Home</string>
+    <plurals name="icon_group_config_selected_count">
+        <item quantity="one">%1$d / %2$d Seleccionáu</item>
+        <item quantity="other">%1$d / %2$d Seleccionáu</item>
+    </plurals>
+    <string name="widget_picker_icon_group_summary">Escueye aplicaciones · Flore, Grid, Honeycomb o Arch · 4×4</string>
+    <string name="widget_picker_calendar_sample">Calendariu</string>
+    <string name="widget_picker_stack_title">La barra de widgets</string>
+    <string name="widget_picker_stack_summary">Deslizar ente widgets · Horizontal o vertical</string>
+    <string name="widget_picker_battery_sizes">Responsive · 2×1, 1×2, 2×2, 3×2</string>
+    <string name="widget_picker_vault_summary">El perfil de la empresa</string>
+    <string name="widget_picker_work_profile_label">Haven (Profil de trabayu)</string>
+    <string name="home_weather_prompt">El so tiempu de trabayu</string>
+    <string name="home_drawer_title">Les aplicaciones</string>
+    <string name="home_drawer_tab_personal">Personal</string>
+    <string name="home_drawer_tab_vault">Haven La bóveda</string>
+    <string name="vault_state_unprovisioned_title">El perfil de trabayu nun foi configuráu</string>
+    <string name="vault_state_unprovisioned_subtitle">Crear un perfil de trabayu aisláu pa clonar y congelar aplicaciones.</string>
+    <string name="vault_action_setup">Establecimientu inscritu nel Rexistru d\'Actividaes Turístiques del Principáu d\'Asturies</string>
+    <string name="vault_state_pending_title">La configuración pendiente</string>
+    <string name="vault_state_pending_subtitle">Tape na notificación de provisioning o configuración de curriculum vitae.</string>
+    <string name="vault_action_resume">Resume</string>
+    <string name="vault_state_paused_title">Profil de trabayu pausa</string>
+    <string name="vault_state_paused_subtitle">Les aplicaciones aisllaes y los trabajos de fondo son suspendíos.</string>
+    <string name="vault_action_pause">Pausa</string>
+    <string name="folder_empty_title">Esta carpeta ye vacía</string>
+    <string name="folder_empty_subtitle">Tapear el botón \"+\" pa empezar a añadir iconos aquí</string>
+    <string name="folder_add_icon_title">Aponer iconos</string>
+    <string name="folder_add_all_apps">TONES les aplicaciones</string>
+    <string name="action_add">Aumentu</string>
+    <string name="home_battery_label">Batería</string>
+    <string name="home_weather_temperature_f">%1$d°F</string>
+    <string name="widget_stack_empty">La pila vacía, toca pa configurar</string>
+    <string name="widget_stack_intro">Aúna de les más importantes de la serie son les de la serie de televisión de televisión de televisión, que se producen en dellos países.</string>
+    <string name="widget_stack_scroll_orientation">Orientación del roledor</string>
+    <string name="widget_stack_orientation_horizontal">L\'español</string>
+    <string name="widget_stack_orientation_vertical">L\'agua ye de color verde.</string>
+    <string name="widget_stack_auto_rotate">Los widgets de rotación automática</string>
+    <string name="widget_stack_switch_interval">Intervalu de conmutadores ·  %1$dLa so capacidá de producción</string>
+    <string name="widget_stack_reset_on_return">Reimputáu a la devolución</string>
+    <string name="widget_stack_widgets_header">Widgets · arrastre a reordenar</string>
+    <string name="widget_stack_no_widgets">Nun hai widgets pa agora. Utilice Add widget pa escoyer un.</string>
+    <string name="widget_resize_title">Redescribir %1$s</string>
+    <string name="action_done">Fináu</string>
+    <string name="settings_global_appearance">El so aspeutu global</string>
+    <string name="settings_edit_theme">Edición tema</string>
+    <string name="settings_launcher_theme_label">El tema del lanzador</string>
+    <string name="settings_adaptive_icons_title">Icones adaptatives</string>
+    <string name="settings_adaptive_icons_subtitle">La forma de los iconos personalizase</string>
+    <string name="settings_shape_heading">Forma</string>
+    <string name="settings_folder_icons">Icones de carpeta</string>
+    <string name="settings_icon_pack_title">Pacaxe iconográficu</string>
+    <string name="settings_font_preview_sample">Teres Launcher · Aa 123</string>
+    <string name="settings_icon_size_label">Tamañu d\'icón</string>
+    <string name="settings_dp_value">%1$d Dp</string>
+    <string name="settings_icon_size_cd">Tamañu d\'icón %1$d Dp</string>
+    <string name="settings_icon_size_summary">Cambiar iconos Home y dock xuntos.</string>
+    <string name="settings_double_tap_title">El so doble taponu</string>
+    <string name="welcome_mode_title">Escolla cómo usar Haven</string>
+    <string name="welcome_mode_subtitle">El so usu ye de la mesma manera que la so aplicación.</string>
+    <string name="welcome_mode_recommended">Recomendáu</string>
+    <string name="welcome_mode_both_title">Laxador y aislamientu</string>
+    <string name="welcome_mode_both_desc">Utilización Haven Como la pantalla d\'accesu y app cajón con integráu Haven La cámara de la cámara va ser aislada.</string>
+    <string name="welcome_mode_launcher_title">Solo pa llanzadores</string>
+    <string name="welcome_mode_launcher_desc">Utiliza la pantalla d\'accesu personalizable, los widgets, los gestos y la caxa de les aplicaciones rápides ensin interfaz d\'isolación del perfil de trabayu.</string>
+    <string name="welcome_mode_isolation_title">Solo aislamientu</string>
+    <string name="welcome_mode_isolation_desc">La pantalla d\'accesu actual y la xestión de aplicaciones aisllaes, conxelación y File Shuttle nel interior Haven.</string>
+    <string name="welcome_mode_continue">Continuar</string>
+    <string name="welcome_mode_apply">Aplicar el modo</string>
+    <string name="settings_experience_mode_title">Esti ye\'l mode de la experiencia</string>
+    <string name="settings_experience_mode_pref_title">Haven Esti tipu de experiencia</string>
+    <string name="mode_isolation_disabled_hint">La función de aislamientu ta escondida nel mode solo de lanzador.</string>
+    <string name="work_service_unavailable">Reconectar Haven El so trabayu nun ye un trabayu de trabayu.</string>
+    <string name="no_activity_for_link">Ninguna aplicación instalada puede abrir este enlace.</string>
+    <string name="settings_work_debugging">Permite la depuración del perfil de trabayu (ADB y Shizuku)</string>
+    <string name="settings_work_debugging_desc">Controles de depuración de l\'accesu al perfil de trabayu. Shizuku La configuración y los permisos de les aplicaciones son xestionados por separáu en Shizuku.</string>
+    <string name="settings_work_debugging_warning">Autorizáu ADB clientes y Shizuku La aplicación puede tener un mayor accesu a les aplicaciones de trabayu y a los datos.</string>
+    <string name="settings_work_debugging_failed">Android La Comisión aprobó\'l 10 de mayu de 2012 una declaración de la Comisión de Desarrollo de la información sobre la información de los datos de datos de los datos de la empresa.</string>
+    <string name="freeze_state_failed">Nun pudo cambiar el estáu de conxelación de %1$s.</string>
+    <string name="freeze_all_partial">Alcuéntrase en delles aplicaciones de trabayu que nun pudieron ser congelaes.</string>
+    <string name="app_operation_failed">Android Nun pudo completar la operación de paquete.</string>
+    <string name="setup_shizuku_title">Establecer un perfil de trabayu con Shizuku</string>
+    <string name="setup_shizuku_explanation">Haven El sistema de xestión de datos de datos de datos puede ser utilizáu pa crear un perfil administráu o completar un perfil que tien. Haven La so primer apaición foi nel estrenu de la cuarta temporada de la serie The Walking Dead, na que ganó\'l Globu d\'Oru en solitariu. Shizuku per vía inalámbrica o USB Debugging antes de continuar.</string>
+    <string name="setup_shizuku_continue">Continuar con Shizuku</string>
+    <string name="setup_shizuku_working">La revisión y configuración del perfil de trabayu...</string>
+    <string name="setup_shizuku_verifying">Conectar a Haven Entra nel perfil de trabayu...</string>
+    <string name="setup_shizuku_unsupported">Esta ruta de configuración requiere Android La so primer apaición foi en L\'Asociación de la Llingua Asturiana. Android Utilizador.</string>
+    <string name="setup_shizuku_not_running">Nun se pudo conectar a ShizukuEmpieza o reinicia, y luego intenta otra vegada.</string>
+    <string name="setup_shizuku_backend">Comienza Shizuku V13 o posterior usando dispositivos inalámbricos o USB La descomposición d\'esti configurador.</string>
+    <string name="setup_shizuku_permission_denied">Permitir Haven En ShizukuLa so aplicación ye autorizada antes de continuar.</string>
+    <string name="setup_shizuku_failed">Haven El Profil de Trabayu nun pudo terminar de configurar el perfil de trabayu.</string>
+    <string name="setup_shizuku_verify_failed">Haven Nun se pudo conectar al perfil de trabayu. Activen el perfil de trabayu o desbloquea si se solicita, y intenten nuevamente. Android El so fíu, el so fíu, foi asesináu.</string>
+    <string name="settings_shizuku_setup_summary">Crear o terminar un perfil de trabayu cuando la Android El asistente de configuración ye incompletu.</string>
+    <string name="setup_shizuku_stage_users">Nun pudo verificar la Android Lista d\'usuarios.</string>
+    <string name="setup_shizuku_stage_admin">Nun pudo verificar o asignar al administrador de perfil.</string>
+    <string name="setup_shizuku_stage_create">Nun pudo crear o iniciar el perfil de trabayu.</string>
+    <string name="setup_shizuku_stage_finish">Nun se pudo conectar. Haven El perfil de trabayu.</string>
 </resources>

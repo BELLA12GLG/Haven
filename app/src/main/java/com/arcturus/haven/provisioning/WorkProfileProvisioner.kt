@@ -43,6 +43,7 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
             val candidates = users.filter { it.isManagedProfile && it.parentId == 0 }
             check(candidates.size <= 1) { "Multiple managed profiles for the primary user" }
             val existing = candidates.singleOrNull()
+            stage = "inspect-owners"
             val existingOwners = readOwners()
 
             val profileOwner: String?
@@ -125,7 +126,17 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
         }
     }
 
-    private fun readUsers() = ProfileInventory.parseUsers(command("cmd", "user", "list", "-v", "--all"))
+    private fun readUsers(): List<ProfileInventory.User> {
+        try {
+            return ProfileInventory.parseUsers(command("cmd", "user", "list", "-v", "--all"))
+        } catch (_: IllegalArgumentException) {
+            // Some vendor shells print a compact user list even when verbose output is requested.
+        } catch (_: IllegalStateException) {
+            // If the verbose option is unavailable, require compatible read-only diagnostics.
+        }
+        val summary = command("pm", "list", "users")
+        return ProfileInventory.parseUserDump(summary, command("dumpsys", "user"))
+    }
 
     private fun verifyProfile(id: Int) {
         check(id > 0 && readUsers().any { it.id == id && it.isManagedProfile && it.parentId == 0 && !it.isUnavailable }) {
