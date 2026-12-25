@@ -331,6 +331,7 @@
 
         <!-- Service to freeze apps on screen lock -->
         <service android:name=".services.FreezeService"
+            android:exported="false"
             android:foregroundServiceType="systemExempted"
             tools:ignore="ForegroundServicePermission" />
 

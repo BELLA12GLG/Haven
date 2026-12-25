@@ -3,6 +3,7 @@ package com.arcturus.haven.ui;
 import android.Manifest;
 import android.app.Activity;
 import android.app.PendingIntent;
+import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -24,6 +25,7 @@ import android.view.WindowManager;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.activity.ComponentActivity;
 import androidx.activity.result.ActivityResultLauncher;
@@ -93,6 +95,7 @@ public class DummyActivity extends ComponentActivity {
             UNFREEZE_AND_LAUNCH);
 
     private static boolean sHasRequestedPermission = false;
+    private static boolean sHasAppliedWorkPolicies = false;
     private static boolean sHasSuppressedWorkLauncherComponents = false;
 
     private final ActivityResultLauncher<String> mLegacyStoragePermissionLauncher =
@@ -103,8 +106,14 @@ public class DummyActivity extends ComponentActivity {
                     finish();
                 }
             });
+    private static final String STATE_AWAITING_NOTIFICATION = "awaiting_work_notification";
+    private Intent mAwaitingNotificationPermission;
     private final ActivityResultLauncher<String> mNotificationPermissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> init());
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                Intent pending = mAwaitingNotificationPermission;
+                mAwaitingNotificationPermission = null;
+                if (pending != null && pending == getIntent()) dispatch(pending);
+            });
 
     // A state variable to record the last time DummyActivity was informed that someone
     // in the same process needs to call an action without signature
@@ -147,38 +156,20 @@ public class DummyActivity extends ComponentActivity {
         super.onCreate(savedInstanceState);
 
         mIsProfileOwner = Utility.isHavenManagedProfile(this);
-        if (mIsProfileOwner) {
-            // If we are the profile owner, we enforce all our policies
-            // so that we can make sure those are updated with our app
-            Utility.enforceWorkProfilePolicies(this);
-            Utility.enforceUserRestrictions(this);
-            SettingsManager.getInstance().applyAll();
-            if (!FINALIZE_PROVISION.equals(getIntent().getAction()) && !sHasSuppressedWorkLauncherComponents) {
-                sHasSuppressedWorkLauncherComponents = true;
-                Utility.hideMainActivityInManagedProfile(getApplicationContext());
-            }
-
-            synchronized (DummyActivity.class) {
-                // Do not show permission dialog during finalization -- it will conflict with the provisioning UI
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !sHasRequestedPermission
-                        && !FINALIZE_PROVISION.equals(getIntent().getAction())) {
-                    // Avoid requesting permission multiple times in one session
-                    // This also prevents multiple instances of DummyActivity from being blocked on each other
-                    sHasRequestedPermission = true;
-                    // We pretty much only send notifications to keep the process inside work profile alive
-                    // as such, only request the notification permission from inside the profile
-                    // This will ideally be shown and done when the user sees the app list UI for the first time
-                    if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                            != PackageManager.PERMISSION_GRANTED) {
-                        mNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
-                        // Continue once the request has been completed (see onRequestPermissionResult)
-                        return;
-                    }
-                }
-            }
+        if (mIsProfileOwner && savedInstanceState != null
+                && savedInstanceState.getBoolean(STATE_AWAITING_NOTIFICATION)
+                && START_SERVICE.equals(getIntent().getAction())) {
+            mAwaitingNotificationPermission = getIntent();
+            return;
         }
-
         init();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_AWAITING_NOTIFICATION,
+                mAwaitingNotificationPermission != null && mAwaitingNotificationPermission == getIntent());
     }
 
     private void init() {
@@ -201,6 +192,36 @@ public class DummyActivity extends ComponentActivity {
             }
         }
 
+        if (mIsProfileOwner) {
+            prepareWorkProfile(intent);
+            if (START_SERVICE.equals(intent.getAction()) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    && !sHasRequestedPermission) {
+                sHasRequestedPermission = true;
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+                    mAwaitingNotificationPermission = intent;
+                    mNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                    return;
+                }
+            }
+        }
+        dispatch(intent);
+    }
+
+    private void prepareWorkProfile(Intent intent) {
+        if (!sHasAppliedWorkPolicies) {
+            Utility.enforceWorkProfilePolicies(this);
+            Utility.enforceUserRestrictions(this);
+            SettingsManager.getInstance().applyAll();
+            sHasAppliedWorkPolicies = true;
+        }
+        if (!FINALIZE_PROVISION.equals(intent.getAction()) && !sHasSuppressedWorkLauncherComponents) {
+            Utility.hideMainActivityInManagedProfile(getApplicationContext());
+            sHasSuppressedWorkLauncherComponents = true;
+        }
+    }
+
+    private void dispatch(Intent intent) {
         if (START_SERVICE.equals(intent.getAction())) {
             actionStartService();
         } else if (INSTALL_PACKAGE.equals(intent.getAction())) {
@@ -593,10 +614,12 @@ public class DummyActivity extends ComponentActivity {
         Intent launchIntent = getPackageManager().getLaunchIntentForPackage(packageName);
 
         if (launchIntent != null) {
-            if (getIntent().getBooleanExtra("shouldFreeze", false)) {
-                registerAppToFreeze(packageName);
+            try {
+                startActivity(launchIntent);
+                if (getIntent().getBooleanExtra("shouldFreeze", false)) registerAppToFreeze(packageName);
+            } catch (ActivityNotFoundException | SecurityException e) {
+                Toast.makeText(this, getString(R.string.launch_app_fail, packageName), Toast.LENGTH_SHORT).show();
             }
-            startActivity(launchIntent);
         } else {
             // Acknowledge the user that the application cannot be launched
             Toast.makeText(this, getString(R.string.launch_app_fail, packageName), Toast.LENGTH_SHORT).show();
@@ -607,8 +630,7 @@ public class DummyActivity extends ComponentActivity {
 
     private void registerAppToFreeze(String packageName) {
         if (Utility.isRemovableApp(this, packageName)) {
-            FreezeService.registerAppToFreeze(packageName);
-            startService(new Intent(this, FreezeService.class));
+            FreezeService.enqueue(this, packageName);
         }
     }
 
@@ -632,13 +654,20 @@ public class DummyActivity extends ComponentActivity {
     private void actionFreezeAllInList() {
         if (mIsProfileOwner) {
             String[] list = getIntent().getStringArrayExtra("list");
-            boolean allFrozen = list != null;
-            if (list != null) {
-                for (String pkg : list) {
-                    allFrozen &= Utility.setWorkAppHidden(this, pkg, true);
+            if (list == null || list.length == 0) {
+                Toast.makeText(this, R.string.freeze_all_empty, Toast.LENGTH_SHORT).show();
+                finish();
+                return;
+            }
+            boolean allFrozen = true;
+            for (String pkg : new java.util.LinkedHashSet<>(java.util.Arrays.asList(list))) {
+                if (Utility.setWorkAppHidden(this, pkg, true)) {
+                    FreezeService.removeFromQueue(pkg);
+                } else {
+                    allFrozen = false;
                 }
             }
-            stopService(new Intent(this, FreezeService.class));
+            if (!FreezeService.hasPendingAppToFreeze()) stopService(new Intent(this, FreezeService.class));
             Toast.makeText(this, allFrozen ? R.string.freeze_all_success : R.string.freeze_all_partial,
                     Toast.LENGTH_SHORT).show();
             finish();
@@ -690,20 +719,34 @@ public class DummyActivity extends ComponentActivity {
     }
 
     private void actionSynchronizePreference() {
-        String name = getIntent().getStringExtra("name");
-        if (getIntent().hasExtra("boolean")) {
-            LocalStorageManager.getInstance()
-                    .setBoolean(name, getIntent().getBooleanExtra("boolean", false));
-        } else if (getIntent().hasExtra("int")) {
-            LocalStorageManager.getInstance()
-                    .setInt(name, getIntent().getIntExtra("int", Integer.MIN_VALUE));
+        if (!mIsProfileOwner) {
+            finish();
+            return;
         }
-        // TODO: Cases for other types
-        SettingsManager.getInstance().applyAll();
-        if (mIsProfileOwner) {
-            // Refresh profile policies because
-            // settings may have been changed
-            Utility.enforceWorkProfilePolicies(this);
+        Intent request = getIntent();
+        String name = request.getStringExtra("name");
+        LocalStorageManager storage = LocalStorageManager.getInstance();
+        if (LocalStorageManager.PREF_AUTO_FREEZE_DELAY.equals(name) && request.hasExtra("int")) {
+            int delay = request.getIntExtra("int", -1);
+            if (delay == 0 || delay == 60 || delay == 120 || delay == 300) storage.setInt(name, delay);
+        } else if (request.hasExtra("boolean")) {
+            boolean enabled = request.getBooleanExtra("boolean", false);
+            if (LocalStorageManager.PREF_DONT_FREEZE_FOREGROUND.equals(name)) {
+                storage.setBoolean(name, enabled);
+            } else if (LocalStorageManager.PREF_AUTO_FREEZE_SERVICE.equals(name)) {
+                storage.setBoolean(name, enabled);
+                if (!enabled) {
+                    FreezeService.clearQueue();
+                    stopService(new Intent(this, FreezeService.class));
+                }
+            } else if (LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER.equals(name)) {
+                storage.setBoolean(name, enabled);
+                SettingsManager.getInstance().applyCrossProfileFileChooser();
+            } else if (LocalStorageManager.PREF_CROSS_PROFILE_PICKER.equals(name)
+                    || LocalStorageManager.PREF_BLOCK_CONTACTS_SEARCHING.equals(name)) {
+                storage.setBoolean(name, enabled);
+                Utility.enforceWorkProfilePolicies(this);
+            }
         }
         finish();
     }

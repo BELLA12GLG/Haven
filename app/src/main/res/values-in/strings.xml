@@ -247,8 +247,6 @@
     <string name="work_policy_cross_profile_copy">Blokir penyalinan dari profil kerja ke profil pribadi</string>
     <string name="work_policy_share_into_profile">Blokir berbagi secara default ke profil kerja</string>
     <string name="work_policy_app_permissions">Izin aplikasi</string>
-    <string name="work_policy_app_permissions_summary">Kelola izin runtime untuk aplikasi kerja</string>
-    <string name="work_policy_no_apps">Tidak ada aplikasi kerja yang tersedia</string>
     <string name="work_policy_no_permissions">Aplikasi ini tidak mendeklarasikan izin runtime.</string>
     <string name="work_policy_default">Setelan default Android</string>
     <string name="work_policy_grant">Izinkan melalui kebijakan</string>
@@ -256,4 +254,10 @@
     <string name="work_policy_actual_granted">Saat ini diizinkan</string>
     <string name="work_policy_actual_denied">Saat ini ditolak</string>
     <string name="work_policy_failed">Android tidak dapat menerapkan perubahan ini di profil kerja.</string>
+    <string name="work_policy_group_privacy">Privasi dan perangkat</string>
+    <string name="work_policy_group_apps">Instalasi dan akun</string>
+    <string name="work_policy_group_sharing">Berbagi lintas profil</string>
+    <string name="work_app_more">Lainnya</string>
+    <string name="work_policy_loading">Memuat izin…</string>
+    <string name="freeze_all_empty">Belum ada aplikasi yang dipilih untuk pembekuan otomatis.</string>
 </resources>

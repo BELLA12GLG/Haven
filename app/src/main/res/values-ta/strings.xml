@@ -240,8 +240,6 @@
     <string name="work_policy_cross_profile_copy">பணிச் சுயவிவரத்திலிருந்து தனிப்பட்ட சுயவிவரத்திற்கு நகலெடுப்பதைத் தடு</string>
     <string name="work_policy_share_into_profile">பணிச் சுயவிவரத்திற்கான இயல்புநிலைப் பகிர்வைத் தடு</string>
     <string name="work_policy_app_permissions">செயலி அனுமதிகள்</string>
-    <string name="work_policy_app_permissions_summary">பணிச் செயலிகளின் இயக்கநேர அனுமதிகளை நிர்வகி</string>
-    <string name="work_policy_no_apps">பணிச் செயலிகள் எதுவும் இல்லை</string>
     <string name="work_policy_no_permissions">இந்தச் செயலி இயக்கநேர அனுமதிகள் எதையும் அறிவிக்கவில்லை.</string>
     <string name="work_policy_default">Android இயல்புநிலை</string>
     <string name="work_policy_grant">கொள்கையின்படி அனுமதி</string>
@@ -249,4 +247,10 @@
     <string name="work_policy_actual_granted">தற்போது அனுமதிக்கப்பட்டுள்ளது</string>
     <string name="work_policy_actual_denied">தற்போது மறுக்கப்பட்டுள்ளது</string>
     <string name="work_policy_failed">பணிச் சுயவிவரத்தில் இந்த மாற்றத்தை Android பயன்படுத்த முடியவில்லை.</string>
+    <string name="work_policy_group_privacy">தனியுரிமை மற்றும் சாதனம்</string>
+    <string name="work_policy_group_apps">நிறுவல் மற்றும் கணக்குகள்</string>
+    <string name="work_policy_group_sharing">சுயவிவரங்களுக்கு இடையிலான பகிர்வு</string>
+    <string name="work_app_more">மேலும்</string>
+    <string name="work_policy_loading">அனுமதிகள் ஏற்றப்படுகின்றன…</string>
+    <string name="freeze_all_empty">தானாக முடக்க எந்தச் செயலியும் தேர்ந்தெடுக்கப்படவில்லை.</string>
 </resources>

@@ -249,8 +249,6 @@
     <string name="work_policy_cross_profile_copy">Blochează copierea din profilul de serviciu în cel personal</string>
     <string name="work_policy_share_into_profile">Blochează partajarea implicită către profilul de serviciu</string>
     <string name="work_policy_app_permissions">Permisiunile aplicațiilor</string>
-    <string name="work_policy_app_permissions_summary">Gestionează permisiunile de execuție ale aplicațiilor de serviciu</string>
-    <string name="work_policy_no_apps">Nu există aplicații de serviciu disponibile</string>
     <string name="work_policy_no_permissions">Această aplicație nu declară permisiuni de execuție.</string>
     <string name="work_policy_default">Valoare implicită Android</string>
     <string name="work_policy_grant">Acordă prin politică</string>
@@ -258,4 +256,10 @@
     <string name="work_policy_actual_granted">Acordată în prezent</string>
     <string name="work_policy_actual_denied">Refuzată în prezent</string>
     <string name="work_policy_failed">Android nu a putut aplica modificarea în profilul de serviciu.</string>
+    <string name="work_policy_group_privacy">Confidențialitate și dispozitiv</string>
+    <string name="work_policy_group_apps">Instalare și conturi</string>
+    <string name="work_policy_group_sharing">Partajare între profiluri</string>
+    <string name="work_app_more">Mai multe</string>
+    <string name="work_policy_loading">Se încarcă permisiunile…</string>
+    <string name="freeze_all_empty">Nu ai selectat aplicații pentru înghețare automată.</string>
 </resources>

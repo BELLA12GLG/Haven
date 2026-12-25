@@ -11,130 +11,175 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.IBinder;
+import android.os.SystemClock;
+import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 
 import com.arcturus.haven.R;
-import com.arcturus.haven.ui.DummyActivity;
 import com.arcturus.haven.util.SettingsManager;
 import com.arcturus.haven.util.Utility;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
-// This service simply registers a screen-off listener that will be called
-// when the user locks the screen. When this happens, this service
-// will freeze all the apps that the user launched through Unfreeze & Launch
-// during the last session.
+/** Keeps work apps launched with auto-freeze queued until the work profile can hide them. */
 public class FreezeService extends Service {
-    // Use a static variable and static methods to store the current list to be frozen
-    // We don't need to run this service in another process, so the static context should
-    // be sufficient for this. DummyActivity will use these static methods to add more apps
-    // to the list
-    private static List<String> sAppToFreeze = new ArrayList<>();
-    public static synchronized void registerAppToFreeze(String app) {
-        if (!sAppToFreeze.contains(app)) {
-            sAppToFreeze.add(app);
+    private static final String ACTION_FREEZE_NOW = "com.arcturus.haven.action.FREEZE_QUEUED_APPS";
+    private static final String EXTRA_PACKAGE = "package";
+    private static final long APP_INACTIVE_TIMEOUT = 1000;
+    private static final int NOTIFICATION_ID = 0xe49c0;
+    private static final Set<String> pending = new LinkedHashSet<>();
+
+    private AlarmManager alarms;
+    private Map<String, UsageStats> lockUsage = Collections.emptyMap();
+    private long lockTime;
+    private boolean screenOff;
+    private boolean observingScreen;
+    private boolean foreground;
+    private final AlarmManager.OnAlarmListener freezeOnLock = () -> {
+        if (screenOff) freezeQueued(false);
+    };
+
+    public static void enqueue(Context context, String app) {
+        try {
+            ContextCompat.startForegroundService(context, new Intent(context, FreezeService.class)
+                    .putExtra(EXTRA_PACKAGE, app));
+        } catch (IllegalStateException | SecurityException e) {
+            Log.w("Haven", "Could not start the work profile auto-freeze service", e);
+            Toast.makeText(context, context.getString(R.string.freeze_state_failed, app), Toast.LENGTH_SHORT).show();
         }
+    }
+
+    public static synchronized void removeFromQueue(String app) {
+        pending.remove(app);
+    }
+
+    public static synchronized void clearQueue() {
+        pending.clear();
     }
 
     public static synchronized boolean hasPendingAppToFreeze() {
-        return sAppToFreeze.size() > 0;
+        return !pending.isEmpty();
     }
 
-    // An app being inactive for this amount of time will be frozen
-    private static final long APP_INACTIVE_TIMEOUT = 1000;
+    private static synchronized void queueApp(String app) {
+        pending.add(app);
+    }
 
-    // Notification ID
-    private static final int NOTIFICATION_ID = 0xe49c0;
+    private static synchronized List<String> queuedApps() {
+        return new ArrayList<>(pending);
+    }
 
-    // The actual receiver of the screen-off event
-    private BroadcastReceiver mLockReceiver = new BroadcastReceiver() {
+    private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            // Save usage statistics right now!
-            // We need to use the statics at this moment
-            // for "skipping foreground apps"
-            // No app is foreground after the screen is locked.
-            mScreenLockTime = new Date().getTime();
-            mUsageStats = Collections.emptyMap();
-            if (SettingsManager.getInstance().getSkipForegroundEnabled() &&
-                    Utility.checkUsageStatsPermission(FreezeService.this)) {
-                UsageStatsManager usm = getSystemService(UsageStatsManager.class);
-                mUsageStats = usm.queryAndAggregateUsageStats(mScreenLockTime - APP_INACTIVE_TIMEOUT, mScreenLockTime);
+            if (Intent.ACTION_SCREEN_ON.equals(intent.getAction())) {
+                screenOff = false;
+                alarms.cancel(freezeOnLock);
+                return;
             }
-
-            // Delay the work so that it can be canceled if the screen
-            // gets unlocked before the delay passes
-            mAlarmManager.set(AlarmManager.RTC_WAKEUP,
-                    System.currentTimeMillis() + ((long) SettingsManager.getInstance().getAutoFreezeDelay()) * 1000,
-                    null, mFreezeWork, null);
-        }
-    };
-
-    // The receiver of the screen-on event
-    // Cancels the freeze job if the designated delay has not passed
-    private BroadcastReceiver mUnlockReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            mAlarmManager.cancel(mFreezeWork);
-        }
-    };
-
-    // Usage statistics when the screen was locked
-    // We keep it here since we need the data AT THE MOMENT when screen gets locked
-    // If we don't have the permission to use UsageStats
-    // or "do not freeze foreground apps" is not enabled,
-    // then we won't need any usage stats, so we just keep
-    // it empty in those cases
-    private Map<String, UsageStats> mUsageStats = Collections.emptyMap();
-    private long mScreenLockTime = -1;
-
-    // Delayed work
-    private AlarmManager mAlarmManager;
-
-    private AlarmManager.OnAlarmListener mFreezeWork = () -> {
-        synchronized (FreezeService.class) {
-            if (sAppToFreeze.size() > 0) {
-                for (String app : sAppToFreeze) {
-                    boolean shouldFreeze = true;
-                    UsageStats stats =  mUsageStats.get(app);
-                    if (stats != null && mScreenLockTime - stats.getLastTimeUsed() <= APP_INACTIVE_TIMEOUT &&
-                            stats.getTotalTimeInForeground() >= APP_INACTIVE_TIMEOUT) {
-                        // Don't freeze foreground apps if requested
-                        shouldFreeze = false;
-                    }
-
-                    if (shouldFreeze) {
-                        Utility.setWorkAppHidden(FreezeService.this, app, true);
+            if (!Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) return;
+            screenOff = true;
+            lockTime = System.currentTimeMillis();
+            lockUsage = Collections.emptyMap();
+            if (SettingsManager.getInstance().getSkipForegroundEnabled()
+                    && Utility.checkUsageStatsPermission(FreezeService.this)) {
+                UsageStatsManager usage = getSystemService(UsageStatsManager.class);
+                if (usage != null) {
+                    try {
+                        Map<String, UsageStats> result = usage.queryAndAggregateUsageStats(
+                                lockTime - APP_INACTIVE_TIMEOUT, lockTime);
+                        if (result != null) lockUsage = result;
+                    } catch (SecurityException e) {
+                        Log.w("Haven", "Work profile usage access was revoked", e);
                     }
                 }
-                sAppToFreeze.clear();
             }
-            stopSelf();
+
+            long delay = Math.max(0, SettingsManager.getInstance().getAutoFreezeDelay()) * 1000L;
+            if (delay == 0) {
+                freezeQueued(false);
+                return;
+            }
+            long at = SystemClock.elapsedRealtime() + delay;
+            try {
+                alarms.setExact(AlarmManager.ELAPSED_REALTIME_WAKEUP, at, "Haven auto-freeze",
+                        freezeOnLock, null);
+            } catch (SecurityException e) {
+                alarms.set(AlarmManager.ELAPSED_REALTIME_WAKEUP, at, "Haven auto-freeze",
+                        freezeOnLock, null);
+            }
         }
     };
+
+    private void freezeQueued(boolean manual) {
+        for (String app : queuedApps()) {
+            if (!Utility.isRemovableApp(this, app)) {
+                removeFromQueue(app);
+                continue;
+            }
+            UsageStats stats = lockUsage.get(app);
+            if (!manual && stats != null && lockTime - stats.getLastTimeUsed() <= APP_INACTIVE_TIMEOUT
+                    && stats.getTotalTimeInForeground() >= APP_INACTIVE_TIMEOUT) {
+                continue;
+            }
+            if (Utility.setWorkAppHidden(this, app, true)) removeFromQueue(app);
+        }
+        if (!hasPendingAppToFreeze()) stopSelf();
+        else if (manual) Toast.makeText(this, R.string.freeze_all_partial, Toast.LENGTH_SHORT).show();
+    }
 
     @Override
     public void onCreate() {
         super.onCreate();
-        mAlarmManager = getSystemService(AlarmManager.class);
-        // This is the only thing that we do
-        registerReceiver(mLockReceiver, new IntentFilter(Intent.ACTION_SCREEN_OFF));
-        registerReceiver(mUnlockReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
-        // Use foreground notification to keep this service alive until screen is locked
-        setForeground();
+        if (!Utility.isHavenManagedProfile(this)) return;
+        alarms = getSystemService(AlarmManager.class);
+        IntentFilter screen = new IntentFilter(Intent.ACTION_SCREEN_OFF);
+        screen.addAction(Intent.ACTION_SCREEN_ON);
+        ContextCompat.registerReceiver(this, screenReceiver, screen, ContextCompat.RECEIVER_NOT_EXPORTED);
+        observingScreen = true;
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        if (!observingScreen || intent == null) {
+            stopSelf(startId);
+            return START_NOT_STICKY;
+        }
+        try {
+            if (!foreground) {
+                startForeground(NOTIFICATION_ID, freezeNotification());
+                foreground = true;
+            }
+        } catch (IllegalStateException | SecurityException e) {
+            Log.w("Haven", "Work profile rejected the auto-freeze foreground service", e);
+            stopSelf(startId);
+            return START_NOT_STICKY;
+        }
+        if (ACTION_FREEZE_NOW.equals(intent.getAction())) {
+            freezeQueued(true);
+        } else {
+            String app = intent.getStringExtra(EXTRA_PACKAGE);
+            if (Utility.isRemovableApp(this, app)) queueApp(app);
+            if (!hasPendingAppToFreeze()) stopSelf(startId);
+        }
+        return START_NOT_STICKY;
     }
 
     @Override
     public void onDestroy() {
+        if (observingScreen) {
+            alarms.cancel(freezeOnLock);
+            unregisterReceiver(screenReceiver);
+        }
         super.onDestroy();
-        mAlarmManager.cancel(mFreezeWork);
-        unregisterReceiver(mUnlockReceiver);
-        unregisterReceiver(mLockReceiver);
     }
 
     @Nullable
@@ -143,28 +188,18 @@ public class FreezeService extends Service {
         return null;
     }
 
-    private void setForeground() {
+    private Notification freezeNotification() {
         Notification notification = Utility.buildNotification(this,
                 getString(R.string.service_auto_freeze_title),
                 getString(R.string.service_auto_freeze_title),
                 getString(R.string.service_auto_freeze_desc),
-                R.drawable.ic_lock_open_white_24dp
-        );
-
-        // Add a quick action to freeze all applications in list right now
-        // by just reusing the intent for the "freeze all" desktop shortcut
-        Intent intentFreeze = new Intent(DummyActivity.PUBLIC_FREEZE_ALL);
-        // The intent for the shortcut lives in the main profile, while this
-        // service runs in the work profile.
-        Utility.transferIntentToProfileUnsigned(this, intentFreeze);
+                R.drawable.ic_lock_open_white_24dp);
+        Intent freeze = new Intent(this, FreezeService.class).setAction(ACTION_FREEZE_NOW);
         notification.actions = new Notification.Action[] {
                 new Notification.Action.Builder(
                         null, getString(R.string.service_auto_freeze_now),
-                        PendingIntent.getActivity(this, 0, intentFreeze, PendingIntent.FLAG_IMMUTABLE)
-                ).build()
+                        PendingIntent.getService(this, 0, freeze, PendingIntent.FLAG_IMMUTABLE)).build()
         };
-
-        // Show the notification and begin foreground operation
-        startForeground(NOTIFICATION_ID, notification);
+        return notification;
     }
 }

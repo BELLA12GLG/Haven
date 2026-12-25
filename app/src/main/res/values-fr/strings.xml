@@ -249,8 +249,6 @@
     <string name="work_policy_cross_profile_copy">Bloquer la copie du profil professionnel vers le profil personnel</string>
     <string name="work_policy_share_into_profile">Bloquer le partage par défaut vers le profil professionnel</string>
     <string name="work_policy_app_permissions">Autorisations des applications</string>
-    <string name="work_policy_app_permissions_summary">Gérer les autorisations d’exécution des applications professionnelles</string>
-    <string name="work_policy_no_apps">Aucune application professionnelle disponible</string>
     <string name="work_policy_no_permissions">Cette application ne déclare aucune autorisation d’exécution.</string>
     <string name="work_policy_default">Paramètre Android par défaut</string>
     <string name="work_policy_grant">Accorder par une règle</string>
@@ -258,4 +256,10 @@
     <string name="work_policy_actual_granted">Actuellement accordée</string>
     <string name="work_policy_actual_denied">Actuellement refusée</string>
     <string name="work_policy_failed">Android n’a pas pu appliquer cette modification au profil professionnel.</string>
+    <string name="work_policy_group_privacy">Confidentialité et appareil</string>
+    <string name="work_policy_group_apps">Installation et comptes</string>
+    <string name="work_policy_group_sharing">Partage entre profils</string>
+    <string name="work_app_more">Plus</string>
+    <string name="work_policy_loading">Chargement des autorisations…</string>
+    <string name="freeze_all_empty">Aucune application sélectionnée pour le gel automatique.</string>
 </resources>

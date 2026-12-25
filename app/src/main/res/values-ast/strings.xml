@@ -248,8 +248,6 @@
     <string name="work_policy_cross_profile_copy">Bloquiar la copia del perfil de trabayu al personal</string>
     <string name="work_policy_share_into_profile">Bloquiar la compartición predeterminada col perfil de trabayu</string>
     <string name="work_policy_app_permissions">Permisos d’aplicaciones</string>
-    <string name="work_policy_app_permissions_summary">Xestionar los permisos d’execución de les aplicaciones de trabayu</string>
-    <string name="work_policy_no_apps">Nun hai aplicaciones de trabayu disponibles</string>
     <string name="work_policy_no_permissions">Esta aplicación nun declara permisos d’execución.</string>
     <string name="work_policy_default">Valor predetermináu d’Android</string>
     <string name="work_policy_grant">Conceder por política</string>
@@ -257,4 +255,10 @@
     <string name="work_policy_actual_granted">Concedíu agora</string>
     <string name="work_policy_actual_denied">Denegáu agora</string>
     <string name="work_policy_failed">Android nun pudo aplicar esti cambéu nel perfil de trabayu.</string>
+    <string name="work_policy_group_privacy">Privacidá y dispositivu</string>
+    <string name="work_policy_group_apps">Instalación y cuentes</string>
+    <string name="work_policy_group_sharing">Compartición ente perfiles</string>
+    <string name="work_app_more">Más</string>
+    <string name="work_policy_loading">Cargando permisos…</string>
+    <string name="freeze_all_empty">Nun hai aplicaciones escoyíes pa la conxelación automática.</string>
 </resources>

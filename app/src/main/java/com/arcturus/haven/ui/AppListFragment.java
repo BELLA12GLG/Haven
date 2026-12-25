@@ -62,6 +62,7 @@ public class AppListFragment extends BaseFragment {
     private static final int MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET = 10008;
     private static final int MENU_ITEM_ALLOW_CROSS_PROFILE_INTERACTION = 10009;
     private static final int MENU_ITEM_MANAGE_APP_RESTRICTIONS = 10010;
+    private static final int MENU_ITEM_FREEZE_SELECTED = 10011;
 
     private IHavenService mService = null;
     private boolean mIsRemote = false;
@@ -124,17 +125,12 @@ public class AppListFragment extends BaseFragment {
         mList = view.findViewById(R.id.fragment_list_recycler_view);
         mSwipeRefresh = view.findViewById(R.id.fragment_swipe_refresh);
         mAdapter = new AppListAdapter(mService, mDefaultIcon);
-        mAdapter.setContextMenuHandler((info, v) -> {
-            mSelectedApp = info;
-            PopupMenu popup = new PopupMenu(requireContext(), v);
-            populateAppMenu(popup.getMenu());
-            if (popup.getMenu().size() == 0) {
-                mSelectedApp = null;
-                return;
+        mAdapter.setContextMenuHandler((info, viewAnchor) -> {
+            if (mIsRemote) {
+                showWorkApp(info);
+            } else {
+                showAppMenu(info, viewAnchor);
             }
-            popup.setOnMenuItemClickListener(this::onContextItemSelected);
-            popup.setOnDismissListener(ignored -> mSelectedApp = null);
-            popup.show();
         });
         if (mIsRemote) {
             // Allow multi-select actions if this is in the work profile
@@ -232,6 +228,8 @@ public class AppListFragment extends BaseFragment {
         mActionMode = ((AppCompatActivity) getActivity()).startSupportActionMode(new ActionMode.Callback() {
             @Override
             public boolean onCreateActionMode(ActionMode mode, Menu menu) {
+                menu.add(Menu.NONE, MENU_ITEM_FREEZE_SELECTED, Menu.NONE, R.string.freeze_app)
+                        .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM | MenuItem.SHOW_AS_ACTION_WITH_TEXT);
                 menu.add(Menu.NONE, MENU_ITEM_CREATE_UNFREEZE_SHORTCUT, Menu.NONE, R.string.create_unfreeze_shortcut)
                         .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
                 return true;
@@ -246,12 +244,15 @@ public class AppListFragment extends BaseFragment {
             @Override
             public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
                 List<ApplicationInfoWrapper> list = mAdapter.getSelectedItems();
-                if (list == null) {
-                    // We can't perform any action on nothing
+                if (list == null || list.isEmpty()) {
                     return false;
                 }
 
                 switch (item.getItemId()) {
+                    case MENU_ITEM_FREEZE_SELECTED:
+                        freezeSelected(list);
+                        mode.finish();
+                        return true;
                     case MENU_ITEM_CREATE_UNFREEZE_SHORTCUT:
                         // When multiple apps are selected for creating unfreeze & launch shortcut
                         // the shortcut will launch the first one, before which all the others
@@ -271,6 +272,73 @@ public class AppListFragment extends BaseFragment {
             }
         });
         return true;
+    }
+
+    private void showAppMenu(ApplicationInfoWrapper app, View anchor) {
+        mSelectedApp = app;
+        PopupMenu popup = new PopupMenu(requireContext(), anchor);
+        populateAppMenu(popup.getMenu());
+        popup.setOnMenuItemClickListener(this::onContextItemSelected);
+        popup.setOnDismissListener(ignored -> mSelectedApp = null);
+        popup.show();
+    }
+
+    private void showWorkApp(ApplicationInfoWrapper app) {
+        boolean freeze = !app.isHidden();
+        Runnable change = app.isSystem() && freeze ? null : () -> changeFreeze(app, freeze);
+        WorkAppPermissionSheet.show(requireActivity(), mService, app.getPackageName(), app.getLabel(),
+                () -> launchWorkApp(app), freeze ? R.string.freeze_app : R.string.unfreeze_app,
+                change, anchor -> showAppMenu(app, anchor), null);
+    }
+
+    private void changeFreeze(ApplicationInfoWrapper app, boolean freeze) {
+        boolean changed = false;
+        try {
+            changed = freeze ? mService.freezeApp(app) : mService.unfreezeApp(app);
+        } catch (RemoteException ignored) {
+            // The work profile may have gone offline.
+        }
+        int message = changed ? (freeze ? R.string.freeze_success : R.string.unfreeze_success)
+                : R.string.freeze_state_failed;
+        Toast.makeText(requireContext(), getString(message, app.getLabel()), Toast.LENGTH_SHORT).show();
+        refresh();
+    }
+
+    private void freezeSelected(List<ApplicationInfoWrapper> apps) {
+        List<String> packages = new ArrayList<>();
+        for (ApplicationInfoWrapper app : apps) {
+            if (!app.isSystem()) packages.add(app.getPackageName());
+        }
+        if (packages.isEmpty()) {
+            Toast.makeText(requireContext(), R.string.freeze_all_partial, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        View currentView = requireView();
+        int requested = apps.size();
+        new Thread(() -> {
+            int changed;
+            try {
+                changed = mService.freezeWorkApps(packages);
+            } catch (RemoteException | SecurityException e) {
+                changed = 0;
+            }
+            int message = changed == requested ? R.string.freeze_all_success : R.string.freeze_all_partial;
+            currentView.post(() -> {
+                if (getView() != currentView || !isAdded()) return;
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
+                refresh();
+            });
+        }, "Haven freeze selected").start();
+    }
+
+    private void launchWorkApp(ApplicationInfoWrapper app) {
+        Intent intent = new Intent(DummyActivity.UNFREEZE_AND_LAUNCH);
+        intent.setComponent(new ComponentName(requireContext(), DummyActivity.class));
+        intent.putExtra("packageName", app.getPackageName());
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        DummyActivity.registerSameProcessRequest(intent);
+        startActivity(intent);
     }
 
     private void populateAppMenu(Menu menu) {
@@ -353,31 +421,10 @@ public class AppListFragment extends BaseFragment {
                 return true;
             case MENU_ITEM_FREEZE:
             case MENU_ITEM_UNFREEZE:
-                boolean freeze = item.getItemId() == MENU_ITEM_FREEZE;
-                boolean changed = false;
-                try {
-                    changed = mService != null && (freeze
-                            ? mService.freezeApp(mSelectedApp)
-                            : mService.unfreezeApp(mSelectedApp));
-                } catch (RemoteException ignored) {
-                    // The profile may have gone offline.
-                }
-                int message = changed
-                        ? (freeze ? R.string.freeze_success : R.string.unfreeze_success)
-                        : R.string.freeze_state_failed;
-                Toast.makeText(getContext(), getString(message, mSelectedApp.getLabel()), Toast.LENGTH_SHORT).show();
-                refresh();
+                changeFreeze(mSelectedApp, item.getItemId() == MENU_ITEM_FREEZE);
                 return true;
             case MENU_ITEM_LAUNCH:
-                // LAUNCH and UNFREEZE_AND_LAUNCH share the same ID
-                // because the implementation of UNFREEZE_AND_LAUNCH in DummyActivity
-                // will work for both
-                Intent intent = new Intent(DummyActivity.UNFREEZE_AND_LAUNCH);
-                intent.setComponent(new ComponentName(getContext(), DummyActivity.class));
-                intent.putExtra("packageName", mSelectedApp.getPackageName());
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                DummyActivity.registerSameProcessRequest(intent);
-                startActivity(intent);
+                launchWorkApp(mSelectedApp);
                 return true;
             case MENU_ITEM_CREATE_UNFREEZE_SHORTCUT:
                 loadIconAndAddUnfreezeShortcut(mSelectedApp, null);

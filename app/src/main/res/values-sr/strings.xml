@@ -249,8 +249,6 @@
     <string name="work_policy_cross_profile_copy">Блокирај копирање из радног у лични профил</string>
     <string name="work_policy_share_into_profile">Блокирај подразумевано дељење у радни профил</string>
     <string name="work_policy_app_permissions">Дозволе апликација</string>
-    <string name="work_policy_app_permissions_summary">Управљај дозволама за радне апликације током извршавања</string>
-    <string name="work_policy_no_apps">Нема доступних радних апликација</string>
     <string name="work_policy_no_permissions">Ова апликација не декларише дозволе током извршавања.</string>
     <string name="work_policy_default">Подразумевано подешавање Android-а</string>
     <string name="work_policy_grant">Дозволи смерницом</string>
@@ -258,4 +256,10 @@
     <string name="work_policy_actual_granted">Тренутно дозвољено</string>
     <string name="work_policy_actual_denied">Тренутно одбијено</string>
     <string name="work_policy_failed">Android није могао да примени ову промену у радном профилу.</string>
+    <string name="work_policy_group_privacy">Приватност и уређај</string>
+    <string name="work_policy_group_apps">Инсталирање и налози</string>
+    <string name="work_policy_group_sharing">Дељење између профила</string>
+    <string name="work_app_more">Још</string>
+    <string name="work_policy_loading">Учитавање дозвола…</string>
+    <string name="freeze_all_empty">Нема изабраних апликација за аутоматско замрзавање.</string>
 </resources>

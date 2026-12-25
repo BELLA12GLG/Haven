@@ -249,8 +249,6 @@
     <string name="work_policy_cross_profile_copy">Blocca la copia dal profilo di lavoro a quello personale</string>
     <string name="work_policy_share_into_profile">Blocca la condivisione predefinita verso il profilo di lavoro</string>
     <string name="work_policy_app_permissions">Autorizzazioni delle app</string>
-    <string name="work_policy_app_permissions_summary">Gestisci le autorizzazioni di runtime delle app di lavoro</string>
-    <string name="work_policy_no_apps">Nessuna app di lavoro disponibile</string>
     <string name="work_policy_no_permissions">Questa app non dichiara autorizzazioni di runtime.</string>
     <string name="work_policy_default">Impostazione predefinita di Android</string>
     <string name="work_policy_grant">Concedi tramite criterio</string>
@@ -258,4 +256,10 @@
     <string name="work_policy_actual_granted">Attualmente concessa</string>
     <string name="work_policy_actual_denied">Attualmente negata</string>
     <string name="work_policy_failed">Android non ha potuto applicare questa modifica al profilo di lavoro.</string>
+    <string name="work_policy_group_privacy">Privacy e dispositivo</string>
+    <string name="work_policy_group_apps">Installazione e account</string>
+    <string name="work_policy_group_sharing">Condivisione tra profili</string>
+    <string name="work_app_more">Altro</string>
+    <string name="work_policy_loading">Caricamento autorizzazioni…</string>
+    <string name="freeze_all_empty">Nessuna app selezionata per il blocco automatico.</string>
 </resources>

@@ -249,8 +249,6 @@
     <string name="work_policy_cross_profile_copy">חסימת העתקה מפרופיל העבודה לפרופיל האישי</string>
     <string name="work_policy_share_into_profile">חסימת שיתוף כברירת מחדל אל פרופיל העבודה</string>
     <string name="work_policy_app_permissions">הרשאות אפליקציות</string>
-    <string name="work_policy_app_permissions_summary">ניהול הרשאות בזמן ריצה של אפליקציות עבודה</string>
-    <string name="work_policy_no_apps">אין אפליקציות עבודה זמינות</string>
     <string name="work_policy_no_permissions">האפליקציה אינה מצהירה על הרשאות בזמן ריצה.</string>
     <string name="work_policy_default">ברירת המחדל של Android</string>
     <string name="work_policy_grant">מתן הרשאה לפי מדיניות</string>
@@ -258,4 +256,10 @@
     <string name="work_policy_actual_granted">מותר כרגע</string>
     <string name="work_policy_actual_denied">אסור כרגע</string>
     <string name="work_policy_failed">Android לא הצליח להחיל את השינוי בפרופיל העבודה.</string>
+    <string name="work_policy_group_privacy">פרטיות ומכשיר</string>
+    <string name="work_policy_group_apps">התקנה וחשבונות</string>
+    <string name="work_policy_group_sharing">שיתוף בין פרופילים</string>
+    <string name="work_app_more">עוד</string>
+    <string name="work_policy_loading">ההרשאות נטענות…</string>
+    <string name="freeze_all_empty">לא נבחרו אפליקציות להקפאה אוטומטית.</string>
 </resources>

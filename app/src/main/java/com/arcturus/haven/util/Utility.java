@@ -139,7 +139,8 @@ public class Utility {
         try {
             ApplicationInfo app = context.getPackageManager()
                     .getApplicationInfo(packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES);
-            return (app.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) == 0;
+            return (app.flags & ApplicationInfo.FLAG_INSTALLED) != 0
+                    && (app.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) == 0;
         } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
@@ -154,9 +155,22 @@ public class Utility {
         DevicePolicyManager policies = context.getSystemService(DevicePolicyManager.class);
         ComponentName admin = new ComponentName(context, HavenDeviceAdminReceiver.class);
         try {
-            return policies.setApplicationHidden(admin, packageName, hidden)
-                    || policies.isApplicationHidden(admin, packageName) == hidden;
+            if (!hidden && !policies.isApplicationHidden(admin, packageName)) {
+                return getInstalledPackage(context, packageName);
+            }
+            policies.setApplicationHidden(admin, packageName, hidden);
+            return policies.isApplicationHidden(admin, packageName) == hidden;
         } catch (SecurityException | IllegalArgumentException | IllegalStateException e) {
+            return false;
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean getInstalledPackage(Context context, String packageName) {
+        try {
+            context.getPackageManager().getApplicationInfo(packageName, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
     }
@@ -202,11 +216,6 @@ public class Utility {
                 adminComponent,
                 new IntentFilter(DummyActivity.FREEZE_ALL_IN_LIST),
                 DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
-
-        manager.addCrossProfileIntentFilter(
-                adminComponent,
-                new IntentFilter(DummyActivity.PUBLIC_FREEZE_ALL),
-                DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED); // Used by FreezeService in profile
 
         manager.addCrossProfileIntentFilter(
                 adminComponent,

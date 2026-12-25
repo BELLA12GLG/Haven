@@ -209,7 +209,27 @@ public class HavenService extends Service {
 
         @Override
         public boolean freezeApp(ApplicationInfoWrapper app) {
-            return app != null && Utility.setWorkAppHidden(HavenService.this, app.getPackageName(), true);
+            if (app == null || !Utility.setWorkAppHidden(HavenService.this, app.getPackageName(), true)) {
+                return false;
+            }
+            FreezeService.removeFromQueue(app.getPackageName());
+            if (!FreezeService.hasPendingAppToFreeze()) stopService(new Intent(HavenService.this, FreezeService.class));
+            return true;
+        }
+
+        @Override
+        public int freezeWorkApps(List<String> packageNames) {
+            requireManagedProfile();
+            if (packageNames == null) return 0;
+            int count = 0;
+            for (String name : new HashSet<>(packageNames)) {
+                if (Utility.setWorkAppHidden(HavenService.this, name, true)) {
+                    FreezeService.removeFromQueue(name);
+                    count++;
+                }
+            }
+            if (!FreezeService.hasPendingAppToFreeze()) stopService(new Intent(HavenService.this, FreezeService.class));
+            return count;
         }
 
         @Override
@@ -239,12 +259,6 @@ public class HavenService extends Service {
         }
 
         @Override
-        public boolean isWorkProfilePolicyBlocked(String key) {
-            requireManagedProfile();
-            return WorkProfilePolicy.forKey(key).isBlocked(mPolicyManager, getSystemService(UserManager.class));
-        }
-
-        @Override
         public boolean setWorkProfilePolicyBlocked(String key, boolean blocked) {
             requireManagedProfile();
             WorkProfilePolicy policy = WorkProfilePolicy.forKey(key);
@@ -253,8 +267,18 @@ public class HavenService extends Service {
         }
 
         @Override
-        public Bundle getWorkProfilePermissionApps() {
-            return workPermissions().apps();
+        public Bundle getWorkProfilePolicyStates() {
+            requireManagedProfile();
+            UserManager users = getSystemService(UserManager.class);
+            Bundle states = new Bundle();
+            for (WorkProfilePolicy policy : WorkProfilePolicy.values()) {
+                try {
+                    states.putBoolean(policy.getKey(), policy.isBlocked(mPolicyManager, users));
+                } catch (SecurityException | IllegalStateException | UnsupportedOperationException ignored) {
+                    // An unavailable policy is omitted so other policies can still be edited.
+                }
+            }
+            return states;
         }
 
         @Override

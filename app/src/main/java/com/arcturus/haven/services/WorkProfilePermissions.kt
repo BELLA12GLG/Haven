@@ -18,18 +18,6 @@ internal class WorkProfilePermissions(
 ) {
     private val packages = context.packageManager
 
-    @Suppress("DEPRECATION")
-    fun apps(): Bundle {
-        val apps = packages.getInstalledApplications(PackageManager.MATCH_UNINSTALLED_PACKAGES)
-            .filter { it.flags and ApplicationInfo.FLAG_INSTALLED != 0 && canManage(it.packageName) }
-            .map { it.packageName to packages.getApplicationLabel(it).toString() }
-            .sortedWith(compareBy({ it.second.lowercase() }, { it.first }))
-        return Bundle().apply {
-            putStringArray("packages", apps.map { it.first }.toTypedArray())
-            putStringArray("labels", apps.map { it.second }.toTypedArray())
-        }
-    }
-
     fun list(packageName: String): Bundle {
         val permissions = runtimePermissions(packageName)
         return Bundle().apply {

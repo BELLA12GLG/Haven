@@ -246,8 +246,6 @@
     <string name="work_policy_cross_profile_copy">禁止从工作资料复制到个人资料</string>
     <string name="work_policy_share_into_profile">禁止默认向工作资料分享</string>
     <string name="work_policy_app_permissions">应用权限</string>
-    <string name="work_policy_app_permissions_summary">管理工作应用的运行时权限</string>
-    <string name="work_policy_no_apps">没有可用的工作应用</string>
     <string name="work_policy_no_permissions">此应用未声明运行时权限。</string>
     <string name="work_policy_default">遵循 Android 默认设置</string>
     <string name="work_policy_grant">通过策略授予</string>
@@ -255,4 +253,10 @@
     <string name="work_policy_actual_granted">当前已授予</string>
     <string name="work_policy_actual_denied">当前已拒绝</string>
     <string name="work_policy_failed">Android 无法在工作资料中应用此更改。</string>
+    <string name="work_policy_group_privacy">隐私与设备</string>
+    <string name="work_policy_group_apps">安装与账号</string>
+    <string name="work_policy_group_sharing">跨资料共享</string>
+    <string name="work_app_more">更多</string>
+    <string name="work_policy_loading">正在读取权限…</string>
+    <string name="freeze_all_empty">尚未选择自动冻结的应用。</string>
 </resources>

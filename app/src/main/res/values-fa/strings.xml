@@ -248,8 +248,6 @@
     <string name="work_policy_cross_profile_copy">مسدود کردن کپی از نمایه کاری به نمایه شخصی</string>
     <string name="work_policy_share_into_profile">مسدود کردن اشتراک‌گذاری پیش‌فرض به نمایه کاری</string>
     <string name="work_policy_app_permissions">مجوزهای برنامه‌ها</string>
-    <string name="work_policy_app_permissions_summary">مدیریت مجوزهای زمان اجرای برنامه‌های کاری</string>
-    <string name="work_policy_no_apps">هیچ برنامه کاری در دسترس نیست</string>
     <string name="work_policy_no_permissions">این برنامه هیچ مجوز زمان اجرایی اعلام نکرده است.</string>
     <string name="work_policy_default">پیش‌فرض Android</string>
     <string name="work_policy_grant">اعطا بر اساس خط‌مشی</string>
@@ -257,4 +255,10 @@
     <string name="work_policy_actual_granted">اکنون مجاز است</string>
     <string name="work_policy_actual_denied">اکنون مجاز نیست</string>
     <string name="work_policy_failed">Android نتوانست این تغییر را در نمایه کاری اعمال کند.</string>
+    <string name="work_policy_group_privacy">حریم خصوصی و دستگاه</string>
+    <string name="work_policy_group_apps">نصب و حساب‌ها</string>
+    <string name="work_policy_group_sharing">اشتراک‌گذاری بین نمایه‌ها</string>
+    <string name="work_app_more">بیشتر</string>
+    <string name="work_policy_loading">در حال بارگیری مجوزها…</string>
+    <string name="freeze_all_empty">هیچ برنامه‌ای برای توقف خودکار انتخاب نشده است.</string>
 </resources>

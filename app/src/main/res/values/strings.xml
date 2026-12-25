@@ -280,8 +280,6 @@
     <string name="work_policy_cross_profile_copy">Block copying from work to personal</string>
     <string name="work_policy_share_into_profile">Block default sharing into the work profile</string>
     <string name="work_policy_app_permissions">App permissions</string>
-    <string name="work_policy_app_permissions_summary">Manage runtime permissions for work apps</string>
-    <string name="work_policy_no_apps">No work apps available</string>
     <string name="work_policy_no_permissions">This app declares no runtime permissions.</string>
     <string name="work_policy_default">Android default</string>
     <string name="work_policy_grant">Grant by policy</string>
@@ -289,4 +287,10 @@
     <string name="work_policy_actual_granted">Currently granted</string>
     <string name="work_policy_actual_denied">Currently denied</string>
     <string name="work_policy_failed">Android could not apply this change in the work profile.</string>
+    <string name="work_policy_group_privacy">Privacy and device</string>
+    <string name="work_policy_group_apps">Installation and accounts</string>
+    <string name="work_policy_group_sharing">Cross-profile sharing</string>
+    <string name="work_app_more">More</string>
+    <string name="work_policy_loading">Loading permissions…</string>
+    <string name="freeze_all_empty">No apps are selected for auto-freeze.</string>
 </resources>

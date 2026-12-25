@@ -72,7 +72,9 @@ public class LocalStorageManager {
     }
 
     public String[] getStringList(String pref) {
-        return mPrefs.getString(pref, "").split(LIST_DIVIDER);
+        String stored = mPrefs.getString(pref, "");
+        return Arrays.stream(stored.split(LIST_DIVIDER))
+                .filter(item -> !item.isEmpty()).toArray(String[]::new);
     }
 
     public void setStringList(String pref, String[] list) {
@@ -83,17 +85,13 @@ public class LocalStorageManager {
         return Arrays.asList(getStringList(pref)).indexOf(item) >= 0;
     }
 
-    public void appendStringList(String pref, String newItem) {
-        String str = mPrefs.getString(pref, null);
-        if (str == null) {
-            str = newItem;
-        } else {
-            str += LIST_DIVIDER + newItem;
-        }
-        mPrefs.edit().putString(pref, str).apply();
+    public synchronized void appendStringList(String pref, String newItem) {
+        if (newItem == null || newItem.isEmpty() || stringListContains(pref, newItem)) return;
+        String str = mPrefs.getString(pref, "");
+        mPrefs.edit().putString(pref, str.isEmpty() ? newItem : str + LIST_DIVIDER + newItem).apply();
     }
 
-    public void removeFromStringList(String pref, String item) {
+    public synchronized void removeFromStringList(String pref, String item) {
         List<String> list = new ArrayList<>(Arrays.asList(getStringList(pref)));
         list.removeIf(item::equals);
         setStringList(pref, list.toArray(new String[]{}));

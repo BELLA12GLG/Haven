@@ -240,8 +240,6 @@
     <string name="work_policy_cross_profile_copy">কর্ম প্রোফাইল থেকে ব্যক্তিগত প্রোফাইলে কপি করা বন্ধ করুন</string>
     <string name="work_policy_share_into_profile">কর্ম প্রোফাইলে ডিফল্ট শেয়ারিং বন্ধ করুন</string>
     <string name="work_policy_app_permissions">অ্যাপের অনুমতি</string>
-    <string name="work_policy_app_permissions_summary">কর্ম অ্যাপের রানটাইম অনুমতি পরিচালনা করুন</string>
-    <string name="work_policy_no_apps">কোনো কর্ম অ্যাপ উপলব্ধ নেই</string>
     <string name="work_policy_no_permissions">এই অ্যাপটি কোনো রানটাইম অনুমতি ঘোষণা করেনি।</string>
     <string name="work_policy_default">Android-এর ডিফল্ট</string>
     <string name="work_policy_grant">নীতি অনুযায়ী অনুমতি দিন</string>
@@ -249,4 +247,10 @@
     <string name="work_policy_actual_granted">বর্তমানে অনুমোদিত</string>
     <string name="work_policy_actual_denied">বর্তমানে অননুমোদিত</string>
     <string name="work_policy_failed">Android কর্ম প্রোফাইলে এই পরিবর্তন প্রয়োগ করতে পারেনি।</string>
+    <string name="work_policy_group_privacy">গোপনীয়তা ও ডিভাইস</string>
+    <string name="work_policy_group_apps">ইনস্টলেশন ও অ্যাকাউন্ট</string>
+    <string name="work_policy_group_sharing">প্রোফাইলের মধ্যে শেয়ার</string>
+    <string name="work_app_more">আরও</string>
+    <string name="work_policy_loading">অনুমতি লোড হচ্ছে…</string>
+    <string name="freeze_all_empty">স্বয়ংক্রিয়ভাবে ফ্রিজ করার জন্য কোনো অ্যাপ বেছে নেওয়া হয়নি।</string>
 </resources>

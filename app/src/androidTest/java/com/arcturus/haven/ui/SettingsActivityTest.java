@@ -3,14 +3,17 @@ package com.arcturus.haven.ui;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 
 import androidx.preference.CheckBoxPreference;
 import androidx.preference.Preference;
 import androidx.test.core.app.ActivityScenario;
+import androidx.test.core.app.ApplicationProvider;
 import androidx.test.runner.AndroidJUnit4;
 
 import com.arcturus.haven.R;
@@ -40,14 +43,27 @@ public class SettingsActivityTest {
         assertFalse(debugging.isEnabled());
         assertFalse(debugging.isPersistent());
 
-        CheckBoxPreference screenCapture = fragment.findPreference("work_policy_screen_capture");
-        assertNotNull(screenCapture);
-        assertFalse(screenCapture.isEnabled());
-        assertFalse(screenCapture.isPersistent());
+        Preference profilePolicies = fragment.findPreference("settings_work_profile_policies");
+        assertNotNull(profilePolicies);
+        assertNull(fragment.findPreference("work_policy_app_permissions"));
+        assertNull(fragment.findPreference("work_policy_screen_capture"));
+    }
 
-        Preference appPermissions = fragment.findPreference("work_policy_app_permissions");
-        assertNotNull(appPermissions);
-        assertFalse(appPermissions.isEnabled());
+    @Test
+    public void policyPageDisablesControlsWithoutProfileBinder() {
+        Context context = ApplicationProvider.getApplicationContext();
+        try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(
+                SettingsActivity.createIntent(context, null, true))) {
+            scenario.onActivity(activity -> {
+                WorkProfilePoliciesFragment fragment = (WorkProfilePoliciesFragment)
+                        activity.getSupportFragmentManager().findFragmentById(R.id.settings_fragment_container);
+                assertNotNull(fragment);
+                CheckBoxPreference screenCapture = fragment.findPreference("work_policy_screen_capture");
+                assertNotNull(screenCapture);
+                assertFalse(screenCapture.isEnabled());
+                assertFalse(screenCapture.isPersistent());
+            });
+        }
     }
 
     @Test

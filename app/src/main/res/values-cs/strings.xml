@@ -251,8 +251,6 @@
     <string name="work_policy_cross_profile_copy">Zablokovat kopírování z pracovního do osobního profilu</string>
     <string name="work_policy_share_into_profile">Zablokovat výchozí sdílení do pracovního profilu</string>
     <string name="work_policy_app_permissions">Oprávnění aplikací</string>
-    <string name="work_policy_app_permissions_summary">Spravovat oprávnění pracovních aplikací za běhu</string>
-    <string name="work_policy_no_apps">Nejsou dostupné žádné pracovní aplikace</string>
     <string name="work_policy_no_permissions">Tato aplikace nedeklaruje žádná oprávnění za běhu.</string>
     <string name="work_policy_default">Výchozí nastavení Androidu</string>
     <string name="work_policy_grant">Povolit zásadou</string>
@@ -260,4 +258,10 @@
     <string name="work_policy_actual_granted">Aktuálně povoleno</string>
     <string name="work_policy_actual_denied">Aktuálně zamítnuto</string>
     <string name="work_policy_failed">Android nemohl tuto změnu použít v pracovním profilu.</string>
+    <string name="work_policy_group_privacy">Soukromí a zařízení</string>
+    <string name="work_policy_group_apps">Instalace a účty</string>
+    <string name="work_policy_group_sharing">Sdílení mezi profily</string>
+    <string name="work_app_more">Další</string>
+    <string name="work_policy_loading">Načítání oprávnění…</string>
+    <string name="freeze_all_empty">Pro automatické zmrazení nejsou vybrány žádné aplikace.</string>
 </resources>

@@ -248,8 +248,6 @@
     <string name="work_policy_cross_profile_copy">İş profilinden kişisel profile kopyalamayı engelle</string>
     <string name="work_policy_share_into_profile">İş profiline varsayılan paylaşımı engelle</string>
     <string name="work_policy_app_permissions">Uygulama izinleri</string>
-    <string name="work_policy_app_permissions_summary">İş uygulamalarının çalışma zamanı izinlerini yönet</string>
-    <string name="work_policy_no_apps">Kullanılabilir iş uygulaması yok</string>
     <string name="work_policy_no_permissions">Bu uygulama çalışma zamanı izni bildirmiyor.</string>
     <string name="work_policy_default">Android varsayılanı</string>
     <string name="work_policy_grant">Politikayla izin ver</string>
@@ -257,4 +255,10 @@
     <string name="work_policy_actual_granted">Şu anda izin veriliyor</string>
     <string name="work_policy_actual_denied">Şu anda reddediliyor</string>
     <string name="work_policy_failed">Android bu değişikliği iş profiline uygulayamadı.</string>
+    <string name="work_policy_group_privacy">Gizlilik ve cihaz</string>
+    <string name="work_policy_group_apps">Yükleme ve hesaplar</string>
+    <string name="work_policy_group_sharing">Profiller arası paylaşım</string>
+    <string name="work_app_more">Diğer</string>
+    <string name="work_policy_loading">İzinler yükleniyor…</string>
+    <string name="freeze_all_empty">Otomatik dondurma için uygulama seçilmedi.</string>
 </resources>

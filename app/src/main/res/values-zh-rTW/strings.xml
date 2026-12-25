@@ -239,8 +239,6 @@
     <string name="work_policy_cross_profile_copy">禁止從工作設定檔複製到個人設定檔</string>
     <string name="work_policy_share_into_profile">禁止預設分享至工作設定檔</string>
     <string name="work_policy_app_permissions">應用程式權限</string>
-    <string name="work_policy_app_permissions_summary">管理工作應用程式的執行階段權限</string>
-    <string name="work_policy_no_apps">沒有可用的工作應用程式</string>
     <string name="work_policy_no_permissions">此應用程式未宣告執行階段權限。</string>
     <string name="work_policy_default">遵循 Android 預設設定</string>
     <string name="work_policy_grant">透過政策授予</string>
@@ -248,4 +246,10 @@
     <string name="work_policy_actual_granted">目前已授予</string>
     <string name="work_policy_actual_denied">目前已拒絕</string>
     <string name="work_policy_failed">Android 無法在工作設定檔中套用這項變更。</string>
+    <string name="work_policy_group_privacy">隱私與裝置</string>
+    <string name="work_policy_group_apps">安裝與帳戶</string>
+    <string name="work_policy_group_sharing">跨設定檔分享</string>
+    <string name="work_app_more">更多</string>
+    <string name="work_policy_loading">正在讀取權限…</string>
+    <string name="freeze_all_empty">尚未選擇自動凍結的應用程式。</string>
 </resources>

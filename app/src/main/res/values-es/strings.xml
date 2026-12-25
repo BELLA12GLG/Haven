@@ -249,8 +249,6 @@
     <string name="work_policy_cross_profile_copy">Bloquear la copia del perfil de trabajo al personal</string>
     <string name="work_policy_share_into_profile">Bloquear el uso compartido predeterminado hacia el perfil de trabajo</string>
     <string name="work_policy_app_permissions">Permisos de aplicaciones</string>
-    <string name="work_policy_app_permissions_summary">Gestionar los permisos en tiempo de ejecución de las aplicaciones de trabajo</string>
-    <string name="work_policy_no_apps">No hay aplicaciones de trabajo disponibles</string>
     <string name="work_policy_no_permissions">Esta aplicación no declara permisos en tiempo de ejecución.</string>
     <string name="work_policy_default">Configuración predeterminada de Android</string>
     <string name="work_policy_grant">Conceder mediante política</string>
@@ -258,4 +256,10 @@
     <string name="work_policy_actual_granted">Concedido actualmente</string>
     <string name="work_policy_actual_denied">Denegado actualmente</string>
     <string name="work_policy_failed">Android no pudo aplicar este cambio en el perfil de trabajo.</string>
+    <string name="work_policy_group_privacy">Privacidad y dispositivo</string>
+    <string name="work_policy_group_apps">Instalación y cuentas</string>
+    <string name="work_policy_group_sharing">Uso compartido entre perfiles</string>
+    <string name="work_app_more">Más</string>
+    <string name="work_policy_loading">Cargando permisos…</string>
+    <string name="freeze_all_empty">No se han seleccionado aplicaciones para congelar automáticamente.</string>
 </resources>

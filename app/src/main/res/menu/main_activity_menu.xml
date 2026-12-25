@@ -14,6 +14,10 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/main_menu_work_profile_policies"
+        android:title="@string/work_policy_title" />
+
+    <item
         android:id="@+id/main_menu_create_freeze_all_shortcut"
         android:title="@string/create_freeze_all_shortcut" />
 

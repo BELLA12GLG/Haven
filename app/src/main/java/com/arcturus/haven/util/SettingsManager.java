@@ -31,8 +31,7 @@ public class SettingsManager {
         intent.putExtra("name", name);
         intent.putExtra("boolean", value);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        Utility.transferIntentToProfile(mContext, intent);
-        mContext.startActivity(intent);
+        sendProfilePreference(intent);
     }
 
     private void syncSettingsToProfileInt(String name, int value) {
@@ -40,8 +39,16 @@ public class SettingsManager {
         intent.putExtra("name", name);
         intent.putExtra("int", value);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        Utility.transferIntentToProfile(mContext, intent);
-        mContext.startActivity(intent);
+        sendProfilePreference(intent);
+    }
+
+    private void sendProfilePreference(Intent intent) {
+        try {
+            Utility.transferIntentToProfile(mContext, intent);
+            mContext.startActivity(intent);
+        } catch (IllegalStateException | SecurityException | android.content.ActivityNotFoundException e) {
+            android.util.Log.w("Haven", "Work profile could not receive the preference update", e);
+        }
     }
 
     // Enforce all settings
@@ -92,9 +99,9 @@ public class SettingsManager {
     }
 
     // Set the enabled state of the auto freeze service
-    // This does NOT need to be synchronized nor applied across profile
     public void setAutoFreezeServiceEnabled(boolean enabled) {
         mStorage.setBoolean(LocalStorageManager.PREF_AUTO_FREEZE_SERVICE, enabled);
+        syncSettingsToProfileBool(LocalStorageManager.PREF_AUTO_FREEZE_SERVICE, enabled);
     }
 
     // Get the enabled state of the auto freeze service

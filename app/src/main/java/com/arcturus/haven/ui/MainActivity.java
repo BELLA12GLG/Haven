@@ -395,14 +395,9 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
             return true;
         }
-        if (itemId == R.id.main_menu_settings) {
-            Intent settingsIntent = new Intent(this, SettingsActivity.class);
-            Bundle extras = new Bundle();
-            if (mServiceWork != null && mServiceWork.asBinder().isBinderAlive()) {
-                extras.putBinder("profile_service", mServiceWork.asBinder());
-                settingsIntent.putExtra("extras", extras);
-            }
-            startActivity(settingsIntent);
+        if (itemId == R.id.main_menu_settings || itemId == R.id.main_menu_work_profile_policies) {
+            startActivity(SettingsActivity.createIntent(this, mServiceWork,
+                    itemId == R.id.main_menu_work_profile_policies));
             return true;
         }
         if (itemId == R.id.main_menu_create_freeze_all_shortcut) {

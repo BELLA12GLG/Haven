@@ -250,8 +250,6 @@
     <string name="work_policy_cross_profile_copy">Blokuj kopiowanie z profilu służbowego do osobistego</string>
     <string name="work_policy_share_into_profile">Blokuj domyślne udostępnianie do profilu służbowego</string>
     <string name="work_policy_app_permissions">Uprawnienia aplikacji</string>
-    <string name="work_policy_app_permissions_summary">Zarządzaj uprawnieniami aplikacji służbowych przyznawanymi w czasie działania</string>
-    <string name="work_policy_no_apps">Brak dostępnych aplikacji służbowych</string>
     <string name="work_policy_no_permissions">Ta aplikacja nie deklaruje uprawnień przyznawanych w czasie działania.</string>
     <string name="work_policy_default">Domyślne ustawienie Androida</string>
     <string name="work_policy_grant">Przyznaj na podstawie zasad</string>
@@ -259,4 +257,10 @@
     <string name="work_policy_actual_granted">Obecnie przyznane</string>
     <string name="work_policy_actual_denied">Obecnie odrzucone</string>
     <string name="work_policy_failed">Android nie mógł zastosować tej zmiany w profilu służbowym.</string>
+    <string name="work_policy_group_privacy">Prywatność i urządzenie</string>
+    <string name="work_policy_group_apps">Instalacja i konta</string>
+    <string name="work_policy_group_sharing">Udostępnianie między profilami</string>
+    <string name="work_app_more">Więcej</string>
+    <string name="work_policy_loading">Wczytywanie uprawnień…</string>
+    <string name="freeze_all_empty">Nie wybrano aplikacji do automatycznego zamrażania.</string>
 </resources>

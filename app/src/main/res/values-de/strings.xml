@@ -248,8 +248,6 @@
     <string name="work_policy_cross_profile_copy">Kopieren vom Arbeitsprofil ins persönliche Profil sperren</string>
     <string name="work_policy_share_into_profile">Standardfreigabe ins Arbeitsprofil sperren</string>
     <string name="work_policy_app_permissions">App-Berechtigungen</string>
-    <string name="work_policy_app_permissions_summary">Laufzeitberechtigungen für Arbeits-Apps verwalten</string>
-    <string name="work_policy_no_apps">Keine Arbeits-Apps verfügbar</string>
     <string name="work_policy_no_permissions">Diese App deklariert keine Laufzeitberechtigungen.</string>
     <string name="work_policy_default">Android-Standardeinstellung</string>
     <string name="work_policy_grant">Per Richtlinie erlauben</string>
@@ -257,4 +255,10 @@
     <string name="work_policy_actual_granted">Derzeit erlaubt</string>
     <string name="work_policy_actual_denied">Derzeit verweigert</string>
     <string name="work_policy_failed">Android konnte diese Änderung im Arbeitsprofil nicht anwenden.</string>
+    <string name="work_policy_group_privacy">Datenschutz und Gerät</string>
+    <string name="work_policy_group_apps">Installation und Konten</string>
+    <string name="work_policy_group_sharing">Profilübergreifende Freigabe</string>
+    <string name="work_app_more">Mehr</string>
+    <string name="work_policy_loading">Berechtigungen werden geladen…</string>
+    <string name="freeze_all_empty">Keine Apps zum automatischen Einfrieren ausgewählt.</string>
 </resources>

@@ -250,8 +250,6 @@
     <string name="work_policy_cross_profile_copy">Запретить копирование из рабочего профиля в личный</string>
     <string name="work_policy_share_into_profile">Запретить передачу данных в рабочий профиль по умолчанию</string>
     <string name="work_policy_app_permissions">Разрешения приложений</string>
-    <string name="work_policy_app_permissions_summary">Управление разрешениями, запрашиваемыми рабочими приложениями во время выполнения</string>
-    <string name="work_policy_no_apps">Нет доступных рабочих приложений</string>
     <string name="work_policy_no_permissions">Приложение не объявляет разрешений, запрашиваемых во время выполнения.</string>
     <string name="work_policy_default">Настройка Android по умолчанию</string>
     <string name="work_policy_grant">Разрешить по политике</string>
@@ -259,4 +257,10 @@
     <string name="work_policy_actual_granted">Сейчас разрешено</string>
     <string name="work_policy_actual_denied">Сейчас запрещено</string>
     <string name="work_policy_failed">Android не удалось применить это изменение в рабочем профиле.</string>
+    <string name="work_policy_group_privacy">Конфиденциальность и устройство</string>
+    <string name="work_policy_group_apps">Установка и аккаунты</string>
+    <string name="work_policy_group_sharing">Передача данных между профилями</string>
+    <string name="work_app_more">Ещё</string>
+    <string name="work_policy_loading">Загрузка разрешений…</string>
+    <string name="freeze_all_empty">Приложения для автозаморозки не выбраны.</string>
 </resources>

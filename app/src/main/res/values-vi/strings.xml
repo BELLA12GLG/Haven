@@ -247,8 +247,6 @@
     <string name="work_policy_cross_profile_copy">Chặn sao chép từ hồ sơ công việc sang hồ sơ cá nhân</string>
     <string name="work_policy_share_into_profile">Chặn chia sẻ mặc định vào hồ sơ công việc</string>
     <string name="work_policy_app_permissions">Quyền ứng dụng</string>
-    <string name="work_policy_app_permissions_summary">Quản lý quyền thời gian chạy của ứng dụng công việc</string>
-    <string name="work_policy_no_apps">Không có ứng dụng công việc nào</string>
     <string name="work_policy_no_permissions">Ứng dụng này không khai báo quyền thời gian chạy.</string>
     <string name="work_policy_default">Mặc định của Android</string>
     <string name="work_policy_grant">Cấp theo chính sách</string>
@@ -256,4 +254,10 @@
     <string name="work_policy_actual_granted">Hiện được cấp</string>
     <string name="work_policy_actual_denied">Hiện bị từ chối</string>
     <string name="work_policy_failed">Android không thể áp dụng thay đổi này trong hồ sơ công việc.</string>
+    <string name="work_policy_group_privacy">Quyền riêng tư và thiết bị</string>
+    <string name="work_policy_group_apps">Cài đặt và tài khoản</string>
+    <string name="work_policy_group_sharing">Chia sẻ giữa các hồ sơ</string>
+    <string name="work_app_more">Thêm</string>
+    <string name="work_policy_loading">Đang tải quyền…</string>
+    <string name="freeze_all_empty">Chưa chọn ứng dụng để tự động đóng băng.</string>
 </resources>

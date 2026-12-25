@@ -44,7 +44,7 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
             check(candidates.size <= 1) { "Multiple managed profiles for the primary user" }
             val existing = candidates.singleOrNull()
             stage = "inspect-owners"
-            val existingOwners = readOwners()
+            val existingOwners = readOwnersWithRetry()
 
             val profileOwner: String?
             if (existing == null) {
@@ -57,7 +57,7 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
                 }
                 created = true
                 verifyProfile(profile)
-                profileOwner = readOwners()[profile]
+                profileOwner = readOwnersWithRetry()[profile]
                 check(profileOwner == null) { "The new profile already has a policy owner" }
             } else {
                 profile = existing.id
@@ -77,6 +77,7 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
             val start = command("am", "start-user", "-w", user)
             check(start.contains("Success") && !start.contains("Error:")) { start.trim() }
 
+            var ownerDetail = ""
             if (profileOwner == null) {
                 stage = "install-haven"
                 verifyProfile(profile)
@@ -85,19 +86,39 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
                 requireBroadcastSuccess(broadcast(user, ShizukuProfileReceiver.PREPARE))
                 stage = "assign-profile-owner"
                 verifyProfile(profile)
-                check(readOwners()[profile] == null) { "The profile now has a policy owner" }
-                command("dpm", "set-profile-owner", "--user", user, admin.flattenToString())
-                check(readOwners()[profile]?.let(::isHavenOwner) == true) {
-                    "Android did not assign Haven as the profile owner"
-                }
+                val assignment = ProfileOwnerAssignment.assign(
+                    readOwner = {
+                        val owners = readOwners(timeoutSeconds = 3)
+                        check(0 !in owners) { "The primary user already has an administrator" }
+                        owners[profile]
+                    },
+                    isExpectedOwner = ::isHavenOwner,
+                    assignOwner = {
+                        verifyProfile(profile)
+                        val owners = readOwners(timeoutSeconds = 3)
+                        check(0 !in owners) { "The primary user already has an administrator" }
+                        val owner = owners[profile]
+                        check(owner == null || isHavenOwner(owner)) {
+                            "The work profile belongs to another administrator"
+                        }
+                        if (owner == null) {
+                            command("dpm", "set-profile-owner", "--user", user, admin.flattenToString())
+                        }
+                    },
+                    pause = { Thread.sleep(400) },
+                )
+                ownerDetail = assignment.detail
+                if (assignment.confirmed) stage = "finish-profile"
+            } else {
+                stage = "finish-profile"
             }
-
-            stage = "finish-profile"
             verifyProfile(profile)
             // On recent Android versions assigning the owner can disable shell access in the
             // work profile. The system owner-changed broadcast also finishes a prepared profile.
             val finalization = runCatching { broadcast(user, ShizukuProfileReceiver.FINISH) }
-            return result(true, finalization.fold({ it.trim() }, { it.message.orEmpty() }))
+            // The parent still requires an authenticated probe from Haven running as profile owner.
+            val detail = finalization.fold({ it.trim() }, { it.message.orEmpty() })
+            return result(true, listOf(ownerDetail, detail).filter(String::isNotBlank).joinToString("\n"))
         } catch (e: IOException) {
             return result(false, e.message.orEmpty())
         } catch (e: IllegalArgumentException) {
@@ -144,7 +165,25 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
         }
     }
 
-    private fun readOwners() = ProfileInventory.parseOwners(command("dpm", "list-owners"))
+    private fun readOwners(timeoutSeconds: Long = 25) =
+        ProfileInventory.parseOwners(command("dpm", "list-owners", timeoutSeconds = timeoutSeconds))
+
+    private fun readOwnersWithRetry(): Map<Int, String> {
+        repeat(2) {
+            try {
+                return readOwners(timeoutSeconds = 4)
+            } catch (_: IOException) {
+                Thread.sleep(400)
+            } catch (_: IllegalArgumentException) {
+                Thread.sleep(400)
+            } catch (_: IllegalStateException) {
+                Thread.sleep(400)
+            } catch (_: SecurityException) {
+                Thread.sleep(400)
+            }
+        }
+        return readOwners(timeoutSeconds = 4)
+    }
 
     private fun isHavenOwner(owner: String) = ComponentName.unflattenFromString(owner) == admin
 
@@ -158,7 +197,7 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
         }
     }
 
-    private fun command(executable: String, vararg args: String): String {
+    private fun command(executable: String, vararg args: String, timeoutSeconds: Long = 25): String {
         val process = ProcessBuilder("/system/bin/$executable", *args).redirectErrorStream(true).start()
         val output = ByteArrayOutputStream()
         val reader = Thread {
@@ -178,7 +217,7 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
             start()
         }
         try {
-            check(process.waitFor(25, TimeUnit.SECONDS)) { "Android command timed out" }
+            check(process.waitFor(timeoutSeconds, TimeUnit.SECONDS)) { "Android command timed out" }
             reader.join(2000)
             check(!reader.isAlive) { "Android command output did not close" }
             val text = output.toString(Charsets.UTF_8.name())

@@ -160,6 +160,7 @@ import com.arcturus.haven.services.IGetAppsCallback
 import com.arcturus.haven.services.IHavenService
 import com.arcturus.haven.services.ILoadIconCallback
 import com.arcturus.haven.services.HavenService
+import com.arcturus.haven.ui.WorkAppPermissionSheet
 import com.arcturus.haven.ui.DummyActivity
 import com.arcturus.haven.ui.MainActivity
 import com.arcturus.haven.ui.ManagedRestrictionsDialog
@@ -4574,6 +4575,17 @@ class HomeActivity : ComponentActivity() {
         )
         popup.show()
         popup.updateShortcuts(buildList {
+            add(ShortcutPopupItem(getString(R.string.work_policy_app_permissions), null) {
+                withHavenProfileSession("op_permissions", getString(R.string.work_service_unavailable),
+                    releaseImmediately = false) { work, release ->
+                    val freeze = !item.isFrozen
+                    val change = if (freeze && item.isSystem) null else Runnable { setVaultAppFrozen(item, freeze) }
+                    WorkAppPermissionSheet.show(this@HomeActivity, work, item.packageName, item.label,
+                        Runnable { launchVaultItem(item) },
+                        if (freeze) R.string.freeze_app else R.string.unfreeze_app,
+                        change, null, Runnable { release() })
+                }
+            })
             if (item.isFrozen) {
                 add(ShortcutPopupItem(getString(R.string.unfreeze_and_launch), null) { launchVaultItem(item) })
             } else if (!item.isSystem) {

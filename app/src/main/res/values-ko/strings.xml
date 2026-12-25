@@ -247,8 +247,6 @@
     <string name="work_policy_cross_profile_copy">직장 프로필에서 개인 프로필로 복사 차단</string>
     <string name="work_policy_share_into_profile">직장 프로필로의 기본 공유 차단</string>
     <string name="work_policy_app_permissions">앱 권한</string>
-    <string name="work_policy_app_permissions_summary">직장 앱의 런타임 권한 관리</string>
-    <string name="work_policy_no_apps">사용 가능한 직장 앱이 없습니다</string>
     <string name="work_policy_no_permissions">이 앱은 런타임 권한을 선언하지 않습니다.</string>
     <string name="work_policy_default">Android 기본값</string>
     <string name="work_policy_grant">정책으로 허용</string>
@@ -256,4 +254,10 @@
     <string name="work_policy_actual_granted">현재 허용됨</string>
     <string name="work_policy_actual_denied">현재 거부됨</string>
     <string name="work_policy_failed">Android가 직장 프로필에 이 변경 사항을 적용하지 못했습니다.</string>
+    <string name="work_policy_group_privacy">개인정보 및 기기</string>
+    <string name="work_policy_group_apps">설치 및 계정</string>
+    <string name="work_policy_group_sharing">프로필 간 공유</string>
+    <string name="work_app_more">더보기</string>
+    <string name="work_policy_loading">권한을 불러오는 중…</string>
+    <string name="freeze_all_empty">자동 동결할 앱을 선택하지 않았습니다.</string>
 </resources>

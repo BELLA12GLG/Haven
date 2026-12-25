@@ -42,7 +42,7 @@
 
     </androidx.preference.PreferenceCategory>
 
-    <androidx.preference.PreferenceCategory
+    <androidx.preference.Preference
         android:key="settings_work_profile_policies"
         android:title="@string/work_policy_title" />
 
