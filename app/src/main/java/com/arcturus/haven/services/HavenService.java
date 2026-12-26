@@ -11,6 +11,8 @@ import android.content.RestrictionsManager;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Binder;
 import android.os.Build;
@@ -40,10 +42,18 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 public class HavenService extends Service {
     public static final int RESULT_CANNOT_INSTALL_SYSTEM_APP = 100001;
     public static final int RESULT_PACKAGE_OPERATION_FAILED = 100002;
+
+    private static final int MAX_ICON_PIXELS = 192;
+    private final ThreadPoolExecutor inventoryWorker = createWorker("Haven inventory", 1, 8);
+    private final ThreadPoolExecutor iconWorkers = createWorker("Haven icon", 2, 64);
 
     private static final int NOTIFICATION_ID = 0x49a11;
     private DevicePolicyManager mPolicyManager = null;
@@ -124,21 +134,21 @@ public class HavenService extends Service {
 
         @Override
         public void loadIcon(ApplicationInfoWrapper info, ILoadIconCallback callback) {
-            new Thread(() -> {
-                Bitmap icon = null;
-                try {
-                    ApplicationInfo installed = mPackageManager.getApplicationInfo(info.getPackageName(),
-                            PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_UNINSTALLED_PACKAGES);
-                    icon = Utility.drawableToBitmap(installed.loadUnbadgedIcon(mPackageManager));
-                } catch (PackageManager.NameNotFoundException | RuntimeException ignored) {
-                    // An app can disappear or its resources can become unavailable.
-                }
-                try {
-                    callback.callback(icon);
-                } catch (RemoteException ignored) {
-                    // The caller has disconnected.
-                }
-            }).start();
+            try {
+                iconWorkers.execute(() -> {
+                    Bitmap icon = null;
+                    try {
+                        ApplicationInfo installed = mPackageManager.getApplicationInfo(info.getPackageName(),
+                                PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_UNINSTALLED_PACKAGES);
+                        icon = renderAppIcon(installed.loadUnbadgedIcon(mPackageManager));
+                    } catch (PackageManager.NameNotFoundException | RuntimeException ignored) {
+                        // An app can disappear or its resources can become unavailable.
+                    }
+                    deliverIcon(callback, icon);
+                });
+            } catch (RejectedExecutionException busy) {
+                deliverIcon(callback, null);
+            }
         }
 
         @Override
@@ -458,49 +468,90 @@ public class HavenService extends Service {
     }
 
     private void queryApps(IGetAppsCallback callback, boolean showAll, boolean automationOnly) {
-        new Thread(() -> {
-            List<ApplicationInfoWrapper> result = null;
-            try {
-                int flags = PackageManager.MATCH_DISABLED_COMPONENTS;
-                if (!automationOnly) flags |= PackageManager.MATCH_UNINSTALLED_PACKAGES;
-                List<ApplicationInfo> inventory = getInstalledApplications(flags);
-                Set<Integer> sharedUids = new HashSet<>();
-                if (automationOnly) {
-                    Set<Integer> seenUids = new HashSet<>();
-                    for (ApplicationInfo app : inventory) {
-                        if ((app.flags & ApplicationInfo.FLAG_INSTALLED) != 0 && !seenUids.add(app.uid)) {
-                            sharedUids.add(app.uid);
-                        }
+        try {
+            inventoryWorker.execute(() -> deliverInventory(callback, readInventory(showAll, automationOnly)));
+        } catch (RejectedExecutionException busy) {
+            deliverInventory(callback, null);
+        }
+    }
+
+    private List<ApplicationInfoWrapper> readInventory(boolean showAll, boolean automationOnly) {
+        List<ApplicationInfoWrapper> result = null;
+        try {
+            int flags = PackageManager.MATCH_DISABLED_COMPONENTS;
+            if (!automationOnly) flags |= PackageManager.MATCH_UNINSTALLED_PACKAGES;
+            List<ApplicationInfo> inventory = getInstalledApplications(flags);
+            Set<Integer> sharedUids = new HashSet<>();
+            if (automationOnly) {
+                Set<Integer> seenUids = new HashSet<>();
+                for (ApplicationInfo app : inventory) {
+                    if ((app.flags & ApplicationInfo.FLAG_INSTALLED) != 0 && !seenUids.add(app.uid)) {
+                        sharedUids.add(app.uid);
                     }
                 }
-                result = inventory.stream()
-                        .filter(app -> !getPackageName().equals(app.packageName))
-                        .filter(app -> {
-                            boolean system = (app.flags & (ApplicationInfo.FLAG_SYSTEM
-                                    | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
-                            boolean installed = (app.flags & ApplicationInfo.FLAG_INSTALLED) != 0;
-                            if (automationOnly) {
-                                return installed && !system && !sharedUids.contains(app.uid)
-                                        && WorkBackgroundPolicy.isAutomationPackage(app.packageName, app.uid);
-                            }
-                            return showAll || (!system && installed) || isHidden(app.packageName)
-                                    || mPackageManager.getLaunchIntentForPackage(app.packageName) != null;
-                        })
-                        .map(ApplicationInfoWrapper::new)
-                        .map(app -> app.loadLabel(mPackageManager).setHidden(isHidden(app.getPackageName())))
-                        .sorted(java.util.Comparator
-                                .comparing(ApplicationInfoWrapper::getLabel, String.CASE_INSENSITIVE_ORDER)
-                                .thenComparing(ApplicationInfoWrapper::getPackageName))
-                        .collect(Collectors.toList());
-            } catch (RuntimeException failure) {
-                android.util.Log.w("Haven", "Could not query the app inventory", failure);
             }
-            try {
-                callback.callback(result);
-            } catch (RemoteException ignored) {
-                // The caller disconnected while the inventory was loading.
-            }
-        }, "Haven app inventory").start();
+            result = inventory.stream()
+                    .filter(app -> !getPackageName().equals(app.packageName))
+                    .filter(app -> {
+                        boolean system = (app.flags & (ApplicationInfo.FLAG_SYSTEM
+                                | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+                        boolean installed = (app.flags & ApplicationInfo.FLAG_INSTALLED) != 0;
+                        if (automationOnly) {
+                            return installed && !system && !sharedUids.contains(app.uid)
+                                    && WorkBackgroundPolicy.isAutomationPackage(app.packageName, app.uid);
+                        }
+                        return showAll || (!system && installed) || isHidden(app.packageName)
+                                || mPackageManager.getLaunchIntentForPackage(app.packageName) != null;
+                    })
+                    .map(ApplicationInfoWrapper::new)
+                    .map(app -> app.loadLabel(mPackageManager).setHidden(!automationOnly && isHidden(app.getPackageName())))
+                    .sorted(java.util.Comparator
+                            .comparing(ApplicationInfoWrapper::getLabel, String.CASE_INSENSITIVE_ORDER)
+                            .thenComparing(ApplicationInfoWrapper::getPackageName))
+                    .collect(Collectors.toList());
+        } catch (RuntimeException failure) {
+            android.util.Log.w("Haven", "Could not query the app inventory", failure);
+        }
+        return result;
+    }
+
+    private static ThreadPoolExecutor createWorker(String name, int threads, int queueSize) {
+        return new ThreadPoolExecutor(threads, threads, 0L, TimeUnit.MILLISECONDS,
+                new ArrayBlockingQueue<>(queueSize), task -> new Thread(task, name));
+    }
+
+    static Bitmap renderAppIcon(Drawable icon) {
+        int width = Math.max(1, icon.getIntrinsicWidth());
+        int height = Math.max(1, icon.getIntrinsicHeight());
+        double scale = Math.min(1.0, (double) MAX_ICON_PIXELS / Math.max(width, height));
+        Bitmap result = Bitmap.createBitmap(Math.max(1, (int) (width * scale)),
+                Math.max(1, (int) (height * scale)), Bitmap.Config.ARGB_8888);
+        icon.setBounds(0, 0, result.getWidth(), result.getHeight());
+        icon.draw(new Canvas(result));
+        return result;
+    }
+
+    private static void deliverIcon(ILoadIconCallback callback, Bitmap icon) {
+        try {
+            callback.callback(icon);
+        } catch (RemoteException ignored) {
+            // The caller has disconnected.
+        }
+    }
+
+    private static void deliverInventory(IGetAppsCallback callback, List<ApplicationInfoWrapper> apps) {
+        try {
+            callback.callback(apps);
+        } catch (RemoteException ignored) {
+            // The caller has disconnected.
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        inventoryWorker.shutdownNow();
+        iconWorkers.shutdownNow();
+        super.onDestroy();
     }
 
     @SuppressWarnings("deprecation")

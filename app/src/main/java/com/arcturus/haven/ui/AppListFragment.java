@@ -575,12 +575,13 @@ public class AppListFragment extends BaseFragment {
                     runOnUiThread(() -> addUnfreezeShortcut(app, linkedApps, icon));
                 }
             });
-        } catch (RemoteException e) {
-            // Ignore
+        } catch (RemoteException | SecurityException e) {
+            addUnfreezeShortcut(app, linkedApps, null);
         }
     }
 
     void addUnfreezeShortcut(ApplicationInfoWrapper app, List<ApplicationInfoWrapper> linkedApps, Bitmap icon) {
+        if (getView() == null || !isAdded()) return;
         String id = "Haven-" + app.getPackageName();
         // First, create an Intent to be sent when clicking on the shortcut
         Intent launchIntent = new Intent(DummyActivity.PUBLIC_UNFREEZE_AND_LAUNCH);
@@ -600,7 +601,8 @@ public class AppListFragment extends BaseFragment {
 
         // Then tell the launcher to add the shortcut
         Utility.createLauncherShortcut(getContext(), launchIntent,
-                Icon.createWithBitmap(icon), id,
+                icon == null ? Icon.createWithResource(requireContext(), R.mipmap.ic_launcher_egg)
+                        : Icon.createWithBitmap(icon), id,
                 app.getLabel());
     }
 }

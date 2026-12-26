@@ -173,6 +173,7 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
     }
 
     override fun onDestroyView() {
+        view?.findViewById<RecyclerView>(R.id.work_app_picker_list)?.adapter = null
         main.removeCallbacksAndMessages(null)
         super.onDestroyView()
     }
@@ -242,6 +243,11 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
             } catch (_: SecurityException) {
                 // Keep the placeholder if icon access is revoked.
             }
+        }
+
+        override fun onViewRecycled(holder: Holder) {
+            holder.boundApp = null
+            super.onViewRecycled(holder)
         }
 
         class Holder(val card: MaterialCardView) : RecyclerView.ViewHolder(card) {

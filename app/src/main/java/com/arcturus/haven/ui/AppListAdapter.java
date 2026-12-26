@@ -25,11 +25,11 @@ import com.arcturus.haven.services.ILoadIconCallback;
 import com.arcturus.haven.services.IHavenService;
 import com.arcturus.haven.util.ApplicationInfoWrapper;
 
+import android.util.LruCache;
+
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -206,26 +206,31 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
 
                 // Load the application icon from cache
                 // or populate the cache through the service
-                if (mIconCache.containsKey(info.getPackageName())) {
-                    mIcon.setImageBitmap(mIconCache.get(info.getPackageName()));
+                String packageName = info.getPackageName();
+                Bitmap cachedIcon = mIconCache.get(packageName);
+                if (cachedIcon != null) {
+                    mIcon.setImageBitmap(cachedIcon);
                 } else {
                     mIcon.setImageDrawable(mDefaultIcon);
-
+                    int inventory = mInventoryVersion;
                     try {
                         mService.loadIcon(info, new ILoadIconCallback.Stub() {
                             @Override
                             public void callback(Bitmap icon) {
-                                if (currentIndex() == index) {
-                                    mHandler.post(() -> mIcon.setImageBitmap(icon));
-                                }
-
-                                synchronized (AppListAdapter.class) {
-                                    mIconCache.put(info.getPackageName(), icon);
-                                }
+                                if (icon == null) return;
+                                mHandler.post(() -> {
+                                    if (inventory != mInventoryVersion) return;
+                                    mIconCache.put(packageName, icon);
+                                    int boundIndex = getBindingAdapterPosition();
+                                    if (boundIndex >= 0 && boundIndex < mList.size()
+                                            && packageName.equals(mList.get(boundIndex).getPackageName())) {
+                                        mIcon.setImageBitmap(icon);
+                                    }
+                                });
                             }
                         });
-                    } catch (RemoteException e) {
-                        // Do Nothing
+                    } catch (RemoteException | SecurityException ignored) {
+                        // Keep the placeholder when the profile disconnects.
                     }
                 }
             }
@@ -252,7 +257,8 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     private String mSearchQuery = null;
     private IHavenService mService;
     private Drawable mDefaultIcon;
-    private Map<String, Bitmap> mIconCache = new HashMap<>();
+    private final LruCache<String, Bitmap> mIconCache = new LruCache<>(96);
+    private int mInventoryVersion;
     private ContextMenuHandler mContextMenuHandler = null;
     private ActionModeHandler mActionModeHandler = null;
     private ActionModeCancelHandler mActionModeCancelHandler = null;
@@ -314,7 +320,8 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
 
     void setData(List<ApplicationInfoWrapper> apps) {
         mOrigList.clear();
-        mIconCache.clear();
+        mInventoryVersion++;
+        mIconCache.evictAll();
         mOrigList.addAll(apps);
         notifyChange();
     }

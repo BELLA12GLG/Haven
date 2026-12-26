@@ -1,3 +1,12 @@
+1.0.8
+===
+
+- Redesigned work-profile settings and app selection around grouped controls.
+- Added editable cleanup and protection lists. Protected apps take precedence in both background and lock-screen cleanup.
+- Synchronize confirmed settings with the work profile and cancel queued freeze actions before removing their targets.
+- Limit concurrent inventory and icon work, keep recycled app rows accurate, and use a fallback icon when an app shortcut cannot load its icon.
+- Enforce signature permission on cross-profile service calls and filter automation candidates to eligible work apps.
+
 1.0.6
 ===
 

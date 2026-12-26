@@ -73,6 +73,10 @@ internal object ShizukuAppStop {
                 if (!started) finish(R.string.shizuku_stop_unavailable)
             }
 
+            override fun onNullBinding(name: ComponentName) = onServiceDisconnected(name)
+
+            override fun onBindingDied(name: ComponentName) = onServiceDisconnected(name)
+
             private fun finish(message: Int) {
                 if (active !== this) return
                 active = null

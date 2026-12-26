@@ -16,10 +16,11 @@ import com.arcturus.haven.provisioning.ShizukuAppStop
 import com.arcturus.haven.provisioning.WorkBackgroundService
 import com.arcturus.haven.provisioning.WorkBackgroundStore
 import rikka.shizuku.Shizuku
+import java.util.concurrent.atomic.AtomicInteger
 
 internal object WorkMonitoringControl {
-    // The two entry points share a request code, but only the initiating view handles its reply.
-    private const val REQUEST = 7391
+    private val nextRequest = AtomicInteger(7391)
+    private const val PERMISSION_TIMEOUT_MS = 60_000L
 
     @JvmStatic
     fun bind(page: Fragment, control: SwitchPreferenceCompat) {
@@ -28,12 +29,12 @@ internal object WorkMonitoringControl {
         val store = WorkBackgroundStore(context)
         val intent = Intent(context, WorkBackgroundService::class.java)
         val main = Handler(Looper.getMainLooper())
-        var awaiting = false
+        var request = 0
         var grantedWhilePaused = false
 
         fun render(status: WorkBackgroundService.Status?) {
             control.isChecked = status?.running == true
-            control.isEnabled = !awaiting
+            control.isEnabled = request == 0
             control.setSummary(status?.message ?: R.string.work_background_inactive)
         }
 
@@ -57,10 +58,17 @@ internal object WorkMonitoringControl {
             }
         }
 
+        val permissionTimeout = Runnable {
+            if (request != 0) {
+                request = 0
+                unavailable()
+            }
+        }
         val listener = Shizuku.OnRequestPermissionResultListener { code, result ->
-            if (code == REQUEST) main.post {
-                if (!awaiting) return@post
-                awaiting = false
+            main.post {
+                if (request == 0 || code != request) return@post
+                request = 0
+                main.removeCallbacks(permissionTimeout)
                 render(WorkBackgroundService.state.value)
                 if (result != PackageManager.PERMISSION_GRANTED) unavailable()
                 else if (page.isResumed) start()
@@ -76,7 +84,7 @@ internal object WorkMonitoringControl {
             }
 
             override fun onDestroy(owner: LifecycleOwner) {
-                awaiting = false
+                request = 0
                 main.removeCallbacksAndMessages(null)
                 Shizuku.removeRequestPermissionResultListener(listener)
                 control.onPreferenceChangeListener = null
@@ -95,11 +103,12 @@ internal object WorkMonitoringControl {
             } else {
                 try {
                     check(Shizuku.pingBinder() && Shizuku.getVersion() >= 13 && Shizuku.getUid() == 2000)
-                    awaiting = true
+                    request = nextRequest.incrementAndGet()
                     render(WorkBackgroundService.state.value)
-                    Shizuku.requestPermission(REQUEST)
+                    Shizuku.requestPermission(request)
+                    main.postDelayed(permissionTimeout, PERMISSION_TIMEOUT_MS)
                 } catch (_: RuntimeException) {
-                    awaiting = false
+                    request = 0
                     unavailable()
                 }
             }
