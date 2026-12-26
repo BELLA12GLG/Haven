@@ -5,6 +5,7 @@ import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.RootMatchers.isDialog;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -118,16 +119,16 @@ public class SettingsActivityTest {
         try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(SettingsActivity.class)) {
             clickPreference(scenario, "settings_work_cleanup_scope");
             clickPreference(scenario, "work_background_scope");
-            onView(withText(R.string.work_background_all_except)).perform(click());
+            onView(withText(R.string.work_background_all_except)).inRoot(isDialog()).perform(click());
             assertFalse(rules.getBoolean("all", false));
-            onView(withId(android.R.id.button2)).perform(click());
+            onView(withId(android.R.id.button2)).inRoot(isDialog()).perform(click());
             assertFalse(rules.getBoolean("all", false));
             clickPreference(scenario, "work_background_scope");
-            onView(withText(R.string.work_background_all_except)).perform(click());
-            onView(withText(R.string.work_background_apply_scope)).perform(click());
+            onView(withText(R.string.work_background_all_except)).inRoot(isDialog()).perform(click());
+            onView(withText(R.string.work_background_apply_scope)).inRoot(isDialog()).perform(click());
             assertTrue(rules.getBoolean("all", false));
             clickPreference(scenario, "work_background_delay");
-            onView(withText(context.getString(R.string.work_background_seconds, 60))).perform(click());
+            onView(withText(context.getString(R.string.work_background_seconds, 60))).inRoot(isDialog()).perform(click());
             assertEquals(60, rules.getInt("delay", 30));
             scenario.recreate();
             scenario.onActivity(activity -> {

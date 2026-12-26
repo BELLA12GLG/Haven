@@ -70,6 +70,10 @@ for path in reports:
             print(f"{test.get('classname')}#{test.get('name')}: "
                   f"{issue.get('message', '')}")
             if issue.text:
-                print(" ".join(issue.text.splitlines()[:10]))
+                lines = issue.text.splitlines()
+                print(lines[0][:400])
+                for line in lines[1:]:
+                    if "com.arcturus.haven." in line and line.lstrip().startswith("at "):
+                        print(line.strip())
 REPORT
 exit "$result"

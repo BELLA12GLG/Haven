@@ -5,6 +5,7 @@
 - Diagnose Shizuku startup, authorization, work-profile availability, and Android command failures separately.
 - Give service binding and capability checks independent timeouts, and check UID-state support with a read-only command.
 - Show when background rules are empty or only lock-screen cleanup can run.
+- Open cleanup confirmation after the scope picker dismisses so the two dialogs can hand off focus.
 - Verify the app label, package, signer, and increasing version code before publishing.
 
 1.0.8

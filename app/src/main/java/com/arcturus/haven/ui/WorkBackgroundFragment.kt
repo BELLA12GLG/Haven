@@ -77,15 +77,8 @@ class WorkBackgroundFragment : SettingsPageFragment() {
                 summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
                 setOnPreferenceChangeListener { _, newValue ->
                     if (newValue == "all" && !store.all) {
-                        MaterialAlertDialogBuilder(requireContext())
-                            .setTitle(R.string.work_background_all_except)
-                            .setMessage(R.string.work_background_confirm_all)
-                            .setNegativeButton(android.R.string.cancel, null)
-                            .setPositiveButton(R.string.work_background_apply_scope) { _, _ ->
-                                store.preferences.edit { putBoolean("all", true) }
-                                lockMode.value = "all"
-                                refreshLists()
-                            }.show()
+                        // Let the preference dialog dismiss before opening a second window.
+                        view?.post { if (isResumed) confirmAllScope() }
                         false
                     } else {
                         store.preferences.edit { putBoolean("all", newValue == "all") }
@@ -156,6 +149,18 @@ class WorkBackgroundFragment : SettingsPageFragment() {
         allowList.summary = getString(R.string.work_background_allow_summary, store.allow.size)
         denyList.summary = if (store.all) getString(R.string.work_background_deny_inactive, store.deny.size)
             else count(store.deny.size)
+    }
+
+    private fun confirmAllScope() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.work_background_all_except)
+            .setMessage(R.string.work_background_confirm_all)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.work_background_apply_scope) { _, _ ->
+                store.preferences.edit { putBoolean("all", true) }
+                lockMode.value = "all"
+                refreshLists()
+            }.show()
     }
 
     private fun chooseAction() {
