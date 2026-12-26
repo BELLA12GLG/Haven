@@ -44,4 +44,5 @@ interface IHavenService {
     boolean applyProfilePreference(String key, int value) = 31;
     void getWorkAutomationApps(IGetAppsCallback callback) = 32;
     Bundle getWorkProfilePreferences() = 33;
+    boolean isWorkInventoryPartial() = 34;
 }

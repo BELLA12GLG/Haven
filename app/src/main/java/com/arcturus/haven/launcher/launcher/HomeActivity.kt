@@ -2313,6 +2313,7 @@ class HomeActivity : ComponentActivity() {
                                 return
                             }
                             val list = appsList
+                            val partial = runCatching { workService.isWorkInventoryPartial }.getOrDefault(true)
                             val widgets = runCatching { workService.crossProfileWidgetProviders }.getOrDefault(emptyList()).toMutableSet()
                             val crossPkgs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                 runCatching { workService.crossProfilePackages }.getOrDefault(emptyList()).toMutableSet()
@@ -2345,6 +2346,7 @@ class HomeActivity : ComponentActivity() {
                                 workProfileAppsState = if (merged.isEmpty()) WorkProfileAppLoadState.NO_APPS else WorkProfileAppLoadState.READY
                                 renderVaultHeader()
                                 renderDrawerApps(drawerSearch.text?.toString().orEmpty())
+                                if (partial) toast(getString(R.string.work_inventory_partial))
                                 VaultControlWidgetProvider.updateStats(
                                     this@HomeActivity,
                                     merged.count { !it.isFrozen },

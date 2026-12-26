@@ -84,6 +84,7 @@
     <string name="setup_wizard_action_required_text">如果 Android 提示完成工作资料设置，请点按相应通知。也可以通过 Shizuku 检查并补全已有资料。</string>
     <string name="work_service_reconnect">重新连接工作资料</string>
     <string name="work_service_unavailable">请重新连接到已启用的工作资料。</string>
+    <string name="work_inventory_partial">部分工作应用可能未显示，包括更新前已冻结的应用。</string>
     <string name="settings_work_debugging">允许工作资料调试（ADB 和 Shizuku）</string>
     <string name="settings_work_debugging_desc">控制调试工具访问工作资料的权限。Shizuku 的启动和应用授权在 Shizuku 中管理。</string>
     <string name="settings_work_debugging_warning">已授权的 ADB 客户端和 Shizuku 应用可能获得访问工作应用与数据的额外权限。仅在信任连接设备和调试应用时启用。</string>

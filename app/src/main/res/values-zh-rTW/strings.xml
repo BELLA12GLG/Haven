@@ -199,6 +199,7 @@
     <string name="mode_isolation_disabled_hint">僅啟動器模式隱藏隔離功能。請在體驗模式設定中啟用。</string>
     <string name="work_service_reconnect">重新連接工作資料</string>
     <string name="work_service_unavailable">請重新連線到已啟用的工作資料。</string>
+    <string name="work_inventory_partial">部分工作應用程式可能未顯示，包括更新前已凍結的應用程式。</string>
     <string name="settings_work_debugging">允許工作資料除錯（ADB 和 Shizuku）</string>
     <string name="settings_work_debugging_desc">控制除錯工具訪問工作資料的許可權。Shizuku 的啟動和應用授權在 Shizuku 中管理。</string>
     <string name="settings_work_debugging_warning">已授權的 ADB 客戶端和 Shizuku 應用可能獲得訪問工作應用與資料的額外許可權。僅在信任連線裝置和除錯應用時啟用。</string>

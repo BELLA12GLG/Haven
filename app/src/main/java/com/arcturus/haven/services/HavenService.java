@@ -9,6 +9,8 @@ import android.content.Intent;
 import android.content.RestrictionEntry;
 import android.content.RestrictionsManager;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.LauncherActivityInfo;
+import android.content.pm.LauncherApps;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -20,6 +22,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
+import android.os.Process;
 import android.os.RemoteException;
 import android.os.UserManager;
 
@@ -37,6 +40,7 @@ import com.arcturus.haven.util.FileProviderProxy;
 import com.arcturus.haven.util.SettingsManager;
 import com.arcturus.haven.util.UriForwardProxy;
 import com.arcturus.haven.util.Utility;
+import com.arcturus.haven.util.WorkInventoryCache;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -53,6 +57,7 @@ public class HavenService extends Service {
     public static final int RESULT_PACKAGE_OPERATION_FAILED = 100002;
 
     private static final int MAX_ICON_PIXELS = 192;
+    private volatile boolean workInventoryPartial;
     private final ThreadPoolExecutor inventoryWorker = createWorker("Haven inventory", 1, 8);
     private final ThreadPoolExecutor iconWorkers = createWorker("Haven icon", 2, 64);
 
@@ -131,6 +136,12 @@ public class HavenService extends Service {
         public void getWorkAutomationApps(IGetAppsCallback callback) {
             requireManagedProfile();
             queryApps(callback, false, true);
+        }
+
+        @Override
+        public boolean isWorkInventoryPartial() {
+            requireManagedProfile();
+            return workInventoryPartial;
         }
 
         @Override
@@ -481,7 +492,15 @@ public class HavenService extends Service {
         try {
             int flags = PackageManager.MATCH_DISABLED_COMPONENTS;
             if (!automationOnly) flags |= PackageManager.MATCH_UNINSTALLED_PACKAGES;
-            List<ApplicationInfo> inventory = getInstalledApplications(flags);
+            List<ApplicationInfo> inventory;
+            boolean partial = false;
+            try {
+                inventory = getInstalledApplications(flags);
+            } catch (SecurityException failure) {
+                if (!mIsProfileOwner || automationOnly) throw failure;
+                inventory = readKnownWorkApplications(flags);
+                partial = true;
+            }
             Set<Integer> sharedUids = new HashSet<>();
             if (automationOnly) {
                 Set<Integer> seenUids = new HashSet<>();
@@ -510,10 +529,34 @@ public class HavenService extends Service {
                             .comparing(ApplicationInfoWrapper::getLabel, String.CASE_INSENSITIVE_ORDER)
                             .thenComparing(ApplicationInfoWrapper::getPackageName))
                     .collect(Collectors.toList());
+            if (mIsProfileOwner && !automationOnly) {
+                WorkInventoryCache.rememberAll(this, inventory);
+                workInventoryPartial = partial;
+            }
         } catch (RuntimeException failure) {
             android.util.Log.w("Haven", "Could not query the app inventory", failure);
         }
         return result;
+    }
+
+    private List<ApplicationInfo> readKnownWorkApplications(int flags) {
+        LauncherApps launcher = getSystemService(LauncherApps.class);
+        if (launcher == null) throw new IllegalStateException("Launcher service unavailable");
+        Set<String> names = WorkInventoryCache.read(this);
+        for (LauncherActivityInfo activity : launcher.getActivityList(null, Process.myUserHandle())) {
+            names.add(activity.getApplicationInfo().packageName);
+        }
+        List<ApplicationInfo> applications = new ArrayList<>();
+        for (String name : names) {
+            try {
+                applications.add(mPackageManager.getApplicationInfo(name, flags));
+            } catch (PackageManager.NameNotFoundException ignored) {
+                // The app may have been removed while the inventory was loading.
+            } catch (SecurityException failure) {
+                android.util.Log.w("Haven", "Could not read an application from the partial inventory", failure);
+            }
+        }
+        return applications;
     }
 
     private static ThreadPoolExecutor createWorker(String name, int threads, int queueSize) {

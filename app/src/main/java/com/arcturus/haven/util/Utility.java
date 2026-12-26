@@ -147,6 +147,7 @@ public class Utility {
                 || (hidden && !isRemovableApp(context, packageName))) {
             return false;
         }
+        if (hidden && !WorkInventoryCache.remember(context, packageName)) return false;
         DevicePolicyManager policies = context.getSystemService(DevicePolicyManager.class);
         ComponentName admin = new ComponentName(context, HavenDeviceAdminReceiver.class);
         try {

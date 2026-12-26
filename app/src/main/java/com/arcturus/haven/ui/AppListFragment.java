@@ -194,12 +194,26 @@ public class AppListFragment extends BaseFragment {
                         runOnUiThread(timeout);
                         return;
                     }
+                    boolean partial = false;
+                    if (mIsRemote) {
+                        try {
+                            partial = mService.isWorkInventoryPartial();
+                        } catch (RemoteException | RuntimeException e) {
+                            android.util.Log.w("HaveS", "Could not verify work inventory completeness", e);
+                            partial = true;
+                        }
+                    }
+                    boolean inventoryPartial = partial;
                     runOnUiThread(() -> {
                         if (attempt != mRefreshAttempt || !mRefreshing || getView() == null) return;
                         progress.removeCallbacks(timeout);
                         progress.setRefreshing(false);
                         mAdapter.setData(apps);
                         mRefreshing = false;
+                        if (inventoryPartial) {
+                            Toast.makeText(requireContext(), R.string.work_inventory_partial,
+                                    Toast.LENGTH_LONG).show();
+                        }
                     });
                     if (mIsRemote) refreshCrossProfileOptions(attempt);
                 }
