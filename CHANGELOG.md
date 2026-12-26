@@ -1,3 +1,10 @@
+1.0.14
+===
+
+- Return the work-profile service from the result-compatible, signature-protected activity.
+- Offer reconnection from the main screen if the work-profile service or app list becomes unavailable.
+- Display the app list independently of whether optional profile policies can be read.
+
 1.0.13
 ===
 
