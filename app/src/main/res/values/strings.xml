@@ -122,7 +122,6 @@
     <string name="icon_group_widget_description">A 4×4 group of app icons arranged around your wallpaper.</string>
     <string name="battery_widget_description">A responsive battery level widget that changes shape as it is resized.</string>
     <string name="vault_widget_description">Quick status, HaveS Vault access, and one-tap Freeze All for isolated apps.</string>
-    <string name="feed_title">Your Feed</string>
     <string name="apps_title">Apps</string>
     <string name="folder_label">Folder</string>
     <string name="accessibility_action_service_label">HaveS system actions</string>
@@ -168,7 +167,6 @@
     <string name="widget_picker_vault_summary">Profile status · Open Vault · Freeze all</string>
     <string name="widget_picker_work_profile_label">HaveS (Work Profile)</string>
 
-    <string name="home_weather_prompt">Tap for weather</string>
     <string name="home_drawer_title">All apps</string>
     <string name="home_drawer_tab_personal">Personal</string>
     <string name="home_drawer_tab_vault">HaveS Vault</string>
@@ -187,7 +185,6 @@
     <string name="folder_add_all_apps">ALL APPS</string>
     <string name="action_add">Add</string>
     <string name="home_battery_label">Battery</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Empty stack, tap to configure</string>
     <string name="widget_stack_intro">Add widgets to the stack, then press and drag to reorder them.</string>
     <string name="widget_stack_scroll_orientation">Scroll orientation</string>
@@ -203,7 +200,6 @@
 
     <string name="settings_global_appearance">Global appearance</string>
     <string name="settings_edit_theme">Edit theme</string>
-    <string name="settings_weather_preview" translatable="false">28 C°</string>
     <string name="settings_launcher_theme_label">Launcher Theme</string>
     <string name="settings_adaptive_icons_title">Adaptive icons</string>
     <string name="settings_adaptive_icons_subtitle">Customize the shape of your icons</string>

@@ -359,15 +359,22 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
     }
 
     private fun readUsers(timeoutSeconds: Long = 25): List<ProfileInventory.User> {
-        try {
-            return ProfileInventory.parseUsers(command("cmd", "user", "list", "-v", "--all", timeoutSeconds = timeoutSeconds))
+        val verbose = try {
+            ProfileInventory.parseUsers(command("cmd", "user", "list", "-v", "--all", timeoutSeconds = timeoutSeconds))
         } catch (_: IllegalArgumentException) {
-            // Some vendor shells print a compact user list even when verbose output is requested.
+            null
         } catch (_: IllegalStateException) {
-            // If the verbose option is unavailable, require compatible read-only diagnostics.
+            null
         }
+        if (verbose != null && verbose.none(ProfileInventory.User::needsDiagnostics)) return verbose
+
         val summary = command("pm", "list", "users", timeoutSeconds = timeoutSeconds)
-        return ProfileInventory.parseUserDump(summary, command("dumpsys", "user", timeoutSeconds = timeoutSeconds))
+        val dump = command("dumpsys", "user", timeoutSeconds = timeoutSeconds, outputLimit = 512 * 1024)
+        return ProfileInventory.parseUserDump(summary, dump).also { users ->
+            check(users.none(ProfileInventory.User::needsDiagnostics)) {
+                "Android did not identify the type or parent of a profile"
+            }
+        }
     }
 
     private fun verifyProfile(id: Int) {

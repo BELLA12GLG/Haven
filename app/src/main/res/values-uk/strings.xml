@@ -105,7 +105,6 @@
     <string name="icon_group_widget_description">Група ікон додатків 4×4 розташованих навколо вашого обою.</string>
     <string name="battery_widget_description">Виджет з швидким реагуванням на рівень батареї, який змінює форму, коли його переміщують.</string>
     <string name="vault_widget_description">Швидкий стан, HaveS Доступ до сховища, і одним натисканням заморозіти все для ізольованих додатків.</string>
-    <string name="feed_title">Ваш корм</string>
     <string name="apps_title">Прикладання</string>
     <string name="folder_label">Фолдер</string>
     <string name="accessibility_action_service_label">HaveS системні дії</string>
@@ -143,7 +142,6 @@
     <string name="widget_picker_battery_sizes">Реактивний · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">Статус профілю · Відкритий сховище · Заморозіть все</string>
     <string name="widget_picker_work_profile_label">HaveS (Профіль роботи)</string>
-    <string name="home_weather_prompt">Зверніть на погоду</string>
     <string name="home_drawer_title">Всі додатки</string>
     <string name="home_drawer_tab_personal">Персональний</string>
     <string name="home_drawer_tab_vault">HaveS Складинка</string>
@@ -162,7 +160,6 @@
     <string name="folder_add_all_apps">Всі додатки</string>
     <string name="action_add">Додавати</string>
     <string name="home_battery_label">Батарі</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Попусте стекло, натисніть для налаштування</string>
     <string name="widget_stack_intro">Додайте віджети до стеку, а потім натисніть і перетягнуть, щоб перепорядити їх.</string>
     <string name="widget_stack_scroll_orientation">Орієнтація ролі</string>

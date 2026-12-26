@@ -8,7 +8,7 @@ class WorkspaceIconGestureActionTest {
     fun actionsHaveStableStorageKeysAndSafeFallback() {
         assertEquals(
             listOf(
-                "none", "open_app", "popup_widget", "app_drawer", "toggle_dock", "search", "assistant", "settings", "open_vault", "app_index",
+                "none", "open_app", "popup_widget", "app_drawer", "toggle_dock", "search", "settings", "open_vault", "app_index",
                 "next_home_page", "previous_home_page", "notifications", "recents", "quick_settings", "lock_screen",
                 "freeze_all_work", "toggle_work_profile", "launch_app", "launch_shortcut",
             ),
@@ -18,6 +18,7 @@ class WorkspaceIconGestureActionTest {
             assertEquals(action, WorkspaceIconGestureAction.fromStorage(action.storageKey))
         }
         assertEquals(WorkspaceIconGestureAction.NONE, WorkspaceIconGestureAction.fromStorage("removed-action"))
+        assertEquals(WorkspaceIconGestureAction.NONE, WorkspaceIconGestureAction.fromStorage("assistant"))
         assertEquals(WorkspaceIconGestureAction.NONE, WorkspaceIconGestureAction.fromStorage(null))
     }
 

@@ -212,17 +212,6 @@ class SettingsGlyphView @JvmOverloads constructor(
                 canvas.drawCircle(10.5f, 10.5f, 6.5f, paint)
                 canvas.drawLine(15.5f, 15.5f, 21f, 21f, paint)
             }
-            "assistant" -> {
-                path(canvas, 12f, 3f, 14f, 9f, 20f, 11f, 14f, 13f, 12f, 20f, 10f, 13f, 4f, 11f, 10f, 9f, 12f, 3f)
-                canvas.drawCircle(19f, 5f, 1f, fillPaintObj)
-                canvas.drawCircle(5f, 18f, 1f, fillPaintObj)
-            }
-            "store" -> {
-                canvas.drawRoundRect(4f, 8f, 20f, 21f, 2f, 2f, paint)
-                path(canvas, 8f, 8f, 8f, 5f, 10f, 3f, 14f, 3f, 16f, 5f, 16f, 8f)
-                canvas.drawLine(9f, 12f, 9f, 14f, paint)
-                canvas.drawLine(15f, 12f, 15f, 14f, paint)
-            }
             "more" -> for (y in 5..19 step 7) canvas.drawCircle(12f, y.toFloat(), 1.5f, fillPaintObj)
             "icon_random_shape" -> {
                 canvas.drawRoundRect(3f, 3f, 21f, 21f, 4f, 4f, paint)

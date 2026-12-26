@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Grupa ikon aplikacji 4×4 rozmieszczonych wokół tapety.</string>
     <string name="battery_widget_description">Widget o poziomie akumulatora, który zmienia kształt w miarę jego przemiany.</string>
     <string name="vault_widget_description">Szybki status, HaveS Dostęp do sklepu i jedno naciśnięcie Freeze All dla izołowanych aplikacji.</string>
-    <string name="feed_title">Twoje żywność</string>
     <string name="apps_title">Aplikacje</string>
     <string name="folder_label">Pliki</string>
     <string name="accessibility_action_service_label">HaveS działania systemowe</string>
@@ -147,7 +146,6 @@
     <string name="widget_picker_battery_sizes">Odpowiada · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">Status profilu · Otwórz skarbiec · Zamroż wszystkie</string>
     <string name="widget_picker_work_profile_label">HaveS (Profil pracy)</string>
-    <string name="home_weather_prompt">Uwaga na pogodę</string>
     <string name="home_drawer_title">Wszystkie aplikacje</string>
     <string name="home_drawer_tab_personal">Osobiste</string>
     <string name="home_drawer_tab_vault">HaveS Skarbiec</string>
@@ -166,7 +164,6 @@
     <string name="folder_add_all_apps">Wszystkie aplikacje</string>
     <string name="action_add">Dodać</string>
     <string name="home_battery_label">Bateria</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Puste stack, naciśnij do konfiguracji</string>
     <string name="widget_stack_intro">Dodaj widgety do stacka, a następnie naciśnij i przeciągnij, aby je przepisać.</string>
     <string name="widget_stack_scroll_orientation">Orientacja światła</string>

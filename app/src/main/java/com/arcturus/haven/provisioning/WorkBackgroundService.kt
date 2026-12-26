@@ -258,7 +258,7 @@ class WorkBackgroundService : Service() {
                 getSystemService(LauncherApps::class.java)?.also { it.registerCallback(packagesChanged, main) }
             }.getOrNull()
             args = Shizuku.UserServiceArgs(ComponentName(this, WorkProfileProvisioner::class.java))
-                .tag("haven-background").daemon(false).processNameSuffix("work_background").version(2)
+                .tag("haven-background").daemon(false).processNameSuffix("work_background").version(3)
             bound = true
             main.postDelayed(connectTimeout, 20_000)
             Shizuku.bindUserService(args, connection)

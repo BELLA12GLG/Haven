@@ -79,6 +79,11 @@ jobs:
           signers="$(awk '/Number of signers:/ { print $NF; exit }' "$RUNNER_TEMP/haven-apk-cert.txt")"
           [[ "$cert" == "$EXPECTED_CERT" && "$signers" == 1 ]]
           "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/haven-apk-badging.txt"
+          "$tools/aapt" dump permissions "$apk" > "$RUNNER_TEMP/haven-apk-permissions.txt"
+          if grep -Eq "'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)'" "$RUNNER_TEMP/haven-apk-permissions.txt"; then
+            echo "::error::Release APK requests an Android network permission."
+            exit 1
+          fi
           if grep -q '^application-debuggable' "$RUNNER_TEMP/haven-apk-badging.txt"; then
             echo "::error::Release APK is debuggable."
             exit 1

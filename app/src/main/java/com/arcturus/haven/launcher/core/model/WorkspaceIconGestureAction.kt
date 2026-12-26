@@ -22,7 +22,6 @@ enum class WorkspaceIconGestureAction(
     APP_DRAWER("app_drawer", "App page", "the app drawer", WorkspaceGestureActionGroup.NAVIGATION, "open app drawer"),
     TOGGLE_DOCK("toggle_dock", "Show or hide dock", "the dock", WorkspaceGestureActionGroup.NAVIGATION, "show or hide dock"),
     SEARCH("search", "Search page", "HaveS Search", WorkspaceGestureActionGroup.NAVIGATION, "open HaveS Search"),
-    ASSISTANT("assistant", "Google Now/Discovery", "the assistant", WorkspaceGestureActionGroup.NAVIGATION, "open assistant"),
     SETTINGS("settings", "Preferences", "launcher settings", WorkspaceGestureActionGroup.NAVIGATION, "open launcher settings"),
     OPEN_VAULT("open_vault", "HaveS Vault", "HaveS Vault", WorkspaceGestureActionGroup.NAVIGATION, "open HaveS Vault"),
     APP_INDEX("app_index", "Search apps by index", "the app index", WorkspaceGestureActionGroup.NAVIGATION, "search apps by index"),

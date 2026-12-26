@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Een groep 4x4 app-icons die rond je behang zijn geplaatst.</string>
     <string name="battery_widget_description">Een reactieve batterij-level widget die de vorm verandert naarmate het wordt vergroot.</string>
     <string name="vault_widget_description">Snelle status, HaveS Vault toegang, en met één klik Freeze All voor geïsoleerde apps.</string>
-    <string name="feed_title">Uw voeding</string>
     <string name="apps_title">Applicaties</string>
     <string name="folder_label">Geheugen</string>
     <string name="accessibility_action_service_label">HaveS systeemacties</string>
@@ -145,7 +144,6 @@
     <string name="widget_picker_battery_sizes">Reactief · 2x1, 1x2, 2x2, 3x2</string>
     <string name="widget_picker_vault_summary">Profielstatus · Open kluis · Bevriezen</string>
     <string name="widget_picker_work_profile_label">HaveS (Werkprofiel)</string>
-    <string name="home_weather_prompt">Klop voor het weer</string>
     <string name="home_drawer_title">Alle apps</string>
     <string name="home_drawer_tab_personal">Persoonlijke</string>
     <string name="home_drawer_tab_vault">HaveS Klipper</string>
@@ -164,7 +162,6 @@
     <string name="folder_add_all_apps">Alle toepassingen</string>
     <string name="action_add">Voeg toe</string>
     <string name="home_battery_label">De batterij</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Vloeg stapel, tik om te configureren</string>
     <string name="widget_stack_intro">Voeg widgets toe aan de stapel, druk en sleep om ze te herbestellen.</string>
     <string name="widget_stack_scroll_orientation">Rool oriëntatie</string>

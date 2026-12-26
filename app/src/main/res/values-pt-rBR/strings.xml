@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Um grupo de ícones de aplicativos 4×4 dispostos em torno do seu papel de parede.</string>
     <string name="battery_widget_description">Um widget de nível de bateria que muda de forma à medida que é redimensionado.</string>
     <string name="vault_widget_description">- Estágio rápido. HaveS Acesso a cofre e congelamento de todos com um toque para aplicativos isolados.</string>
-    <string name="feed_title">Sua alimentação</string>
     <string name="apps_title">Aplicações</string>
     <string name="folder_label">Folha</string>
     <string name="accessibility_action_service_label">HaveS Ações do sistema</string>
@@ -146,7 +145,6 @@
     <string name="widget_picker_battery_sizes">Responsivo · 2x1, 1x2, 2x2, 3x2</string>
     <string name="widget_picker_vault_summary">Status do perfil · Abertura de cofre · Congelando tudo</string>
     <string name="widget_picker_work_profile_label">HaveS (Profil de trabalho)</string>
-    <string name="home_weather_prompt">Toque para o tempo</string>
     <string name="home_drawer_title">Todos os aplicativos</string>
     <string name="home_drawer_tab_personal">Pessoal</string>
     <string name="home_drawer_tab_vault">HaveS - A caixa de segurança</string>
@@ -165,7 +163,6 @@
     <string name="folder_add_all_apps">Todos os aplicativos</string>
     <string name="action_add">Adicionar</string>
     <string name="home_battery_label">Bateria</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Estaca vazia, toque para configurar</string>
     <string name="widget_stack_intro">Adicione widgets à pilha, depois pressione e arrasta para reordená-los.</string>
     <string name="widget_stack_scroll_orientation">Orientação do rolamento</string>

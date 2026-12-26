@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Μια ομάδα εικονίδων εφαρμογών 4×4 που είναι διατεταγμένες γύρω από το τοπίο σας.</string>
     <string name="battery_widget_description">Ένα ευαίσθητο widget επιπέδου μπαταρίας που αλλάζει σχήμα καθώς αναπροσαρμόζεται.</string>
     <string name="vault_widget_description">Γρήγορη κατάσταση, HaveS Πρόσβαση σε θυρίδα, και με ένα χτύπημα Freeze All για απομονωμένες εφαρμογές.</string>
-    <string name="feed_title">Η Τροφή σας</string>
     <string name="apps_title">Εφαρμογές</string>
     <string name="folder_label">Σελίδα</string>
     <string name="accessibility_action_service_label">HaveS δράσεις του συστήματος</string>
@@ -145,7 +144,6 @@
     <string name="widget_picker_battery_sizes">Απαντών · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">Κατάσταση προφίλ · Ανοίξτε Κωφιά · Κρύψετε όλα</string>
     <string name="widget_picker_work_profile_label">HaveS (Προφίλ εργασίας)</string>
-    <string name="home_weather_prompt">Χτύπημα για το καιρό</string>
     <string name="home_drawer_title">Όλες οι εφαρμογές</string>
     <string name="home_drawer_tab_personal">Προσωπικά</string>
     <string name="home_drawer_tab_vault">HaveS Κωφιά</string>
@@ -164,7 +162,6 @@
     <string name="folder_add_all_apps">ΟΛΟΙ οι εφαρμογές</string>
     <string name="action_add">Προσθήκη</string>
     <string name="home_battery_label">Πυρηνική</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Χωρίς σκελετού, πατήστε για να ρυθμίσετε</string>
     <string name="widget_stack_intro">Προσθέστε τα widgets στη στάκ, στη συνέχεια πατήστε και σύρετε για να τα ξανακατατάταξε.</string>
     <string name="widget_stack_scroll_orientation">Προσανατολισμός περιγραφής</string>

@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Un grup de icoane de aplicații 4×4 aranjate în jurul tapetului.</string>
     <string name="battery_widget_description">Un widget de nivel de baterie care schimbă forma pe măsură ce este redimensionat.</string>
     <string name="vault_widget_description">Statutul rapid, HaveS Accesul la seif şi îngheţarea tuturor aplicaţiilor cu o singură apăsare.</string>
-    <string name="feed_title">Făcând-o</string>
     <string name="apps_title">Aplicații</string>
     <string name="folder_label">Ordinea</string>
     <string name="accessibility_action_service_label">HaveS acțiuni de sistem</string>
@@ -146,7 +145,6 @@
     <string name="widget_picker_battery_sizes">Reactiv · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">Statutul profilului · Deschide seiful · îngheţă totul</string>
     <string name="widget_picker_work_profile_label">HaveS (Profilul de lucru)</string>
-    <string name="home_weather_prompt">Fă-ţi cunoştinţă de vreme</string>
     <string name="home_drawer_title">Toate aplicațiile</string>
     <string name="home_drawer_tab_personal">Personal</string>
     <string name="home_drawer_tab_vault">HaveS Seif</string>
@@ -165,7 +163,6 @@
     <string name="folder_add_all_apps">Toate aplicaţiile</string>
     <string name="action_add">Adăugați</string>
     <string name="home_battery_label">Baterie</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Stac gol, apăsați pentru a configura</string>
     <string name="widget_stack_intro">Adăugați widget-uri la pile, apoi apăsați și trageți pentru a le reordona.</string>
     <string name="widget_stack_scroll_orientation">Orientația scrollului</string>

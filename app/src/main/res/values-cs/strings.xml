@@ -110,7 +110,6 @@
     <string name="icon_group_widget_description">Skupina ikon aplikací 4x4 umístěná kolem tapety.</string>
     <string name="battery_widget_description">Odpovědný widget na úrovni baterie, který mění tvar při přerozdělení.</string>
     <string name="vault_widget_description">Rychlý stav, HaveS Přístup do trezoru a zmrazení všech aplikací na jeden tlačítko.</string>
-    <string name="feed_title">Vaše výživy</string>
     <string name="apps_title">Aplikace</string>
     <string name="folder_label">Soupis</string>
     <string name="accessibility_action_service_label">HaveS systémové akce</string>
@@ -148,7 +147,6 @@
     <string name="widget_picker_battery_sizes">Reagující · 2x1, 1x2, 2x2, 3x2</string>
     <string name="widget_picker_vault_summary">Status profilu · Otevřete trezor · Zmraďte všechny</string>
     <string name="widget_picker_work_profile_label">HaveS (Pracující profil)</string>
-    <string name="home_weather_prompt">Zkuste si zjistit počasí.</string>
     <string name="home_drawer_title">Všechny aplikace</string>
     <string name="home_drawer_tab_personal">Osobní</string>
     <string name="home_drawer_tab_vault">HaveS Skříňka</string>
@@ -167,7 +165,6 @@
     <string name="folder_add_all_apps">Všechny aplikace</string>
     <string name="action_add">Přidání</string>
     <string name="home_battery_label">Baterie</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Prázdný stack, na tlačítko nastavení</string>
     <string name="widget_stack_intro">Přidejte widgety do stack, pak stiskněte a přetáhněte, abyste je přepravili.</string>
     <string name="widget_stack_scroll_orientation">Orientace svitku</string>

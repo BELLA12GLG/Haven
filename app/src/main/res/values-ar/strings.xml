@@ -105,7 +105,6 @@
     <string name="icon_group_widget_description">مجموعة من رموز التطبيقات 4×4 مرتبطة حول ورقة خلفية.</string>
     <string name="battery_widget_description">ويدجيت مستوى البطارية الاستجابة التي تغير الشكل مع إعادة الحجم.</string>
     <string name="vault_widget_description">حالة سريعة HaveS الوصول إلى القبو، وتثبيت كل التطبيقات معزولة بمضرب واحد.</string>
-    <string name="feed_title">غذائك</string>
     <string name="apps_title">التطبيقات</string>
     <string name="folder_label">المجلد</string>
     <string name="accessibility_action_service_label">HaveS الإجراءات النظامية</string>
@@ -145,7 +144,6 @@
     <string name="widget_picker_battery_sizes">استجابة · 2 × 1 × 2 ، 2 × 2 ، 3 × 2</string>
     <string name="widget_picker_vault_summary">حالة الملفات الشخصية · فتح القبو · تجميد كل</string>
     <string name="widget_picker_work_profile_label">HaveS (ملف تعريف العمل)</string>
-    <string name="home_weather_prompt">استقر للأرصاد الجوية</string>
     <string name="home_drawer_title">جميع التطبيقات</string>
     <string name="home_drawer_tab_personal">شخصية</string>
     <string name="home_drawer_tab_vault">HaveS الخزنة</string>
@@ -164,7 +162,6 @@
     <string name="folder_add_all_apps">جميع التطبيقات</string>
     <string name="action_add">إضافة</string>
     <string name="home_battery_label">البطارية</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">كومة فارغة، اضغط على تشكيل</string>
     <string name="widget_stack_intro">إضافة الوجيتات إلى كومة، ثم الضغط والسحب لإعادة ترتيبها.</string>
     <string name="widget_stack_scroll_orientation">توجيه المخططات</string>

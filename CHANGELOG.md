@@ -1,3 +1,11 @@
+1.0.10
+===
+
+- Removed weather, RSS, web search, store search and shortcuts, and gestures that opened websites or the digital assistant. Search runs on device.
+- Drop network permissions from the app and verify their absence in the release APK.
+- Clear retired launcher settings on upgrade, and stop adding cross-profile browser routes.
+- Use Android user diagnostics when Shizuku's verbose list omits a profile type or parent. Keep unavailable profiles visible during verification.
+
 1.0.9
 ===
 

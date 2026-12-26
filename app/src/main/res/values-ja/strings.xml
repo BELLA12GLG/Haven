@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">壁紙に並べられた 4×4 アプリアイコンのグループです</string>
     <string name="battery_widget_description">バッテリーレベルが反応するウィジェットで,サイズが変更されるにつれて形を変えることができます.</string>
     <string name="vault_widget_description">速報 HaveS フォール アクセスと 一点点点击で 孤立したアプリをすべて凍結します</string>
-    <string name="feed_title">食物</string>
     <string name="apps_title">アプリ</string>
     <string name="folder_label">フォルダ</string>
     <string name="accessibility_action_service_label">HaveS システムアクション</string>
@@ -144,7 +143,6 @@
     <string name="widget_picker_battery_sizes">対応する · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">プロフィール状態 · オープン・ヴォール · すべてを凍結する</string>
     <string name="widget_picker_work_profile_label">HaveS (ワークプロフィール)</string>
-    <string name="home_weather_prompt">天気をチェックする</string>
     <string name="home_drawer_title">すべてのアプリ</string>
     <string name="home_drawer_tab_personal">個人</string>
     <string name="home_drawer_tab_vault">HaveS シェフ</string>
@@ -163,7 +161,6 @@
     <string name="folder_add_all_apps">すべてのアプリ</string>
     <string name="action_add">追加</string>
     <string name="home_battery_label">バッテリー</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">設定する際にタップする</string>
     <string name="widget_stack_intro">スタックにウィジェットを追加して,再編をするために押してドラッグします.</string>
     <string name="widget_stack_scroll_orientation">スロールの方向</string>

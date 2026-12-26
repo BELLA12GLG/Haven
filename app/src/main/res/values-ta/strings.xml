@@ -101,7 +101,6 @@
     <string name="icon_group_widget_description">உங்கள் வால்பேப்பரைச் சுற்றி அமைக்கப்பட்ட 4×4 செயலி சின்னங்களின் குழு.</string>
     <string name="battery_widget_description">ஒரு பதிலளிக்கக்கூடிய பேட்டரி அளவிலான விட்ஜெட், இது அளவு மாற்றப்படும்போது வடிவத்தை மாற்றும்.</string>
     <string name="vault_widget_description">விரைவு நிலை, HaveS கோப்பை அணுகல், மற்றும் ஒரு தட்டு தனிமைப்படுத்தப்பட்ட பயன்பாடுகள் அனைத்து முடக்க.</string>
-    <string name="feed_title">உங்கள் உணவு</string>
     <string name="apps_title">பயன்பாடுகள்</string>
     <string name="folder_label">கோப்புறை</string>
     <string name="accessibility_action_service_label">HaveS அமைப்பு நடவடிக்கைகள்</string>
@@ -137,7 +136,6 @@
     <string name="widget_picker_battery_sizes">பதிலளிக்க · 2x1, 1x2, 2x2, 3x2</string>
     <string name="widget_picker_vault_summary">சுயவிவர நிலை · திறந்த கோப்புறை · அனைத்தையும் முடக்கு</string>
     <string name="widget_picker_work_profile_label">HaveS (வேலை சுயவிவரம்)</string>
-    <string name="home_weather_prompt">வானிலைக்குத் தட்டுங்கள்</string>
     <string name="home_drawer_title">அனைத்து செயலிகளும்</string>
     <string name="home_drawer_tab_personal">தனிப்பட்ட</string>
     <string name="home_drawer_tab_vault">HaveS காப்பகம்</string>
@@ -156,7 +154,6 @@
     <string name="folder_add_all_apps">அனைத்து செயலிகளும்</string>
     <string name="action_add">சேர்க்கவும்</string>
     <string name="home_battery_label">பேட்டரி</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">வெற்று அடுக்கு, அமைக்கத் தட்டவும்</string>
     <string name="widget_stack_intro">விட்ஜெட்களை ஸ்டேக்கிற்கு சேர்க்கவும், பின்னர் அவற்றை மீண்டும் ஒழுங்கமைக்க அழுத்தவும் இழுக்கவும்.</string>
     <string name="widget_stack_scroll_orientation">சுருள் நோக்குநிலை</string>

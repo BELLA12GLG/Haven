@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">קבוצה של 4×4 של איקונים של אפליקציות מסודרים סביב הקלטת שלך.</string>
     <string name="battery_widget_description">ווידג\'ט ברמה של הסוללה הגון שמשנה את הצורה כשהוא מתאים לגודל.</string>
     <string name="vault_widget_description">מצב מהיר, HaveS גישה למגירה, וחיצה אחת להקפיא את כל האפליקציות מבודדות.</string>
-    <string name="feed_title">האוכל שלך</string>
     <string name="apps_title">אפליקציות</string>
     <string name="folder_label">תיק</string>
     <string name="accessibility_action_service_label">HaveS פעולות במערכת</string>
@@ -146,7 +145,6 @@
     <string name="widget_picker_battery_sizes">מתגובה · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">מצב הפרופיל · פתח קסדה · קפיא את כולם</string>
     <string name="widget_picker_work_profile_label">HaveS (פרופיל העבודה)</string>
-    <string name="home_weather_prompt">תקין את מזג האוויר</string>
     <string name="home_drawer_title">כל האפליקציות</string>
     <string name="home_drawer_tab_personal">אישית</string>
     <string name="home_drawer_tab_vault">HaveS קפאה</string>
@@ -165,7 +163,6 @@
     <string name="folder_add_all_apps">כל האפליקציות</string>
     <string name="action_add">הוספת</string>
     <string name="home_battery_label">סוללה</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">סטק ריק, תקין כדי להגדיר</string>
     <string name="widget_stack_intro">הוסף פריטים למגוון, ואז לחץ ולגלגל כדי לסדר אותם מחדש.</string>
     <string name="widget_stack_scroll_orientation">מיקום סגל</string>

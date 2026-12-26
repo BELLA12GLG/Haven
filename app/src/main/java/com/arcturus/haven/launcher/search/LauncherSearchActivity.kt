@@ -44,7 +44,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.graphics.drawable.toDrawable
-import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isEmpty
@@ -198,7 +197,8 @@ class LauncherSearchActivity : ComponentActivity() {
             }
             setOnEditorActionListener { _, actionId, _ ->
                 if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                    launchWebSearch(queryText)
+                    (getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager)
+                        ?.hideSoftInputFromWindow(searchField.windowToken, 0)
                     true
                 } else false
             }
@@ -350,21 +350,6 @@ class LauncherSearchActivity : ComponentActivity() {
                     }
                 }
             }
-        }
-
-        if (query.isNotBlank() && preferences.getBoolean(LauncherSettings.KEY_SEARCH_WEB, true)) {
-            val title = when (preferences.getString(LauncherSettings.KEY_SEARCH_PROVIDER, "google")) {
-                "duckduckgo" -> "Search on DuckDuckGo"
-                "bing" -> "Search on Bing"
-                else -> "Search on Google"
-            }
-            addSection("WEB")
-            addSuggestion(title, "com.google.android.googlequicksearchbox") { launchWebSearch(query) }
-            if (preferences.getBoolean(LauncherSettings.KEY_SEARCH_PLAY_STORE, true)) {
-                addSuggestion("Search on Play Store", "com.android.vending") { launchPlayStoreSearch(query) }
-            }
-            addSuggestion("Search on YouTube", "com.google.android.youtube") { launchUrl("https://www.youtube.com/results?search_query=${Uri.encode(query)}") }
-            addSuggestion("Search on Google Maps", "com.google.android.apps.maps") { launchUrl("https://www.google.com/maps/search/?api=1&query=${Uri.encode(query)}") }
         }
 
         if (resultList.isEmpty()) {
@@ -784,13 +769,6 @@ class LauncherSearchActivity : ComponentActivity() {
         contentDescription = "$title results"
     }
 
-    private fun addSuggestion(title: String, iconPackage: String, action: () -> Unit) {
-        val icon = apps.firstOrNull { it.entry.packageName == iconPackage }?.icon
-            ?.let { CircularAppIconDrawable(it, searchColors.accent) }
-            ?: letterGlyph(title.firstOrNull()?.toString().orEmpty())
-        resultList.addView(resultRow(title, "", icon, iconSizeDp = 30, minimumHeightDp = 62, action = action))
-    }
-
     private fun addInformationRow(message: String, rowTag: String? = null, action: (() -> Unit)? = null) {
         val row = TextView(this).apply {
             text = message
@@ -879,25 +857,6 @@ class LauncherSearchActivity : ComponentActivity() {
     private fun openSearchSettings() {
         startActivity(Intent(this, LauncherSettingsActivity::class.java).putExtra(LauncherSettingsActivity.EXTRA_PAGE, "search"))
     }
-
-    private fun launchWebSearch(query: String) {
-        if (query.isBlank()) return
-        val encoded = Uri.encode(query)
-        val base = when (preferences.getString(LauncherSettings.KEY_SEARCH_PROVIDER, "google")) {
-            "duckduckgo" -> "https://duckduckgo.com/?q=$encoded"
-            "bing" -> "https://www.bing.com/search?q=$encoded"
-            else -> "https://www.google.com/search?q=$encoded"
-        }
-        launchUrl(base)
-    }
-
-    private fun launchPlayStoreSearch(query: String) {
-        if (query.isBlank()) return
-        startActivityOrToast(Intent(Intent.ACTION_VIEW, "market://search?q=${Uri.encode(query)}".toUri()), "Play Store is unavailable")
-    }
-
-    private fun launchUrl(url: String) =
-        startActivityOrToast(Intent(Intent.ACTION_VIEW, url.toUri()), "No app can open this search")
 
     private data class ContactResult(val id: String, val name: String, val number: String)
     private data class MediaResult(val name: String, val subtitle: String, val uri: Uri, val mimeType: String)

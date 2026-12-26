@@ -318,25 +318,6 @@ public class Utility {
                             | DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
         }
         
-        // Browser intents are allowed from work profile to parent
-        IntentFilter browsableIntentFilter = new IntentFilter(Intent.ACTION_VIEW);
-        browsableIntentFilter.addCategory(Intent.CATEGORY_BROWSABLE);
-        browsableIntentFilter.addDataScheme("http");
-        browsableIntentFilter.addDataScheme("https");
-        manager.addCrossProfileIntentFilter(
-                adminComponent,
-                browsableIntentFilter,
-                DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED);
-        IntentFilter browsableDefaultIntentFilter = new IntentFilter(Intent.ACTION_VIEW);
-        browsableDefaultIntentFilter.addCategory(Intent.CATEGORY_BROWSABLE);
-        browsableDefaultIntentFilter.addCategory(Intent.CATEGORY_DEFAULT);
-        browsableDefaultIntentFilter.addDataScheme("http");
-        browsableDefaultIntentFilter.addDataScheme("https");
-        manager.addCrossProfileIntentFilter(
-                adminComponent,
-                browsableDefaultIntentFilter,
-                DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED);
-
         // Block contacts searching optionally
         boolean blockContacts = SettingsManager.getInstance().getBlockContactsSearchingEnabled();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -360,7 +341,6 @@ public class Utility {
                 "com.arcturus.haven.ui.MainActivity",
                 "com.arcturus.haven.launcher.launcher.HomeActivity",
                 "com.arcturus.haven.launcher.search.LauncherSearchActivity",
-                "com.arcturus.haven.launcher.launcher.FeedActivity",
                 "com.arcturus.haven.launcher.settings.LauncherSettingsActivity",
                 "com.arcturus.haven.launcher.widgets.WidgetPickerActivity",
                 "com.arcturus.haven.launcher.widgets.IconGroupWidgetConfigActivity",

@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Група икона апликација распоређена око ватрине.</string>
     <string name="battery_widget_description">Виџет за ниво батерије који мења облик док се премери.</string>
     <string name="vault_widget_description">Брза стажа, HaveS Доступ до трезор и замрзнути све са једном ударом за изоловане апликације.</string>
-    <string name="feed_title">Ваш фед</string>
     <string name="apps_title">Апликације</string>
     <string name="folder_label">Поставка</string>
     <string name="accessibility_action_service_label">HaveS системске акције</string>
@@ -146,7 +145,6 @@
     <string name="widget_picker_battery_sizes">Реагиван · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">Статус профила · Отворено трезор · Сморози се све</string>
     <string name="widget_picker_work_profile_label">HaveS (Профил рада)</string>
-    <string name="home_weather_prompt">Улаз за временску ситуацију</string>
     <string name="home_drawer_title">Све апликације</string>
     <string name="home_drawer_tab_personal">Лични</string>
     <string name="home_drawer_tab_vault">HaveS Скривач</string>
@@ -165,7 +163,6 @@
     <string name="folder_add_all_apps">СВИ АППИ</string>
     <string name="action_add">Додавање</string>
     <string name="home_battery_label">Батарје</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Пуста стачка, натицајте да бисте конфигурирали</string>
     <string name="widget_stack_intro">Додајте виджете у статак, а затим притиснете и превуците их да их реорганизујете.</string>
     <string name="widget_stack_scroll_orientation">Ориентација свиткања</string>

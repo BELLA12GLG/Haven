@@ -101,7 +101,6 @@
     <string name="icon_group_widget_description">আপনার ওয়ালপেপার চারপাশে 4×4 অ্যাপ আইকনগুলির একটি গ্রুপ।</string>
     <string name="battery_widget_description">একটি প্রতিক্রিয়াশীল ব্যাটারি স্তরের উইজেট যা আকার পরিবর্তন করার সাথে সাথে আকার পরিবর্তন করে।</string>
     <string name="vault_widget_description">দ্রুত অবস্থা, HaveS ভল্ট অ্যাক্সেস, এবং এক ট্যাপের মাধ্যমে আইসোলেটেড অ্যাপ্লিকেশনের জন্য সব হিমায়িত করুন।</string>
-    <string name="feed_title">আপনার খাদ্য</string>
     <string name="apps_title">অ্যাপ্লিকেশন</string>
     <string name="folder_label">ফোল্ডার</string>
     <string name="accessibility_action_service_label">HaveS সিস্টেম কর্ম</string>
@@ -137,7 +136,6 @@
     <string name="widget_picker_battery_sizes">সাড়া · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">প্রোফাইলের অবস্থা · ওপেন ভল্ট · সব বন্ধ করুন</string>
     <string name="widget_picker_work_profile_label">HaveS (কাজের প্রোফাইল)</string>
-    <string name="home_weather_prompt">আবহাওয়া জানতে ট্যাপ করুন</string>
     <string name="home_drawer_title">সমস্ত অ্যাপ্লিকেশন</string>
     <string name="home_drawer_tab_personal">ব্যক্তিগত</string>
     <string name="home_drawer_tab_vault">HaveS ভোল্ট</string>
@@ -156,7 +154,6 @@
     <string name="folder_add_all_apps">সমস্ত অ্যাপ্লিকেশন</string>
     <string name="action_add">যোগ করুন</string>
     <string name="home_battery_label">ব্যাটারি</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">খালি স্ট্যাক, কনফিগার করতে ট্যাপ করুন</string>
     <string name="widget_stack_intro">স্ট্যাকটিতে উইজেট যোগ করুন, তারপর তাদের পুনরায় সাজানোর জন্য চাপুন এবং টেনে আনুন।</string>
     <string name="widget_stack_scroll_orientation">স্ক্রোলের দিকনির্দেশনা</string>

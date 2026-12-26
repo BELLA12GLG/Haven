@@ -24,7 +24,7 @@ HaveS installs as a separate app under `com.arcturus.haven` and does not upgrade
 On first launch (`WelcomeModeActivity`), or at any time from Settings, you can choose how HaveS runs:
 
 - **Launcher & Isolation** *(default)*: Full HaveS Home launcher, high-performance app drawer, unified on-device search, and integrated HaveS Vault (Work Profile) management.
-- **Launcher only**: Clean Android home screen, app drawer, widgets, feed, and on-device search without provisioning a Work Profile or surfacing isolation controls.
+- **Launcher only**: Clean Android home screen, app drawer, widgets and on-device search without provisioning a Work Profile or surfacing isolation controls.
 - **Isolation only**: Classic two-tab Personal / Work Profile Isolation Manager (`MainActivity`), automatically disabling HaveS's `HOME` launcher component when it is not needed.
 
 ## Features
@@ -32,9 +32,8 @@ On first launch (`WelcomeModeActivity`), or at any time from Settings, you can c
 ### Home Screen & Workspace
 
 - **Clean Workspace**: Distraction-free home grid (no top-right shield overlay button) with a fixed 6-row icon grid, configurable 4–8 columns, adjustable column spacing, live icon size slider, optional labels, customizable 4-app Dock, and HaveS Search capsule.
-- **Clock, Date, Weather & Battery**: Built-in header with optional approximate-location weather via Open-Meteo (customizable size, color, position, and background) and a Battery tile with detail popup.
+- **Clock, Date & Battery**: Customizable time and date on Home and a Battery tile with a detail popup.
 - **Widgets & Widget Stacks**: Separate scrollable Widget area supporting standard Android widgets, widget resizing, **Widget Stacks** (horizontal or vertical swipe, optional auto-rotate interval, reset-on-return, and drag-to-reorder), plus built-in **Battery**, **Icon Group**, and **Vault Control** widgets.
-- **Your Feed**: Optional built-in RSS/Atom reader (`FeedActivity`).
 - **Gestures & Quick Actions**: Double-tap empty grid cells, single- and double-finger surface gestures, and per-icon swipe/double-tap gestures with optional badges. An optional Accessibility action service (`canRetrieveWindowContent="false"`) supports lock screen, notifications, recents, and quick settings without reading window contents.
 
 ### App Drawer & Performance
@@ -46,7 +45,6 @@ On first launch (`WelcomeModeActivity`), or at any time from Settings, you can c
 ### HaveS Search
 
 - Fast on-device search (`LauncherSearchActivity`) across installed apps (and optionally HaveS Vault apps), contacts, media, calendar events, published app shortcuts, and Android settings destinations.
-- Optional web suggestions (Google, DuckDuckGo, Bing) and Play Store lookup.
 
 ### HaveS Vault (Work Profile Isolation)
 
@@ -104,7 +102,7 @@ includes packages that the normal app-list filter hides.
 - **Work-profile recovery**: HaveS freezes eligible third-party apps only in its managed profile and preserves their data. HaveS and system packages are protected from freeze and uninstall through HaveS. A work profile shares the Android OS with the personal profile. Use a disposable emulator snapshot for failure tests that require disabling essential packages, changing root-level settings, or intentionally breaking provisioning.
 - **Modular Package Layout (`com.arcturus.haven`)**:
   - `core/` — Modular experience mode management (`HavenExperienceMode`, `HavenModePreferences`).
-  - `launcher/` — Kotlin launcher modules: `bridge/` (profile/vault session & icon cache), `core/` (data repositories, models, accessibility service, settings, UI utilities), `launcher/` (Home screen, drawer pipeline, RSS feed, quick settings, icon packs), `search/`, `settings/`, and `widgets/`.
+  - `launcher/` — Kotlin launcher modules: `bridge/` (profile/vault session & icon cache), `core/` (data repositories, models, accessibility service, settings, UI utilities), `launcher/` (Home screen, drawer pipeline, quick settings, icon packs), `search/`, `settings/`, and `widgets/`.
   - `ui/`, `services/`, `receivers/`, `util/`, and `aidl/` — Work Profile DPC manager, File Shuttle (`FileShuttleService`, `CrossProfileDocumentsProvider`, `FileProviderProxy`), `FreezeService`, `PaymentStubService`, and cross-profile AIDL interfaces.
 - **Codebase Footprint & Quality**: `84` Kotlin files, `29` Java files, and `11` AIDL interfaces verified by `114` JVM unit tests (`app/src/test/java/com/arcturus/haven/`).
 
@@ -131,7 +129,8 @@ On Windows, use `gradlew.bat` instead of `./gradlew`. Release packaging (`packag
 ## Permissions, Privacy & Important Notes
 
 - **Core Work Profile Permissions**: App discovery across Personal and Work Profiles requires `QUERY_ALL_PACKAGES`. File Shuttle accesses shared storage directly and requires `MANAGE_EXTERNAL_STORAGE`. Both permissions are restricted for Google Play distribution and require a policy eligibility review before publishing there; F-Droid and direct APK channels follow separate rules.
-- **Optional Launcher Permissions**: Requested only when you enable the corresponding feature—approximate foreground location (`ACCESS_COARSE_LOCATION`) and network (`INTERNET`) for Open-Meteo weather, RSS feeds, and web suggestions; Contacts, Calendar, and Media (`READ_CONTACTS`, `READ_CALENDAR`, `READ_MEDIA_*`) for on-device search; Notification Listener for notification dots; Usage Stats for usage sorting; and Accessibility Service (`canRetrieveWindowContent="false"`) strictly for lock/system gesture actions.
+- **Offline operation**: HaveS does not request Android network permissions. Launcher search uses on-device data.
+- **Optional Launcher Permissions**: Requested only when you enable the corresponding feature—Contacts, Calendar, and Media (`READ_CONTACTS`, `READ_CALENDAR`, `READ_MEDIA_*`) for on-device search; Notification Listener for notification dots; Usage Stats for usage sorting; and Accessibility Service (`canRetrieveWindowContent="false"`) strictly for lock/system gesture actions.
 - **Vendor ROM Compatibility**: HaveS relies on Android's Work Profile and Device Policy APIs. Vendor ROMs that disable or heavily alter managed profiles may fail provisioning or restrict features.
 - **Separate Package Identity**: Because HaveS uses `com.arcturus.haven`, it does not inherit profile ownership, data, shortcuts, or permissions from Shelter, Island, or older `io.github.kennethchoinfosec.haven` builds.
 - **Upgrading from 0.1.x**: HaveS 1.x has a different Android application ID. Keep the old profile owner installed to preserve access to an existing work profile. Read the [migration and signing notes](docs/RELEASING.md) before changing versions or removing a profile.

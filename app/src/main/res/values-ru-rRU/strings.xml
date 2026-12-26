@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Группа икон приложений 4×4 расположенных вокруг обоев.</string>
     <string name="battery_widget_description">Реактивный виджет уровня батареи, который меняет форму по мере переразмера.</string>
     <string name="vault_widget_description">Быстрый статус, HaveS Доступ к хранилищу и замораживание всех в одном нажатии для отдельных приложений.</string>
-    <string name="feed_title">Твоя пища</string>
     <string name="apps_title">Приложения</string>
     <string name="folder_label">Складка</string>
     <string name="accessibility_action_service_label">HaveS системные действия</string>
@@ -147,7 +146,6 @@
     <string name="widget_picker_battery_sizes">Реактивный · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">Статус профиля · Открытый хранилище · Заморозить все</string>
     <string name="widget_picker_work_profile_label">HaveS (Профиль работы)</string>
-    <string name="home_weather_prompt">Нажмите на погоду</string>
     <string name="home_drawer_title">Все приложения</string>
     <string name="home_drawer_tab_personal">Личный</string>
     <string name="home_drawer_tab_vault">HaveS Складка</string>
@@ -166,7 +164,6 @@
     <string name="folder_add_all_apps">Все приложения</string>
     <string name="action_add">Добавить</string>
     <string name="home_battery_label">Аккумулятор</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Пустое стекло, нажмите для настройки</string>
     <string name="widget_stack_intro">Добавьте виджеты к стеку, затем нажмите и перетащите их, чтобы перенаправить.</string>
     <string name="widget_stack_scroll_orientation">Ориентация скрупуляции</string>

@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">یک گروه 4×4 از آیکون های اپلیکیشن در اطراف دیالوگ شما قرار گرفته است.</string>
     <string name="battery_widget_description">یک ویجت سطح باتری پاسخگو که شکل را با تغییر اندازه تغییر می دهد.</string>
     <string name="vault_widget_description">وضعیت سریع HaveS دسترسی به قفسه و یک ضربه تمام برنامه ها را منجمد کنید</string>
-    <string name="feed_title">خوراک شما</string>
     <string name="apps_title">اپلیکیشن ها</string>
     <string name="folder_label">پوشه</string>
     <string name="accessibility_action_service_label">HaveS اقدامات سیستم</string>
@@ -145,7 +144,6 @@
     <string name="widget_picker_battery_sizes">پاسخگویی · 2×1، 1×2، 2×2، 3×2</string>
     <string name="widget_picker_vault_summary">وضعیت پروفایل · پوشه باز · همه چیز را منجمد کنید</string>
     <string name="widget_picker_work_profile_label">HaveS (پروفیل کار)</string>
-    <string name="home_weather_prompt">برای هواشناسی استفاده کنید</string>
     <string name="home_drawer_title">تمام اپلیکیشن ها</string>
     <string name="home_drawer_tab_personal">شخصی</string>
     <string name="home_drawer_tab_vault">HaveS خزانه</string>
@@ -164,7 +162,6 @@
     <string name="folder_add_all_apps">تمام اپلیکیشن ها</string>
     <string name="action_add">اضافه کردن</string>
     <string name="home_battery_label">باتری</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">دسته خالی، برای تنظیم کردن ضربه بزنید</string>
     <string name="widget_stack_intro">ويدجيت ها رو به ستک اضافه کن بعد فشار بده و کش کن تا دوباره ترتيبشون بده</string>
     <string name="widget_stack_scroll_orientation">جهت گیری در حال نوسازی</string>

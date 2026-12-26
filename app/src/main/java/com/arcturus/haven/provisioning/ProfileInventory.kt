@@ -17,6 +17,10 @@ internal object ProfileInventory {
         }
         val isUnavailable get() = listOf("partial", "pre-created", "removing")
             .any { "($it)" in flags || "<$it>" in flags }
+
+        val needsDiagnostics get() =
+            (isManagedProfile && parentId == null) ||
+                (type.isBlank() && !isManagedProfile && "PROFILE" in flags.substringBefore(' ').split('|'))
     }
 
     fun parseUsers(output: String): List<User> {
@@ -61,8 +65,10 @@ internal object ProfileInventory {
             User(id.toInt(), type, parentId, attributes)
         }
         val checked = verifyUsers(users)
-        require(expectedIds.distinct().size == expectedIds.size &&
-            checked.filterNot(User::isUnavailable).map(User::id).toSet() == expectedIds.toSet()) {
+        val listedIds = expectedIds.toSet()
+        require(listedIds.size == expectedIds.size &&
+            checked.map(User::id).containsAll(listedIds) &&
+            checked.all { it.isUnavailable || it.id in listedIds }) {
             "Android user diagnostics disagree with the current user list"
         }
         return checked

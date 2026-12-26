@@ -88,6 +88,38 @@ class ProfileInventoryTest {
     }
 
     @Test
+    fun detectsWhenVerboseInventoryNeedsMoreProfileMetadata() {
+        val users = ProfileInventory.parseUsers(
+            """
+            4 users:
+            0: id=0, name=Owner, type=full.SYSTEM, flags=SYSTEM
+            1: id=10, name=Work, type=profile.MANAGED, flags=PROFILE
+            2: id=11, name=Clone, type=profile.CLONE, flags=PROFILE
+            3: id=12, name=Vendor profile, flags=PROFILE (parentId=0)
+            """.trimIndent(),
+        )
+        assertEquals(listOf(10, 12), users.filter(ProfileInventory.User::needsDiagnostics).map { it.id })
+    }
+
+    @Test
+    fun retainsUnavailableProfilesWhetherTheBasicListingIncludesThemOrNot() {
+        val basic = "Users:\n  UserInfo{0:Owner:4c13} running"
+        val dump = """
+            Users:
+              UserInfo{0:Owner:4c13} running
+                Type: android.os.usertype.full.SYSTEM
+              UserInfo{10:Work:1030} <removing>
+                Type: android.os.usertype.profile.MANAGED
+                profileGroupId: 0
+            """.trimIndent()
+        val hidden = ProfileInventory.parseUserDump(basic, dump)
+        val listed = ProfileInventory.parseUserDump(basic + "\n  UserInfo{10:Work:1030}", dump)
+        assertEquals(hidden, listed)
+        assertTrue(listed.last().isUnavailable)
+        assertEquals(0, listed.last().parentId)
+    }
+
+    @Test
     fun identifiesOwnerAndRejectsMalformedList() {
         assertEquals(emptyMap<Int, String>(), ProfileInventory.parseOwners("no owners"))
         assertEquals(

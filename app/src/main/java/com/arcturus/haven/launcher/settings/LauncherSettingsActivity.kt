@@ -605,29 +605,6 @@ class LauncherSettingsActivity : ComponentActivity() {
                 setTextColor(Color.WHITE)
                 contentDescription = "Preview time"
             }, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(8) })
-            addView(View(this@LauncherSettingsActivity), LinearLayout.LayoutParams(0, 1, 1f))
-            addView(LinearLayout(this@LauncherSettingsActivity).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                addView(FrameLayout(this@LauncherSettingsActivity).apply {
-                    addView(ImageView(this@LauncherSettingsActivity).apply {
-                        setImageResource(R.drawable.ic_weather_sun)
-                        setColorFilter(0xFFFFD33D.toInt())
-                        contentDescription = null
-                    }, FrameLayout.LayoutParams(dp(28), dp(28)))
-                    addView(View(this@LauncherSettingsActivity).apply {
-                        background = roundedDrawable(Color.WHITE, dp(5))
-                    }, FrameLayout.LayoutParams(dp(15), dp(7), Gravity.BOTTOM or Gravity.END).apply {
-                        setMargins(0, 0, dp(1), dp(2))
-                    })
-                }, LinearLayout.LayoutParams(dp(28), dp(28)).apply { marginEnd = dp(6) })
-                addView(TextView(this@LauncherSettingsActivity).apply {
-                    text = getString(R.string.settings_weather_preview)
-                    textSize = 20f
-                    typeface = LauncherTypography.typeface(this@LauncherSettingsActivity, 700)
-                    setTextColor(Color.WHITE)
-                })
-            })
         }
         upper.addView(header, LinearLayout.LayoutParams(-1, dp(48)))
 
@@ -1271,7 +1248,6 @@ class LauncherSettingsActivity : ComponentActivity() {
             switchRow("Reverse page order", "Show Home pages in reverse left-to-right order.", LauncherSettings.KEY_REVERSE_HOME_PAGE_ORDER, false)
             switchRow("Improve readability", "Add a semi-opaque overlay to improve readability on light wallpapers.", LauncherSettings.KEY_DIM_WALLPAPER, false)
             switchRow("Make extra pages darker", "Use a darker background on Home pages after the first one.", LauncherSettings.KEY_DARKEN_EXTRA_HOME_PAGES, false)
-            switchRow("Bottom buttons", "Show the Your Feed side-panel button on Home.", LauncherSettings.KEY_BOTTOM_BUTTONS, false)
         }
         settingRow(
             "Default home app",
@@ -1280,10 +1256,9 @@ class LauncherSettingsActivity : ComponentActivity() {
         ) { requestHomeRole() }
         infoCard("Home icons use a $gridColumns × ${WorkspaceGridSpec.ROWS} grid. The icon area stays fixed while widgets scroll separately below it.")
         settingRow("Workspace pages", "Add pages for more apps and widgets.", "$pageCount page${if (pageCount == 1) "" else "s"}") { navigate("pages") }
-        switchRow("Show clock widget", "Show the time, date, and optional weather block on Home.", LauncherSettings.KEY_CLOCK_VISIBLE, false)
+        switchRow("Show clock widget", "Show the time and date on Home.", LauncherSettings.KEY_CLOCK_VISIBLE, false)
         settingRow("Clock appearance", "Choose displayed details, text size, color, and position.", "Configure") { showClockAppearanceOptions() }
         switchRow("Show battery widget", "Show the battery percentage tile on Home.", LauncherSettings.KEY_BATTERY_VISIBLE, false)
-        switchRow("Show weather on Home", "Use approximate location for a current forecast when you tap the weather area.", LauncherSettings.KEY_WEATHER_ENABLED, true)
         menuRow("wallpaper", "Change wallpaper", MINT) { navigate("wallpaper") }
     }
 
@@ -1447,7 +1422,7 @@ class LauncherSettingsActivity : ComponentActivity() {
     private fun showClockAppearanceOptions() {
         AlertDialog.Builder(this)
             .setTitle("Clock appearance")
-            .setItems(arrayOf("Time, date and weather", "Text size", "Text color", "Background", "Position")) { _, which ->
+            .setItems(arrayOf("Time and date", "Text size", "Text color", "Background", "Position")) { _, which ->
                 when (which) {
                     0 -> chooseClockDetails()
                     1 -> chooseIntPref("Clock text size", LauncherSettings.KEY_CLOCK_TEXT_SIZE, 66, CLOCK_SIZE_OPTIONS, refresh = false)
@@ -1465,8 +1440,8 @@ class LauncherSettingsActivity : ComponentActivity() {
     }
 
     private fun chooseClockDetails() {
-        val keys = arrayOf(LauncherSettings.KEY_CLOCK_SHOW_TIME, LauncherSettings.KEY_CLOCK_SHOW_DATE, LauncherSettings.KEY_CLOCK_SHOW_WEATHER)
-        val labels = arrayOf("Show time", "Show date", "Show weather")
+        val keys = arrayOf(LauncherSettings.KEY_CLOCK_SHOW_TIME, LauncherSettings.KEY_CLOCK_SHOW_DATE)
+        val labels = arrayOf("Show time", "Show date")
         val checked = BooleanArray(keys.size) { preferences.getBoolean(keys[it], true) }
         AlertDialog.Builder(this)
             .setTitle("Clock details")
@@ -1506,7 +1481,6 @@ class LauncherSettingsActivity : ComponentActivity() {
         separator(top = 8, bottom = 8)
         sectionLabel("ADVANCED SETTINGS")
         switchRow("Search apps by index", "Open an alphabetical index from the app page search button.", LauncherSettings.KEY_DRAWER_SEARCH_BY_INDEX, false)
-        switchRow("Hide Play Store icon", "Remove the app-store shortcut from the app page header.", LauncherSettings.KEY_DRAWER_HIDE_PLAY_STORE, false)
         switchRow("Stack apps from bottom", "Start from the end of the app list, showing the last apps first.", LauncherSettings.KEY_DRAWER_STACK_FROM_BOTTOM, false)
         switchRow("Close App page after launching", "Return to Home after opening an app from the app page.", LauncherSettings.KEY_DRAWER_CLOSE_AFTER_LAUNCH, false)
         switchRow("Keep last position", "Keep the current app page mode and scroll position after leaving it.", LauncherSettings.KEY_DRAWER_KEEP_LAST_POSITION, false)
@@ -1519,10 +1493,6 @@ class LauncherSettingsActivity : ComponentActivity() {
         pageIntro("Choose which results Teres can search on this device.")
         switchRow("Show Teres Search on Home", "Show the Search button below the dock. You can also remove it with a long-press.", LauncherSettings.KEY_SEARCH_VISIBLE_HOME, true)
         separator(top = 8, bottom = 8)
-        val provider = preferences.getString(LauncherSettings.KEY_SEARCH_PROVIDER, "google") ?: "google"
-        settingRow("Search provider", "Choose the provider used for web queries.", SEARCH_PROVIDERS.firstOrNull { it.second == provider }?.first ?: "Google") {
-            chooseStringPref("Search provider", LauncherSettings.KEY_SEARCH_PROVIDER, "google", SEARCH_PROVIDERS)
-        }
         switchRow("Show hidden apps in search results", "Include apps hidden from the app page.", LauncherSettings.KEY_SEARCH_SHOW_HIDDEN_APPS, false)
         separator(top = 8, bottom = 8)
         sectionLabel("START SCREEN")
@@ -1539,8 +1509,6 @@ class LauncherSettingsActivity : ComponentActivity() {
             contactsPermissionRequest.launch(Manifest.permission.READ_CONTACTS)
         }
         switchRow("Shortcuts", "Search Android-published app shortcuts when Teres has Home access.", LauncherSettings.KEY_SEARCH_SHORTCUTS, true)
-        switchRow("Use web suggestions", "Show a web search for queries that are not app names.", LauncherSettings.KEY_SEARCH_WEB, true)
-        switchRow("Search apps on Play Store", "Offer a Play Store search for the current query.", LauncherSettings.KEY_SEARCH_PLAY_STORE, true)
         permissionSearchSwitch("Media", "Find photos, videos, and audio on your device. Requires media access.", LauncherSettings.KEY_SEARCH_MEDIA, ::hasMediaSearchPermission) {
             pendingSearchPermissionKey = LauncherSettings.KEY_SEARCH_MEDIA
             mediaPermissionRequest.launch(mediaSearchPermissions())
@@ -2535,36 +2503,6 @@ class LauncherSettingsActivity : ComponentActivity() {
                 }
                 return
             }
-            LauncherSettings.GESTURE_ACTION_WEB_PAGE -> {
-                val address = EditText(this).apply {
-                    hint = "https://example.com"
-                    setSingleLine(true)
-                    setText(preferences.getString(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_URL, ""))
-                    setSelection(text.length)
-                }
-                AlertDialog.Builder(this)
-                    .setTitle("Open web page")
-                    .setMessage("Enter the address to open when you double tap an empty Home cell.")
-                    .setView(address)
-                    .setPositiveButton("Save") { _, _ ->
-                        var value = address.text.toString().trim()
-                        if (value.isNotBlank() && !value.startsWith("http://", true) && !value.startsWith("https://", true)) value = "https://$value"
-                        val uri = runCatching { value.toUri() }.getOrNull()
-                        if (uri == null || uri.scheme !in HTTP_SCHEMES || uri.host.isNullOrBlank()) {
-                            toast("Enter a valid web address")
-                        } else {
-                            preferences.edit {
-                                putString(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_URL, uri.toString())
-                                putString(LauncherSettings.KEY_GESTURE_DOUBLE_TAP, option.id)
-                                putString(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_LABEL, option.title)
-                            }
-                            renderPage()
-                        }
-                    }
-                    .setNegativeButton("Cancel", null)
-                    .show()
-                return
-            }
         }
         preferences.edit {
             putString(LauncherSettings.KEY_GESTURE_DOUBLE_TAP, option.id)
@@ -2923,7 +2861,6 @@ class LauncherSettingsActivity : ComponentActivity() {
         private val RESUME_REFRESH_PAGES = setOf("root", "gestures", "isolation")
         private val LARGE_HEADER_PAGES = setOf("wallpaper", "gestures", "hot_keys", "gesture_single", "gesture_double", "smart_display")
         private val REORDER_PAGE_IDS = setOf("home", "app_page", "vault", "search")
-        private val HTTP_SCHEMES = setOf("http", "https")
         private val ACCESSIBILITY_REQUIRED_ICON_ACTIONS = setOf(
             WorkspaceIconGestureAction.LOCK_SCREEN,
             WorkspaceIconGestureAction.NOTIFICATIONS,
@@ -2979,7 +2916,6 @@ class LauncherSettingsActivity : ComponentActivity() {
         private val FOLDER_ICON_SIZE_OPTIONS = listOf("Compact preview" to 18, "Default preview" to 22, "Large preview" to 26)
         private val CLOCK_SIZE_OPTIONS = listOf("Compact" to 48, "Default" to 66, "Large" to 76)
         private val CLOCK_COLOR_OPTIONS = listOf("White" to Color.WHITE, "Soft white" to 0xFFE8E5DF.toInt(), "Teres teal" to 0xFF78D5CA.toInt(), "Sky blue" to 0xFF9EC7FF.toInt())
-        private val SEARCH_PROVIDERS = listOf("Google" to "google", "DuckDuckGo" to "duckduckgo", "Bing" to "bing")
         private val ISOLATION_GESTURE_ACTIONS = setOf(
             LauncherSettings.GESTURE_ACTION_OPEN_VAULT,
             LauncherSettings.GESTURE_ACTION_FREEZE_ALL_WORK,
@@ -2994,13 +2930,11 @@ class LauncherSettingsActivity : ComponentActivity() {
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_DRAWER, "App page", "NAVIGATION", "apps", "Open All apps."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_TOGGLE_DOCK, "Show or hide dock", "NAVIGATION", "home", "Toggle the Home app dock."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_SEARCH, "Search page", "NAVIGATION", "search", "Open Teres Search."),
-            GesturePickerOption(LauncherSettings.GESTURE_ACTION_ASSIST, "Google Now/Discovery", "NAVIGATION", "search", "Open the Android digital assistant, if available."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_SETTINGS, "Preferences", "NAVIGATION", "appearance", "Open HaveS settings."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_OPEN_VAULT, "HaveS Vault", "NAVIGATION", "security", "Open the HaveS Vault drawer page."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_FREEZE_ALL_WORK, "Freeze isolated apps", "SYSTEM", "lock", "Freeze apps from enabled freeze groups."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_TOGGLE_WORK_PROFILE, "Pause / resume work profile", "SYSTEM", "lock", "Toggle Android Quiet Mode for the work profile."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_APP_INDEX, "Search apps by index", "NAVIGATION", "search", "Open All apps with its search field ready."),
-            GesturePickerOption(LauncherSettings.GESTURE_ACTION_WEB_PAGE, "Open web page", "NAVIGATION", "share", "Open a saved address in the browser."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_GO_TO_PAGE, "Go to page", "NAVIGATION", "pages", "Open a selected Home screen."),
         )
         private val DOUBLE_TAP_LABELS = mapOf(
@@ -3010,14 +2944,12 @@ class LauncherSettingsActivity : ComponentActivity() {
             LauncherSettings.GESTURE_ACTION_LOCK_SCREEN to "Turn off the screen",
             LauncherSettings.GESTURE_ACTION_NOTIFICATIONS to "Show notifications panel",
             LauncherSettings.GESTURE_ACTION_RECENTS to "Show recent apps",
-            LauncherSettings.GESTURE_ACTION_ASSIST to "Google Now/Discovery",
             LauncherSettings.GESTURE_ACTION_TOGGLE_DOCK to "Show or hide dock",
             LauncherSettings.GESTURE_ACTION_SETTINGS to "Preferences",
             LauncherSettings.GESTURE_ACTION_OPEN_VAULT to "HaveS Vault",
             LauncherSettings.GESTURE_ACTION_FREEZE_ALL_WORK to "Freeze isolated apps",
             LauncherSettings.GESTURE_ACTION_TOGGLE_WORK_PROFILE to "Pause / resume work profile",
             LauncherSettings.GESTURE_ACTION_APP_INDEX to "Search apps by index",
-            LauncherSettings.GESTURE_ACTION_WEB_PAGE to "Open web page",
         )
         private val SORT_MODES = DrawerSortMode.entries.map { it.preferenceValue }.toSet()
         private val ANIMATIONS = setOf("slide", "fade", "zoom", "none")
@@ -3041,7 +2973,6 @@ class LauncherSettingsActivity : ComponentActivity() {
             LauncherSettings.KEY_WALLPAPER_PARALLAX to false,
             LauncherSettings.KEY_DARKEN_EXTRA_HOME_PAGES to false,
             LauncherSettings.KEY_REVERSE_HOME_PAGE_ORDER to false,
-            LauncherSettings.KEY_BOTTOM_BUTTONS to false,
             LauncherSettings.KEY_DRAWER_BLUR to true,
             LauncherSettings.KEY_FOLDER_BACKGROUND to true,
             LauncherSettings.KEY_FOLDER_SHOW_LABELS to true,
@@ -3057,12 +2988,9 @@ class LauncherSettingsActivity : ComponentActivity() {
             LauncherSettings.KEY_SEARCH_MEDIA to false,
             LauncherSettings.KEY_SEARCH_CALENDAR to false,
             LauncherSettings.KEY_SEARCH_SHORTCUTS to true,
-            LauncherSettings.KEY_SEARCH_WEB to true,
-            LauncherSettings.KEY_SEARCH_PLAY_STORE to true,
             LauncherSettings.KEY_CLOCK_VISIBLE to false,
             LauncherSettings.KEY_CLOCK_SHOW_TIME to true,
             LauncherSettings.KEY_CLOCK_SHOW_DATE to true,
-            LauncherSettings.KEY_CLOCK_SHOW_WEATHER to true,
             LauncherSettings.KEY_CLOCK_BACKGROUND to false,
             LauncherSettings.KEY_BATTERY_VISIBLE to false,
             LauncherSettings.KEY_BATTERY_SHOW_LABEL to false,
@@ -3086,8 +3014,6 @@ class LauncherSettingsActivity : ComponentActivity() {
             StringBackupSpec(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_CLASS, ""),
             StringBackupSpec(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_LABEL, ""),
             StringBackupSpec(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_SHORTCUT_ID, ""),
-            StringBackupSpec(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_URL, ""),
-            StringBackupSpec(LauncherSettings.KEY_SEARCH_PROVIDER, "google"),
             StringBackupSpec(LauncherSettings.KEY_BATTERY_ALIGNMENT, "start", BATTERY_ALIGNMENTS),
         )
         private val BACKUP_INTS = listOf(

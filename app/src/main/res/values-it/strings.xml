@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Un gruppo di icone app 4x4 disposti intorno alla tua cartella da parati.</string>
     <string name="battery_widget_description">Un widget di livello di batteria che cambia forma man mano che viene ridimensionato.</string>
     <string name="vault_widget_description">- Rapido stato. HaveS Accesso al coffretto e Freeze All con un solo tocco per le app isolate.</string>
-    <string name="feed_title">Il tuo cibo</string>
     <string name="apps_title">Applications</string>
     <string name="folder_label">Carpeta</string>
     <string name="accessibility_action_service_label">HaveS azioni del sistema</string>
@@ -146,7 +145,6 @@
     <string name="widget_picker_battery_sizes">Rispondibile · 2x1, 1x2, 2x2, 3x2</string>
     <string name="widget_picker_vault_summary">Status del profilo · Open Vault · Congelatire tutto</string>
     <string name="widget_picker_work_profile_label">HaveS (Profil di lavoro)</string>
-    <string name="home_weather_prompt">Fatta per il tempo</string>
     <string name="home_drawer_title">Tutte le app</string>
     <string name="home_drawer_tab_personal">Personalità</string>
     <string name="home_drawer_tab_vault">HaveS - Cappella</string>
@@ -165,7 +163,6 @@
     <string name="folder_add_all_apps">Tutti gli App</string>
     <string name="action_add">Aggiungere</string>
     <string name="home_battery_label">Batteria</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Stack vuoto, tocca per configurare</string>
     <string name="widget_stack_intro">Aggiungi i widget alla pila, poi premere e trascinare per riordinarli.</string>
     <string name="widget_stack_scroll_orientation">Orientazione per la scrittura</string>

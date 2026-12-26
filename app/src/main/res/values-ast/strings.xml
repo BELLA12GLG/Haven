@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Un grupu de iconos de les aplicaciones 4×4 arrodiada alredor del so papel de pantalla.</string>
     <string name="battery_widget_description">Un widget de nivel de batería responsive que cambia de forma a medida que se redimensionen.</string>
     <string name="vault_widget_description">El status rápido, HaveS El so usu ye de la so propia aplicación.</string>
-    <string name="feed_title">El so alimentu</string>
     <string name="apps_title">Les aplicaciones</string>
     <string name="folder_label">Carpeta</string>
     <string name="accessibility_action_service_label">HaveS Acciones del sistema</string>
@@ -145,7 +144,6 @@
     <string name="widget_picker_battery_sizes">Responsive · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">El perfil de la empresa</string>
     <string name="widget_picker_work_profile_label">HaveS (Profil de trabayu)</string>
-    <string name="home_weather_prompt">El so tiempu de trabayu</string>
     <string name="home_drawer_title">Les aplicaciones</string>
     <string name="home_drawer_tab_personal">Personal</string>
     <string name="home_drawer_tab_vault">HaveS La bóveda</string>
@@ -164,7 +162,6 @@
     <string name="folder_add_all_apps">TONES les aplicaciones</string>
     <string name="action_add">Aumentu</string>
     <string name="home_battery_label">Batería</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">La pila vacía, toca pa configurar</string>
     <string name="widget_stack_intro">Aúna de les más importantes de la serie son les de la serie de televisión de televisión de televisión, que se producen en dellos países.</string>
     <string name="widget_stack_scroll_orientation">Orientación del roledor</string>

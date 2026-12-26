@@ -502,7 +502,6 @@ class WorkspaceGestureActionPickerDialog(
         -> "apps"
         WorkspaceIconGestureAction.TOGGLE_DOCK -> "home"
         WorkspaceIconGestureAction.SEARCH -> "search"
-        WorkspaceIconGestureAction.ASSISTANT -> "assistant"
         WorkspaceIconGestureAction.SETTINGS,
         WorkspaceIconGestureAction.QUICK_SETTINGS,
         -> "tune"

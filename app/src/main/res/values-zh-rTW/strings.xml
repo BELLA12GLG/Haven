@@ -105,7 +105,6 @@
     <string name="icon_group_widget_description">由應用圖示組成的 4×4 小元件。</string>
     <string name="battery_widget_description">可隨大小調整佈局的電量小元件。</string>
     <string name="vault_widget_description">快速檢視狀態、開啟 HaveS 隔離空間，並一鍵凍結所有隔離應用。</string>
-    <string name="feed_title">你的動態</string>
     <string name="apps_title">應用</string>
     <string name="folder_label">資料夾</string>
     <string name="accessibility_action_service_label">HaveS 系統操作</string>
@@ -140,7 +139,6 @@
     <string name="widget_picker_battery_sizes">自適應 · 2×1、1×2、3×2</string>
     <string name="widget_picker_vault_summary">工作資料狀態 · 開啟隔離空間 · 凍結全部</string>
     <string name="widget_picker_work_profile_label">HaveS（工作資料）</string>
-    <string name="home_weather_prompt">點按檢視天氣</string>
     <string name="home_drawer_title">所有應用</string>
     <string name="home_drawer_tab_personal">個人</string>
     <string name="home_drawer_tab_vault">HaveS 隔離空間</string>
@@ -159,7 +157,6 @@
     <string name="folder_add_all_apps">所有應用</string>
     <string name="action_add">新增</string>
     <string name="home_battery_label">電量</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">堆疊為空，點按設定</string>
     <string name="widget_stack_intro">新增小元件後，按住並拖動可調整順序。</string>
     <string name="widget_stack_scroll_orientation">滾動方向</string>

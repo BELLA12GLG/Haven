@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 
 import com.arcturus.haven.launcher.bridge.HavenProfileSession;
+import com.arcturus.haven.launcher.core.settings.LauncherSettingsKt;
 import com.arcturus.haven.services.FileShuttleService;
 import com.arcturus.haven.services.HavenService;
 import com.arcturus.haven.util.LocalStorageManager;
@@ -21,6 +22,7 @@ public class HavenApplication extends Application {
         super.onCreate();
         LocalStorageManager.initialize(this);
         SettingsManager.initialize(this);
+        LauncherSettingsKt.removeLegacyOnlineSettings(this);
         HavenProfileSession.initialize(this);
         if (Utility.isProfileOwner(this)) {
             Utility.hideMainActivityInManagedProfile(this);

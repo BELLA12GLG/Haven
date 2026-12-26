@@ -6,6 +6,7 @@ import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import com.arcturus.haven.launcher.core.model.WorkspaceLayout
 
 object LauncherSettings {
@@ -17,9 +18,6 @@ object LauncherSettings {
     const val KEY_WALLPAPER_PARALLAX = "wallpaper_parallax"
     const val KEY_DARKEN_EXTRA_HOME_PAGES = "darken_extra_home_pages"
     const val KEY_REVERSE_HOME_PAGE_ORDER = "reverse_home_page_order"
-    const val KEY_BOTTOM_BUTTONS = "bottom_buttons"
-    const val KEY_FEED_LAYOUT = "feed_layout"
-    const val KEY_FEED_LANGUAGE = "feed_language"
     const val KEY_GRID_COLUMNS = "grid_columns"
     const val KEY_GRID_ROWS = "grid_rows"
     const val KEY_HOME_COLUMN_SPACING = "home_column_spacing"
@@ -37,11 +35,9 @@ object LauncherSettings {
     const val KEY_KNOWN_LAUNCHER_APP_PACKAGES = "known_launcher_app_packages"
     const val KEY_HOME_GRID_LAYOUT_VERSION = "home_grid_layout_version"
     const val HOME_GRID_LAYOUT_VERSION = 2
-    const val KEY_WEATHER_ENABLED = "weather_enabled"
     const val KEY_CLOCK_VISIBLE = "clock_visible"
     const val KEY_CLOCK_SHOW_TIME = "clock_show_time"
     const val KEY_CLOCK_SHOW_DATE = "clock_show_date"
-    const val KEY_CLOCK_SHOW_WEATHER = "clock_show_weather"
     const val KEY_CLOCK_TEXT_SIZE = "clock_text_size"
     const val KEY_CLOCK_TEXT_COLOR = "clock_text_color"
     const val KEY_CLOCK_BACKGROUND = "clock_background"
@@ -62,7 +58,6 @@ object LauncherSettings {
     const val KEY_DRAWER_BLUR = "drawer_blur"
     const val KEY_DRAWER_LAUNCH_VIEW = "drawer_launch_view"
     const val KEY_DRAWER_SEARCH_BY_INDEX = "drawer_search_by_index"
-    const val KEY_DRAWER_HIDE_PLAY_STORE = "drawer_hide_play_store"
     const val KEY_DRAWER_STACK_FROM_BOTTOM = "drawer_stack_from_bottom"
     const val KEY_DRAWER_CLOSE_AFTER_LAUNCH = "drawer_close_after_launch"
     const val KEY_DRAWER_KEEP_LAST_POSITION = "drawer_keep_last_position"
@@ -113,15 +108,11 @@ object LauncherSettings {
     const val KEY_GESTURE_DOUBLE_TAP_LABEL = "gesture_double_tap_label"
     const val KEY_GESTURE_DOUBLE_TAP_SHORTCUT_ID = "gesture_double_tap_shortcut_id"
     const val KEY_GESTURE_DOUBLE_TAP_PAGE = "gesture_double_tap_page"
-    const val KEY_GESTURE_DOUBLE_TAP_URL = "gesture_double_tap_url"
     const val KEY_SEARCH_SHOW_HIDDEN_APPS = "search_show_hidden_apps"
     const val KEY_SEARCH_CONTACTS = "search_contacts"
     const val KEY_SEARCH_MEDIA = "search_media"
     const val KEY_SEARCH_CALENDAR = "search_calendar"
     const val KEY_SEARCH_SHORTCUTS = "search_shortcuts"
-    const val KEY_SEARCH_WEB = "search_web_suggestions"
-    const val KEY_SEARCH_PLAY_STORE = "search_play_store"
-    const val KEY_SEARCH_PROVIDER = "search_provider"
     const val KEY_SEARCH_START_CONTACTS_COUNT = "search_start_contacts_count"
     const val KEY_SEARCH_START_APPS_COUNT = "search_start_apps_count"
     const val KEY_SEARCH_START_APP_HISTORY = "search_start_app_history"
@@ -135,12 +126,10 @@ object LauncherSettings {
     const val GESTURE_ACTION_LOCK_SCREEN = "lock_screen"
     const val GESTURE_ACTION_NOTIFICATIONS = "notifications"
     const val GESTURE_ACTION_RECENTS = "recents"
-    const val GESTURE_ACTION_ASSIST = "assist"
     const val GESTURE_ACTION_TOGGLE_DOCK = "toggle_dock"
     const val GESTURE_ACTION_SETTINGS = "settings"
     const val GESTURE_ACTION_APP_INDEX = "app_index"
     const val GESTURE_ACTION_GO_TO_PAGE = "go_to_page"
-    const val GESTURE_ACTION_WEB_PAGE = "web_page"
     const val GESTURE_ACTION_APP = "app"
     const val GESTURE_ACTION_SHORTCUT = "shortcut"
     const val GESTURE_ACTION_OPEN_VAULT = "open_vault"
@@ -151,6 +140,27 @@ object LauncherSettings {
 
 internal fun Context.launcherPrefs(): SharedPreferences =
     getSharedPreferences(LauncherSettings.PREFERENCES, Context.MODE_PRIVATE)
+
+private val retiredOnlinePreferences = listOf(
+    "bottom_buttons", "feed_layout", "feed_language", "weather_enabled",
+    "clock_show_weather", "drawer_hide_play_store", "gesture_double_tap_url",
+    "search_web_suggestions", "search_play_store", "search_provider",
+)
+
+fun removeLegacyOnlineSettings(context: Context) {
+    val preferences = context.launcherPrefs()
+    val gesture = preferences.all[LauncherSettings.KEY_GESTURE_DOUBLE_TAP] as? String
+    val retiredGesture = gesture == "web_page" || gesture == "assist"
+    if (retiredGesture || retiredOnlinePreferences.any(preferences::contains)) {
+        preferences.edit {
+            retiredOnlinePreferences.forEach { remove(it) }
+            if (retiredGesture) {
+                remove(LauncherSettings.KEY_GESTURE_DOUBLE_TAP)
+                remove(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_LABEL)
+            }
+        }
+    }
+}
 
 internal fun SharedPreferences.drawerColumns(): Int =
     getInt(LauncherSettings.KEY_DRAWER_COLUMNS, 4).coerceIn(4, 6)

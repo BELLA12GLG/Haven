@@ -45,7 +45,7 @@ internal object ShizukuAppStop {
             return
         }
         val args = Shizuku.UserServiceArgs(ComponentName(activity, WorkProfileProvisioner::class.java))
-            .tag("haven-app-stop").daemon(false).processNameSuffix("app_stop").version(3)
+            .tag("haven-app-stop").daemon(false).processNameSuffix("app_stop").version(4)
         val connection = object : ServiceConnection {
             private var started = false
             private val timeout = Runnable { finish(R.string.shizuku_stop_unavailable) }

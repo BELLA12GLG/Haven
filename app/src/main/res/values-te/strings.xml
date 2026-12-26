@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">మీ వాల్పేపర్ చుట్టూ అమర్చిన 4×4 అనువర్తన చిహ్నాల సమూహం.</string>
     <string name="battery_widget_description">బ్యాటరీ స్థాయి స్పందించే విడ్జెట్, ఇది పరిమాణం మార్చుకునేటప్పుడు ఆకారాన్ని మారుస్తుంది.</string>
     <string name="vault_widget_description">త్వరిత స్థితి, HaveS వాల్ట్ యాక్సెస్, మరియు ఒక నొక్కండి ఒంటరిగా అనువర్తనాలు కోసం అన్ని ఫ్రీజ్.</string>
-    <string name="feed_title">మీ ఫీడ్</string>
     <string name="apps_title">అనువర్తనాలు</string>
     <string name="folder_label">ఫోల్డర్</string>
     <string name="accessibility_action_service_label">HaveS వ్యవస్థ చర్యలు</string>
@@ -145,7 +144,6 @@
     <string name="widget_picker_battery_sizes">స్పందించే · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">ప్రొఫైల్ స్థితి · ఓపెన్ వాల్ట్ · అన్నీ ఫ్రీజ్ చేయండి</string>
     <string name="widget_picker_work_profile_label">HaveS (పని ప్రొఫైల్)</string>
-    <string name="home_weather_prompt">వాతావరణం కోసం ట్యాప్ చేయండి</string>
     <string name="home_drawer_title">అన్ని అనువర్తనాలు</string>
     <string name="home_drawer_tab_personal">వ్యక్తిగత</string>
     <string name="home_drawer_tab_vault">HaveS టోల్</string>
@@ -164,7 +162,6 @@
     <string name="folder_add_all_apps">అన్ని అనువర్తనాలు</string>
     <string name="action_add">జోడించండి</string>
     <string name="home_battery_label">బ్యాటరీ</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">ఖాళీ స్టాక్, కాన్ఫిగర్ చేయడానికి నొక్కండి</string>
     <string name="widget_stack_intro">విడ్జెట్లను స్టాక్కు జోడించండి, ఆపై వాటిని క్రమం చేయడానికి నొక్కండి మరియు లాగండి.</string>
     <string name="widget_stack_scroll_orientation">స్క్రోల్ దిశ</string>

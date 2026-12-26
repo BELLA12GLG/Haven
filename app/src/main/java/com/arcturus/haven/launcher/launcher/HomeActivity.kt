@@ -7,7 +7,6 @@ import android.app.WallpaperManager
 import android.accessibilityservice.AccessibilityService
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
-import android.Manifest
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -96,7 +95,6 @@ import com.arcturus.haven.core.HavenModePreferences
 import com.arcturus.haven.launcher.core.data.LauncherSearch
 import com.arcturus.haven.launcher.core.data.DrawerCategories
 import com.arcturus.haven.launcher.core.data.DrawerCategoryEntry
-import com.arcturus.haven.launcher.core.data.WeatherRepository
 import com.arcturus.haven.launcher.core.data.WorkspacePlacement
 import com.arcturus.haven.launcher.core.data.WorkspaceGridSpec
 import com.arcturus.haven.launcher.core.data.WorkspacePageOrder
@@ -411,7 +409,6 @@ class HomeActivity : ComponentActivity() {
     private val catalog by lazy { LauncherCatalog(this) }
     private val workspaceStore by lazy { WorkspaceRepository(this) }
     private val widgetHost by lazy { WidgetHostController(this) }
-    private val weatherRepository by lazy { WeatherRepository(this) }
     private val iconPackRepository by lazy { IconPackRepository(this) }
 
     private lateinit var root: GestureFrameLayout
@@ -421,7 +418,6 @@ class HomeActivity : ComponentActivity() {
     private lateinit var workspaceScroll: ScrollView
     private lateinit var widgetColumn: FrameLayout
     private lateinit var homeDock: LinearLayout
-    private lateinit var feedSideButton: FrameLayout
     private lateinit var batteryTile: TextView
     private lateinit var clockHeader: LinearLayout
     private lateinit var searchButton: TextView
@@ -448,12 +444,7 @@ class HomeActivity : ComponentActivity() {
     private lateinit var drawerEmpty: TextView
     private lateinit var drawerTitle: TextView
     private lateinit var drawerSearchButton: View
-    private lateinit var drawerStoreButton: View
     private lateinit var pageIndicator: TextView
-    private lateinit var weatherContainer: LinearLayout
-    private lateinit var weatherIcon: ImageView
-    private lateinit var weatherValue: TextView
-    private var weatherIsDaytime = false
     private var widgetSelectionFrame: View? = null
     private lateinit var drawerAdapter: DrawerGridAdapter
     private val drawerIconDrawableCache = LruCache<String, android.graphics.drawable.Drawable>(256)
@@ -631,16 +622,6 @@ class HomeActivity : ComponentActivity() {
         }
     }
 
-    private val weatherPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) {
-            prefs.edit { putBoolean(LauncherSettings.KEY_WEATHER_ENABLED, true) }
-            refreshWeather()
-        } else {
-            weatherValue.text = getString(R.string.home_weather_prompt)
-            toast("Allow approximate location to show local weather")
-        }
-    }
-
     private val launcherCallback = object : android.content.pm.LauncherApps.Callback() {
         override fun onPackageAdded(packageName: String, user: UserHandle) = refreshAppsAfterPackageChange()
         override fun onPackageRemoved(packageName: String, user: UserHandle) = refreshAppsAfterPackageChange()
@@ -798,7 +779,6 @@ class HomeActivity : ComponentActivity() {
             applyWallpaperDim()
             if (::homeDock.isInitialized) renderHomeDock()
             if (::searchButton.isInitialized) applyHomeSearchVisibility()
-            if (::feedSideButton.isInitialized) renderFeedSideButton()
             updateDrawerModeSwitcher()
             rebuildWorkspace()
             if (::root.isInitialized) LauncherTypography.applyToViewTree(this, root)
@@ -813,16 +793,8 @@ class HomeActivity : ComponentActivity() {
         if (drawerOpen && drawerShowingWorkAppsPage && isolationEnabled) {
             loadWorkProfileApps()
         }
-        if (::weatherContainer.isInitialized) {
-            val enabled = prefs.getBoolean(LauncherSettings.KEY_WEATHER_ENABLED, true)
-            applyClockPreferences()
-            applyBatteryPreferences()
-            if (enabled && prefs.getBoolean(LauncherSettings.KEY_CLOCK_VISIBLE, false) &&
-                prefs.getBoolean(LauncherSettings.KEY_CLOCK_SHOW_WEATHER, true) &&
-                ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
-                android.content.pm.PackageManager.PERMISSION_GRANTED
-            ) refreshWeather()
-        }
+        applyClockPreferences()
+        applyBatteryPreferences()
         updateWallpaperParallaxListener()
         updateWallpaperOffset(workspacePageCount())
         scheduleWidgetStackRotations()
@@ -928,40 +900,9 @@ class HomeActivity : ComponentActivity() {
             setTypeface(typeface, android.graphics.Typeface.BOLD)
             setOnLongClickListener { showClockWidgetMenu(clockHeader); true }
         }
-        val dateAndWeather = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-        }
-        dateAndWeather.addView(dateView, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(4) })
-        dateAndWeather.translationY = -dp(48).toFloat()
-        weatherContainer = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-            contentDescription = "Current local weather. Tap to load forecast. Weather data by Open-Meteo."
-            isFocusable = true
-            background = selectableBackground()
-            setPadding(dp(2), dp(2), dp(2), dp(2))
-            setOnClickListener { enableWeatherFromUserAction() }
-            setOnLongClickListener { showClockWidgetMenu(clockHeader); true }
-        }
-        weatherIcon = ImageView(this).apply {
-            setImageResource(com.arcturus.haven.R.drawable.ic_weather_moon)
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            contentDescription = "Weather conditions"
-        }
-        weatherContainer.addView(weatherIcon, LinearLayout.LayoutParams(dp(26), dp(24)).apply { marginEnd = dp(4) })
-        weatherValue = TextView(this).apply {
-            text = getString(R.string.home_weather_prompt)
-            setTextColor(0xE6FFFFFF.toInt())
-            textSize = 21f
-            setTypeface(typeface, android.graphics.Typeface.BOLD)
-            gravity = Gravity.CENTER
-            maxLines = 1
-        }
-        weatherContainer.addView(weatherValue, LinearLayout.LayoutParams(-2, -2))
-        dateAndWeather.addView(weatherContainer, LinearLayout.LayoutParams(-2, -2))
+        dateView.translationY = -dp(48).toFloat()
         clockHeader.addView(clockView, LinearLayout.LayoutParams(-1, -2))
-        clockHeader.addView(dateAndWeather, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(4) })
+        clockHeader.addView(dateView, LinearLayout.LayoutParams(-1, dp(50)).apply { topMargin = dp(4) })
         homeLayer.addView(clockHeader)
 
         batteryTile = TextView(this).apply {
@@ -1116,30 +1057,6 @@ class HomeActivity : ComponentActivity() {
         homeLayer.addView(searchButton, LinearLayout.LayoutParams(-1, dp(68)).apply { topMargin = dp(25) })
         applyHomeSearchVisibility()
 
-        feedSideButton = FrameLayout(this).apply {
-            contentDescription = "Open Your Feed side panel"
-            isFocusable = true
-            background = LayerDrawable(arrayOf(roundedDrawable(0xAA34394B.toInt(), dp(28)), selectableBackground()))
-            setOnClickListener {
-                runCatching { startActivity(Intent(this@HomeActivity, FeedActivity::class.java)) }
-                    .onFailure { toast("Your Feed could not be opened") }
-            }
-            addView(ImageView(this@HomeActivity).apply {
-                setImageResource(R.drawable.ic_feed)
-                setColorFilter(Color.WHITE)
-                contentDescription = null
-                scaleType = ImageView.ScaleType.FIT_CENTER
-            }, FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER))
-        }
-        root.addView(
-            feedSideButton,
-            FrameLayout.LayoutParams(dp(56), dp(56), Gravity.BOTTOM or Gravity.START).apply {
-                leftMargin = dp(4)
-                bottomMargin = dp(9)
-            },
-        )
-        renderFeedSideButton()
-
         drawerLayer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(60), dp(14), dp(24))
@@ -1177,8 +1094,6 @@ class HomeActivity : ComponentActivity() {
         top.addView(drawerTitle, LinearLayout.LayoutParams(0, -2, 1f))
         drawerSearchButton = drawerAction("search", "Search apps") { handleDrawerSearchAction() }
         top.addView(drawerSearchButton, LinearLayout.LayoutParams(dp(48), dp(48)))
-        drawerStoreButton = drawerAction("store", "Find apps") { openAppStore() }
-        top.addView(drawerStoreButton, LinearLayout.LayoutParams(dp(48), dp(48)))
         top.addView(drawerAction("more", "App page menu") { showDrawerMenu(this) }, LinearLayout.LayoutParams(dp(48), dp(48)))
         drawerLayer.addView(top)
         updateDrawerHeaderActions()
@@ -1388,10 +1303,6 @@ class HomeActivity : ComponentActivity() {
             LauncherSettings.GESTURE_ACTION_LOCK_SCREEN -> performSystemAction(AccessibilityService.GLOBAL_ACTION_LOCK_SCREEN)
             LauncherSettings.GESTURE_ACTION_NOTIFICATIONS -> performSystemAction(AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS)
             LauncherSettings.GESTURE_ACTION_RECENTS -> performSystemAction(AccessibilityService.GLOBAL_ACTION_RECENTS)
-            LauncherSettings.GESTURE_ACTION_ASSIST -> {
-                val assist = Intent(Intent.ACTION_ASSIST).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                runCatching { startActivity(assist) }.onFailure { toast("No digital assistant is available") }
-            }
             LauncherSettings.GESTURE_ACTION_TOGGLE_DOCK -> {
                 val visible = !prefs.getBoolean(LauncherSettings.KEY_DOCK_VISIBLE, true)
                 prefs.edit { putBoolean(LauncherSettings.KEY_DOCK_VISIBLE, visible) }
@@ -1404,15 +1315,6 @@ class HomeActivity : ComponentActivity() {
             LauncherSettings.GESTURE_ACTION_TOGGLE_WORK_PROFILE -> toggleWorkProfilePaused()
             LauncherSettings.GESTURE_ACTION_APP_INDEX -> openDrawer(focusSearch = true)
             LauncherSettings.GESTURE_ACTION_GO_TO_PAGE -> moveToPage(prefs.getInt(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_PAGE, 0))
-            LauncherSettings.GESTURE_ACTION_WEB_PAGE -> {
-                val uri = runCatching { prefs.getString(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_URL, null)?.toUri() }.getOrNull()
-                if (uri == null || uri.scheme !in setOf("https", "http")) {
-                    toast("Choose a valid web address in Gestures settings")
-                } else {
-                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, uri)) }
-                        .onFailure { toast("No browser can open this address") }
-                }
-            }
             LauncherSettings.GESTURE_ACTION_APP -> {
                 val packageName = prefs.getString(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_PACKAGE, null)
                 val className = prefs.getString(LauncherSettings.KEY_GESTURE_DOUBLE_TAP_CLASS, null)
@@ -2079,7 +1981,6 @@ class HomeActivity : ComponentActivity() {
             WorkspaceIconGestureAction.APP_INDEX,
             -> "search"
             WorkspaceIconGestureAction.POPUP_WIDGET -> "widgets"
-            WorkspaceIconGestureAction.ASSISTANT -> "assistant"
             WorkspaceIconGestureAction.SETTINGS -> "settings"
             WorkspaceIconGestureAction.OPEN_VAULT -> "security"
             WorkspaceIconGestureAction.FREEZE_ALL_WORK,
@@ -2127,8 +2028,7 @@ class HomeActivity : ComponentActivity() {
     }
 
     private fun updateDrawerHeaderActions() {
-        if (!::drawerStoreButton.isInitialized || !::drawerSearchButton.isInitialized) return
-        val hideStore = prefs.getBoolean(LauncherSettings.KEY_DRAWER_HIDE_PLAY_STORE, false)
+        if (!::drawerSearchButton.isInitialized) return
         val indexSearchEnabled = prefs.getBoolean(LauncherSettings.KEY_DRAWER_SEARCH_BY_INDEX, false)
         drawerSearchButton.contentDescription = when {
             indexSearchEnabled -> "Search apps by index"
@@ -2136,7 +2036,6 @@ class HomeActivity : ComponentActivity() {
             else -> "Search apps"
         }
         drawerSearchButton.visibility = if (drawerIndexMode) View.GONE else View.VISIBLE
-        drawerStoreButton.visibility = if (drawerIndexMode || hideStore) View.GONE else View.VISIBLE
     }
 
     private fun drawerIndexSearchEnabled(): Boolean =
@@ -2636,14 +2535,6 @@ class HomeActivity : ComponentActivity() {
             menuContent.addView(row, LinearLayout.LayoutParams(width, dp(48)))
         }
         popup.showAsDropDown(anchor, 0, dp(8), Gravity.END)
-    }
-
-    private fun openAppStore() {
-        val market = Intent(Intent.ACTION_VIEW, "market://search?q=apps".toUri())
-        runCatching { startActivity(market) }.onFailure {
-            runCatching { startActivity(Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)) }
-                .onFailure { toast("App store is unavailable") }
-        }
     }
 
     private fun drawerColumns() = prefs.drawerColumns()
@@ -3839,10 +3730,6 @@ class HomeActivity : ComponentActivity() {
                 homeDock.visibility = if (visible) View.VISIBLE else View.GONE
             }
             WorkspaceIconGestureAction.SEARCH -> openTeresSearch()
-            WorkspaceIconGestureAction.ASSISTANT -> {
-                val assist = Intent(Intent.ACTION_ASSIST).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                runCatching { startActivity(assist) }.onFailure { toast("No digital assistant is available") }
-            }
             WorkspaceIconGestureAction.SETTINGS -> openSettings()
             WorkspaceIconGestureAction.OPEN_VAULT -> openDrawerToVault()
             WorkspaceIconGestureAction.FREEZE_ALL_WORK -> freezeAllAutoFreezeApps()
@@ -4312,11 +4199,6 @@ class HomeActivity : ComponentActivity() {
             prefs.edit(commit = true) { putBoolean(LauncherSettings.KEY_SEARCH_VISIBLE_HOME, false) }
             applyHomeSearchVisibility()
         }
-    }
-
-    private fun renderFeedSideButton() {
-        if (!::feedSideButton.isInitialized) return
-        feedSideButton.visibility = if (prefs.getBoolean(LauncherSettings.KEY_BOTTOM_BUTTONS, false)) View.VISIBLE else View.GONE
     }
 
     private fun launchVaultItem(item: VaultAppItem) {
@@ -4865,12 +4747,9 @@ class HomeActivity : ComponentActivity() {
         val visible = prefs.getBoolean(LauncherSettings.KEY_CLOCK_VISIBLE, false)
         val showTime = prefs.getBoolean(LauncherSettings.KEY_CLOCK_SHOW_TIME, true)
         val showDate = prefs.getBoolean(LauncherSettings.KEY_CLOCK_SHOW_DATE, true)
-        val showWeather = prefs.getBoolean(LauncherSettings.KEY_CLOCK_SHOW_WEATHER, true) &&
-            prefs.getBoolean(LauncherSettings.KEY_WEATHER_ENABLED, true)
-        clockHeader.visibility = if (visible && (showTime || showDate || showWeather)) View.VISIBLE else View.GONE
+        clockHeader.visibility = if (visible && (showTime || showDate)) View.VISIBLE else View.GONE
         clockView.visibility = if (showTime) View.VISIBLE else View.GONE
         dateView.visibility = if (showDate) View.VISIBLE else View.GONE
-        weatherContainer.visibility = if (showWeather) View.VISIBLE else View.GONE
         clockView.textSize = prefs.getInt(LauncherSettings.KEY_CLOCK_TEXT_SIZE, 66).coerceIn(42, 76).toFloat()
         val color = prefs.getInt(LauncherSettings.KEY_CLOCK_TEXT_COLOR, Color.WHITE)
         val font = LauncherTypography.typeface(this)
@@ -4878,11 +4757,8 @@ class HomeActivity : ComponentActivity() {
         // selected family (Poppins by default), but use a medium weight for this compact line.
         clockView.typeface = Typeface.create(font, HOME_CLOCK_WEIGHT, false)
         dateView.typeface = Typeface.create(font, HOME_CLOCK_WEIGHT, false)
-        weatherValue.typeface = Typeface.create(font, HOME_CLOCK_WEIGHT, false)
         clockView.setTextColor(color)
         dateView.setTextColor((color and 0x00FFFFFF) or 0xE6000000.toInt())
-        weatherValue.setTextColor((color and 0x00FFFFFF) or 0xE6000000.toInt())
-        weatherIcon.setColorFilter(if (weatherIsDaytime) SUNNY_WEATHER_TINT else color)
         clockHeader.translationY = dp(prefs.getInt(LauncherSettings.KEY_CLOCK_VERTICAL_OFFSET, 0)).toFloat()
         clockHeader.background = if (prefs.getBoolean(LauncherSettings.KEY_CLOCK_BACKGROUND, false)) {
             roundedDrawable(0x55343A47, dp(20))
@@ -4914,11 +4790,10 @@ class HomeActivity : ComponentActivity() {
     }
 
     private fun showClockConfiguration() {
-        val options = arrayOf("Show time", "Show date", "Show weather")
+        val options = arrayOf("Show time", "Show date")
         val values = booleanArrayOf(
             prefs.getBoolean(LauncherSettings.KEY_CLOCK_SHOW_TIME, true),
             prefs.getBoolean(LauncherSettings.KEY_CLOCK_SHOW_DATE, true),
-            prefs.getBoolean(LauncherSettings.KEY_CLOCK_SHOW_WEATHER, true),
         )
         AlertDialog.Builder(this)
             .setTitle("Clock")
@@ -4929,7 +4804,6 @@ class HomeActivity : ComponentActivity() {
                 prefs.edit {
                     putBoolean(LauncherSettings.KEY_CLOCK_SHOW_TIME, values[0])
                     putBoolean(LauncherSettings.KEY_CLOCK_SHOW_DATE, values[1])
-                    putBoolean(LauncherSettings.KEY_CLOCK_SHOW_WEATHER, values[2])
                     putBoolean(LauncherSettings.KEY_CLOCK_VISIBLE, true)
                 }
                 applyClockPreferences()
@@ -4968,7 +4842,7 @@ class HomeActivity : ComponentActivity() {
     }
 
     private fun removeClockWidget() {
-        confirmRemoval("Remove clock widget", "Remove the clock, date and weather block from Home?") {
+        confirmRemoval("Remove clock widget", "Remove the clock and date from Home?") {
             prefs.edit { putBoolean(LauncherSettings.KEY_CLOCK_VISIBLE, false) }
             applyClockPreferences()
         }
@@ -5071,44 +4945,6 @@ class HomeActivity : ComponentActivity() {
         confirmRemoval("Remove battery widget", "Remove the battery tile from Home?") {
             prefs.edit { putBoolean(LauncherSettings.KEY_BATTERY_VISIBLE, false) }
             applyBatteryPreferences()
-        }
-    }
-
-    private fun enableWeatherFromUserAction() {
-        prefs.edit {
-            putBoolean(LauncherSettings.KEY_WEATHER_ENABLED, true)
-        }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
-            android.content.pm.PackageManager.PERMISSION_GRANTED
-        ) {
-            refreshWeather()
-        } else {
-            weatherPermissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-        }
-    }
-
-    private fun refreshWeather() {
-        if (!::weatherValue.isInitialized || isFinishing || isDestroyed) return
-        weatherRepository.load { weather ->
-            if (isFinishing || isDestroyed || !::weatherValue.isInitialized) return@load
-            if (weather == null) {
-                weatherValue.text = getString(R.string.home_weather_prompt)
-                weatherIcon.setImageResource(com.arcturus.haven.R.drawable.ic_weather_moon)
-                weatherContainer.contentDescription =
-                    "Weather is unavailable. Tap to retry location and forecast access. Weather data by Open-Meteo."
-            } else {
-                weatherValue.text = getString(R.string.home_weather_temperature_f, weather.temperatureFahrenheit)
-                weatherIcon.setImageResource(
-                    if (weather.isDay) com.arcturus.haven.R.drawable.ic_weather_sun
-                    else com.arcturus.haven.R.drawable.ic_weather_moon,
-                )
-                weatherIsDaytime = weather.isDay
-                val clockColor = prefs
-                    .getInt(LauncherSettings.KEY_CLOCK_TEXT_COLOR, Color.WHITE)
-                weatherIcon.setColorFilter(if (weather.isDay) SUNNY_WEATHER_TINT else clockColor)
-                weatherContainer.contentDescription =
-                    "${weather.condition}, ${weather.temperatureFahrenheit} degrees Fahrenheit. Weather data by Open-Meteo."
-            }
         }
     }
 
@@ -6763,7 +6599,6 @@ class HomeActivity : ComponentActivity() {
         private const val HOME_GRID_ROW_HEIGHT_DP = 92
         private const val HOME_DOCK_MIN_HEIGHT_DP = 68
         private const val HOME_CLOCK_WEIGHT = 500
-        private const val SUNNY_WEATHER_TINT = 0xFFFFC642.toInt()
         private const val WALLPAPER_PARALLAX_FACTOR = 0.05f
         private const val WALLPAPER_MOTION_FRAME_MS = 33L
     }

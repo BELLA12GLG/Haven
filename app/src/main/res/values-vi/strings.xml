@@ -109,7 +109,6 @@
     <string name="icon_group_widget_description">Một nhóm biểu tượng ứng dụng 4×4 được sắp xếp xung quanh tấm tường của bạn.</string>
     <string name="battery_widget_description">Một widget cấp độ pin đáp ứng thay đổi hình dạng khi nó được đổi kích thước.</string>
     <string name="vault_widget_description">Tình trạng nhanh chóng, HaveS Phiên bản kho và đóng băng tất cả với một cú nhấn cho các ứng dụng riêng biệt.</string>
-    <string name="feed_title">Đồ ăn của bạn</string>
     <string name="apps_title">Các ứng dụng</string>
     <string name="folder_label">Dữ liệu</string>
     <string name="accessibility_action_service_label">HaveS các hành động hệ thống</string>
@@ -144,7 +143,6 @@
     <string name="widget_picker_battery_sizes">Phản ứng · 2x1, 1x2, 2x2, 3x2</string>
     <string name="widget_picker_vault_summary">Status Profile · Open Vault · Freeze tất cả</string>
     <string name="widget_picker_work_profile_label">HaveS (Tình hình làm việc)</string>
-    <string name="home_weather_prompt">Nhắm thời tiết</string>
     <string name="home_drawer_title">Tất cả các ứng dụng</string>
     <string name="home_drawer_tab_personal">Cá nhân</string>
     <string name="home_drawer_tab_vault">HaveS Thư phòng</string>
@@ -163,7 +161,6 @@
     <string name="folder_add_all_apps">Tất cả các ứng dụng</string>
     <string name="action_add">Thêm thêm</string>
     <string name="home_battery_label">Pin</string>
-    <string name="home_weather_temperature_f">%1$d°F</string>
     <string name="widget_stack_empty">Dòng trống, nhấn để cấu hình</string>
     <string name="widget_stack_intro">Thêm các widget vào hàng, sau đó nhấn và kéo để sắp xếp lại chúng.</string>
     <string name="widget_stack_scroll_orientation">Khối hướng cuộn</string>
