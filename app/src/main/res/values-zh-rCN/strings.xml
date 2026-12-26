@@ -301,7 +301,10 @@
     <string name="work_background_owner_list_unavailable">Shizuku 无法读取或识别 Android 管理员所有者列表。</string>
     <string name="work_background_owner_not_haves">Android 未将 HaveS 列为此工作资料的所有者。</string>
     <string name="work_background_inventory_unavailable">Shizuku 未能从 Android 获取可核实的工作应用列表。</string>
-    <string name="work_background_commands_unavailable">此系统没有提供后台监控所需的 Android 命令。</string>
+    <string name="work_background_commands_unavailable">Android 的命令帮助没有列出强制停止（force-stop）命令。</string>
+    <string name="work_background_activity_help_unavailable">Shizuku 无法读取 Android 的活动管理命令帮助。</string>
+    <string name="work_background_uid_query_failed">Shizuku 无法查询 Android 应用进程状态。</string>
+    <string name="work_background_uid_output_invalid">Android 返回的应用进程状态无法识别。</string>
     <string name="work_background_profile_paused">工作资料已暂停，请先开启工作资料再重试。</string>
     <string name="work_background_primary_required">请在主资料中打开 HaveS 并开启后台监控。</string>
     <string name="work_background_start_failed">Android 阻止了监控服务启动，请返回此页面后重试。</string>

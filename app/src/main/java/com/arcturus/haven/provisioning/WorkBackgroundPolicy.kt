@@ -11,6 +11,9 @@ internal object WorkBackgroundPolicy {
     const val USER_LIST_UNAVAILABLE = -5
     const val OWNER_LIST_UNAVAILABLE = -6
     const val OWNER_NOT_HAVES = -7
+    const val ACTIVITY_HELP_UNAVAILABLE = -8
+    const val UID_QUERY_FAILED = -9
+    const val UID_OUTPUT_INVALID = -10
 
     private val uidStateOutput = Regex("""-?\d+\s+\(([A-Z_]+)\)""")
 
@@ -34,8 +37,14 @@ internal object WorkBackgroundPolicy {
     fun listsCommand(help: String, name: String): Boolean =
         help.lineSequence().any { it.trimStart().takeWhile { char -> !char.isWhitespace() } == name }
 
-    fun capabilities(help: String, stateProbe: String, freezerSupported: () -> Boolean): Int {
-        if (!listsCommand(help, "force-stop") || uidState(stateProbe) == null) return COMMANDS_UNAVAILABLE
+    // Some Android builds print the full activity help and exit with 255.
+    fun acceptsActivityHelpExit(exitCode: Int) = exitCode == 0 || exitCode == 255
+
+    fun capabilities(help: String?, stateProbe: () -> String?, freezerSupported: () -> Boolean): Int {
+        if (help.isNullOrBlank()) return ACTIVITY_HELP_UNAVAILABLE
+        if (!listsCommand(help, "force-stop")) return COMMANDS_UNAVAILABLE
+        val state = stateProbe() ?: return UID_QUERY_FAILED
+        if (uidState(state) == null) return UID_OUTPUT_INVALID
         if (!listsCommand(help, "watch-uids")) return STOP
         val cache = listsCommand(help, "freeze") && freezerSupported()
         return STOP or WATCH or (if (cache) CACHE else 0)

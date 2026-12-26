@@ -329,7 +329,10 @@
     <string name="work_background_owner_list_unavailable">Shizuku could not read or recognize the Android policy owner list.</string>
     <string name="work_background_owner_not_haves">Android did not list HaveS as the owner of this work profile.</string>
     <string name="work_background_inventory_unavailable">Android did not return a verifiable work-app list through Shizuku.</string>
-    <string name="work_background_commands_unavailable">This system does not expose the Android commands required to monitor work apps.</string>
+    <string name="work_background_commands_unavailable">Android activity help does not list the force-stop command.</string>
+    <string name="work_background_activity_help_unavailable">Shizuku could not read Android activity command help.</string>
+    <string name="work_background_uid_query_failed">Shizuku could not query Android for an app process state.</string>
+    <string name="work_background_uid_output_invalid">Android returned an unrecognized app process state.</string>
     <string name="work_background_profile_paused">Turn on the paused work profile and try again.</string>
     <string name="work_background_primary_required">Open HaveS in the primary profile to start background monitoring.</string>
     <string name="work_background_start_failed">Android blocked the monitoring service from starting. Return to this page and retry.</string>

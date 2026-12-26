@@ -171,14 +171,21 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
         }
         val inventory = safe<Map<String, Int>?>(null) { eligible(user) }
         if (inventory == null) return WorkBackgroundPolicy.INVENTORY_UNAVAILABLE
-        return safe(WorkBackgroundPolicy.COMMANDS_UNAVAILABLE) {
-            val help = command("am", "help", timeoutSeconds = 5, outputLimit = 128 * 1024)
-            // Check that this read-only command works without depending on its help entry.
-            val probe = command("am", "get-uid-state", Process.myUid().toString(), timeoutSeconds = 4)
-            WorkBackgroundPolicy.capabilities(help, probe) {
-                Build.VERSION.SDK_INT >= 34 && safe(false, ::freezerEnabled)
-            }
+        val help = safe<String?>(null) {
+            command(
+                "am", "help", timeoutSeconds = 5, outputLimit = 128 * 1024,
+                acceptsExit = WorkBackgroundPolicy::acceptsActivityHelpExit,
+            )
         }
+        return WorkBackgroundPolicy.capabilities(
+            help,
+            stateProbe = {
+                safe<String?>(null) {
+                    command("am", "get-uid-state", Process.myUid().toString(), timeoutSeconds = 4)
+                }
+            },
+            freezerSupported = { Build.VERSION.SDK_INT >= 34 && safe(false, ::freezerEnabled) },
+        )
     }
 
     @Synchronized
@@ -428,7 +435,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
     }
 
     private fun command(executable: String, vararg args: String, timeoutSeconds: Long = 25,
-                        outputLimit: Int = 48 * 1024): String {
+                        outputLimit: Int = 48 * 1024, acceptsExit: (Int) -> Boolean = { it == 0 }): String {
         val process = ProcessBuilder("/system/bin/$executable", *args).redirectErrorStream(true).start()
         val output = ByteArrayOutputStream()
         var truncated = false
@@ -455,7 +462,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
             check(!reader.isAlive) { "Android command output did not close" }
             check(!truncated) { "Android command output exceeded its limit" }
             val text = output.toString(Charsets.UTF_8.name())
-            check(process.exitValue() == 0) { text.trim().ifEmpty { "Android returned exit code ${process.exitValue()}" } }
+            check(acceptsExit(process.exitValue())) { text.trim().ifEmpty { "Android returned exit code ${process.exitValue()}" } }
             return text
         } finally {
             if (process.isAlive) process.destroyForcibly()

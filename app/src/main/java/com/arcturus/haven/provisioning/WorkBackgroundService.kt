@@ -199,6 +199,12 @@ class WorkBackgroundService : Service() {
                             fail(R.string.work_background_owner_not_haves)
                         supported == WorkBackgroundPolicy.INVENTORY_UNAVAILABLE ->
                             fail(R.string.work_background_inventory_unavailable)
+                        supported == WorkBackgroundPolicy.ACTIVITY_HELP_UNAVAILABLE ->
+                            fail(R.string.work_background_activity_help_unavailable)
+                        supported == WorkBackgroundPolicy.UID_QUERY_FAILED ->
+                            fail(R.string.work_background_uid_query_failed)
+                        supported == WorkBackgroundPolicy.UID_OUTPUT_INVALID ->
+                            fail(R.string.work_background_uid_output_invalid)
                         supported <= 0 || supported and WorkBackgroundPolicy.STOP == 0 ->
                             fail(R.string.work_background_commands_unavailable)
                         else -> {
@@ -266,7 +272,7 @@ class WorkBackgroundService : Service() {
                 getSystemService(LauncherApps::class.java)?.also { it.registerCallback(packagesChanged, main) }
             }.getOrNull()
             args = Shizuku.UserServiceArgs(ComponentName(this, WorkProfileProvisioner::class.java))
-                .tag("haven-background").daemon(false).processNameSuffix("work_background").version(4)
+                .tag("haven-background").daemon(false).processNameSuffix("work_background").version(5)
             bound = true
             main.postDelayed(connectTimeout, 20_000)
             Shizuku.bindUserService(args, connection)

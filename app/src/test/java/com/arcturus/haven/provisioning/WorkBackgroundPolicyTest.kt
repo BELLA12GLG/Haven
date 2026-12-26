@@ -8,19 +8,40 @@ import org.junit.Test
 
 class WorkBackgroundPolicyTest {
     @Test
+    fun acceptsDeviceHelpExit255OnlyWithRecognizedCommandsAndAValidStateProbe() {
+        val help = """
+            freeze [--sticky] <processname> [--user <USER_ID>]
+            force-stop [--user <USER_ID> | all | current] <PACKAGE>
+            watch-uids [--oom <uid>] [--mask <capabilities integer>]
+            get-uid-state <UID>
+        """.trimIndent()
+        assertTrue(WorkBackgroundPolicy.acceptsActivityHelpExit(0))
+        assertTrue(WorkBackgroundPolicy.acceptsActivityHelpExit(255))
+        assertFalse(WorkBackgroundPolicy.acceptsActivityHelpExit(127))
+        assertEquals(WorkBackgroundPolicy.STOP or WorkBackgroundPolicy.WATCH,
+            WorkBackgroundPolicy.capabilities(help, { "19 (CACHED_EMPTY)" }) { false })
+        assertEquals(WorkBackgroundPolicy.ACTIVITY_HELP_UNAVAILABLE,
+            WorkBackgroundPolicy.capabilities(" ", { error("Must not probe UID state") }) { false })
+        assertEquals(WorkBackgroundPolicy.COMMANDS_UNAVAILABLE,
+            WorkBackgroundPolicy.capabilities("Error: permission denied", { error("Must not probe UID state") }) { false })
+        assertEquals(WorkBackgroundPolicy.UID_QUERY_FAILED,
+            WorkBackgroundPolicy.capabilities(help, { null }) { false })
+    }
+
+    @Test
     fun trustsTheReadOnlyStateProbeEvenWhenVendorHelpOmitsIt() {
         val help = "  force-stop [--user <USER_ID>] <PACKAGE>\n  watch-uids [--oom <uid>]"
         assertEquals(WorkBackgroundPolicy.STOP or WorkBackgroundPolicy.WATCH,
-            WorkBackgroundPolicy.capabilities(help, "20 (NONEXISTENT)") { false })
-        assertEquals(WorkBackgroundPolicy.COMMANDS_UNAVAILABLE,
-            WorkBackgroundPolicy.capabilities(help, "Unknown command: get-uid-state") { true })
+            WorkBackgroundPolicy.capabilities(help, { "20 (NONEXISTENT)" }) { false })
+        assertEquals(WorkBackgroundPolicy.UID_OUTPUT_INVALID,
+            WorkBackgroundPolicy.capabilities(help, { "Unknown command: get-uid-state" }) { true })
     }
 
     @Test
     fun keepsLockCleanupAvailableWithoutUidObserverSupport() {
         val help = "  force-stop [--user <USER_ID>] <PACKAGE>"
         assertEquals(WorkBackgroundPolicy.STOP,
-            WorkBackgroundPolicy.capabilities(help, "7 (IMPORTANT_BACKGROUND)") { true })
+            WorkBackgroundPolicy.capabilities(help, { "7 (IMPORTANT_BACKGROUND)" }) { true })
         assertEquals("CACHED_EMPTY", WorkBackgroundPolicy.uidState("19 (CACHED_EMPTY)\n"))
         assertNull(WorkBackgroundPolicy.uidState("Error: permission denied"))
     }
@@ -29,9 +50,9 @@ class WorkBackgroundPolicyTest {
     fun freezerRequiresBothTheCommandAndRuntimeSupport() {
         val help = "  force-stop [--user <USER_ID>] <PACKAGE>\n  watch-uids\n  freeze <PID>"
         val base = WorkBackgroundPolicy.STOP or WorkBackgroundPolicy.WATCH
-        assertEquals(base, WorkBackgroundPolicy.capabilities(help, "2 (TOP)") { false })
+        assertEquals(base, WorkBackgroundPolicy.capabilities(help, { "2 (TOP)" }) { false })
         assertEquals(base or WorkBackgroundPolicy.CACHE,
-            WorkBackgroundPolicy.capabilities(help, "2 (TOP)") { true })
+            WorkBackgroundPolicy.capabilities(help, { "2 (TOP)" }) { true })
     }
 
     @Test
