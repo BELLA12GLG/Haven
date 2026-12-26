@@ -24,8 +24,9 @@ emulator_pid=$!
 cleanup() {
   local status=$?
   if (( status != 0 )); then
-    tail -n 150 "$emulator_log" || true
+    if [[ -f "$emulator_log" ]]; then tail -n 50 "$emulator_log"; fi
     timeout 5 adb devices -l || true
+    timeout 10 adb logcat -b crash -d -t 100 || true
   fi
   kill "$emulator_pid" 2>/dev/null || true
 }
@@ -50,4 +51,25 @@ adb shell input keyevent 82
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
-bash ./gradlew --no-daemon connectedDebugAndroidTest
+if bash ./gradlew --no-daemon connectedDebugAndroidTest; then
+  result=0
+else
+  result=$?
+fi
+python3 - <<'REPORT'
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+reports = sorted(Path("app/build/outputs/androidTest-results").rglob("TEST-*.xml"))
+for path in reports:
+    suite = ET.parse(path).getroot()
+    print(f"{suite.get('name')}: tests={suite.get('tests')}, "
+          f"failures={suite.get('failures')}, errors={suite.get('errors')}")
+    for test in suite.iter("testcase"):
+        for issue in list(test.findall("failure")) + list(test.findall("error")):
+            print(f"{test.get('classname')}#{test.get('name')}: "
+                  f"{issue.get('message', '')}")
+            if issue.text:
+                print(" ".join(issue.text.splitlines()[:10]))
+REPORT
+exit "$result"
