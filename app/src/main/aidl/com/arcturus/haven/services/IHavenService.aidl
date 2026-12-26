@@ -41,4 +41,7 @@ interface IHavenService {
     void cancelPendingAutoFreeze(in List<String> packageNames) = 28;
     boolean suspendWorkApp(String packageName) = 29;
     boolean isWorkAppStopped(String packageName) = 30;
+    boolean applyProfilePreference(String key, int value) = 31;
+    void getWorkAutomationApps(IGetAppsCallback callback) = 32;
+    Bundle getWorkProfilePreferences() = 33;
 }

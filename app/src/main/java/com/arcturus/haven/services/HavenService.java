@@ -12,9 +12,11 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
+import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.os.Parcel;
 import android.os.RemoteException;
 import android.os.UserManager;
 
@@ -24,10 +26,12 @@ import androidx.core.content.IntentCompat;
 
 import com.arcturus.haven.R;
 import com.arcturus.haven.HavenApplication;
+import com.arcturus.haven.provisioning.WorkBackgroundPolicy;
 import com.arcturus.haven.receivers.HavenDeviceAdminReceiver;
 import com.arcturus.haven.ui.DummyActivity;
 import com.arcturus.haven.util.ApplicationInfoWrapper;
 import com.arcturus.haven.util.FileProviderProxy;
+import com.arcturus.haven.util.SettingsManager;
 import com.arcturus.haven.util.UriForwardProxy;
 import com.arcturus.haven.util.Utility;
 
@@ -56,7 +60,33 @@ public class HavenService extends Service {
     // Note that this proxy can only start activity that is accessible to the
     // main profile and within the application itself.
     private IStartActivityProxy mStartActivityProxy = null;
-    private IHavenService.Stub mBinder = new IHavenService.Stub() {
+    private final IHavenService.Stub mBinder = new IHavenService.Stub() {
+        @Override
+        public boolean onTransact(int code, Parcel data, Parcel reply, int flags) throws RemoteException {
+            if (code >= Binder.FIRST_CALL_TRANSACTION && code <= Binder.LAST_CALL_TRANSACTION) {
+                enforceCallingOrSelfPermission("com.arcturus.haven.permission.INTERNAL_PROFILE_IPC",
+                        "Haven service requires a trusted profile client");
+            }
+            return super.onTransact(code, data, reply, flags);
+        }
+
+        @Override
+        public boolean applyProfilePreference(String key, int value) throws RemoteException {
+            requireManagedProfile();
+            long identity = Binder.clearCallingIdentity();
+            try {
+                return SettingsManager.getInstance().applyWorkProfilePreference(key, value);
+            } finally {
+                Binder.restoreCallingIdentity(identity);
+            }
+        }
+
+        @Override
+        public Bundle getWorkProfilePreferences() {
+            requireManagedProfile();
+            return SettingsManager.getInstance().workProfilePreferences();
+        }
+
         @Override
         public void ping() {
             // Do nothing, just let the other side know we are alive
@@ -83,45 +113,30 @@ public class HavenService extends Service {
 
         @Override
         public void getApps(IGetAppsCallback callback, boolean showAll) {
-            new Thread(() -> {
-                int pmFlags = PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_UNINSTALLED_PACKAGES;
-                List<ApplicationInfoWrapper> list = getInstalledApplications(pmFlags)
-                        .stream()
-                        .filter((it) -> !it.packageName.equals(getPackageName()))
-                        .filter((it) -> {
-                            boolean isSystem = (it.flags & (ApplicationInfo.FLAG_SYSTEM
-                                    | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
-                            boolean isHidden = isHidden(it.packageName);
-                            boolean isInstalled = (it.flags & ApplicationInfo.FLAG_INSTALLED) != 0;
-                            boolean canLaunch = mPackageManager.getLaunchIntentForPackage(it.packageName) != null;
+            queryApps(callback, showAll, false);
+        }
 
-                            return showAll || (!isSystem && isInstalled) || isHidden || canLaunch;
-                        })
-                        .map(ApplicationInfoWrapper::new)
-                        .map((it) -> it.loadLabel(mPackageManager)
-                                .setHidden(isHidden(it.getPackageName())))
-                        .sorted(java.util.Comparator
-                                .comparing(ApplicationInfoWrapper::getLabel, String.CASE_INSENSITIVE_ORDER)
-                                .thenComparing(ApplicationInfoWrapper::getPackageName))
-                        .collect(Collectors.toList());
-
-                try {
-                    callback.callback(list);
-                } catch (RemoteException e) {
-                    // Do Nothing
-                }
-            }).start();
+        @Override
+        public void getWorkAutomationApps(IGetAppsCallback callback) {
+            requireManagedProfile();
+            queryApps(callback, false, true);
         }
 
         @Override
         public void loadIcon(ApplicationInfoWrapper info, ILoadIconCallback callback) {
             new Thread(() -> {
-                Bitmap icon = Utility.drawableToBitmap(info.getInfo().loadUnbadgedIcon(mPackageManager));
-
+                Bitmap icon = null;
+                try {
+                    ApplicationInfo installed = mPackageManager.getApplicationInfo(info.getPackageName(),
+                            PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_UNINSTALLED_PACKAGES);
+                    icon = Utility.drawableToBitmap(installed.loadUnbadgedIcon(mPackageManager));
+                } catch (PackageManager.NameNotFoundException | RuntimeException ignored) {
+                    // An app can disappear or its resources can become unavailable.
+                }
                 try {
                     callback.callback(icon);
-                } catch (RemoteException e) {
-                    // Do Nothing
+                } catch (RemoteException ignored) {
+                    // The caller has disconnected.
                 }
             }).start();
         }
@@ -440,6 +455,52 @@ public class HavenService extends Service {
         mPackageManager = getPackageManager();
         mIsProfileOwner = Utility.isHavenManagedProfile(this);
         mAdminComponent = new ComponentName(getApplicationContext(), HavenDeviceAdminReceiver.class);
+    }
+
+    private void queryApps(IGetAppsCallback callback, boolean showAll, boolean automationOnly) {
+        new Thread(() -> {
+            List<ApplicationInfoWrapper> result = null;
+            try {
+                int flags = PackageManager.MATCH_DISABLED_COMPONENTS;
+                if (!automationOnly) flags |= PackageManager.MATCH_UNINSTALLED_PACKAGES;
+                List<ApplicationInfo> inventory = getInstalledApplications(flags);
+                Set<Integer> sharedUids = new HashSet<>();
+                if (automationOnly) {
+                    Set<Integer> seenUids = new HashSet<>();
+                    for (ApplicationInfo app : inventory) {
+                        if ((app.flags & ApplicationInfo.FLAG_INSTALLED) != 0 && !seenUids.add(app.uid)) {
+                            sharedUids.add(app.uid);
+                        }
+                    }
+                }
+                result = inventory.stream()
+                        .filter(app -> !getPackageName().equals(app.packageName))
+                        .filter(app -> {
+                            boolean system = (app.flags & (ApplicationInfo.FLAG_SYSTEM
+                                    | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+                            boolean installed = (app.flags & ApplicationInfo.FLAG_INSTALLED) != 0;
+                            if (automationOnly) {
+                                return installed && !system && !sharedUids.contains(app.uid)
+                                        && WorkBackgroundPolicy.isAutomationPackage(app.packageName, app.uid);
+                            }
+                            return showAll || (!system && installed) || isHidden(app.packageName)
+                                    || mPackageManager.getLaunchIntentForPackage(app.packageName) != null;
+                        })
+                        .map(ApplicationInfoWrapper::new)
+                        .map(app -> app.loadLabel(mPackageManager).setHidden(isHidden(app.getPackageName())))
+                        .sorted(java.util.Comparator
+                                .comparing(ApplicationInfoWrapper::getLabel, String.CASE_INSENSITIVE_ORDER)
+                                .thenComparing(ApplicationInfoWrapper::getPackageName))
+                        .collect(Collectors.toList());
+            } catch (RuntimeException failure) {
+                android.util.Log.w("Haven", "Could not query the app inventory", failure);
+            }
+            try {
+                callback.callback(result);
+            } catch (RemoteException ignored) {
+                // The caller disconnected while the inventory was loading.
+            }
+        }, "Haven app inventory").start();
     }
 
     @SuppressWarnings("deprecation")

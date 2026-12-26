@@ -71,6 +71,7 @@ public class AppListFragment extends BaseFragment {
     private IHavenService mService = null;
     private boolean mIsRemote = false;
     private boolean mRefreshing = false;
+    private int mRefreshAttempt;
     private Drawable mDefaultIcon = null;
     private PopupMenu mAppMenu;
 
@@ -177,37 +178,67 @@ public class AppListFragment extends BaseFragment {
             return; // Disallow refreshing when we are multi-selecting
         }
         mRefreshing = true;
-        mSwipeRefresh.setRefreshing(true);
+        SwipeRefreshLayout progress = mSwipeRefresh;
+        progress.setRefreshing(true);
+        int attempt = ++mRefreshAttempt;
+        Runnable timeout = () -> {
+            if (attempt == mRefreshAttempt && mRefreshing) showAppRefreshFailure();
+        };
+        progress.postDelayed(timeout, 15_000);
 
         try {
             mService.getApps(new IGetAppsCallback.Stub() {
                 @Override
                 public void callback(List<ApplicationInfoWrapper> apps) {
+                    if (apps == null) {
+                        runOnUiThread(timeout);
+                        return;
+                    }
+                    List<String> widgets = Collections.emptyList();
+                    List<String> packages = Collections.emptyList();
                     if (mIsRemote) {
-                        mCrossProfileWidgetProviders.clear();
-                        mCrossProfilePackages.clear();
-
-                        // Update the cross-profile packages / widget providers list
                         try {
-                            mCrossProfileWidgetProviders.addAll(mService.getCrossProfileWidgetProviders());
-
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                                mCrossProfilePackages.addAll(mService.getCrossProfilePackages());
-                        } catch (RemoteException ignored) {
-
+                            widgets = mService.getCrossProfileWidgetProviders();
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                                packages = mService.getCrossProfilePackages();
+                            }
+                        } catch (RemoteException | SecurityException ignored) {
+                            // The app inventory is still usable without the optional policies.
                         }
                     }
-
+                    List<String> refreshedWidgets = widgets;
+                    List<String> refreshedPackages = packages;
                     runOnUiThread(() -> {
-                        mSwipeRefresh.setRefreshing(false);
+                        if (attempt != mRefreshAttempt || !mRefreshing || getView() == null) return;
+                        progress.removeCallbacks(timeout);
+                        progress.setRefreshing(false);
+                        mCrossProfileWidgetProviders.clear();
+                        mCrossProfileWidgetProviders.addAll(refreshedWidgets);
+                        mCrossProfilePackages.clear();
+                        mCrossProfilePackages.addAll(refreshedPackages);
                         mAdapter.setData(apps);
                         mRefreshing = false;
                     });
                 }
-            }, ((MainActivity) getActivity()).mShowAll);
-        } catch (RemoteException e) {
-            // Just... do nothing for now
+            }, ((MainActivity) requireActivity()).mShowAll);
+        } catch (RemoteException | SecurityException | IllegalStateException e) {
+            progress.removeCallbacks(timeout);
+            showAppRefreshFailure();
         }
+    }
+
+    @Override
+    public void onDestroyView() {
+        mRefreshAttempt++;
+        mRefreshing = false;
+        super.onDestroyView();
+    }
+
+    private void showAppRefreshFailure() {
+        mRefreshing = false;
+        if (getView() == null) return;
+        mSwipeRefresh.setRefreshing(false);
+        Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show();
     }
 
     // Enter multi-select mode for work profile
@@ -439,9 +470,9 @@ public class AppListFragment extends BaseFragment {
                 if (!orig) {
                     FreezeGroups.addApp(app.getPackageName());
                 } else {
-                    FreezeGroups.removeApp(app.getPackageName(), true);
                     try {
                         mService.cancelPendingAutoFreeze(Collections.singletonList(app.getPackageName()));
+                        FreezeGroups.removeApp(app.getPackageName(), true);
                     } catch (RemoteException | SecurityException ignored) {
                         Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show();
                     }
@@ -510,8 +541,8 @@ public class AppListFragment extends BaseFragment {
             } else {
                 mService.uninstallApp(app, callback);
             }
-        } catch (RemoteException e) {
-            // TODO: Maybe tell the user?
+        } catch (RemoteException | SecurityException | IllegalStateException e) {
+            Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show();
         }
     }
 

@@ -23,6 +23,7 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Binder;
+import android.os.Bundle;
 
 import androidx.preference.CheckBoxPreference;
 import androidx.preference.Preference;
@@ -35,6 +36,8 @@ import com.arcturus.haven.R;
 import com.arcturus.haven.services.IGetAppsCallback;
 import com.arcturus.haven.services.IHavenService;
 import com.arcturus.haven.util.ApplicationInfoWrapper;
+import com.arcturus.haven.util.LocalStorageManager;
+import com.arcturus.haven.util.SettingsManager;
 import com.arcturus.haven.util.Utility;
 
 import org.junit.Test;
@@ -43,6 +46,7 @@ import org.junit.runner.RunWith;
 import java.lang.reflect.Proxy;
 import java.util.Collections;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @RunWith(AndroidJUnit4.class)
 public class SettingsActivityTest {
@@ -69,6 +73,8 @@ public class SettingsActivityTest {
         assertNotNull(profilePolicies);
         assertNotNull(fragment.findPreference("settings_freeze_groups"));
         assertNotNull(fragment.findPreference("settings_work_background"));
+        assertNotNull(fragment.findPreference("settings_work_cleanup_scope"));
+        assertFalse(fragment.findPreference("settings_cross_profile_picker").isEnabled());
         assertNull(fragment.findPreference("settings_version"));
         assertNull(fragment.findPreference("work_policy_app_permissions"));
         assertNull(fragment.findPreference("work_policy_screen_capture"));
@@ -93,7 +99,7 @@ public class SettingsActivityTest {
                         .findFragmentById(R.id.settings_fragment_container).getClass());
                 activity.onSupportNavigateUp();
                 activity.getSupportFragmentManager().executePendingTransactions();
-                assertEquals(activity.getString(R.string.settings), activity.getTitle().toString());
+                assertEquals(activity.getString(R.string.settings_work_profile_title), activity.getTitle().toString());
             });
         }
     }
@@ -110,9 +116,15 @@ public class SettingsActivityTest {
         int oldDelay = rules.getInt("delay", 30);
         rules.edit().putBoolean("lock", true).putBoolean("all", false).putInt("delay", 30).commit();
         try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(SettingsActivity.class)) {
-            openBackground(scenario);
+            clickPreference(scenario, "settings_work_cleanup_scope");
             clickPreference(scenario, "work_background_scope");
             onView(withText(R.string.work_background_all_except)).perform(click());
+            assertFalse(rules.getBoolean("all", false));
+            onView(withId(android.R.id.button2)).perform(click());
+            assertFalse(rules.getBoolean("all", false));
+            clickPreference(scenario, "work_background_scope");
+            onView(withText(R.string.work_background_all_except)).perform(click());
+            onView(withText(R.string.work_background_apply_scope)).perform(click());
             assertTrue(rules.getBoolean("all", false));
             clickPreference(scenario, "work_background_delay");
             onView(withText(context.getString(R.string.work_background_seconds, 60))).perform(click());
@@ -122,7 +134,11 @@ public class SettingsActivityTest {
                 WorkBackgroundFragment page = (WorkBackgroundFragment) activity.getSupportFragmentManager()
                         .findFragmentById(R.id.settings_fragment_container);
                 assertNotNull(page);
-                assertFalse(page.findPreference("deny").isEnabled());
+                assertTrue(page.findPreference("allow").isEnabled());
+                assertTrue(page.findPreference("deny").isEnabled());
+                assertEquals(activity.getString(R.string.work_background_deny_inactive,
+                                rules.getStringSet("deny", Collections.emptySet()).size()),
+                        page.findPreference("deny").getSummary());
                 assertEquals(activity.getString(R.string.work_background_all_except),
                         page.findPreference("work_background_scope").getSummary());
             });
@@ -156,10 +172,26 @@ public class SettingsActivityTest {
 
     @Test
     public void appPickerKeepsSelectionWhenSearchAndRotationChangeTheVisibleList() {
+        verifyPickerSave("background");
+    }
+
+    @Test
+    public void allowlistCanBeEditedBeforeTurningOnLockCleanup() {
+        verifyPickerSave("allow");
+    }
+
+    @Test
+    public void denylistCanBeEditedBeforeTurningOnLockCleanup() {
+        verifyPickerSave("deny");
+    }
+
+    private static void verifyPickerSave(String key) {
         Context context = ApplicationProvider.getApplicationContext();
         SharedPreferences rules = context.getSharedPreferences("work_background", Context.MODE_PRIVATE);
-        Set<String> oldSelection = rules.getStringSet("background", null);
-        rules.edit().remove("background").commit();
+        Set<String> oldSelection = rules.getStringSet(key, null);
+        boolean hadLock = rules.contains("lock");
+        boolean oldLock = rules.getBoolean("lock", false);
+        rules.edit().remove(key).putBoolean("lock", false).commit();
 
         String packageName = "com.haven.test.calendar";
         String label = "Test Calendar";
@@ -175,7 +207,8 @@ public class SettingsActivityTest {
                     switch (method.getName()) {
                         case "asBinder": return binder;
                         case "isWorkProfileDebuggingAllowed": return false;
-                        case "getApps":
+                        case "getWorkProfilePreferences": return null;
+                        case "getWorkAutomationApps":
                             ((IGetAppsCallback) args[0]).callback(Collections.singletonList(candidate));
                             return null;
                         case "loadIcon": return null;
@@ -187,7 +220,7 @@ public class SettingsActivityTest {
         try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(
                 SettingsActivity.createIntent(context, work, false))) {
             openBackground(scenario);
-            clickPreference(scenario, "background");
+            clickPreference(scenario, key);
             onView(withText(label)).perform(click());
             onView(withId(R.id.work_app_picker_search)).perform(replaceText("missing-app"), closeSoftKeyboard());
             onView(withText(R.string.work_app_picker_no_matches)).check(matches(isDisplayed()));
@@ -195,9 +228,55 @@ public class SettingsActivityTest {
             onView(withText(R.string.work_app_picker_no_matches)).check(matches(isDisplayed()));
             onView(withText(context.getString(R.string.work_app_picker_count, 1))).check(matches(isDisplayed()));
             onView(withId(R.id.work_app_picker_save)).perform(click());
-            assertEquals(Collections.singleton(packageName), rules.getStringSet("background", Collections.emptySet()));
+            assertEquals(Collections.singleton(packageName), rules.getStringSet(key, Collections.emptySet()));
         } finally {
-            rules.edit().putStringSet("background", oldSelection).commit();
+            SharedPreferences.Editor editor = rules.edit().putStringSet(key, oldSelection);
+            if (hadLock) editor.putBoolean("lock", oldLock);
+            else editor.remove("lock");
+            editor.commit();
+        }
+    }
+
+    @Test
+    public void parentSwitchChangesOnlyAfterWorkProfileAcknowledges() {
+        Context context = ApplicationProvider.getApplicationContext();
+        SettingsManager manager = SettingsManager.getInstance();
+        boolean original = manager.getCrossProfilePickerEnabled();
+        AtomicBoolean accepting = new AtomicBoolean(false);
+        AtomicBoolean applied = new AtomicBoolean(false);
+        String key = LocalStorageManager.PREF_CROSS_PROFILE_PICKER;
+        Binder binder = new Binder();
+        IHavenService work = (IHavenService) Proxy.newProxyInstance(
+                IHavenService.class.getClassLoader(), new Class<?>[] { IHavenService.class },
+                (proxy, method, args) -> {
+                    switch (method.getName()) {
+                        case "asBinder": return binder;
+                        case "isWorkProfileDebuggingAllowed": return false;
+                        case "getWorkProfilePreferences":
+                            Bundle snapshot = manager.workProfilePreferences();
+                            snapshot.putBoolean(key, applied.get());
+                            return snapshot;
+                        case "applyProfilePreference":
+                            assertEquals(key, args[0]);
+                            if (!accepting.get()) return false;
+                            applied.set((Integer) args[1] == 1);
+                            return true;
+                        default: throw new AssertionError(method.getName());
+                    }
+                });
+        binder.attachInterface(work, IHavenService.class.getName());
+
+        try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(
+                SettingsActivity.createIntent(context, work, false))) {
+            clickPreference(scenario, "settings_cross_profile_picker");
+            assertFalse(manager.getCrossProfilePickerEnabled());
+            assertFalse(applied.get());
+            accepting.set(true);
+            clickPreference(scenario, "settings_cross_profile_picker");
+            assertTrue(manager.getCrossProfilePickerEnabled());
+            assertTrue(applied.get());
+        } finally {
+            manager.setCrossProfilePickerEnabled(original);
         }
     }
 

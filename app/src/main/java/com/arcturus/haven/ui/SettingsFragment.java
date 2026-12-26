@@ -8,11 +8,13 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.provider.Settings;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.preference.CheckBoxPreference;
 import androidx.preference.DropDownPreference;
 import androidx.preference.Preference;
+import androidx.preference.SwitchPreferenceCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -20,6 +22,7 @@ import com.arcturus.haven.R;
 import com.arcturus.haven.core.HavenExperienceMode;
 import com.arcturus.haven.core.HavenModePreferences;
 import com.arcturus.haven.services.IHavenService;
+import com.arcturus.haven.util.LocalStorageManager;
 import com.arcturus.haven.util.SettingsManager;
 import com.arcturus.haven.util.Utility;
 
@@ -39,6 +42,7 @@ public class SettingsFragment extends SettingsPageFragment implements Preference
 
     private SettingsManager mManager = SettingsManager.getInstance();
     private IHavenService mServiceWork = null;
+    private boolean mSupportsFileShuttle;
 
     private CheckBoxPreference mPrefCrossProfileFileChooser = null;
     private CheckBoxPreference mPrefCrossProfilePicker = null;
@@ -49,6 +53,18 @@ public class SettingsFragment extends SettingsPageFragment implements Preference
     private CheckBoxPreference mPrefWorkDebugging = null;
 
     private DropDownPreference mPrefAutoFreezeDelay = null;
+
+    @Override
+    protected boolean getHighlightFirstPreference() {
+        return true;
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        SwitchPreferenceCompat monitor = findPreference("settings_work_monitor");
+        WorkMonitoringControl.bind(this, monitor);
+    }
 
     @Override
     public void onCreatePreferences(Bundle bundle, String s) {
@@ -78,6 +94,11 @@ public class SettingsFragment extends SettingsPageFragment implements Preference
         Preference background = findPreference("settings_work_background");
         background.setOnPreferenceClickListener(ignored -> {
             ((SettingsActivity) requireActivity()).openPage(new WorkBackgroundFragment());
+            return true;
+        });
+
+        findPreference("settings_work_cleanup_scope").setOnPreferenceClickListener(ignored -> {
+            ((SettingsActivity) requireActivity()).openPage(WorkBackgroundFragment.forCleanupScope());
             return true;
         });
 
@@ -117,37 +138,69 @@ public class SettingsFragment extends SettingsPageFragment implements Preference
         mPrefSkipForeground.setChecked(mManager.getSkipForegroundEnabled());
         mPrefSkipForeground.setOnPreferenceChangeListener(this);
 
-        // Disable FileSuttle on Q for now
-        // Supported on R and beyond
-        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) {
-            mPrefCrossProfileFileChooser.setEnabled(false);
-        }
-
-        // Disable FileShuttle for Android Go
-        // as it requires SYSTEM_ALERT_WINDOW which
-        // is not allowed on Go devices
-        ActivityManager am = (ActivityManager) getContext().getSystemService(Context.ACTIVITY_SERVICE);
-        if (am == null || am.isLowRamDevice()) {
-            mPrefCrossProfileFileChooser.setEnabled(false);
-        }
-        if (mServiceWork == null) {
-            mPrefCrossProfileFileChooser.setEnabled(false);
-            mPrefSkipForeground.setEnabled(false);
-        }
+        ActivityManager activityManager = requireContext().getSystemService(ActivityManager.class);
+        mSupportsFileShuttle = Build.VERSION.SDK_INT != Build.VERSION_CODES.Q
+                && activityManager != null && !activityManager.isLowRamDevice();
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        mServiceWork = SettingsActivity.workService(requireActivity().getIntent());
         refreshWorkDebugging();
-
-        // Update all preferences that may change when returning
-        // i.e. preferences that open another dialog for picking
-        updateAutoFreezeDelay();
+        refreshProfilePreferences();
         Preference modePref = findPreference(SETTINGS_EXPERIENCE_MODE);
         if (modePref != null) {
             modePref.setSummary(modeLabel(HavenModePreferences.getMode(requireContext())));
         }
+        findPreference("settings_work_cleanup_scope").setSummary(
+                getString(WorkBackgroundFragment.getCleanupScopeSummary(requireContext())));
+    }
+
+    private void refreshProfilePreferences() {
+        Bundle snapshot = null;
+        try {
+            if (mServiceWork != null) snapshot = mServiceWork.getWorkProfilePreferences();
+        } catch (RemoteException | SecurityException | IllegalStateException ignored) {
+            // Profiles running an earlier version or disconnected cannot acknowledge changes.
+        }
+        boolean connected = snapshot != null;
+        mPrefCrossProfileFileChooser.setEnabled(connected && mSupportsFileShuttle);
+        mPrefCrossProfilePicker.setEnabled(connected);
+        mPrefBlockContactsSearching.setEnabled(connected);
+        mPrefAutoFreezeService.setEnabled(connected);
+        mPrefAutoFreezeDelay.setEnabled(connected);
+        mPrefSkipForeground.setEnabled(connected);
+        mPrefCrossProfileFileChooser.setSummary(connected
+                ? R.string.settings_cross_profile_file_chooser_desc : R.string.settings_work_preference_failed);
+        mPrefCrossProfilePicker.setSummary(connected
+                ? R.string.settings_cross_profile_picker_desc : R.string.settings_work_preference_failed);
+        mPrefBlockContactsSearching.setSummary(connected
+                ? R.string.settings_block_contacts_searching_desc : R.string.settings_work_preference_failed);
+        mPrefAutoFreezeService.setSummary(connected
+                ? R.string.settings_auto_freeze_service_desc : R.string.settings_work_preference_failed);
+        mPrefSkipForeground.setSummary(connected
+                ? R.string.settings_dont_freeze_foreground_desc : R.string.settings_work_preference_failed);
+        if (!connected) {
+            mPrefAutoFreezeDelay.setSummary(R.string.settings_work_preference_failed);
+            return;
+        }
+
+        boolean fileShuttle = snapshot.getBoolean(LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER);
+        if (fileShuttle != mManager.getCrossProfileFileChooserEnabled()) {
+            mManager.setCrossProfileFileChooserEnabled(fileShuttle);
+        }
+        mManager.setCrossProfilePickerEnabled(snapshot.getBoolean(LocalStorageManager.PREF_CROSS_PROFILE_PICKER));
+        mManager.setBlockContactsSearchingEnabled(snapshot.getBoolean(LocalStorageManager.PREF_BLOCK_CONTACTS_SEARCHING));
+        mManager.setAutoFreezeServiceEnabled(snapshot.getBoolean(LocalStorageManager.PREF_AUTO_FREEZE_SERVICE));
+        mManager.setSkipForegroundEnabled(snapshot.getBoolean(LocalStorageManager.PREF_DONT_FREEZE_FOREGROUND));
+        mManager.setAutoFreezeDelay(snapshot.getInt(LocalStorageManager.PREF_AUTO_FREEZE_DELAY));
+        mPrefCrossProfileFileChooser.setChecked(mManager.getCrossProfileFileChooserEnabled());
+        mPrefCrossProfilePicker.setChecked(mManager.getCrossProfilePickerEnabled());
+        mPrefBlockContactsSearching.setChecked(mManager.getBlockContactsSearchingEnabled());
+        mPrefAutoFreezeService.setChecked(mManager.getAutoFreezeServiceEnabled());
+        mPrefSkipForeground.setChecked(mManager.getSkipForegroundEnabled());
+        updateAutoFreezeDelay();
     }
 
     private int modeLabel(HavenExperienceMode mode) {
@@ -209,6 +262,7 @@ public class SettingsFragment extends SettingsPageFragment implements Preference
         if (preference == mPrefCrossProfileFileChooser) {
             boolean enabled = (boolean) newState;
             if (!enabled) {
+                if (!applyWorkSetting(LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER, false ? 1 : 0)) return false;
                 mManager.setCrossProfileFileChooserEnabled(false);
                 return true;
             }
@@ -247,24 +301,31 @@ public class SettingsFragment extends SettingsPageFragment implements Preference
                 }
             }
 
+            if (!applyWorkSetting(LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER, true ? 1 : 0)) return false;
             mManager.setCrossProfileFileChooserEnabled(true);
             return true;
         } else if (preference == mPrefCrossProfilePicker) {
+            if (!applyWorkSetting(LocalStorageManager.PREF_CROSS_PROFILE_PICKER, newState == Boolean.TRUE ? 1 : 0)) return false;
             mManager.setCrossProfilePickerEnabled((boolean) newState);
             return true;
         } else if (preference == mPrefBlockContactsSearching) {
+            if (!applyWorkSetting(LocalStorageManager.PREF_BLOCK_CONTACTS_SEARCHING, newState == Boolean.TRUE ? 1 : 0)) return false;
             mManager.setBlockContactsSearchingEnabled((boolean) newState);
             return true;
         } else if (preference == mPrefAutoFreezeService) {
+            if (!applyWorkSetting(LocalStorageManager.PREF_AUTO_FREEZE_SERVICE, newState == Boolean.TRUE ? 1 : 0)) return false;
             mManager.setAutoFreezeServiceEnabled((boolean) newState);
             return true;
         } else if (preference == mPrefAutoFreezeDelay) {
-            mManager.setAutoFreezeDelay(Integer.parseInt((String) newState));
+            int delay = Integer.parseInt((String) newState);
+            if (!applyWorkSetting(LocalStorageManager.PREF_AUTO_FREEZE_DELAY, delay)) return false;
+            mManager.setAutoFreezeDelay(delay);
             updateAutoFreezeDelay();
             return true;
         } else if (preference == mPrefSkipForeground) {
             boolean enabled = (boolean) newState;
             if (!enabled) {
+                if (!applyWorkSetting(LocalStorageManager.PREF_DONT_FREEZE_FOREGROUND, false ? 1 : 0)) return false;
                 mManager.setSkipForegroundEnabled(false);
                 return true;
             }
@@ -280,6 +341,7 @@ public class SettingsFragment extends SettingsPageFragment implements Preference
             if (!hasPermission)
                 return false;
 
+            if (!applyWorkSetting(LocalStorageManager.PREF_DONT_FREEZE_FOREGROUND, true ? 1 : 0)) return false;
             mManager.setSkipForegroundEnabled(true);
             return true;
         } else if (preference == mPrefPaymentStub) {
@@ -288,6 +350,16 @@ public class SettingsFragment extends SettingsPageFragment implements Preference
         } else {
             return false;
         }
+    }
+
+    private boolean applyWorkSetting(String key, int value) {
+        try {
+            if (mServiceWork != null && mServiceWork.applyProfilePreference(key, value)) return true;
+        } catch (RemoteException | SecurityException | IllegalStateException ignored) {
+            // Keep the parent profile's saved preference when the work profile did not accept it.
+        }
+        Toast.makeText(requireContext(), R.string.settings_work_preference_failed, Toast.LENGTH_LONG).show();
+        return false;
     }
 
     private interface CheckPermissionCallback {

@@ -46,10 +46,7 @@ import com.arcturus.haven.util.LocalStorageManager;
 import com.arcturus.haven.util.Utility;
 
 public class SetupWizardActivity extends AppCompatActivity {
-    // RESUME_SETUP should be used when MainActivity detects the provisioning has been
-    // finished by the system, but the Haven inside the profile has never been brought up
-    // due to the user having not clicked on the notification yet (on Android 7 or lower).
-    // TODO: When we remove support for Android 7, get rid of all of these nonsense :)
+    // Resume an existing work profile setup that has not yet been finalized.
     public static final String ACTION_RESUME_SETUP = "com.arcturus.haven.RESUME_SETUP";
     public static final String ACTION_SHIZUKU_SETUP = "com.arcturus.haven.SHIZUKU_SETUP";
     public static final String ACTION_PROFILE_PROVISIONED = "com.arcturus.haven.PROFILE_PROVISIONED";

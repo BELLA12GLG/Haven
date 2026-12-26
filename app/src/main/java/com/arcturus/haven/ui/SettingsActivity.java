@@ -81,7 +81,7 @@ public class SettingsActivity extends AppCompatActivity {
         else if (page instanceof WorkBackgroundFragment) setTitle(R.string.work_background);
         else if (page instanceof WorkProfilePoliciesFragment) setTitle(R.string.work_policy_title);
         else if (page instanceof WorkAppPicker) setTitle(((WorkAppPicker) page).getPageTitle());
-        else setTitle(R.string.settings);
+        else setTitle(R.string.settings_work_profile_title);
     }
 
     void openPage(Fragment fragment) {

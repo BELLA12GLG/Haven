@@ -1,55 +1,37 @@
 package com.arcturus.haven.ui
 
-import android.content.Intent
-import android.content.pm.PackageManager
+import android.content.Context
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
-import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import com.arcturus.haven.R
-import com.arcturus.haven.provisioning.ShizukuAppStop
 import com.arcturus.haven.provisioning.WorkBackgroundPolicy
 import com.arcturus.haven.provisioning.WorkBackgroundService
 import com.arcturus.haven.provisioning.WorkBackgroundStore
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import rikka.shizuku.Shizuku
 
 class WorkBackgroundFragment : SettingsPageFragment() {
     private lateinit var store: WorkBackgroundStore
-    private lateinit var status: Preference
+    private lateinit var status: SwitchPreferenceCompat
     private lateinit var cacheMode: Preference
-    private lateinit var lock: PreferenceCategory
     private lateinit var lockMode: ListPreference
     private lateinit var denyList: Preference
     private lateinit var allowList: Preference
     private lateinit var report: Preference
-    private var awaitingPermission = false
-    private var startAfterPermission = false
-    private val main = Handler(Looper.getMainLooper())
-    private val permission = Shizuku.OnRequestPermissionResultListener { code, granted ->
-        if (code == REQUEST) main.post {
-            if (awaitingPermission && view != null) {
-                awaitingPermission = false
-                if (granted == PackageManager.PERMISSION_GRANTED) {
-                    if (isResumed) startMonitoring() else startAfterPermission = true
-                } else {
-                    unavailable()
-                }
-            }
-        }
-    }
+    override val highlightFirstPreference = true
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         store = WorkBackgroundStore(requireContext())
         preferenceScreen = preferenceManager.createPreferenceScreen(requireContext()).apply {
-            status = row(R.string.work_background_start) { toggleMonitoring() }
+            status = SwitchPreferenceCompat(context).apply {
+                key = "work_background_monitor"
+                isPersistent = false
+                setTitle(R.string.work_background_monitor)
+            }
             addPreference(status)
             val rules = PreferenceCategory(context).apply { setTitle(R.string.work_background_rules) }
             addPreference(rules)
@@ -73,7 +55,7 @@ class WorkBackgroundFragment : SettingsPageFragment() {
                     true
                 }
             })
-            lock = PreferenceCategory(context).apply { setTitle(R.string.work_background_lock) }
+            val lock = PreferenceCategory(context).apply { setTitle(R.string.work_background_lock) }
             addPreference(lock)
             lock.addPreference(SwitchPreferenceCompat(context).apply {
                 isPersistent = false
@@ -82,7 +64,6 @@ class WorkBackgroundFragment : SettingsPageFragment() {
                 isChecked = store.lock
                 setOnPreferenceChangeListener { _, newValue ->
                     store.preferences.edit { putBoolean("lock", newValue as Boolean) }
-                    refreshLock()
                     true
                 }
             })
@@ -95,9 +76,22 @@ class WorkBackgroundFragment : SettingsPageFragment() {
                 value = if (store.all) "all" else "deny"
                 summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
                 setOnPreferenceChangeListener { _, newValue ->
-                    store.preferences.edit { putBoolean("all", newValue == "all") }
-                    refreshLock()
-                    true
+                    if (newValue == "all" && !store.all) {
+                        MaterialAlertDialogBuilder(requireContext())
+                            .setTitle(R.string.work_background_all_except)
+                            .setMessage(R.string.work_background_confirm_all)
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .setPositiveButton(R.string.work_background_apply_scope) { _, _ ->
+                                store.preferences.edit { putBoolean("all", true) }
+                                lockMode.value = "all"
+                                refreshLists()
+                            }.show()
+                        false
+                    } else {
+                        store.preferences.edit { putBoolean("all", newValue == "all") }
+                        refreshLists()
+                        true
+                    }
                 }
             }
             lock.addPreference(lockMode)
@@ -105,8 +99,8 @@ class WorkBackgroundFragment : SettingsPageFragment() {
                 .apply { key = "allow"; summary = count(store.allow.size) }
             denyList = row(R.string.work_background_deny) { pick(R.string.work_background_deny, "deny", store.deny) }
                 .apply { key = "deny"; summary = count(store.deny.size) }
-            lock.addPreference(allowList)
             lock.addPreference(denyList)
+            lock.addPreference(allowList)
             report = Preference(context).apply {
                 setTitle(R.string.work_background_last_result)
                 isSelectable = false
@@ -124,15 +118,17 @@ class WorkBackgroundFragment : SettingsPageFragment() {
             }
             val selection = WorkAppPicker.applyChanges(result, current)
             store.preferences.edit { putStringSet(key, selection) }
-            findPreference<Preference>(key)?.summary = count(selection.size)
+            refreshLists()
         }
-        refreshLock()
+        refreshLists()
         refreshStatus(WorkBackgroundService.state.value)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        WorkMonitoringControl.bind(this, status)
         WorkBackgroundService.state.observe(viewLifecycleOwner, ::refreshStatus)
+        if (arguments?.getBoolean(FOCUS_SCOPE) == true) scrollToPreference("work_background_scope")
         WorkBackgroundService.result.observe(viewLifecycleOwner) { result ->
             report.isVisible = result != null
             report.summary = result?.let {
@@ -140,81 +136,26 @@ class WorkBackgroundFragment : SettingsPageFragment() {
                 else getString(R.string.work_background_result, it.applied, it.candidates)
             }
         }
-        Shizuku.addRequestPermissionResultListener(permission)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (startAfterPermission) {
-            startAfterPermission = false
-            startMonitoring()
-        }
-    }
-
-    override fun onDestroyView() {
-        Shizuku.removeRequestPermissionResultListener(permission)
-        awaitingPermission = false
-        startAfterPermission = false
-        super.onDestroyView()
     }
 
     private fun refreshStatus(current: WorkBackgroundService.Status?) {
-        val message = current?.message ?: R.string.work_background_inactive
-        val running = message !in setOf(R.string.work_background_inactive, R.string.work_background_unavailable)
-        status.setTitle(if (running) R.string.work_background_stop else R.string.work_background_start)
-        status.setSummary(message)
+        val message = current?.message
         val cacheAvailable = ((current?.capabilities ?: 0) and WorkBackgroundPolicy.CACHE) != 0
         cacheMode.setSummary(when {
             !store.cache -> R.string.work_background_force_stop
-            running && message != R.string.work_background_connecting && !cacheAvailable ->
+            current?.running == true && message != R.string.work_background_connecting && !cacheAvailable ->
                 R.string.work_background_cache_unavailable
             else -> R.string.work_background_cache
         })
     }
 
-    private fun refreshLock() {
-        lockMode.isEnabled = store.lock
-        allowList.isEnabled = store.lock
-        denyList.isEnabled = store.lock && !store.all
-    }
-
-    private fun toggleMonitoring() {
-        if (awaitingPermission) return
-        val state = WorkBackgroundService.state.value?.message
-        if (state != null && state != R.string.work_background_inactive && state != R.string.work_background_unavailable) {
-            store.preferences.edit { putBoolean("enabled", false) }
-            requireContext().stopService(Intent(requireContext(), WorkBackgroundService::class.java))
-        } else if (ShizukuAppStop.isAvailable()) {
-            startMonitoring()
-        } else {
-            val requested = runCatching {
-                check(Shizuku.pingBinder() && Shizuku.getVersion() >= 13 && Shizuku.getUid() == 2000)
-                awaitingPermission = true
-                Shizuku.requestPermission(REQUEST)
-            }
-            if (requested.isFailure) {
-                awaitingPermission = false
-                unavailable()
-            }
-        }
-    }
-
-    private fun startMonitoring() {
-        val context = requireContext()
-        if (!ShizukuAppStop.isAvailable()) {
-            unavailable()
-            return
-        }
-        store.preferences.edit { putBoolean("enabled", true) }
-        val started = runCatching {
-            ContextCompat.startForegroundService(context, Intent(context, WorkBackgroundService::class.java))
-        }
-        if (started.isSuccess) {
-            WorkBackgroundService.state.value = WorkBackgroundService.Status(R.string.work_background_connecting)
-        } else {
-            store.preferences.edit { putBoolean("enabled", false) }
-            unavailable()
-        }
+    private fun refreshLists() {
+        val protected = store.background.intersect(store.allow).size
+        findPreference<Preference>("background")?.summary = if (protected == 0) count(store.background.size)
+            else getString(R.string.work_background_targets_protected, store.background.size, protected)
+        allowList.summary = getString(R.string.work_background_allow_summary, store.allow.size)
+        denyList.summary = if (store.all) getString(R.string.work_background_deny_inactive, store.deny.size)
+            else count(store.deny.size)
     }
 
     private fun chooseAction() {
@@ -231,8 +172,14 @@ class WorkBackgroundFragment : SettingsPageFragment() {
     }
 
     private fun pick(title: Int, key: String, selected: Set<String>) {
+        val saveLabel = when (key) {
+            "allow" -> getString(R.string.work_background_save_allow)
+            "deny" -> getString(R.string.work_background_save_deny)
+            else -> null
+        }
         (requireActivity() as SettingsActivity).openPage(
-            WorkAppPicker.create(PICK_WORK_APPS, key, getString(title), selected),
+            WorkAppPicker.create(PICK_WORK_APPS, key, getString(R.string.freeze_group_apps),
+                selected, getString(title), saveLabel, automationOnly = true),
         )
     }
 
@@ -243,12 +190,18 @@ class WorkBackgroundFragment : SettingsPageFragment() {
 
     private fun count(number: Int) = getString(R.string.freeze_group_app_count, number)
 
-    private fun unavailable() {
-        Toast.makeText(requireContext(), R.string.work_background_unavailable, Toast.LENGTH_LONG).show()
-    }
+    companion object {
+        private const val FOCUS_SCOPE = "focus_scope"
+        private const val PICK_WORK_APPS = "background_app_selection"
 
-    private companion object {
-        const val REQUEST = 7391
-        const val PICK_WORK_APPS = "background_app_selection"
+        @JvmStatic
+        fun getCleanupScopeSummary(context: Context): Int =
+            if (WorkBackgroundStore(context).all) R.string.work_background_all_except
+            else R.string.work_background_deny_only
+
+        @JvmStatic
+        fun forCleanupScope() = WorkBackgroundFragment().apply {
+            arguments = Bundle().apply { putBoolean(FOCUS_SCOPE, true) }
+        }
     }
 }

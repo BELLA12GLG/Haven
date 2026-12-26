@@ -58,7 +58,9 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/md_theme_surfaceContainer"
+        android:layout_marginHorizontal="@dimen/settings_page_spacing"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/work_app_picker_footer"
         android:orientation="vertical"
         android:paddingHorizontal="@dimen/settings_page_spacing"
         android:paddingVertical="8dp">
@@ -69,20 +71,20 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/work_app_picker_count"
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/work_app_picker_select_visible"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:accessibilityLiveRegion="polite"
-                android:textAppearance="@style/TextAppearance.Material3.LabelLarge" />
+                android:minHeight="48dp"
+                android:text="@string/freeze_group_select_visible" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/work_app_picker_select_visible"
-                style="@style/Widget.Material3.Button.TextButton"
+            <TextView
+                android:id="@+id/work_app_picker_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/freeze_group_select_visible" />
+                android:accessibilityLiveRegion="polite"
+                android:textAppearance="@style/TextAppearance.Material3.LabelLarge" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton

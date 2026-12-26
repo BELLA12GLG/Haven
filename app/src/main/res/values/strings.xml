@@ -308,7 +308,6 @@
     <string name="work_app_picker_loading">Loading work apps…</string>
     <string name="work_app_picker_empty">No work apps to select.</string>
     <string name="work_app_picker_no_matches">No matching apps.</string>
-    <string name="work_app_picker_clear_visible">Clear visible</string>
     <string name="work_app_picker_count">%1$d selected</string>
     <string name="work_app_picker_save">Save selection</string>
     <string name="work_app_picker_unavailable_app">Saved app unavailable</string>
@@ -316,7 +315,6 @@
     <string name="work_background">Background management</string>
     <string name="work_background_rules">Background rules</string>
     <string name="work_background_apps">Target apps</string>
-    <string name="work_background_start">Start monitoring</string>
     <string name="work_background_stop">Stop monitoring</string>
     <string name="work_background_connecting">Connecting to Shizuku…</string>
     <string name="work_background_active">Work profile rules are active.</string>
@@ -341,4 +339,14 @@
     <string name="settings_system_page_unavailable">This system settings page is unavailable.</string>
     <string name="settings_freeze_groups_summary">Choose which work apps to freeze together.</string>
     <string name="settings_work_background_summary">Manage background activity and lock screen cleanup.</string>
+    <string name="settings_work_profile_title">Work profile settings</string>
+    <string name="work_background_monitor">Background monitoring</string>
+    <string name="work_background_apply_scope">Save cleanup scope</string>
+    <string name="work_background_confirm_all">When the screen locks, Haven can stop eligible work apps outside the allowlist. Add apps you want to keep before using this scope.</string>
+    <string name="work_background_targets_protected">%1$d selected · %2$d protected by allowlist</string>
+    <string name="work_background_allow_summary">%1$d apps · excluded from background actions and lock cleanup</string>
+    <string name="work_background_deny_inactive">%1$d apps · used in denylist-only mode</string>
+    <string name="work_background_save_deny">Save denylist</string>
+    <string name="work_background_save_allow">Save allowlist</string>
+    <string name="settings_work_preference_failed">The work profile could not apply this setting. Check that it is running and up to date.</string>
 </resources>

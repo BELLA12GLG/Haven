@@ -37,6 +37,7 @@ internal class WorkBackgroundStore(context: Context) {
     val lock get() = preferences.getBoolean("lock", false)
     val all get() = preferences.getBoolean("all", false)
     val background get() = names("background")
+    val backgroundTargets get() = WorkBackgroundPolicy.backgroundTargets(background, allow)
     val allow get() = names("allow")
     val deny get() = names("deny")
 
@@ -83,7 +84,7 @@ class WorkBackgroundService : Service() {
     }
     private val death = Shizuku.OnBinderDeadListener { main.post { if (active) fail() } }
     private val updatePackages = Runnable {
-        if (active && store.background.isNotEmpty()) observe()
+        if (active && store.backgroundTargets.isNotEmpty()) observe()
     }
     private val packagesChanged = object : LauncherApps.Callback() {
         private fun refresh(user: UserHandle) {
@@ -106,9 +107,12 @@ class WorkBackgroundService : Service() {
             return@OnSharedPreferenceChangeListener
         }
         when (key) {
-            "background" -> if (store.background != watched) observe()
+            "background", "allow" -> {
+                if (key == "allow") stopLockCheck()
+                if (store.backgroundTargets != watched) observe()
+            }
             "cache", "delay" -> reschedulePending()
-            "lock", "all", "allow", "deny" -> stopLockCheck()
+            "lock", "all", "deny" -> stopLockCheck()
         }
     }
     private val screen = object : BroadcastReceiver() {
@@ -116,6 +120,10 @@ class WorkBackgroundService : Service() {
             clearBackgroundActions()
             stopLockCheck()
             if (intent.action != Intent.ACTION_SCREEN_OFF || !active || !store.lock) return
+            if (!store.all && (store.deny - store.allow).isEmpty()) {
+                result.value = Result(0, 0)
+                return
+            }
             lockDeadline = SystemClock.elapsedRealtime() + LOCK_TIMEOUT
             lockWake = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Haven:WorkLock").apply {
                 acquire(LOCK_TIMEOUT)
@@ -228,7 +236,7 @@ class WorkBackgroundService : Service() {
         if (capabilities and WorkBackgroundPolicy.STOP == 0) return
         clearBackgroundActions()
         watchReady = false
-        val targets = store.background
+        val targets = store.backgroundTargets
         watched = targets
         main.removeCallbacks(watchTimeout)
         val watchSupported = capabilities and WorkBackgroundPolicy.WATCH != 0
@@ -285,7 +293,7 @@ class WorkBackgroundService : Service() {
 
     private fun schedule(name: String, ticket: Long) {
         scheduled.remove(name)?.let(main::removeCallbacks)
-        if (ticket == 0L || !power.isInteractive || keyguard.isKeyguardLocked || name !in store.background) {
+        if (ticket == 0L || !power.isInteractive || keyguard.isKeyguardLocked || name !in store.backgroundTargets) {
             tickets.remove(name)
             return
         }
@@ -304,7 +312,7 @@ class WorkBackgroundService : Service() {
                 try {
                     val guard = object : IWorkActionGuard.Stub() {
                         override fun canApply() = tickets[name] == ticket && backgroundRevision == revision &&
-                            valid(service) && name in store.background && store.cache == cache &&
+                            valid(service) && name in store.backgroundTargets && store.cache == cache &&
                             store.delay == delay && power.isInteractive && !keyguard.isKeyguardLocked
                     }
                     if (guard.canApply()) {
@@ -346,6 +354,7 @@ class WorkBackgroundService : Service() {
 
     private fun fail() {
         active = false
+        store.preferences.edit { putBoolean("enabled", false) }
         state.value = Status(R.string.work_background_unavailable)
         stopSelf()
     }
@@ -377,7 +386,9 @@ class WorkBackgroundService : Service() {
         }
     }
 
-    internal data class Status(val message: Int, val capabilities: Int = 0)
+    internal data class Status(val message: Int, val capabilities: Int = 0) {
+        val running get() = message != R.string.work_background_inactive && message != R.string.work_background_unavailable
+    }
     internal data class Result(val applied: Int, val candidates: Int)
 
     companion object {

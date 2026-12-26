@@ -2400,7 +2400,20 @@ class HomeActivity : ComponentActivity() {
                 try {
                     workService.getApps(object : IGetAppsCallback.Stub() {
                         override fun callback(appsList: MutableList<ApplicationInfoWrapper>?) {
-                            val list = appsList.orEmpty()
+                            if (appsList == null) {
+                                runOnUiThread {
+                                    if (!isFinishing && !isDestroyed && drawerShowingWorkAppsPage &&
+                                        request == workProfileAppsLoadVersion) {
+                                        workProfileAppsState = if (vaultItems.isEmpty()) WorkProfileAppLoadState.UNAVAILABLE
+                                            else WorkProfileAppLoadState.READY
+                                        renderVaultHeader()
+                                        renderDrawerApps(drawerSearch.text?.toString().orEmpty())
+                                        toast(getString(R.string.work_service_unavailable))
+                                    }
+                                }
+                                return
+                            }
+                            val list = appsList
                             val widgets = runCatching { workService.crossProfileWidgetProviders }.getOrDefault(emptyList()).toMutableSet()
                             val crossPkgs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                 runCatching { workService.crossProfilePackages }.getOrDefault(emptyList()).toMutableSet()
@@ -4647,23 +4660,29 @@ class HomeActivity : ComponentActivity() {
     }
 
     private fun toggleAutoFreeze(item: VaultAppItem) {
-        val currently = FreezeGroups.enabledPackages().contains(item.packageName)
-        if (currently) {
-            FreezeGroups.removeApp(item.packageName, onlyEnabled = true)
+        if (item.packageName in FreezeGroups.enabledPackages()) {
             withHavenProfileSession("op_auto_freeze", getString(R.string.work_service_unavailable)) { work, _ ->
                 try {
                     work.cancelPendingAutoFreeze(listOf(item.packageName))
+                    FreezeGroups.removeApp(item.packageName, onlyEnabled = true)
+                    refreshAutoFreezeSelection(item, false)
                 } catch (_: RemoteException) {
+                    toast(getString(R.string.work_service_unavailable))
+                } catch (_: SecurityException) {
                     toast(getString(R.string.work_service_unavailable))
                 }
             }
         } else {
             FreezeGroups.addApp(item.packageName)
+            refreshAutoFreezeSelection(item, true)
         }
-        vaultItems = vaultItems.map { if (it.packageName == item.packageName) it.copy(isAutoFreeze = !currently) else it }
+    }
+
+    private fun refreshAutoFreezeSelection(item: VaultAppItem, enabled: Boolean) {
+        vaultItems = vaultItems.map { if (it.packageName == item.packageName) it.copy(isAutoFreeze = enabled) else it }
         renderVaultHeader()
         renderDrawerApps(drawerSearch.text?.toString().orEmpty())
-        toast(if (!currently) "${item.label} added to Auto-Freeze" else "${item.label} removed from Auto-Freeze")
+        toast(if (enabled) "${item.label} added to Auto-Freeze" else "${item.label} removed from Auto-Freeze")
     }
 
     private fun toggleCrossProfileWidget(item: VaultAppItem) {

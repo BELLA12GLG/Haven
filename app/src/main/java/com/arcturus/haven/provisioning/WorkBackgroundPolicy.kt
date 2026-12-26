@@ -16,6 +16,12 @@ internal object WorkBackgroundPolicy {
         "BOUND_FOREGROUND_SERVICE", "IMPORTANT_FOREGROUND", "IMPORTANT_BACKGROUND",
         "TRANSIENT_BACKGROUND")
 
+    @JvmStatic
+    fun isAutomationPackage(name: String, uid: Int): Boolean =
+        packageName.matches(name) && uid % UID_RANGE in 10_000..19_999
+
+    fun backgroundTargets(selected: Set<String>, allow: Set<String>): Set<String> = selected - allow
+
     fun targets(installed: Set<String>, allow: Set<String>, deny: Set<String>, all: Boolean): Set<String> =
         (if (all) installed else installed.intersect(deny)) - allow
 
@@ -33,7 +39,7 @@ internal object WorkBackgroundPolicy {
         check(haven in byName && byName.size == installed.size)
         val uidCounts = installed.groupingBy { it.second }.eachCount()
         return parse(thirdParty).filter { (name, uid) ->
-            name != haven && packageName.matches(name) && uid % UID_RANGE in 10_000..19_999 &&
+            name != haven && isAutomationPackage(name, uid) &&
                 uid == byName[name] && uidCounts[uid] == 1
         }.toMap()
     }

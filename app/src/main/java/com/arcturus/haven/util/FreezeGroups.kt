@@ -65,8 +65,13 @@ object FreezeGroups {
     fun create(name: String) = save(read() + Group(UUID.randomUUID().toString(), name, true, emptySet()))
 
     @Synchronized
-    fun update(id: String, transform: (Group) -> Group?) {
-        save(read().mapNotNull { if (it.id == id) transform(it) else it })
+    fun update(id: String, beforeSave: (Set<String>) -> Boolean, transform: (Group) -> Group?): Boolean {
+        val original = read()
+        val updated = original.mapNotNull { if (it.id == id) transform(it) else it }
+        val removed = enabledPackages(original) - enabledPackages(updated)
+        if (removed.isNotEmpty() && !beforeSave(removed)) return false
+        if (original != updated) save(updated)
+        return true
     }
 
     private fun save(groups: List<Group>) {

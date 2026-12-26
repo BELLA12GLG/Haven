@@ -4,9 +4,11 @@ import android.app.Application;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.os.Bundle;
 
+import com.arcturus.haven.services.FreezeService;
 import com.arcturus.haven.services.PaymentStubService;
-import com.arcturus.haven.ui.DummyActivity;
+
 
 public class SettingsManager {
     private static SettingsManager sInstance = null;
@@ -26,29 +28,62 @@ public class SettingsManager {
         mContext = application;
     }
 
-    private void syncSettingsToProfileBool(String name, boolean value) {
-        Intent intent = new Intent(DummyActivity.SYNCHRONIZE_PREFERENCE);
-        intent.putExtra("name", name);
-        intent.putExtra("boolean", value);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        sendProfilePreference(intent);
-    }
-
-    private void syncSettingsToProfileInt(String name, int value) {
-        Intent intent = new Intent(DummyActivity.SYNCHRONIZE_PREFERENCE);
-        intent.putExtra("name", name);
-        intent.putExtra("int", value);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        sendProfilePreference(intent);
-    }
-
-    private void sendProfilePreference(Intent intent) {
-        try {
-            Utility.transferIntentToProfile(mContext, intent);
-            mContext.startActivity(intent);
-        } catch (IllegalStateException | SecurityException | android.content.ActivityNotFoundException e) {
-            android.util.Log.w("Haven", "Work profile could not receive the preference update", e);
+    public synchronized boolean applyWorkProfilePreference(String name, int value) {
+        if (!Utility.isHavenManagedProfile(mContext)) return false;
+        if (LocalStorageManager.PREF_AUTO_FREEZE_DELAY.equals(name)) {
+            if (value != 0 && value != 60 && value != 120 && value != 300) return false;
+            mStorage.setInt(name, value);
+            return true;
         }
+        if (name == null || (value != 0 && value != 1)) return false;
+        boolean enabled = value == 1;
+        switch (name) {
+            case LocalStorageManager.PREF_AUTO_FREEZE_SERVICE:
+                mStorage.setBoolean(name, enabled);
+                if (!enabled) {
+                    FreezeService.clearQueue();
+                    mContext.stopService(new Intent(mContext, FreezeService.class));
+                }
+                return true;
+            case LocalStorageManager.PREF_DONT_FREEZE_FOREGROUND:
+                mStorage.setBoolean(name, enabled);
+                return true;
+            case LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER:
+            case LocalStorageManager.PREF_CROSS_PROFILE_PICKER:
+            case LocalStorageManager.PREF_BLOCK_CONTACTS_SEARCHING:
+                boolean previous = mStorage.getBoolean(name);
+                mStorage.setBoolean(name, enabled);
+                try {
+                    applyProfileSharing(name);
+                    return true;
+                } catch (RuntimeException rejected) {
+                    mStorage.setBoolean(name, previous);
+                    try {
+                        applyProfileSharing(name);
+                    } catch (RuntimeException rollbackFailed) {
+                        android.util.Log.w("Haven", "Could not restore work profile sharing policy", rollbackFailed);
+                    }
+                    return false;
+                }
+            default:
+                return false;
+        }
+    }
+
+    public synchronized Bundle workProfilePreferences() {
+        Bundle snapshot = new Bundle();
+        snapshot.putBoolean(LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER, getCrossProfileFileChooserEnabled());
+        snapshot.putBoolean(LocalStorageManager.PREF_CROSS_PROFILE_PICKER, getCrossProfilePickerEnabled());
+        snapshot.putBoolean(LocalStorageManager.PREF_BLOCK_CONTACTS_SEARCHING, getBlockContactsSearchingEnabled());
+        snapshot.putBoolean(LocalStorageManager.PREF_AUTO_FREEZE_SERVICE, getAutoFreezeServiceEnabled());
+        snapshot.putBoolean(LocalStorageManager.PREF_DONT_FREEZE_FOREGROUND, getSkipForegroundEnabled());
+        snapshot.putInt(LocalStorageManager.PREF_AUTO_FREEZE_DELAY, getAutoFreezeDelay());
+        return snapshot;
+    }
+
+    private void applyProfileSharing(String name) {
+        if (LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER.equals(name)) applyCrossProfileFileChooser();
+        else Utility.enforceWorkProfilePolicies(mContext);
     }
 
     // Enforce all settings
@@ -70,7 +105,6 @@ public class SettingsManager {
     public void setCrossProfileFileChooserEnabled(boolean enabled) {
         mStorage.setBoolean(LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER, enabled);
         applyCrossProfileFileChooser();
-        syncSettingsToProfileBool(LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER, enabled);
     }
 
     // Get the enabled state of the cross profile file chooser
@@ -80,7 +114,6 @@ public class SettingsManager {
 
     public void setCrossProfilePickerEnabled(boolean enabled) {
         mStorage.setBoolean(LocalStorageManager.PREF_CROSS_PROFILE_PICKER, enabled);
-        syncSettingsToProfileBool(LocalStorageManager.PREF_CROSS_PROFILE_PICKER, enabled);
     }
 
     public boolean getCrossProfilePickerEnabled() {
@@ -90,7 +123,6 @@ public class SettingsManager {
     // Set the blocked state of cross-profile contacts searching
     public void setBlockContactsSearchingEnabled(boolean enabled) {
         mStorage.setBoolean(LocalStorageManager.PREF_BLOCK_CONTACTS_SEARCHING, enabled);
-        syncSettingsToProfileBool(LocalStorageManager.PREF_BLOCK_CONTACTS_SEARCHING, enabled);
     }
 
     // Get the blocked state of cross-profile contacts searching
@@ -101,7 +133,6 @@ public class SettingsManager {
     // Set the enabled state of the auto freeze service
     public void setAutoFreezeServiceEnabled(boolean enabled) {
         mStorage.setBoolean(LocalStorageManager.PREF_AUTO_FREEZE_SERVICE, enabled);
-        syncSettingsToProfileBool(LocalStorageManager.PREF_AUTO_FREEZE_SERVICE, enabled);
     }
 
     public boolean getAutoFreezeServiceEnabled() {
@@ -111,7 +142,6 @@ public class SettingsManager {
     // Set the delay for auto freeze service (in seconds)
     public void setAutoFreezeDelay(int seconds) {
         mStorage.setInt(LocalStorageManager.PREF_AUTO_FREEZE_DELAY, seconds);
-        syncSettingsToProfileInt(LocalStorageManager.PREF_AUTO_FREEZE_DELAY, seconds);
     }
 
     // Get the delay for auto freeze service
@@ -127,7 +157,6 @@ public class SettingsManager {
     // Set the enabled state of "skip foreground"
     public void setSkipForegroundEnabled(boolean enabled) {
         mStorage.setBoolean(LocalStorageManager.PREF_DONT_FREEZE_FOREGROUND, enabled);
-        syncSettingsToProfileBool(LocalStorageManager.PREF_DONT_FREEZE_FOREGROUND, enabled);
     }
 
     // Get the enabled state of "skip foreground"

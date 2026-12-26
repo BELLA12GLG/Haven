@@ -16,6 +16,22 @@ class WorkBackgroundPolicyTest {
     }
 
     @Test
+    fun allowlistOverridesAnExplicitBackgroundTarget() {
+        val selected = setOf("com.example.work", "com.example.mail")
+        val allow = setOf("com.example.mail", "com.example.other")
+        assertEquals(setOf("com.example.work"), WorkBackgroundPolicy.backgroundTargets(selected, allow))
+        assertEquals(emptySet<String>(), WorkBackgroundPolicy.backgroundTargets(selected, selected))
+        assertEquals(selected, WorkBackgroundPolicy.backgroundTargets(selected, emptySet()))
+    }
+
+    @Test
+    fun automationEligibilityRejectsSystemUidsAndInvalidPackageNames() {
+        assertTrue(WorkBackgroundPolicy.isAutomationPackage("com.example.work", 1010010))
+        assertFalse(WorkBackgroundPolicy.isAutomationPackage("com.example.system", 1001000))
+        assertFalse(WorkBackgroundPolicy.isAutomationPackage("com.example.bad-name", 1010010))
+    }
+
+    @Test
     fun visibleTransitionArmsOneTicketAndReturningClearsIt() {
         val transition = WorkBackgroundPolicy.Transition()
         var sequence = 0L

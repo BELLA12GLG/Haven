@@ -28,6 +28,7 @@ import com.arcturus.haven.services.ILoadIconCallback
 import com.arcturus.haven.util.ApplicationInfoWrapper
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.checkbox.MaterialCheckBox
 
 class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
     val pageTitle: String get() = requireArguments().getString(TITLE).orEmpty()
@@ -52,8 +53,9 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
         val status = view.findViewById<TextView>(R.id.work_app_picker_status)
         val count = view.findViewById<TextView>(R.id.work_app_picker_count)
         val group = view.findViewById<TextView>(R.id.work_app_picker_group)
-        val toggle = view.findViewById<MaterialButton>(R.id.work_app_picker_select_visible)
+        val toggle = view.findViewById<MaterialCheckBox>(R.id.work_app_picker_select_visible)
         val save = view.findViewById<MaterialButton>(R.id.work_app_picker_save)
+        save.text = requireArguments().getString(SAVE_LABEL) ?: getString(R.string.work_app_picker_save)
         val list = view.findViewById<RecyclerView>(R.id.work_app_picker_list)
         val service = SettingsActivity.workService(requireActivity().intent)
         val title = requireArguments().getString(GROUP)
@@ -72,9 +74,12 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
             }
             adapter.submitList(visible.map { Row(it, it.packageName in selection) })
             count.text = getString(R.string.work_app_picker_count, selection.size)
-            toggle.setText(if (visible.isNotEmpty() && visible.all { it.packageName in selection }) {
-                R.string.work_app_picker_clear_visible
-            } else R.string.freeze_group_select_visible)
+            val checkedCount = visible.count { it.packageName in selection }
+            toggle.checkedState = when {
+                checkedCount == 0 -> MaterialCheckBox.STATE_UNCHECKED
+                checkedCount == visible.size -> MaterialCheckBox.STATE_CHECKED
+                else -> MaterialCheckBox.STATE_INDETERMINATE
+            }
             toggle.isEnabled = visible.isNotEmpty()
             save.isEnabled = message == 0
             status.isVisible = visible.isEmpty()
@@ -130,7 +135,7 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
             return
         }
         try {
-            service.getApps(object : IGetAppsCallback.Stub() {
+            val callback = object : IGetAppsCallback.Stub() {
                 override fun callback(result: MutableList<ApplicationInfoWrapper>?) {
                     main.post {
                         if (this@WorkAppPicker.view !== view) return@post
@@ -155,7 +160,9 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
                         render()
                     }
                 }
-            }, false)
+            }
+            if (requireArguments().getBoolean(AUTOMATION_ONLY)) service.getWorkAutomationApps(callback)
+            else service.getApps(callback, false)
         } catch (_: RemoteException) {
             main.removeCallbacks(timeout)
             timeout.run()
@@ -249,6 +256,8 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
         internal const val TARGET = "target"
         private const val TITLE = "title"
         private const val GROUP = "group"
+        private const val SAVE_LABEL = "saveLabel"
+        private const val AUTOMATION_ONLY = "automationOnly"
         private const val RESULT_KEY = "result_key"
         private const val INITIAL = "initial"
         private const val SELECTION = "selection"
@@ -256,13 +265,16 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
         private const val REMOVED = "removed"
 
         internal fun create(resultKey: String, target: String, title: String,
-                            selected: Set<String>, group: String? = null) = WorkAppPicker().apply {
+                            selected: Set<String>, group: String? = null, saveLabel: String? = null,
+                            automationOnly: Boolean = false) = WorkAppPicker().apply {
             arguments = Bundle().apply {
                 putString(RESULT_KEY, resultKey)
                 putString(TARGET, target)
                 putString(TITLE, title)
                 putStringArrayList(INITIAL, ArrayList(selected))
                 putString(GROUP, group)
+                putString(SAVE_LABEL, saveLabel)
+                putBoolean(AUTOMATION_ONLY, automationOnly)
             }
         }
 

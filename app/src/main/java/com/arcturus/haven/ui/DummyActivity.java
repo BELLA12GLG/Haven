@@ -722,28 +722,11 @@ public class DummyActivity extends ComponentActivity {
         }
         Intent request = getIntent();
         String name = request.getStringExtra("name");
-        LocalStorageManager storage = LocalStorageManager.getInstance();
         if (LocalStorageManager.PREF_AUTO_FREEZE_DELAY.equals(name) && request.hasExtra("int")) {
-            int delay = request.getIntExtra("int", -1);
-            if (delay == 0 || delay == 60 || delay == 120 || delay == 300) storage.setInt(name, delay);
+            SettingsManager.getInstance().applyWorkProfilePreference(name, request.getIntExtra("int", -1));
         } else if (request.hasExtra("boolean")) {
-            boolean enabled = request.getBooleanExtra("boolean", false);
-            if (LocalStorageManager.PREF_DONT_FREEZE_FOREGROUND.equals(name)) {
-                storage.setBoolean(name, enabled);
-            } else if (LocalStorageManager.PREF_AUTO_FREEZE_SERVICE.equals(name)) {
-                storage.setBoolean(name, enabled);
-                if (!enabled) {
-                    FreezeService.clearQueue();
-                    stopService(new Intent(this, FreezeService.class));
-                }
-            } else if (LocalStorageManager.PREF_CROSS_PROFILE_FILE_CHOOSER.equals(name)) {
-                storage.setBoolean(name, enabled);
-                SettingsManager.getInstance().applyCrossProfileFileChooser();
-            } else if (LocalStorageManager.PREF_CROSS_PROFILE_PICKER.equals(name)
-                    || LocalStorageManager.PREF_BLOCK_CONTACTS_SEARCHING.equals(name)) {
-                storage.setBoolean(name, enabled);
-                Utility.enforceWorkProfilePolicies(this);
-            }
+            SettingsManager.getInstance().applyWorkProfilePreference(name,
+                    request.getBooleanExtra("boolean", false) ? 1 : 0);
         }
         finish();
     }

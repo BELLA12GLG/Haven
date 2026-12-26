@@ -18,9 +18,7 @@ class FreezeGroupsFragment : SettingsPageFragment() {
         render()
         parentFragmentManager.setFragmentResultListener(PICK_GROUP_APPS, this) { _, result ->
             val id = result.getString(WorkAppPicker.TARGET) ?: return@setFragmentResultListener
-            mutate {
-                FreezeGroups.update(id) { it.copy(packages = WorkAppPicker.applyChanges(result, it.packages)) }
-            }
+            updateGroup(id) { it.copy(packages = WorkAppPicker.applyChanges(result, it.packages)) }
         }
     }
 
@@ -38,8 +36,7 @@ class FreezeGroupsFragment : SettingsPageFragment() {
                     setTitle(R.string.freeze_group_enabled)
                     isChecked = group.enabled
                     setOnPreferenceChangeListener { _, enabled ->
-                        mutate(redraw = false) { FreezeGroups.update(group.id) { it.copy(enabled = enabled as Boolean) } }
-                        true
+                        updateGroup(group.id, redraw = false) { it.copy(enabled = enabled as Boolean) }
                     }
                 })
                 section.addPreference(Preference(context).apply {
@@ -57,21 +54,27 @@ class FreezeGroupsFragment : SettingsPageFragment() {
 
     private fun label(group: FreezeGroups.Group) = group.name ?: getString(R.string.freeze_group_default)
 
-    private fun mutate(redraw: Boolean = true, update: () -> Unit) {
-        val before = FreezeGroups.enabledPackages()
-        update()
-        val removed = before - FreezeGroups.enabledPackages()
+    private fun updateGroup(id: String, redraw: Boolean = true,
+                            transform: (FreezeGroups.Group) -> FreezeGroups.Group?): Boolean {
+        val saved = FreezeGroups.update(id, ::cancelRemoved, transform)
+        if (saved && redraw) render()
+        return saved
+    }
+
+    private fun cancelRemoved(removed: Set<String>): Boolean {
         val service = work
-        if (removed.isNotEmpty() && service != null) {
+        if (service != null) {
             try {
                 service.cancelPendingAutoFreeze(removed.toList())
+                return true
             } catch (_: RemoteException) {
-                Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show()
+                // A paused profile cannot acknowledge the cancellation.
             } catch (_: SecurityException) {
-                Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show()
+                // Leave the current group intact if the work profile rejects the call.
             }
         }
-        if (redraw) render()
+        Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show()
+        return false
     }
 
     private fun editName(group: FreezeGroups.Group?) {
@@ -89,9 +92,11 @@ class FreezeGroupsFragment : SettingsPageFragment() {
                 if (name.isBlank() || name.length > 60) {
                     input.error = getString(R.string.freeze_group_name_length)
                 } else {
-                    mutate {
-                        if (group == null) FreezeGroups.create(name)
-                        else FreezeGroups.update(group.id) { it.copy(name = name) }
+                    if (group == null) {
+                        FreezeGroups.create(name)
+                        render()
+                    } else {
+                        updateGroup(group.id) { it.copy(name = name) }
                     }
                     dialog.dismiss()
                 }
@@ -110,7 +115,7 @@ class FreezeGroupsFragment : SettingsPageFragment() {
                         .setMessage(getString(R.string.freeze_group_delete_message, label(group)))
                         .setNegativeButton(android.R.string.cancel, null)
                         .setPositiveButton(android.R.string.ok) { _, _ ->
-                            mutate { FreezeGroups.update(group.id) { null } }
+                            updateGroup(group.id) { null }
                         }.show()
                 }
             }.show()
