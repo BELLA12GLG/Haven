@@ -13,9 +13,11 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.Observer
 import androidx.preference.SwitchPreferenceCompat
 import com.arcturus.haven.R
+import com.arcturus.haven.launcher.bridge.HavenProfileSession
 import com.arcturus.haven.provisioning.ShizukuAppStop
 import com.arcturus.haven.provisioning.WorkBackgroundService
 import com.arcturus.haven.provisioning.WorkBackgroundStore
+import com.arcturus.haven.util.Utility
 import rikka.shizuku.Shizuku
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -39,14 +41,30 @@ internal object WorkMonitoringControl {
             control.setSummary(status?.message ?: R.string.work_background_inactive)
         }
 
-        fun unavailable() {
-            render(WorkBackgroundService.state.value)
-            Toast.makeText(context, R.string.work_background_unavailable, Toast.LENGTH_LONG).show()
+        fun unavailable(message: Int) {
+            val status = WorkBackgroundService.Status(message)
+            WorkBackgroundService.state.value = status
+            render(status)
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         }
 
         fun start() {
-            if (!ShizukuAppStop.isAvailable()) {
-                unavailable()
+            val access = ShizukuAppStop.availability()
+            if (access != ShizukuAppStop.Availability.READY) {
+                unavailable(access.message)
+                return
+            }
+            if (Utility.isHavenManagedProfile(context)) {
+                unavailable(R.string.work_background_primary_required)
+                return
+            }
+            if (HavenProfileSession.isWorkProfilePaused(context)) {
+                unavailable(R.string.work_background_profile_paused)
+                return
+            }
+            val work = SettingsActivity.workService(page.requireActivity().intent)
+            if (runCatching { work?.isWorkProfileDebuggingAllowed }.getOrNull() == false) {
+                unavailable(R.string.work_background_debugging_required)
                 return
             }
             store.preferences.edit { putBoolean("enabled", true) }
@@ -55,14 +73,14 @@ internal object WorkMonitoringControl {
                 WorkBackgroundService.state.value = WorkBackgroundService.Status(R.string.work_background_connecting)
             } catch (_: RuntimeException) {
                 store.preferences.edit { putBoolean("enabled", false) }
-                unavailable()
+                unavailable(R.string.work_background_start_failed)
             }
         }
 
         val permissionTimeout = Runnable {
             if (request != 0) {
                 request = 0
-                unavailable()
+                unavailable(R.string.work_background_shizuku_permission)
             }
         }
         val listener = Shizuku.OnRequestPermissionResultListener { code, result ->
@@ -71,7 +89,7 @@ internal object WorkMonitoringControl {
                 request = 0
                 main.removeCallbacks(permissionTimeout)
                 render(WorkBackgroundService.state.value)
-                if (result != PackageManager.PERMISSION_GRANTED) unavailable()
+                if (result != PackageManager.PERMISSION_GRANTED) unavailable(R.string.work_background_shizuku_permission)
                 else if (page.isResumed) start()
                 else grantedWhilePaused = true
             }
@@ -102,18 +120,21 @@ internal object WorkMonitoringControl {
                 store.preferences.edit { putBoolean("enabled", false) }
                 context.stopService(intent)
                 WorkBackgroundService.state.value = WorkBackgroundService.Status(R.string.work_background_inactive)
-            } else if (ShizukuAppStop.isAvailable()) {
-                start()
             } else {
-                try {
-                    check(Shizuku.pingBinder() && Shizuku.getVersion() >= 13 && Shizuku.getUid() == 2000)
-                    request = nextRequest.incrementAndGet()
-                    render(WorkBackgroundService.state.value)
-                    Shizuku.requestPermission(request)
-                    main.postDelayed(permissionTimeout, PERMISSION_TIMEOUT_MS)
-                } catch (_: RuntimeException) {
-                    request = 0
-                    unavailable()
+                when (val access = ShizukuAppStop.availability()) {
+                    ShizukuAppStop.Availability.READY -> start()
+                    ShizukuAppStop.Availability.NEEDS_PERMISSION -> {
+                        try {
+                            request = nextRequest.incrementAndGet()
+                            render(WorkBackgroundService.state.value)
+                            Shizuku.requestPermission(request)
+                            main.postDelayed(permissionTimeout, PERMISSION_TIMEOUT_MS)
+                        } catch (_: RuntimeException) {
+                            request = 0
+                            unavailable(R.string.work_background_shizuku_permission)
+                        }
+                    }
+                    else -> unavailable(access.message)
                 }
             }
             false

@@ -4,6 +4,11 @@ internal object WorkBackgroundPolicy {
     const val STOP = 1
     const val WATCH = 2
     const val CACHE = 4
+    const val PROFILE_UNAVAILABLE = -1
+    const val INVENTORY_UNAVAILABLE = -2
+    const val COMMANDS_UNAVAILABLE = -3
+
+    private val uidStateOutput = Regex("""-?\d+\s+\(([A-Z_]+)\)""")
 
     private const val UID_RANGE = 100_000
     private val packageName = Regex("""[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+""")
@@ -19,6 +24,18 @@ internal object WorkBackgroundPolicy {
     @JvmStatic
     fun isAutomationPackage(name: String, uid: Int): Boolean =
         packageName.matches(name) && uid % UID_RANGE in 10_000..19_999
+
+    fun uidState(output: String): String? = uidStateOutput.matchEntire(output.trim())?.groupValues?.get(1)
+
+    fun listsCommand(help: String, name: String): Boolean =
+        help.lineSequence().any { it.trimStart().takeWhile { char -> !char.isWhitespace() } == name }
+
+    fun capabilities(help: String, stateProbe: String, freezerSupported: () -> Boolean): Int {
+        if (!listsCommand(help, "force-stop") || uidState(stateProbe) == null) return COMMANDS_UNAVAILABLE
+        if (!listsCommand(help, "watch-uids")) return STOP
+        val cache = listsCommand(help, "freeze") && freezerSupported()
+        return STOP or WATCH or (if (cache) CACHE else 0)
+    }
 
     fun backgroundTargets(selected: Set<String>, allow: Set<String>): Set<String> = selected - allow
 

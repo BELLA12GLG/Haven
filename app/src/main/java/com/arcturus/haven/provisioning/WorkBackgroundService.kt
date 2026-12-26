@@ -66,23 +66,26 @@ class WorkBackgroundService : Service() {
     @Volatile private var lockRevision = 0L
     private var watchReady = false
 
-    private val connectTimeout = Runnable { fail() }
+    private val connectTimeout = Runnable { fail(R.string.work_background_connection_timeout) }
+    private val capabilityTimeout = Runnable { fail(R.string.work_background_checks_timeout) }
     private val watchTimeout = Runnable {
         if (active) {
             watchReady = false
             clearBackgroundActions()
-            state.value = Status(R.string.work_background_watch_unavailable,
+            if (watched.isEmpty()) showIdleRules()
+            else state.value = Status(R.string.work_background_watch_unavailable,
                 capabilities and WorkBackgroundPolicy.CACHE.inv())
         }
     }
     private val permissionCheck = object : Runnable {
         override fun run() {
             if (!active) return
-            if (!ShizukuAppStop.isAvailable()) fail()
+            val access = ShizukuAppStop.availability()
+            if (access != ShizukuAppStop.Availability.READY) fail(access.message)
             else main.postDelayed(this, 10_000)
         }
     }
-    private val death = Shizuku.OnBinderDeadListener { main.post { if (active) fail() } }
+    private val death = Shizuku.OnBinderDeadListener { main.post { if (active) fail(R.string.work_background_shizuku_not_running) } }
     private val updatePackages = Runnable {
         if (active && store.backgroundTargets.isNotEmpty()) observe()
     }
@@ -112,7 +115,11 @@ class WorkBackgroundService : Service() {
                 if (store.backgroundTargets != watched) observe()
             }
             "cache", "delay" -> reschedulePending()
-            "lock", "all", "deny" -> stopLockCheck()
+            "lock" -> {
+                stopLockCheck()
+                if (capabilities and WorkBackgroundPolicy.STOP != 0 && watched.isEmpty()) showIdleRules()
+            }
+            "all", "deny" -> stopLockCheck()
         }
     }
     private val screen = object : BroadcastReceiver() {
@@ -170,23 +177,40 @@ class WorkBackgroundService : Service() {
             if (!active) return
             val service = IWorkProfileProvisioner.Stub.asInterface(binder)
             shell = service
+            main.removeCallbacks(connectTimeout)
+            main.removeCallbacks(capabilityTimeout)
+            main.postDelayed(capabilityTimeout, 50_000)
             worker.execute {
-                val supported = runCatching { service.backgroundCapabilities() }.getOrDefault(0)
+                val supported = runCatching { service.backgroundCapabilities() }.getOrNull()
                 main.post {
                     if (!active || shell !== service) return@post
-                    main.removeCallbacks(connectTimeout)
-                    if (supported and WorkBackgroundPolicy.STOP == 0) fail()
-                    else {
-                        capabilities = supported
-                        observe()
+                    main.removeCallbacks(capabilityTimeout)
+                    when {
+                        supported == null -> fail(R.string.work_background_connection_failed)
+                        supported == WorkBackgroundPolicy.PROFILE_UNAVAILABLE ->
+                            fail(R.string.work_background_profile_unavailable)
+                        supported == WorkBackgroundPolicy.INVENTORY_UNAVAILABLE ->
+                            fail(R.string.work_background_inventory_unavailable)
+                        supported <= 0 || supported and WorkBackgroundPolicy.STOP == 0 ->
+                            fail(R.string.work_background_commands_unavailable)
+                        else -> {
+                            capabilities = supported
+                            observe()
+                        }
                     }
                 }
             }
         }
 
-        override fun onServiceDisconnected(name: ComponentName) = fail()
-        override fun onBindingDied(name: ComponentName) = fail()
-        override fun onNullBinding(name: ComponentName) = fail()
+        override fun onServiceDisconnected(name: ComponentName) {
+            if (active) fail(R.string.work_background_connection_failed)
+        }
+        override fun onBindingDied(name: ComponentName) {
+            if (active) fail(R.string.work_background_connection_failed)
+        }
+        override fun onNullBinding(name: ComponentName) {
+            if (active) fail(R.string.work_background_connection_failed)
+        }
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -199,14 +223,28 @@ class WorkBackgroundService : Service() {
             return START_NOT_STICKY
         }
         if (active) return START_NOT_STICKY
-        if (!store.enabled || Utility.isHavenManagedProfile(this) || !ShizukuAppStop.isAvailable()) {
-            fail()
+        if (!store.enabled) {
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
+        if (Utility.isHavenManagedProfile(this)) {
+            fail(R.string.work_background_primary_required)
+            return START_NOT_STICKY
+        }
+        val access = ShizukuAppStop.availability()
+        if (access != ShizukuAppStop.Availability.READY) {
+            fail(access.message)
             return START_NOT_STICKY
         }
         power = getSystemService(PowerManager::class.java)
         keyguard = getSystemService(KeyguardManager::class.java)
         try {
             startForeground(NOTIFICATION, notification())
+        } catch (_: RuntimeException) {
+            fail(R.string.work_background_start_failed)
+            return START_NOT_STICKY
+        }
+        try {
             ContextCompat.registerReceiver(this, screen, IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
                 addAction(Intent.ACTION_SCREEN_ON)
             }, ContextCompat.RECEIVER_NOT_EXPORTED)
@@ -220,13 +258,13 @@ class WorkBackgroundService : Service() {
                 getSystemService(LauncherApps::class.java)?.also { it.registerCallback(packagesChanged, main) }
             }.getOrNull()
             args = Shizuku.UserServiceArgs(ComponentName(this, WorkProfileProvisioner::class.java))
-                .tag("haven-background").daemon(false).processNameSuffix("work_background").version(1)
+                .tag("haven-background").daemon(false).processNameSuffix("work_background").version(2)
             bound = true
-            Shizuku.bindUserService(args, connection)
             main.postDelayed(connectTimeout, 20_000)
+            Shizuku.bindUserService(args, connection)
             main.postDelayed(permissionCheck, 10_000)
         } catch (_: RuntimeException) {
-            fail()
+            fail(R.string.work_background_connection_failed)
         }
         return START_NOT_STICKY
     }
@@ -241,8 +279,8 @@ class WorkBackgroundService : Service() {
         main.removeCallbacks(watchTimeout)
         val watchSupported = capabilities and WorkBackgroundPolicy.WATCH != 0
         if (!watchSupported) {
-            state.value = Status(if (targets.isEmpty()) R.string.work_background_active
-                else R.string.work_background_watch_unavailable, capabilities)
+            if (targets.isEmpty()) showIdleRules()
+            else state.value = Status(R.string.work_background_watch_unavailable, capabilities)
             return
         }
         // An observer instance becomes stale whenever the selected package set changes.
@@ -273,10 +311,10 @@ class WorkBackgroundService : Service() {
             }
         }
         currentObserver = observer
-        if (targets.isEmpty()) state.value = Status(R.string.work_background_active, capabilities)
+        if (targets.isEmpty()) showIdleRules()
         else {
             state.value = Status(R.string.work_background_connecting, capabilities)
-            main.postDelayed(watchTimeout, 20_000)
+            main.postDelayed(watchTimeout, 30_000)
         }
         worker.execute {
             val ok = runCatching { service.watchBackground(targets.toList(), observer) }.getOrDefault(false)
@@ -287,6 +325,11 @@ class WorkBackgroundService : Service() {
                 }
             }
         }
+    }
+
+    private fun showIdleRules() {
+        state.value = Status(if (store.lock) R.string.work_background_lock_only
+            else R.string.work_background_no_rules, capabilities)
     }
 
     private var currentObserver: IWorkUidObserver? = null
@@ -352,10 +395,12 @@ class WorkBackgroundService : Service() {
         lockDeadline = 0
     }
 
-    private fun fail() {
+    private fun fail(message: Int) {
         active = false
+        main.removeCallbacks(connectTimeout)
+        main.removeCallbacks(capabilityTimeout)
         store.preferences.edit { putBoolean("enabled", false) }
-        state.value = Status(R.string.work_background_unavailable)
+        state.value = Status(message)
         stopSelf()
     }
 
@@ -371,7 +416,7 @@ class WorkBackgroundService : Service() {
         Shizuku.removeBinderDeadListener(death)
         launcherApps?.unregisterCallback(packagesChanged)
         if (bound) runCatching { Shizuku.unbindUserService(args, connection, true) }
-        if (state.value?.message != R.string.work_background_unavailable) state.value = Status(R.string.work_background_inactive)
+        if (state.value?.running == true) state.value = Status(R.string.work_background_inactive)
         super.onDestroy()
     }
 
@@ -387,7 +432,12 @@ class WorkBackgroundService : Service() {
     }
 
     internal data class Status(val message: Int, val capabilities: Int = 0) {
-        val running get() = message != R.string.work_background_inactive && message != R.string.work_background_unavailable
+        val running get() = when (message) {
+            R.string.work_background_connecting, R.string.work_background_active,
+            R.string.work_background_watch_unavailable, R.string.work_background_lock_only,
+            R.string.work_background_no_rules -> true
+            else -> false
+        }
     }
     internal data class Result(val applied: Int, val candidates: Int)
 

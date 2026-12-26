@@ -2,10 +2,38 @@ package com.arcturus.haven.provisioning
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WorkBackgroundPolicyTest {
+    @Test
+    fun trustsTheReadOnlyStateProbeEvenWhenVendorHelpOmitsIt() {
+        val help = "  force-stop [--user <USER_ID>] <PACKAGE>\n  watch-uids [--oom <uid>]"
+        assertEquals(WorkBackgroundPolicy.STOP or WorkBackgroundPolicy.WATCH,
+            WorkBackgroundPolicy.capabilities(help, "20 (NONEXISTENT)") { false })
+        assertEquals(WorkBackgroundPolicy.COMMANDS_UNAVAILABLE,
+            WorkBackgroundPolicy.capabilities(help, "Unknown command: get-uid-state") { true })
+    }
+
+    @Test
+    fun keepsLockCleanupAvailableWithoutUidObserverSupport() {
+        val help = "  force-stop [--user <USER_ID>] <PACKAGE>"
+        assertEquals(WorkBackgroundPolicy.STOP,
+            WorkBackgroundPolicy.capabilities(help, "7 (IMPORTANT_BACKGROUND)") { true })
+        assertEquals("CACHED_EMPTY", WorkBackgroundPolicy.uidState("19 (CACHED_EMPTY)\n"))
+        assertNull(WorkBackgroundPolicy.uidState("Error: permission denied"))
+    }
+
+    @Test
+    fun freezerRequiresBothTheCommandAndRuntimeSupport() {
+        val help = "  force-stop [--user <USER_ID>] <PACKAGE>\n  watch-uids\n  freeze <PID>"
+        val base = WorkBackgroundPolicy.STOP or WorkBackgroundPolicy.WATCH
+        assertEquals(base, WorkBackgroundPolicy.capabilities(help, "2 (TOP)") { false })
+        assertEquals(base or WorkBackgroundPolicy.CACHE,
+            WorkBackgroundPolicy.capabilities(help, "2 (TOP)") { true })
+    }
+
     @Test
     fun allowlistWinsAndEmptyDenylistSelectsNothing() {
         val installed = setOf("com.example.one", "com.example.two")

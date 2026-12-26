@@ -16,11 +16,26 @@ internal object ShizukuAppStop {
     private val main = Handler(Looper.getMainLooper())
     private var active: ServiceConnection? = null
 
+    internal enum class Availability(val message: Int) {
+        READY(0),
+        NOT_RUNNING(R.string.work_background_shizuku_not_running),
+        UNSUPPORTED(R.string.work_background_shizuku_backend),
+        NEEDS_PERMISSION(R.string.work_background_shizuku_permission),
+    }
+
+    internal fun availability(): Availability = try {
+        when {
+            !Shizuku.pingBinder() -> Availability.NOT_RUNNING
+            Shizuku.getVersion() < 13 || Shizuku.getUid() != 2000 -> Availability.UNSUPPORTED
+            Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED -> Availability.NEEDS_PERMISSION
+            else -> Availability.READY
+        }
+    } catch (_: RuntimeException) {
+        Availability.NOT_RUNNING
+    }
+
     @JvmStatic
-    fun isAvailable() = runCatching {
-        Shizuku.pingBinder() && Shizuku.getVersion() >= 13 && Shizuku.getUid() == 2000 &&
-            Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
-    }.getOrDefault(false)
+    fun isAvailable() = availability() == Availability.READY
 
     @JvmStatic
     fun stop(activity: Activity, work: IHavenService, packageName: String, label: String, done: Runnable) {

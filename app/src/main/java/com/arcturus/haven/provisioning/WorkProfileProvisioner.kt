@@ -138,7 +138,6 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
     }
 
     private val watchLock = Any()
-    private val uidStatePattern = Regex("""\d+ \(([A-Z_]+)\)""")
     private val columns = Regex("""\s+""")
     private val sequence = AtomicLong()
     private val transitions = mutableMapOf<Int, WorkBackgroundPolicy.Transition>()
@@ -169,16 +168,16 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
 
     override fun backgroundCapabilities(): Int {
         checkCaller()
-        return safe(0) {
-            eligible(workUser())
-            val help = command("am", "help", timeoutSeconds = 5)
-            if ("force-stop" !in help || "get-uid-state" !in help) return@safe 0
-            val watch = "watch-uids" in help
-            val cache = watch && Build.VERSION.SDK_INT >= 34 &&
-                help.lineSequence().any { it.trimStart().startsWith("freeze ") } &&
-                safe(false, ::freezerEnabled)
-            WorkBackgroundPolicy.STOP or (if (watch) WorkBackgroundPolicy.WATCH else 0) or
-                (if (cache) WorkBackgroundPolicy.CACHE else 0)
+        val user = safe<Int?>(null) { workUser() } ?: return WorkBackgroundPolicy.PROFILE_UNAVAILABLE
+        val inventory = safe<Map<String, Int>?>(null) { eligible(user) }
+        if (inventory == null) return WorkBackgroundPolicy.INVENTORY_UNAVAILABLE
+        return safe(WorkBackgroundPolicy.COMMANDS_UNAVAILABLE) {
+            val help = command("am", "help", timeoutSeconds = 5, outputLimit = 128 * 1024)
+            // Check that this read-only command works without depending on its help entry.
+            val probe = command("am", "get-uid-state", Process.myUid().toString(), timeoutSeconds = 4)
+            WorkBackgroundPolicy.capabilities(help, probe) {
+                Build.VERSION.SDK_INT >= 34 && safe(false, ::freezerEnabled)
+            }
         }
     }
 
@@ -313,9 +312,9 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
         command("pm", "list", "packages", "-U", "--user", user.toString(), "-3", timeoutSeconds = 5, outputLimit = 512 * 1024),
     )
 
-    private fun uidState(uid: Int): String? = uidStatePattern.matchEntire(
-        command("am", "get-uid-state", uid.toString(), timeoutSeconds = 4).trim(),
-    )?.groupValues?.get(1)
+    private fun uidState(uid: Int): String? = WorkBackgroundPolicy.uidState(
+        command("am", "get-uid-state", uid.toString(), timeoutSeconds = 4),
+    )
 
     private fun isInstalledAs(user: Int, target: String, uid: Int) =
         command("pm", "list", "packages", "-U", "-3", "--user", user.toString(), target, timeoutSeconds = 4)
