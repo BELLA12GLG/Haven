@@ -17,6 +17,7 @@ jobs:
     environment: haven-release
     outputs:
       version: ${{ steps.sign.outputs.version }}
+      certificate: ${{ steps.sign.outputs.certificate }}
 
     steps:
       - uses: actions/checkout@v4
@@ -37,59 +38,9 @@ jobs:
       - name: Run release checks
         run: bash ./gradlew --no-daemon testDebugUnitTest assembleDebugAndroidTest lintDebug
 
-      - name: Open the work-app permission sheet on Android
-        shell: bash
-        timeout-minutes: 15
-        run: |
-          set -euo pipefail
-          sudo chmod a+rw /dev/kvm
-          emulator="$ANDROID_HOME/emulator/emulator"
-          "$emulator" -accel-check
-          export ANDROID_USER_HOME="$RUNNER_TEMP/haven-android"
-          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
-          mkdir -p "$ANDROID_AVD_HOME"
-          adb start-server
-          printf 'no\n' | avdmanager create avd --force --name haven-release-test \
-            --package "system-images;android-35;google_apis;x86_64" \
-            --path "$ANDROID_AVD_HOME/haven-release-test.avd"
-          if ! "$emulator" -list-avds | grep -Fx 'haven-release-test' >/dev/null; then
-            echo "::error::Android emulator could not find haven-release-test in $ANDROID_AVD_HOME."
-            exit 1
-          fi
-          export ANDROID_SERIAL=emulator-5554
-          emulator_log="$RUNNER_TEMP/haven-emulator.log"
-          "$emulator" -avd haven-release-test -port 5554 -accel on \
-            -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader \
-            -feature -Vulkan > "$emulator_log" 2>&1 &
-          emulator_pid=$!
-          cleanup() {
-            local status=$?
-            if (( status != 0 )); then
-              tail -n 150 "$emulator_log" || true
-              timeout 5 adb devices -l || true
-            fi
-            kill "$emulator_pid" 2>/dev/null || true
-          }
-          trap cleanup EXIT
-
-          boot_started=$SECONDS
-          boot_timeout=480
-          until [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]] &&
-            timeout 5 adb shell cmd package path android >/dev/null 2>&1; do
-            if ! kill -0 "$emulator_pid" 2>/dev/null; then
-              echo "::error::Android emulator exited before boot completed."
-              exit 1
-            fi
-            if (( SECONDS - boot_started >= boot_timeout )); then
-              echo "::error::Android emulator did not finish booting within ${boot_timeout} seconds."
-              exit 1
-            fi
-            sleep 2
-          done
-          echo "Android emulator booted in $((SECONDS - boot_started)) seconds."
-          adb shell input keyevent 82
-          bash ./gradlew --no-daemon connectedDebugAndroidTest \
-            -Pandroid.testInstrumentationRunnerArguments.class=com.arcturus.haven.ui.WorkAppPermissionSheetTest
+      - name: Run Android regression tests on API 35
+        timeout-minutes: 20
+        run: bash scripts/run-android-regressions.sh
 
       - name: Build and verify signed APK
         id: sign
@@ -98,6 +49,7 @@ jobs:
           KEYSTORE_B64: ${{ secrets.HAVEN_RELEASE_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.HAVEN_RELEASE_PASSWORD }}
           EXPECTED_CERT: ${{ vars.HAVEN_RELEASE_CERT_SHA256 }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           umask 077
@@ -131,13 +83,38 @@ jobs:
             echo "::error::Release APK is debuggable."
             exit 1
           fi
+          if ! grep -q "^package: name='com.arcturus.haven'" "$RUNNER_TEMP/haven-apk-badging.txt"; then
+            echo "::error::Release APK does not use Haven's production package ID."
+            exit 1
+          fi
           version="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" "$RUNNER_TEMP/haven-apk-badging.txt")"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version_code="$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" "$RUNNER_TEMP/haven-apk-badging.txt")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$version_code" =~ ^[0-9]+$ ]]
+
+          previous_tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          previous_apk="$RUNNER_TEMP/haven-previous-release.apk"
+          gh release download "$previous_tag" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'Haven-*.apk' --output "$previous_apk"
+          "$tools/apksigner" verify --verbose --print-certs "$previous_apk" > "$RUNNER_TEMP/haven-previous-apk-cert.txt"
+          previous_cert="$(awk '/certificate SHA-256 digest:/ { print $NF; exit }' "$RUNNER_TEMP/haven-previous-apk-cert.txt")"
+          previous_signers="$(awk '/Number of signers:/ { print $NF; exit }' "$RUNNER_TEMP/haven-previous-apk-cert.txt")"
+          if [[ "$previous_signers" != 1 || "$cert" != "$previous_cert" ]]; then
+            echo "::error::The APK does not preserve the latest release's signing identity."
+            exit 1
+          fi
+          "$tools/aapt" dump badging "$previous_apk" > "$RUNNER_TEMP/haven-previous-apk-badging.txt"
+          grep -q "^package: name='com.arcturus.haven'" "$RUNNER_TEMP/haven-previous-apk-badging.txt"
+          previous_code="$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" "$RUNNER_TEMP/haven-previous-apk-badging.txt")"
+          if [[ ! "$previous_code" =~ ^[0-9]+$ ]] || (( version_code <= previous_code )); then
+            echo "::error::The version code must be higher than the latest release."
+            exit 1
+          fi
           mkdir -p dist
           cp "$apk" "dist/Haven-$version.apk"
           cd dist
           sha256sum "Haven-$version.apk" > "Haven-$version.apk.sha256"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "certificate=$cert" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -165,10 +142,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.build.outputs.version }}
           SOURCE_SHA: ${{ github.sha }}
+          CERTIFICATE: ${{ needs.build.outputs.certificate }}
         run: |
           set -euo pipefail
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ && "$CERTIFICATE" =~ ^[0-9a-f]{64}$ ]]
           apk="Haven-$VERSION.apk"
           sha256sum --check "$apk.sha256"
           tag="v$VERSION"
@@ -183,4 +161,5 @@ jobs:
             exit 1
           fi
           gh release create "$tag" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "Haven $VERSION" --generate-notes
+            --verify-tag --title "Haven $VERSION" --generate-notes \
+            --notes "APK signing certificate SHA-256: \`$CERTIFICATE\`"
