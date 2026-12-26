@@ -25,7 +25,6 @@ import android.view.WindowManager;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.activity.ComponentActivity;
 import androidx.activity.result.ActivityResultLauncher;
@@ -66,8 +65,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 // the crossProfileIntentFilter
 public class DummyActivity extends ComponentActivity {
     public static final String FINALIZE_PROVISION = "com.arcturus.haven.action.FINALIZE_PROVISION";
-    public static final String START_SERVICE = "com.arcturus.haven.action.START_SERVICE";
-    public static final String TRY_START_SERVICE = "com.arcturus.haven.action.TRY_START_SERVICE";
     public static final String INSTALL_PACKAGE = "com.arcturus.haven.action.INSTALL_PACKAGE";
     public static final String UNINSTALL_PACKAGE = "com.arcturus.haven.action.UNINSTALL_PACKAGE";
     public static final String UNFREEZE_AND_LAUNCH = "com.arcturus.haven.action.UNFREEZE_AND_LAUNCH";
@@ -96,7 +93,6 @@ public class DummyActivity extends ComponentActivity {
             UNINSTALL_PACKAGE,
             UNFREEZE_AND_LAUNCH);
 
-    private static boolean sHasRequestedPermission = false;
     private static boolean sHasAppliedWorkPolicies = false;
     private static boolean sHasSuppressedWorkLauncherComponents = false;
 
@@ -108,15 +104,6 @@ public class DummyActivity extends ComponentActivity {
                     finish();
                 }
             });
-    private static final String STATE_AWAITING_NOTIFICATION = "awaiting_work_notification";
-    private Intent mAwaitingNotificationPermission;
-    private final ActivityResultLauncher<String> mNotificationPermissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                Intent pending = mAwaitingNotificationPermission;
-                mAwaitingNotificationPermission = null;
-                if (pending != null && pending == getIntent()) dispatch(pending);
-            });
-
     // A state variable to record the last time DummyActivity was informed that someone
     // in the same process needs to call an action without signature
     // Since they must be in the same process as DummyActivity, it will be totally fine
@@ -158,20 +145,7 @@ public class DummyActivity extends ComponentActivity {
         super.onCreate(savedInstanceState);
 
         mIsProfileOwner = Utility.isHavenManagedProfile(this);
-        if (mIsProfileOwner && savedInstanceState != null
-                && savedInstanceState.getBoolean(STATE_AWAITING_NOTIFICATION)
-                && START_SERVICE.equals(getIntent().getAction())) {
-            mAwaitingNotificationPermission = getIntent();
-            return;
-        }
         init();
-    }
-
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putBoolean(STATE_AWAITING_NOTIFICATION,
-                mAwaitingNotificationPermission != null && mAwaitingNotificationPermission == getIntent());
     }
 
     private void init() {
@@ -195,38 +169,26 @@ public class DummyActivity extends ComponentActivity {
         }
 
         if (mIsProfileOwner) {
-            prepareWorkProfile(intent);
-            if (START_SERVICE.equals(intent.getAction()) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                    && !sHasRequestedPermission) {
-                sHasRequestedPermission = true;
-                if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-                    mAwaitingNotificationPermission = intent;
-                    mNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
-                    return;
-                }
-            }
+            prepareWorkProfile(this, FINALIZE_PROVISION.equals(intent.getAction()));
         }
         dispatch(intent);
     }
 
-    private void prepareWorkProfile(Intent intent) {
+    static void prepareWorkProfile(Context context, boolean finalizing) {
         if (!sHasAppliedWorkPolicies) {
-            Utility.enforceWorkProfilePolicies(this);
-            Utility.enforceUserRestrictions(this);
+            Utility.enforceWorkProfilePolicies(context);
+            Utility.enforceUserRestrictions(context);
             SettingsManager.getInstance().applyAll();
             sHasAppliedWorkPolicies = true;
         }
-        if (!FINALIZE_PROVISION.equals(intent.getAction()) && !sHasSuppressedWorkLauncherComponents) {
-            Utility.hideMainActivityInManagedProfile(getApplicationContext());
+        if (!finalizing && !sHasSuppressedWorkLauncherComponents) {
+            Utility.hideMainActivityInManagedProfile(context.getApplicationContext());
             sHasSuppressedWorkLauncherComponents = true;
         }
     }
 
     private void dispatch(Intent intent) {
-        if (START_SERVICE.equals(intent.getAction())) {
-            actionStartService();
-        } else if (INSTALL_PACKAGE.equals(intent.getAction())) {
+        if (INSTALL_PACKAGE.equals(intent.getAction())) {
             captureInstallCallback(intent);
             actionInstallPackage();
         } else if (UNINSTALL_PACKAGE.equals(intent.getAction())) {
@@ -405,27 +367,6 @@ public class DummyActivity extends ComponentActivity {
             Toast.makeText(this, getString(R.string.provision_finished), Toast.LENGTH_LONG).show();
             finish();
         }
-    }
-
-    private void actionStartService() {
-        // This needs to be foreground because this activity won't be able to hold
-        // the ServiceConnection to it.
-        ((HavenApplication) getApplication()).bindHavenService(new ServiceConnection() {
-            @Override
-            public void onServiceConnected(ComponentName name, IBinder service) {
-                Intent data = new Intent();
-                Bundle bundle = new Bundle();
-                bundle.putBinder("service", service);
-                data.putExtra("extra", bundle);
-                setResult(RESULT_OK, data);
-                finish();
-            }
-
-            @Override
-            public void onServiceDisconnected(ComponentName name) {
-                // dummy
-            }
-        }, true);
     }
 
     private void actionInstallPackage() {

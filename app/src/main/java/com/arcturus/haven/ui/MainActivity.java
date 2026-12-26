@@ -12,9 +12,11 @@ import android.os.IBinder;
 import android.os.RemoteException;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Toast;
 
 import java.util.Locale;
@@ -66,6 +68,7 @@ public class MainActivity extends AppCompatActivity {
     private LocalStorageManager mStorage = null;
     private MainUiViewModel mUiViewModel = null;
     private ViewPager2 mPager = null;
+    private ViewPager2.OnPageChangeCallback mPageSelection;
 
     // Flag to avoid double-killing our services while restarting
     private boolean mRestarting = false;
@@ -88,6 +91,11 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(findViewById(R.id.main_toolbar));
         setTitle(R.string.app_name);
         initSearch();
+        findViewById(R.id.main_reconnect_work).setOnClickListener(view -> {
+            view.setVisibility(View.GONE);
+            if (mServiceMain == null || !mServiceMain.asBinder().isBinderAlive()) bindServices();
+            else tryStartWorkService();
+        });
         mStorage = LocalStorageManager.getInstance();
 
         if (Utility.isHavenManagedProfile(this)) {
@@ -145,72 +153,58 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void bindServices() {
-        // Bind to the service provided by this app in main user
-        // The service in main profile doesn't need to be foreground
-        // because this activity will hold a ServiceConnection to the service
-        ((HavenApplication) getApplication()).bindHavenService(new ServiceConnection() {
-            @Override
-            public void onServiceConnected(ComponentName name, IBinder service) {
-                mServiceMain = IHavenService.Stub.asInterface(service);
-                tryStartWorkService();
-            }
+        try {
+            boolean bound = ((HavenApplication) getApplication()).bindHavenService(new ServiceConnection() {
+                @Override
+                public void onServiceConnected(ComponentName name, IBinder service) {
+                    if (isFinishing() || isDestroyed()) return;
+                    mServiceMain = IHavenService.Stub.asInterface(service);
+                    tryStartWorkService();
+                }
 
-            @Override
-            public void onServiceDisconnected(ComponentName name) {
-                mServiceMain = null;
-            }
-        }, false);
+                @Override
+                public void onServiceDisconnected(ComponentName name) {
+                    mServiceMain = null;
+                    showWorkConnectionFailure("main_service_disconnected");
+                }
+
+                @Override
+                public void onBindingDied(ComponentName name) {
+                    onServiceDisconnected(name);
+                }
+
+                @Override
+                public void onNullBinding(ComponentName name) {
+                    onServiceDisconnected(name);
+                }
+            }, false);
+            if (!bound) showWorkConnectionFailure("main_service_unavailable");
+        } catch (RuntimeException e) {
+            Log.w("HaveS", "Could not bind the primary-user service", e);
+            showWorkConnectionFailure("main_service_unavailable");
+        }
     }
 
     private void tryStartWorkService() {
-        // Send a dummy intent to the work profile first
-        // to determine if work mode is enabled and we CAN start something in that profile.
-        // If work mode is disabled when starting this app, we will receive RESULT_CANCELED
-        // in the activity result, and we can then prompt the user to enable it
-        Intent intent = new Intent(DummyActivity.TRY_START_SERVICE);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
-        try {
-            Utility.transferIntentToProfile(this, intent);
-        } catch (IllegalStateException e) {
-            // This exception implies a missing work profile, NOT a disabled work profile
-            // which means that the work profile does not even exist
-            // in the first place.
-            mStorage.setBoolean(LocalStorageManager.PREF_HAS_SETUP, false);
-            Toast.makeText(this, getString(R.string.work_profile_not_found), Toast.LENGTH_LONG).show();
-            finish();
-            return;
-        }
-        try {
-            mTryStartWorkService.launch(intent);
-        } catch (ActivityNotFoundException | SecurityException e) {
-            showWorkServiceUnavailable();
-        }
+        launchWorkBridge(WorkProfileProbeActivity.TRY_START_SERVICE, mTryStartWorkService);
     }
 
     private void tryStartWorkServiceCb(ActivityResult result) {
         if (result.getResultCode() == RESULT_OK) {
-            // The probe reached Haven in the active work profile.
-            bindWorkService();
+            launchWorkBridge(WorkProfileProbeActivity.START_SERVICE, mBindWorkService);
         } else {
-            // In this case, the user has been presented with a prompt
-            // to enable work mode, but we have no means to distinguish
-            // "ok" and "cancel", so the only way is to tell the user
-            // to start again.
-            Toast.makeText(this,
-                    getString(R.string.work_mode_disabled), Toast.LENGTH_LONG).show();
-            finish();
+            showWorkConnectionFailure(bridgeFailure(result, "probe_cancelled"));
         }
     }
 
-    private void bindWorkService() {
-        // Bind to the HavenService in work profile
-        Intent intent = new Intent(DummyActivity.START_SERVICE);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+    private void launchWorkBridge(String action, ActivityResultLauncher<Intent> launcher) {
+        Intent intent = new Intent(action).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
         try {
             Utility.transferIntentToProfile(this, intent);
-            mBindWorkService.launch(intent);
+            launcher.launch(intent);
         } catch (IllegalStateException | ActivityNotFoundException | SecurityException e) {
-            showWorkServiceUnavailable();
+            Log.w("HaveS", "Could not start work-profile action " + action, e);
+            showWorkConnectionFailure("route_unavailable");
         }
     }
 
@@ -218,18 +212,37 @@ public class MainActivity extends AppCompatActivity {
         Intent data = result.getData();
         Bundle extra = data == null ? null : data.getBundleExtra("extra");
         IBinder binder = extra == null ? null : extra.getBinder("service");
-        if (result.getResultCode() != RESULT_OK || binder == null || mServiceMain == null) {
-            showWorkServiceUnavailable();
+        if (result.getResultCode() != RESULT_OK || binder == null || !binder.isBinderAlive() || mServiceMain == null) {
+            showWorkConnectionFailure(bridgeFailure(result, "missing_service_binder"));
             return;
         }
         mServiceWork = IHavenService.Stub.asInterface(binder);
         try {
             registerStartActivityProxies();
+            findViewById(R.id.main_reconnect_work).setVisibility(View.GONE);
             buildView();
-        } catch (RemoteException e) {
-            mServiceWork = null;
-            showWorkServiceUnavailable();
+        } catch (RemoteException | SecurityException e) {
+            Log.w("HaveS", "Could not initialize the work-profile service connection", e);
+            showWorkConnectionFailure("service_initialization_failed");
         }
+    }
+
+    private static String bridgeFailure(ActivityResult result, String fallback) {
+        Intent data = result.getData();
+        String reason = data == null ? null : data.getStringExtra(WorkProfileProbeActivity.EXTRA_FAILURE);
+        return reason == null ? fallback : reason;
+    }
+
+    private void showWorkConnectionFailure(String reason) {
+        if (isFinishing() || isDestroyed()) return;
+        Log.w("HaveS", "Could not connect to work profile: " + reason);
+        mServiceWork = null;
+        findViewById(R.id.main_reconnect_work).setVisibility(View.VISIBLE);
+        showWorkServiceUnavailable();
+    }
+
+    void onWorkInventoryUnavailable() {
+        showWorkConnectionFailure("inventory_unavailable");
     }
 
     private void showWorkServiceUnavailable() {
@@ -242,16 +255,18 @@ public class MainActivity extends AppCompatActivity {
         mPager = findViewById(R.id.main_pager);
         BottomNavigationView nav = findViewById(R.id.main_bottom_navigation);
 
-        // Initialize the ViewPager and the tab
-        // All the remaining work will be done in the fragments
+        if (mPageSelection != null) mPager.unregisterOnPageChangeCallback(mPageSelection);
+        int selectedPage = nav.getSelectedItemId() == R.id.bottom_navigation_work ? 1 : 0;
+        IHavenService main = mServiceMain;
+        IHavenService work = mServiceWork;
         mPager.setAdapter(new FragmentStateAdapter(this) {
             @NonNull
             @Override
             public Fragment createFragment(int position) {
                 if (position == 0) {
-                    return AppListFragment.newInstance(mServiceMain, false);
+                    return AppListFragment.newInstance(main, false);
                 } else if (position == 1) {
-                    return AppListFragment.newInstance(mServiceWork, true);
+                    return AppListFragment.newInstance(work, true);
                 } else {
                     throw new RuntimeException("How did this happen?");
                 }
@@ -262,16 +277,14 @@ public class MainActivity extends AppCompatActivity {
                 return 2;
             }
         });
-        mPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+        mPager.setCurrentItem(selectedPage, false);
+        mPageSelection = new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
-                int[] menuIds = new int[]{
-                        R.id.bottom_navigation_main,
-                        R.id.bottom_navigation_work
-                };
-                nav.setSelectedItemId(menuIds[position]);
+                nav.setSelectedItemId(position == 0 ? R.id.bottom_navigation_main : R.id.bottom_navigation_work);
             }
-        });
+        };
+        mPager.registerOnPageChangeCallback(mPageSelection);
         nav.setOnItemSelectedListener((MenuItem item) -> {
             int itemId = item.getItemId();
             if (itemId == R.id.bottom_navigation_main) {

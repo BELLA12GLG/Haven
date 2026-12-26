@@ -20,7 +20,7 @@ import androidx.activity.result.ActivityResultLauncher
 import com.arcturus.haven.HavenApplication
 import com.arcturus.haven.services.IHavenService
 import com.arcturus.haven.services.IStartActivityProxy
-import com.arcturus.haven.ui.DummyActivity
+import com.arcturus.haven.ui.WorkProfileProbeActivity
 import com.arcturus.haven.util.LocalStorageManager
 import com.arcturus.haven.util.SettingsManager
 import com.arcturus.haven.util.Utility
@@ -170,25 +170,27 @@ object HavenProfileSession {
 
         state = VaultProfileState.CONNECTING
         runCatching { SettingsManager.getInstance().applyAll() }
-        (host.application as HavenApplication).bindHavenService(object : ServiceConnection {
+        val bound = (host.application as HavenApplication).bindHavenService(object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
                 mainService = IHavenService.Stub.asInterface(service)
-                launchProfileBridge(host, tryStartLauncher, DummyActivity.TRY_START_SERVICE)
+                launchProfileBridge(host, tryStartLauncher, WorkProfileProbeActivity.TRY_START_SERVICE)
             }
 
             override fun onServiceDisconnected(name: ComponentName?) {
                 mainService = null
             }
         }, false)
+        if (!bound) failPending(VaultProfileState.ERROR)
     }
 
     fun onTryStartResult(result: ActivityResult) {
         val host = currentHostRef?.get()
         if (result.resultCode != Activity.RESULT_OK || host == null || host.isFinishing || host.isDestroyed) {
-            failPending(VaultProfileState.PROFILE_PAUSED)
+            failPending(if (host != null && isWorkProfilePaused(host)) VaultProfileState.PROFILE_PAUSED
+                else VaultProfileState.ERROR)
             return
         }
-        launchProfileBridge(host, bindWorkLauncher, DummyActivity.START_SERVICE)
+        launchProfileBridge(host, bindWorkLauncher, WorkProfileProbeActivity.START_SERVICE)
     }
 
     fun onBindWorkResult(result: ActivityResult) {
@@ -247,9 +249,6 @@ object HavenProfileSession {
         try {
             Utility.transferIntentToProfile(host, bridgeIntent)
             launcher.launch(bridgeIntent)
-        } catch (_: IllegalStateException) {
-            LocalStorageManager.getInstance().setBoolean(LocalStorageManager.PREF_HAS_SETUP, false)
-            failPending(VaultProfileState.UNPROVISIONED)
         } catch (_: Exception) {
             failPending(VaultProfileState.ERROR)
         }

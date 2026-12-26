@@ -154,7 +154,6 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="com.arcturus.haven.action.FINALIZE_PROVISION" />
-                <action android:name="com.arcturus.haven.action.START_SERVICE" />
                 <action android:name="com.arcturus.haven.action.INSTALL_PACKAGE" />
                 <action android:name="com.arcturus.haven.action.UNINSTALL_PACKAGE" />
                 <action android:name="com.arcturus.haven.action.UNFREEZE_AND_LAUNCH" />
@@ -177,6 +176,7 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="com.arcturus.haven.action.TRY_START_SERVICE" />
+                <action android:name="com.arcturus.haven.action.START_SERVICE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

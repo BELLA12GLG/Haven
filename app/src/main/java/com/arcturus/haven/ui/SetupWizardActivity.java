@@ -672,7 +672,7 @@ public class SetupWizardActivity extends AppCompatActivity {
 
         @Override
         public void onNavigateNext() {
-            Intent probe = new Intent(DummyActivity.TRY_START_SERVICE);
+            Intent probe = new Intent(WorkProfileProbeActivity.TRY_START_SERVICE);
             try {
                 Utility.transferIntentToProfile(mActivity, probe);
                 mActivity.mCheckingExistingProfile = true;
@@ -715,7 +715,7 @@ public class SetupWizardActivity extends AppCompatActivity {
 
         private void probeWhenAvailable(View view, long deadline) {
             if (getView() != view || mActivity == null) return;
-            Intent probe = new Intent(DummyActivity.TRY_START_SERVICE);
+            Intent probe = new Intent(WorkProfileProbeActivity.TRY_START_SERVICE);
             if (SystemClock.elapsedRealtime() >= deadline) {
                 mActivity.mShizuku.verificationFailed();
                 return;

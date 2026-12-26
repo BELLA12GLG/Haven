@@ -194,37 +194,42 @@ public class AppListFragment extends BaseFragment {
                         runOnUiThread(timeout);
                         return;
                     }
-                    List<String> widgets = Collections.emptyList();
-                    List<String> packages = Collections.emptyList();
-                    if (mIsRemote) {
-                        try {
-                            widgets = mService.getCrossProfileWidgetProviders();
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                                packages = mService.getCrossProfilePackages();
-                            }
-                        } catch (RemoteException | SecurityException ignored) {
-                            // The app inventory is still usable without the optional policies.
-                        }
-                    }
-                    List<String> refreshedWidgets = widgets;
-                    List<String> refreshedPackages = packages;
                     runOnUiThread(() -> {
                         if (attempt != mRefreshAttempt || !mRefreshing || getView() == null) return;
                         progress.removeCallbacks(timeout);
                         progress.setRefreshing(false);
-                        mCrossProfileWidgetProviders.clear();
-                        mCrossProfileWidgetProviders.addAll(refreshedWidgets);
-                        mCrossProfilePackages.clear();
-                        mCrossProfilePackages.addAll(refreshedPackages);
                         mAdapter.setData(apps);
                         mRefreshing = false;
                     });
+                    if (mIsRemote) refreshCrossProfileOptions(attempt);
                 }
             }, ((MainActivity) requireActivity()).mShowAll);
         } catch (RemoteException | SecurityException | IllegalStateException e) {
             progress.removeCallbacks(timeout);
             showAppRefreshFailure();
         }
+    }
+
+    private void refreshCrossProfileOptions(int attempt) {
+        List<String> widgets = Collections.emptyList();
+        List<String> packages = Collections.emptyList();
+        try {
+            widgets = mService.getCrossProfileWidgetProviders();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                packages = mService.getCrossProfilePackages();
+            }
+        } catch (RemoteException | RuntimeException ignored) {
+            // An optional vendor policy must not prevent the app inventory from loading.
+        }
+        List<String> refreshedWidgets = widgets;
+        List<String> refreshedPackages = packages;
+        runOnUiThread(() -> {
+            if (attempt != mRefreshAttempt || getView() == null) return;
+            mCrossProfileWidgetProviders.clear();
+            if (refreshedWidgets != null) mCrossProfileWidgetProviders.addAll(refreshedWidgets);
+            mCrossProfilePackages.clear();
+            if (refreshedPackages != null) mCrossProfilePackages.addAll(refreshedPackages);
+        });
     }
 
     @Override
@@ -238,7 +243,11 @@ public class AppListFragment extends BaseFragment {
         mRefreshing = false;
         if (getView() == null) return;
         mSwipeRefresh.setRefreshing(false);
-        Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show();
+        if (mIsRemote) {
+            ((MainActivity) requireActivity()).onWorkInventoryUnavailable();
+        } else {
+            Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show();
+        }
     }
 
     // Enter multi-select mode for work profile

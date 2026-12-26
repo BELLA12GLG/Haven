@@ -82,6 +82,7 @@
     <string name="setup_wizard_compatibility_text">部分厂商系统的工作资料配置流程与 Android 原生系统不同。若系统向导无法完成，请选择通过 Shizuku 配置，或复制诊断详情。已有工作资料中的应用和数据应保留。</string>
     <string name="setup_wizard_welcome_text">HaveS 可通过 Android 的&lt;b&gt;工作资料&lt;/b&gt;功能，在独立空间内运行应用。</string>
     <string name="setup_wizard_action_required_text">如果 Android 提示完成工作资料设置，请点按相应通知。也可以通过 Shizuku 检查并补全已有资料。</string>
+    <string name="work_service_reconnect">重新连接工作资料</string>
     <string name="work_service_unavailable">请重新连接到已启用的工作资料。</string>
     <string name="settings_work_debugging">允许工作资料调试（ADB 和 Shizuku）</string>
     <string name="settings_work_debugging_desc">控制调试工具访问工作资料的权限。Shizuku 的启动和应用授权在 Shizuku 中管理。</string>

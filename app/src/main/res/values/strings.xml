@@ -228,6 +228,7 @@
     <string name="settings_experience_mode_title">Experience mode</string>
     <string name="settings_experience_mode_pref_title">HaveS experience mode</string>
     <string name="mode_isolation_disabled_hint">Isolation features are hidden in Launcher-only mode. Enable them in Experience mode settings.</string>
+    <string name="work_service_reconnect">Reconnect to work profile</string>
     <string name="work_service_unavailable">Reconnect HaveS to an active work profile to continue.</string>
     <string name="settings_work_debugging">Allow work-profile debugging (ADB and Shizuku)</string>
     <string name="settings_work_debugging_desc">Controls debugging access to the work profile. Shizuku setup and app permissions are managed separately in Shizuku.</string>

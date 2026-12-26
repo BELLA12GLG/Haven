@@ -29,12 +29,13 @@ public class HavenApplication extends Application {
         }
     }
 
-    public void bindHavenService(ServiceConnection conn, boolean foreground) {
+    public boolean bindHavenService(ServiceConnection conn, boolean foreground) {
         unbindHavenService();
         Intent intent = new Intent(getApplicationContext(), HavenService.class);
         intent.putExtra("foreground", foreground);
-        bindService(intent, conn, Context.BIND_AUTO_CREATE);
+        if (!bindService(intent, conn, Context.BIND_AUTO_CREATE)) return false;
         mHavenServiceConnection = conn;
+        return true;
     }
 
     public void bindFileShuttleService(ServiceConnection conn) {

@@ -40,6 +40,7 @@ import com.arcturus.haven.R;
 import com.arcturus.haven.receivers.HavenDeviceAdminReceiver;
 import com.arcturus.haven.services.IHavenService;
 import com.arcturus.haven.ui.DummyActivity;
+import com.arcturus.haven.ui.WorkProfileProbeActivity;
 import com.arcturus.haven.ui.MainActivity;
 
 import java.io.BufferedReader;
@@ -92,7 +93,7 @@ public class Utility {
     // setup process might be finished before the synchronous part
     public static boolean isWorkProfileAvailable(Context context) {
         LocalStorageManager storage = LocalStorageManager.getInstance();
-        Intent intent = new Intent(DummyActivity.TRY_START_SERVICE);
+        Intent intent = new Intent(WorkProfileProbeActivity.TRY_START_SERVICE);
         try {
             // DO NOT sign this request, because this won't be actually sent to work profile
             // If this is signed, and is the first request to be signed,
@@ -223,12 +224,12 @@ public class Utility {
         // Allow cross-profile intents for START_SERVICE
         manager.addCrossProfileIntentFilter(
                 adminComponent,
-                new IntentFilter(DummyActivity.START_SERVICE),
+                new IntentFilter(WorkProfileProbeActivity.START_SERVICE),
                 DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
 
         manager.addCrossProfileIntentFilter(
                 adminComponent,
-                new IntentFilter(DummyActivity.TRY_START_SERVICE),
+                new IntentFilter(WorkProfileProbeActivity.TRY_START_SERVICE),
                 DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);
 
         manager.addCrossProfileIntentFilter(
