@@ -120,6 +120,34 @@ class ProfileInventoryTest {
     }
 
     @Test
+    fun identifiesHaveSOwnerFromReportedDeviceOutput() {
+        val users = ProfileInventory.parseUsers(
+            """
+            2 users:
+
+            0: id=0, name=机主, type=full.SYSTEM, flags=ADMIN|FULL|INITIALIZED|MAIN|PRIMARY|SYSTEM (running) (current) (visible)
+            1: id=25, name=HaveS, type=profile.MANAGED, flags=INITIALIZED|MANAGED_PROFILE|PROFILE (parentId=0) (running) (profile-owner) (visible)
+            """.trimIndent(),
+        )
+        val profile = users.single { it.isManagedProfile && it.parentId == 0 }
+        assertEquals(25, profile.id)
+        assertFalse(profile.isUnavailable)
+        assertFalse(profile.needsDiagnostics)
+
+        val owners = ProfileInventory.parseOwners(
+            """
+            2 owners:
+            User 25: admin=com.arcturus.haven/.receivers.HavenDeviceAdminReceiver,ProfileOwner
+            User 25: admin=com.arcturus.haven/.receivers.HavenDeviceAdminReceiver,ManagedProfileOwner(parentUserId=0)
+            """.trimIndent(),
+        )
+        assertEquals(
+            mapOf(profile.id to "com.arcturus.haven/.receivers.HavenDeviceAdminReceiver"),
+            owners,
+        )
+    }
+
+    @Test
     fun recognizesProfileOwnerAlongsideManagedProfileAdminRows() {
         val report = """
             4 owners:
