@@ -58,17 +58,11 @@
     <string name="settings_cross_profile_file_chooser_desc">Al activar la opción, vas ser a restolar/ver/escoyer/copiar ficheros en Haven dende\'l perfil principal y viceversa. NAMÁS pente la interfaz de Documentos (col nome de Ficheros o Documentos nel llanzador), o pente aplicaciones con sofitu pa la interfaz de Documentos qu\'acceden temporalmente a los ficheros qu\'escueyas nesa interfaz, ensin dexar de tar nel aislamientu del sistema de ficheros.</string>
     <string name="settings_block_contacts_searching">Bloquiar la busca de contautos</string>
     <string name="settings_block_contacts_searching_desc">Niega l\'accesu dende\'l perfil principal a los contautos del perfil de trabayu.</string>
-    <string name="settings_services">Servicios</string>
     <string name="settings_auto_freeze_service">Serviciu de desactivación automática</string>
     <string name="settings_auto_freeze_service_desc">Al bloquiar la pantalla, desactiva automáticamente les aplicaciones llanzaes dende l\'atayu «Desactivar y llanzar».</string>
     <string name="settings_auto_freeze_delay">Retrasu de la desactivación automática</string>
     <string name="settings_dont_freeze_foreground">Omitir les aplicaciones en primer planu</string>
     <string name="settings_dont_freeze_foreground_desc">NUN desactiva les aplicaciones en primer planu (con actividá visible) al bloquiar la pantalla. Esto pue ser útil p\'aplicaciones como reproductores multimedia, mas dempués vas tener de desactivales pente l\'atayu de «Desactivación per llotes».</string>
-    <string name="settings_about">Tocante a</string>
-    <string name="settings_version">Versión</string>
-    <string name="settings_source_code">Códigu fonte</string>
-    <string name="settings_translate">Traducción</string>
-    <string name="settings_bug_report">Rastrexador de fallos</string>
     <string name="work_mode_disabled">Paez que desactivesti\'l perfil de trabayu mentanto s\'aniciaba Haven. Si actives el perfil agora, volvi aniciar Haven.</string>
     <string name="clone_success">L\'aplicación «%s» clonóse con ésitu</string>
     <string name="uninstall_success">L\'aplicación «%s» desinstalóse con ésitu</string>
@@ -212,7 +206,6 @@
     <string name="settings_experience_mode_pref_title">Haven Esti tipu de experiencia</string>
     <string name="mode_isolation_disabled_hint">La función de aislamientu ta escondida nel mode solo de lanzador.</string>
     <string name="work_service_unavailable">Reconectar Haven El so trabayu nun ye un trabayu de trabayu.</string>
-    <string name="no_activity_for_link">Ninguna aplicación instalada puede abrir este enlace.</string>
     <string name="settings_work_debugging">Permite la depuración del perfil de trabayu (ADB y Shizuku)</string>
     <string name="settings_work_debugging_desc">Controles de depuración de l\'accesu al perfil de trabayu. Shizuku La configuración y los permisos de les aplicaciones son xestionados por separáu en Shizuku.</string>
     <string name="settings_work_debugging_warning">Autorizáu ADB clientes y Shizuku La aplicación puede tener un mayor accesu a les aplicaciones de trabayu y a los datos.</string>

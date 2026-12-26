@@ -39,15 +39,10 @@
     <string name="settings_interaction">Interaction</string>
     <string name="settings_block_contacts_searching">Bloquer la recherche de contacts</string>
     <string name="settings_block_contacts_searching_desc">Refuser au Profil Principal l\'accès aux contacts à l\'intérieur du Profil Professionnel.</string>
-    <string name="settings_services">Services</string>
     <string name="settings_auto_freeze_service">Service de gel automatique</string>
     <string name="settings_auto_freeze_service_desc">Lorsque l\'écran est verrouillé, gèle automatiquement les applications lancées à partir de \"Raccourcis de Dégel &amp; Lancement\".</string>
     <string name="settings_auto_freeze_delay">Délai de gel automatique</string>
     <string name="settings_dont_freeze_foreground">Ignorer les applications au premier plan</string>
-    <string name="settings_about">À propos</string>
-    <string name="settings_version">Version</string>
-    <string name="settings_source_code">Code Source</string>
-    <string name="settings_bug_report">Rapport de bogue / Suivi des problèmes</string>
     <string name="work_profile_not_found">Profil Professionnel introuvable. Veuillez redémarrer l\'application pour réapprovisionner le Profil.</string>
     <string name="clone_success">Application \"%s\" clonée avec succès</string>
     <string name="freeze_success">Application \"%s\" gelée avec succès</string>
@@ -56,7 +51,6 @@
     <string name="clone_fail_system_app">Impossible de cloner des applications système vers un profil sur lequel Haven n\'a aucun contrôle.</string>
     <string name="uninstall_fail_system_app">Impossible de désinstaller les applications système dans un profil sur lequel Haven n\'a aucun contrôle.</string>
     <string name="documents_ui">Ouvrir la Navigation de Documents</string>
-    <string name="settings_translate">Traduire</string>
     <string name="unsupported_launcher">Impossible d\'ajouter de raccourcis à votre lanceur d\'applications. Veuillez contacter le développeur pour plus d\'informations.</string>
     <string name="first_run_alert_cancel">Au revoir</string>
     <string name="freeze_all_success">Toutes les applications de la liste \"Gel Automatique\" ont été gelées avec succès.</string>
@@ -213,7 +207,6 @@
     <string name="settings_experience_mode_pref_title">Haven mode d\'expérience</string>
     <string name="mode_isolation_disabled_hint">Les fonctionnalités d\'isolement sont cachées en mode lanceur seulement.</string>
     <string name="work_service_unavailable">Rencontrez Haven Il est important de poursuivre son travail.</string>
-    <string name="no_activity_for_link">Aucune application installée ne peut ouvrir ce lien.</string>
     <string name="settings_work_debugging">Permettre le débogage du profil de travail (ADB et Shizuku)</string>
     <string name="settings_work_debugging_desc">Contrôle de débogage de l\'accès au profil de travail. Shizuku Les autorisations d\'installation et d\'application sont gérées séparément dans Shizuku.</string>
     <string name="settings_work_debugging_warning">Autorisé ADB clients et Shizuku Les applications peuvent obtenir un accès accru aux applications et aux données de travail.</string>

@@ -31,13 +31,8 @@
     <string name="documents_ui">標準ファイラーを開く</string>
     <string name="settings">設定</string>
     <string name="settings_block_contacts_searching">連絡先の検索をブロック</string>
-    <string name="settings_services">サービス</string>
     <string name="settings_auto_freeze_service">自動凍結サービス</string>
     <string name="settings_dont_freeze_foreground">フォアグラウンドで実行中のアプリをスキップ</string>
-    <string name="settings_about">このアプリについて</string>
-    <string name="settings_version">バージョン</string>
-    <string name="settings_source_code">ソースコード</string>
-    <string name="settings_translate">翻訳</string>
     <string name="settings_interaction">対話型</string>
     <string name="settings_auto_freeze_delay">自動凍結する時間</string>
     <string name="show_all_warning">リストから非表示になっているアプリを操作すると、クラッシュや予期せぬ動作を引き起こす可能性があります。この機能は、ベンダーによって欠陥のあるカスタマイズされたROMがデフォルトで作業プロファイルで必要なシステムアプリをすべて有効にしていない場合に便利です。自己責任で続行してください。</string>
@@ -62,7 +57,6 @@
     <string name="create_unfreeze_shortcut">凍結解除・起動するショートカットを作成する</string>
     <string name="install_app_to_profile_success">仕事用プロファイル内にアプリがインストールされました。</string>
     <string name="settings_block_contacts_searching_desc">メインプロファイルから仕事用プロファイル内の連絡先へのアクセスを拒否します。</string>
-    <string name="settings_bug_report">バグレポート/イシュートラッカー</string>
     <string name="settings_cross_profile_file_chooser">ファイル同期</string>
     <string name="settings_cross_profile_file_chooser_desc">有効にした場合、メインプロファイルからHaven内のファイルを管理できるようになります。Haven内のファイルへはDocument UI（標準ファイラー）のみから隔離されたファイルシステムにアクセスできます。</string>
     <string name="request_system_alert">ファイル同期が正常に機能するためにHavenに<b>他のアプリに重ねて表示</b>を許可する必要があります。OKをタップした後、表示されるHavenアプリの個人用/仕事用の<b>二つとも</b>に権限を付与してください。この権限はファイル同期サービスがバックグラウンドで動作するために使われます。</string>
@@ -211,7 +205,6 @@
     <string name="settings_experience_mode_pref_title">Haven 体験モード</string>
     <string name="mode_isolation_disabled_hint">隔離機能は,起動機のみモードで隠されています. 体験モード設定で有効にします.</string>
     <string name="work_service_unavailable">接続を直す Haven 継続する活動的なプロフィールに</string>
-    <string name="no_activity_for_link">インストールされたアプリはこのリンクを開くことはできません.</string>
     <string name="settings_work_debugging">作業プロフィールデバッグを許可する (ADB 及び Shizuku)</string>
     <string name="settings_work_debugging_desc">作業プロフィールへのアクセスデバッグを制御する. Shizuku 設定とアプリの許可は,別々に管理されます Shizuku.</string>
     <string name="settings_work_debugging_warning">許可 ADB 顧客と Shizuku 作業アプリやデータへのアクセスが向上する可能性があります. デバイスやデバッグアクセス可能なアプリを信頼すればのみ,この機能を有効にします.</string>

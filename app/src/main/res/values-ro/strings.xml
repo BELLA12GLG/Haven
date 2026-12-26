@@ -5,11 +5,6 @@
     <string name="device_admin_desc">Serviciu de izolare a aplicațiilor</string>
     <string name="settings_auto_freeze_delay">Intarziere Auto Inghetare</string>
     <string name="settings_dont_freeze_foreground">Sariti Aplicatiile din Prim-Plan</string>
-    <string name="settings_about">Despre</string>
-    <string name="settings_version">Versiune</string>
-    <string name="settings_source_code">Codul Sursa</string>
-    <string name="settings_translate">Traducere</string>
-    <string name="settings_bug_report">Raportare eroare / Urmarirea erorilor</string>
     <string name="clone_success">Aplicatia \"%s\" a fost clonata cu succes</string>
     <string name="settings_dont_freeze_foreground_desc">NU ingheta aplicatiile din Prim-Plan (cu activitate vizibila) cand blocati ecranul. Acest lucru poate fi util pentru aplicatii precum playere de muzica, dar va trebui să le înghetati manual prin „Comandă rapidă de Inghetare Grup(lot)” dupa aceea.</string>
     <string name="provision_finished">Configurarea Haven s-a incheiat. Acum reporniti Haven. Daca Haven nu a pornit automat, il puteți porni din nou manual.</string>
@@ -50,7 +45,6 @@
     <string name="work_mode_disabled">Se pare că ați dezactivat Profilul de Lucru în timp ce porniți Haven. Dacă l-ați activat acum, porniți din nou Haven.</string>
     <string name="request_storage_manager">Haven are nevoie de acces la <b> Toate fișierele </b> pentru File Shuttle. Vă rugăm să activați permisiunea pentru <b> AMBELE </b> (Principal/ Lucru) aplicații Haven afișate în caseta de dialog după ce apăsați „Ok”.</string>
     <string name="settings_block_contacts_searching">Blocați Căutarea Contactelor</string>
-    <string name="settings_services">Servicii</string>
     <string name="uninstall_success">Aplicația \"%s\" a fost dezinstalată cu succes</string>
     <string name="freeze_success">Aplicația \"%s\" s-a inghetat cu succes</string>
     <string name="unfreeze_success">Aplicația \"%s\" s-a dezghetat cu succes</string>
@@ -213,7 +207,6 @@
     <string name="settings_experience_mode_pref_title">Haven mod de experiență</string>
     <string name="mode_isolation_disabled_hint">Caracteristicile de izolare sunt ascunse în modul doar pentru lansator.</string>
     <string name="work_service_unavailable">Reconectarea Haven să continue să lucreze activ.</string>
-    <string name="no_activity_for_link">Nici o aplicație instalată nu poate deschide acest link.</string>
     <string name="settings_work_debugging">Permite depurarea de profil de lucru (ADB și Shizuku)</string>
     <string name="settings_work_debugging_desc">Controlează accesul de debugging la profilul de lucru. Shizuku Permisiunile de setare și aplicații sunt gestionate separat în Shizuku.</string>
     <string name="settings_work_debugging_warning">Autoritate ADB clienţilor şi Shizuku aplicațiile pot obține acces crescut la aplicațiile de lucru și la datele.</string>

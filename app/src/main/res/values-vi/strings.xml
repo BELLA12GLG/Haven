@@ -60,8 +60,6 @@
     <string name="settings_auto_freeze_delay">Độ trễ tự động đóng băng</string>
     <string name="settings_dont_freeze_foreground">Bỏ qua các ứng dụng ở trước</string>
     <string name="settings_dont_freeze_foreground_desc">KHÔNG đóng băng các ứng dụng ở trước (có hoạt động có thể nhìn thấy được) khi bạn khoá màn hình. Việc này có thể hữu ích đối với các ứng dụng như trình phát nhạc, nhưng sau đó bạn sẽ cần phải đóng băng chúng theo cách thủ công qua \"Lối tắt Đóng băng hàng loạt\".</string>
-    <string name="settings_translate">Phiên dịch</string>
-    <string name="settings_bug_report">Báo cáo lỗi / Trình theo dõi vấn đề</string>
     <string name="provision_finished">Thiết lập Haven hoàn tất. Bây giờ đang khởi động lại Haven. Nếu Haven không tự động khởi động, bạn có thể chạy nó lại từ launcher của bạn.</string>
     <string name="work_profile_not_found">Không tìm thấy hồ sơ công việc. Vui lòng khởi động lại ứng dụng để quản lý lại hồ sơ.</string>
     <string name="work_mode_disabled">Có vẻ như bạn đã tắt Chế độ công việc trong khi đang khởi động Haven. Nếu bạn đã bật nó ngay bây giờ, vui lòng khởi động lại Haven.</string>
@@ -74,12 +72,8 @@
     <string name="settings_cross_profile_file_chooser_desc">Khi được bật, bạn sẽ có thể duyệt / xem / chọn / sao chép các tệp trong Haven từ hồ sơ chính và ngược lại, CHỈ qua Giao diện Tài liệu (có tên là Tệp hoặc Tài liệu trên launcher của bạn) hoặc các ứng dụng có hỗ trợ Giao diện Tài liệu (chúng chỉ có quyền truy cập tạm thời vào các tệp bạn chọn trong Giao diện Tài liệu), trong khi vẫn giữ sự cô lập hệ thống tệp.</string>
     <string name="settings_block_contacts_searching">Chặn tìm kiếm danh bạ</string>
     <string name="settings_block_contacts_searching_desc">Từ chối quyền truy cập danh bạ từ hồ sơ chính trong hồ sơ công việc.</string>
-    <string name="settings_services">Dịch vụ</string>
     <string name="settings_auto_freeze_service">Dịch vụ tự động đóng băng</string>
     <string name="settings_auto_freeze_service_desc">Khi màn hình bị khoá, tự động đóng băng các ứng dụng được chạy từ \"Lối tắt Huỷ đóng băng &amp; Chạy\".</string>
-    <string name="settings_about">Giới thiệu</string>
-    <string name="settings_version">Phiên bản</string>
-    <string name="settings_source_code">Mã nguồn</string>
     <string name="clone_success">Đã nhân bản ứng dụng \"%s\" thành công</string>
     <string name="uninstall_success">Đã gỡ cài đặt ứng dụng \"%s\" thành công</string>
     <string name="unfreeze_success">Đã huỷ đóng băng ứng dụng \"%s\" thành công</string>
@@ -211,7 +205,6 @@
     <string name="settings_experience_mode_pref_title">Haven chế độ kinh nghiệm</string>
     <string name="mode_isolation_disabled_hint">Các tính năng cách ly được ẩn trong chế độ chỉ cho người khởi động. Khả năng chúng trong cài đặt chế độ trải nghiệm.</string>
     <string name="work_service_unavailable">Kết nối lại Haven để tiếp tục một hồ sơ làm việc tích cực.</string>
-    <string name="no_activity_for_link">Không có ứng dụng nào được cài đặt có thể mở liên kết này.</string>
     <string name="settings_work_debugging">Cho phép debugging hồ sơ làm việc (ADB và Shizuku)</string>
     <string name="settings_work_debugging_desc">Điều khiển truy cập debugging vào hồ sơ làm việc. Shizuku Setup và app được quản lý riêng biệt trong Shizuku.</string>
     <string name="settings_work_debugging_warning">Được phép ADB khách hàng và Shizuku các ứng dụng có thể có được quyền truy cập cao hơn vào các ứng dụng và dữ liệu làm việc. Chỉ cho phép điều này nếu bạn tin tưởng vào thiết bị và các ứng dụng có quyền truy cập gỡ lỗi.</string>

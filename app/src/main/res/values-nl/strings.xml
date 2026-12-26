@@ -54,7 +54,6 @@
     <string name="launch">Starten</string>
     <string name="settings_interaction">Interactie</string>
     <string name="settings_block_contacts_searching">Blokkeer contacten zoeken</string>
-    <string name="settings_services">Diensten</string>
     <string name="service_auto_freeze_title">Auto-bevriezen in afwachting</string>
     <string name="settings">Intellingen</string>
     <string name="settings_block_contacts_searching_desc">Verbied de toegang van het hoofdprofiel tot contacten in het werkprofiel.</string>
@@ -86,11 +85,6 @@
     <string name="settings_auto_freeze_delay">Auto Freeze vertraging</string>
     <string name="settings_dont_freeze_foreground">Skip voorgrond apps</string>
     <string name="settings_dont_freeze_foreground_desc">Beweeg geen bevriezing van voorgrond-apps (met zichtbare activiteit) wanneer je je scherm sluit. Dit kan nuttig zijn voor apps zoals muziekspelers, maar je moet ze daarna handmatig bevriezen via \"Batch Freeze Shortcut\".</string>
-    <string name="settings_about">Over de</string>
-    <string name="settings_version">Versies</string>
-    <string name="settings_source_code">Broncode</string>
-    <string name="settings_translate">Vertaal</string>
-    <string name="settings_bug_report">Bug-rapport / probleemtracker</string>
     <string name="provision_finished">Haven Installatie voltooid. HavenAls … Haven Als het niet automatisch start, kan je het opnieuw starten vanaf je lancer.</string>
     <string name="work_profile_not_found">Werkprofiel niet gevonden. Start de app opnieuw om het profiel opnieuw te voorzien.</string>
     <string name="work_mode_disabled">Het lijkt erop dat u de werkmodus hebt uitgeschakeld tijdens het starten HavenAls je het nu hebt ingeschakeld, begin dan. Haven - Nogmaals.</string>
@@ -212,7 +206,6 @@
     <string name="settings_experience_mode_pref_title">Haven ervaringmodus</string>
     <string name="mode_isolation_disabled_hint">Isolatiefuncties zijn verborgen in de loutermodus.</string>
     <string name="work_service_unavailable">Herverbinding Haven De Commissie heeft de Commissie verzocht om een actieve werkprofiel te geven.</string>
-    <string name="no_activity_for_link">Geen geïnstalleerde app kan deze link openen.</string>
     <string name="settings_work_debugging">De debugging van het werkprofiel (ADB en Shizuku)</string>
     <string name="settings_work_debugging_desc">Controles voor het debugeren van de toegang tot het werkprofiel. Shizuku instellen en appbevoegdheden worden apart beheerd in Shizuku.</string>
     <string name="settings_work_debugging_warning">Geautoriseerd ADB cliënten en Shizuku De applicaties kunnen een verhoogde toegang krijgen tot werkapplicaties en gegevens.</string>

@@ -36,16 +36,11 @@
     <string name="settings_interaction">Interaktion</string>
     <string name="settings_cross_profile_file_chooser">Datei-Shuttle</string>
     <string name="settings_cross_profile_file_chooser_desc">Datei-Shuttle ermöglicht den Zugriff auf Dateien des persönlichen Profils vom Arbeitsprofil und umgekehrt. Sie können Dateien durchsuchen, ansehen, auswählen und kopieren. Dazu können der systemeigene Dateimanager oder auch Apps mit Dateizugriff benutzt werden. Diese Apps erhalten lediglich temporären Zugriff auf die ausgewählten Dateien, die eigentliche Dateisystem-Isolation bleibt bestehen.</string>
-    <string name="settings_services">Dienste</string>
     <string name="settings_auto_freeze_service">Auto-Frost Dienst</string>
     <string name="settings_auto_freeze_service_desc">Bei Bildschirmsperre automatisch Apps einfrosten, die über die Verknüpfung für \"Auftauen &amp; Starten\" gestartet wurden.</string>
     <string name="settings_auto_freeze_delay">Auto-Frost Verzögerung</string>
     <string name="settings_dont_freeze_foreground">Apps, die im Vordergrund laufen nicht einfrosten</string>
     <string name="settings_dont_freeze_foreground_desc">Apps, die im Vordergrund mit sichtbarer Aktivität laufen, NICHT bei Bildschirmsperre einfrosten. Dies kann für Apps wie Music-Player nützlich sein. Nachträglich können diese über die Verknüpfung \"Batch Freeze Shortcut\" manuell eingefrostet werden.</string>
-    <string name="settings_about">Über das Programm</string>
-    <string name="settings_version">Version</string>
-    <string name="settings_source_code">Quelltext</string>
-    <string name="settings_bug_report">Fehler melden / Probleme lösen</string>
     <string name="provision_finished">Die Einrichtung von Haven ist abgeschlossen. Das Programm wird jetzt neu gestartet. Sollte Haven nicht automatisch starten, rufen Sie das Programm erneut manuell über das Haven-Symbol auf.</string>
     <string name="work_profile_not_found">Das Arbeits-Profil wurde nicht gefunden. Bitte starten Sie die App nochmals, um das Profil erneut bereitzustellen.</string>
     <string name="work_mode_disabled">Anscheinend haben Sie das Arbeits-Profil vor dem Starten von Haven abgeschaltet. Sofern Sie es jetzt eingeschaltet haben, starten Sie Haven erneut.</string>
@@ -63,7 +58,6 @@
     <string name="request_system_alert">Damit der Datei-Shuttle korrekt funktioniert, muss Haven über anderen Anwendungen eingeblendet werden können. Bitte erteilen Sie die notwendigen Zugriffsrechte für <b>BEIDE</b> (persönliches Profil / Arbeitsprofil) Haven-Apps, die nach dem Klick auf \"OK\" in der nachfolgenden Meldung angezeigt werden. Diese Berechtigung wird genutzt, um die Datei-Shuttle-Dienste im Hintergrund zu starten.</string>
     <string name="miui_cannot_clone">Das Klonen von Nicht-System-Apps in das Arbeits-Profil ist derzeit unter MIUI nicht möglich. Bitte klonen sie den App-Store Ihres Systems (z.B. <b>Play Store</b>) in ihr Arbeits-Profil und installieren sie ihre benötigten Anwendungen von dort aus.</string>
     <string name="continue_anyway">Trotzdem fortsetzen</string>
-    <string name="settings_translate">Übersetzung</string>
     <string name="documents_ui">Datei-Manager-Oberfläche</string>
     <string name="settings_block_contacts_searching">Blockiere Suche nach Kontakten</string>
     <string name="settings_block_contacts_searching_desc">Zugriff vom persönlichen Profil zu den Kontakten im Arbeitsprofil blockieren.</string>
@@ -212,7 +206,6 @@
     <string name="settings_experience_mode_pref_title">Haven Erfahrungsmodus</string>
     <string name="mode_isolation_disabled_hint">Isolierungsfunktionen sind im Launcher-Nur-Modus versteckt.</string>
     <string name="work_service_unavailable">Wiederverbindung Haven Sie werden in der Lage sein, sich auf ein aktives Arbeitsprofil zu konzentrieren.</string>
-    <string name="no_activity_for_link">Keine installierte App kann diesen Link öffnen.</string>
     <string name="settings_work_debugging">Erlaubt die Debug-ADB und Shizuku)</string>
     <string name="settings_work_debugging_desc">Steuerung des Debug-Zugangs zum Arbeitsprofil. Shizuku Die Einrichtung und die Anwendungberechtigungen werden separat in Shizuku.</string>
     <string name="settings_work_debugging_warning">Genehmigung ADB Kunden und Shizuku Die Anwendung kann einen höheren Zugriff auf Arbeits- und Datenprogramme erhalten.</string>

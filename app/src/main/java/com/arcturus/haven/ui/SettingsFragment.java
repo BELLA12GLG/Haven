@@ -1,11 +1,8 @@
 package com.arcturus.haven.ui;
 
 import android.app.ActivityManager;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.RemoteException;
@@ -36,11 +33,6 @@ import java.util.Arrays;
 
 public class SettingsFragment extends PreferenceFragmentCompat implements Preference.OnPreferenceChangeListener {
     private static final String SETTINGS_EXPERIENCE_MODE = "settings_experience_mode";
-    private static final String SETTINGS_VERSION = "settings_version";
-    private static final String SETTINGS_SOURCE_CODE = "settings_source_code";
-    private static final String SETTINGS_TRANSLATE = "settings_translate";
-    private static final String SETTINGS_BUG_REPORT = "settings_bug_report";
-    private static final String SETTINGS_PATREON = "settings_patreon";
     private static final String SETTINGS_CROSS_PROFILE_FILE_CHOOSER = "settings_cross_profile_file_chooser";
     private static final String SETTINGS_CROSS_PROFILE_PICKER = "settings_cross_profile_picker";
     private static final String SETTINGS_BLOCK_CONTACTS_SEARCHING = "settings_block_contacts_searching";
@@ -95,23 +87,15 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             });
         }
 
-        // Set the displayed version
-        try {
-            findPreference(SETTINGS_VERSION).setSummary(
-                    getPackageInfo().versionName);
-        } catch (PackageManager.NameNotFoundException e) {
-            // WTF?
-        }
-
-        // Open source code url on click
-        findPreference(SETTINGS_SOURCE_CODE)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
-        findPreference(SETTINGS_BUG_REPORT)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
-        findPreference(SETTINGS_PATREON)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
-        findPreference(SETTINGS_TRANSLATE)
-                .setOnPreferenceClickListener(this::openSummaryUrl);
+        findPreference("settings_freeze_groups").setOnPreferenceClickListener(ignored -> {
+            ((SettingsActivity) requireActivity()).openPage(new FreezeGroupsFragment());
+            return true;
+        });
+        Preference background = findPreference("settings_work_background");
+        background.setOnPreferenceClickListener(ignored -> {
+            ((SettingsActivity) requireActivity()).openPage(new WorkBackgroundFragment());
+            return true;
+        });
 
         // === Interactions ===
         mPrefCrossProfileFileChooser = (CheckBoxPreference) findPreference(SETTINGS_CROSS_PROFILE_FILE_CHOOSER);
@@ -168,16 +152,6 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         }
     }
 
-    @SuppressWarnings("deprecation")
-    private android.content.pm.PackageInfo getPackageInfo() throws PackageManager.NameNotFoundException {
-        PackageManager packageManager = requireContext().getPackageManager();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            return packageManager.getPackageInfo(requireContext().getPackageName(),
-                    PackageManager.PackageInfoFlags.of(0));
-        }
-        return packageManager.getPackageInfo(requireContext().getPackageName(), 0);
-    }
-
     @Override
     public void onResume() {
         super.onResume();
@@ -200,17 +174,6 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
 
     private void updateAutoFreezeDelay() {
         mPrefAutoFreezeDelay.setSummary(getString(R.string.format_minutes, mManager.getAutoFreezeDelay() / 60));
-    }
-
-    private boolean openSummaryUrl(Preference pref) {
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(Uri.parse(pref.getSummary().toString()));
-        try {
-            startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(requireContext(), R.string.no_activity_for_link, Toast.LENGTH_SHORT).show();
-        }
-        return true;
     }
 
     private void refreshWorkDebugging() {

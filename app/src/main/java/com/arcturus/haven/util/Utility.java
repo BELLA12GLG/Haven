@@ -62,10 +62,6 @@ public class Utility {
                 .isProfileOwnerApp(context.getPackageName());
     }
 
-    public static String stringJoin(String delimiter, String[] list) {
-        return String.join(delimiter, list);
-    }
-
     // Affiliate an Intent to another profile (i.e. the Work profile that we manage)
     // This method cares nothing about if the other profile even exists.
     // When there is no other profile, this method would just simply throw

@@ -21,10 +21,6 @@
     <string name="create_freeze_all_shortcut">إنشاء اختصار لتجميد دفعة</string>
     <string name="freeze_all_shortcut">تجميد</string>
     <string name="settings">الإعدادات</string>
-    <string name="settings_about">حول</string>
-    <string name="settings_version">النسخة</string>
-    <string name="settings_source_code">كود المصدر</string>
-    <string name="settings_bug_report">الإبلاغ عن الأخطاء / تتبع المشاكل</string>
     <string name="provision_finished">اكتمل إعداد العازل. جاري إعادة تشغيل العازل الآن. إذا لم يبدأ العازل تلقائيًا، يمكنك بدءه مرة أخرى من مشغّلك.</string>
     <string name="work_profile_not_found">لم يتم العثور على ملف العمل. يرجى إعادة تشغيل التطبيق لإعادة توفير الملف الشخصي.</string>
     <string name="work_mode_disabled">يبدو أنك قمت بتعطيل وضع العمل أثناء تشغيل العازل. إذا قمت بتفعيله الآن، يرجى بدء العازل مرة أخرى.</string>
@@ -45,7 +41,6 @@
     <string name="settings_interaction">التفاعل</string>
     <string name="settings_cross_profile_file_chooser">مكوك الملفات</string>
     <string name="settings_cross_profile_file_chooser_desc">عند التمكين، ستتمكن من تصفح / عرض / اختيار / نسخ الملفات من العازل إلى الملف الرئيسي والعكس، عن طريق المستندات (المسماة الملفات أو المستندات الموجودة على منصة الإطلاق) أو التطبيقات التي تحتوي على دعم واجهة مستخدم المستندات (لا تحصل إلا على الوصول المؤقت إلى الملفات التي تختارها في واجهة مستخدم المستندات)، في حين لا تزال تمتلك عزل نظام الملفات.</string>
-    <string name="settings_services">خدمات</string>
     <string name="settings_auto_freeze_service">خدمة التجميد التلقائي</string>
     <string name="settings_auto_freeze_service_desc">عندما يتم قفل الشاشة، قم تلقائيًا بتجميد التطبيقات التي بدأت من اختصار \"إلغاء التجميد والبدأ\".</string>
     <string name="settings_dont_freeze_foreground">تخطي التطبيقات المفتوحة</string>
@@ -65,7 +60,6 @@
     <string name="documents_ui">فتح واجهة المستندات</string>
     <string name="setup_wizard_welcome">مرحبًا بك في Haven</string>
     <string name="search">بحث</string>
-    <string name="settings_translate">ترجمة</string>
     <string name="settings_block_contacts_searching">منع البحث عن جهات الاتصال</string>
     <string name="setup_wizard_please_wait_text">نحاول تهيئة الملف الشخصي للعمل وإعداد العازل على جهازك.</string>
     <string name="launch_app_fail">لا يمكن تشغيل التطبيق %s لأنه لا واجهة مستخدم له.</string>
@@ -212,7 +206,6 @@
     <string name="settings_experience_mode_pref_title">Haven وضع التجربة</string>
     <string name="mode_isolation_disabled_hint">يتم إخفاء ميزات العزل في وضع الإطلاق فقط. قم بتفعيلها في إعدادات وضع التجربة.</string>
     <string name="work_service_unavailable">إعادة الاتصال Haven إلى ملف عمل نشط للمواصلة.</string>
-    <string name="no_activity_for_link">لا يوجد تطبيق مثبت يمكنه فتح هذا الرابط.</string>
     <string name="settings_work_debugging">السماح بتحليل أدوات الملفات المنزلية (ADB و Shizuku)</string>
     <string name="settings_work_debugging_desc">تحكم إصلاح الوصول إلى ملف تعريف العمل. Shizuku يتم إدارة الإذنات الإعدادية والتطبيق بشكل منفصل في Shizuku.</string>
     <string name="settings_work_debugging_warning">الموافقة ADB العملاء و Shizuku يمكن أن تحصل التطبيقات على وصول مرتفع إلى تطبيقات العمل والبيانات. فقط تمكن هذا إذا كنت تثق في الجهاز والتطبيقات التي لديها إمكانية إصلاح الوصول.</string>

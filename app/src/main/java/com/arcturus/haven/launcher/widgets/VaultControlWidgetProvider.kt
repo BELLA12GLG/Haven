@@ -12,7 +12,7 @@ import com.arcturus.haven.R
 import com.arcturus.haven.launcher.bridge.HavenProfileSession
 import com.arcturus.haven.launcher.launcher.HomeActivity
 import com.arcturus.haven.ui.DummyActivity
-import com.arcturus.haven.util.LocalStorageManager
+import com.arcturus.haven.util.FreezeGroups
 import com.arcturus.haven.util.Utility
 
 /** Home widget showing Haven Work Profile state with one-tap Vault & Freeze All actions. */
@@ -46,8 +46,7 @@ class VaultControlWidgetProvider : AppWidgetProvider() {
             val frozen = prefs.getInt(KEY_FROZEN_COUNT, -1)
             val available = runCatching { Utility.isWorkProfileAvailable(context) }.getOrDefault(false)
             val paused = available && HavenProfileSession.isWorkProfilePaused(context)
-            val autoFreezeCount = LocalStorageManager.getInstance()
-                .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE)
+            val autoFreezeCount = FreezeGroups.enabledPackages()
                 .count { it.isNotBlank() }
 
             val statusText = when {

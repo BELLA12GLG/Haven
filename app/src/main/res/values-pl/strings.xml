@@ -35,16 +35,10 @@
     <string name="settings_cross_profile_file_chooser">Mostek plików</string>
     <string name="settings_block_contacts_searching">Zablokuj wyszukiwanie kontaktów</string>
     <string name="settings_block_contacts_searching_desc">Zablokuj dostęp z profilu głównego do kontaktów w profilu służbowym.</string>
-    <string name="settings_services">Usługi</string>
     <string name="settings_auto_freeze_service">Usługa automatycznego zamrażania</string>
     <string name="settings_auto_freeze_service_desc">Automatycznie zamrażaj aplikacje uruchomione z \"skrót do odmrożenia i/lub uruchomienia\" gdy ekran jest zablokowany.</string>
     <string name="settings_auto_freeze_delay">Opóźnienie przed automatycznym zamrożeniem</string>
     <string name="settings_dont_freeze_foreground">Pomiń widoczne aplikacje</string>
-    <string name="settings_about">O aplikacji</string>
-    <string name="settings_version">Wersja</string>
-    <string name="settings_source_code">Kod źródłowy</string>
-    <string name="settings_translate">Przetłumacz</string>
-    <string name="settings_bug_report">Zgłaszanie / śledzenie błędów</string>
     <string name="provision_finished">Instalacja Haven zakończona. Restartowanie Haven. Jeżeli Haven nie włączy się automatycznie, uruchom go ponownie z poziomu launchera.</string>
     <string name="work_profile_not_found">Nie znaleziono profilu służbowego. Proszę uruchomić aplikację ponownie, aby sprawdzić profil ponownie.</string>
     <string name="work_mode_disabled">Wygląda na to, że profil służbowy został wyłączony podczas uruchamiania Haven. Jeżeli jest już uruchomiony, uruchom Haven ponownie.</string>
@@ -214,7 +208,6 @@
     <string name="settings_experience_mode_pref_title">Haven tryb doświadczenia</string>
     <string name="mode_isolation_disabled_hint">Funkcje izolacji są ukryte w trybie tylko uruchamiającego.</string>
     <string name="work_service_unavailable">Połączenie Haven do aktywnego profilu pracy, aby kontynuować.</string>
-    <string name="no_activity_for_link">Żadna zainstalowana aplikacja nie może otworzyć tego linku.</string>
     <string name="settings_work_debugging">Pozwalać na debugowanie profilu pracy (ADB i Shizuku)</string>
     <string name="settings_work_debugging_desc">Kontrola dostępu do profilu pracy. Shizuku uprawnienia do konfiguracji i aplikacji są zarządzane oddzielnie w Shizuku.</string>
     <string name="settings_work_debugging_warning">Właściwe ADB Klientów i Shizuku aplikacje mogą uzyskać większy dostęp do aplikacji pracy i danych.</string>

@@ -4,7 +4,7 @@
     <item
         android:id="@+id/main_menu_freeze_all"
         android:icon="@drawable/ic_freeze_tinted"
-        android:title="@string/auto_freeze_choose_apps"
+        android:title="@string/freeze_groups_execute"
         app:showAsAction="ifRoom" />
 
     <item

@@ -11,6 +11,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.IBinder;
+import android.os.PowerManager;
 import android.os.SystemClock;
 import android.util.Log;
 import android.widget.Toast;
@@ -38,6 +39,7 @@ public class FreezeService extends Service {
     private static final Set<String> pending = new LinkedHashSet<>();
 
     private AlarmManager alarms;
+    private PowerManager power;
     private Map<String, UsageStats> lockUsage = Collections.emptyMap();
     private long lockTime;
     private boolean screenOff;
@@ -119,8 +121,13 @@ public class FreezeService extends Service {
         }
     };
 
+    private static synchronized void freezeIfQueued(Context context, String app) {
+        if (pending.contains(app) && Utility.setWorkAppHidden(context, app, true)) pending.remove(app);
+    }
+
     private void freezeQueued(boolean manual) {
         for (String app : queuedApps()) {
+            if (!manual && (power.isInteractive() || !SettingsManager.getInstance().getAutoFreezeServiceEnabled())) break;
             if (!Utility.isRemovableApp(this, app)) {
                 removeFromQueue(app);
                 continue;
@@ -130,7 +137,7 @@ public class FreezeService extends Service {
                     && stats.getTotalTimeInForeground() >= APP_INACTIVE_TIMEOUT) {
                 continue;
             }
-            if (Utility.setWorkAppHidden(this, app, true)) removeFromQueue(app);
+            freezeIfQueued(this, app);
         }
         if (!hasPendingAppToFreeze()) stopSelf();
         else if (manual) Toast.makeText(this, R.string.freeze_all_partial, Toast.LENGTH_SHORT).show();
@@ -141,6 +148,7 @@ public class FreezeService extends Service {
         super.onCreate();
         if (!Utility.isHavenManagedProfile(this)) return;
         alarms = getSystemService(AlarmManager.class);
+        power = getSystemService(PowerManager.class);
         IntentFilter screen = new IntentFilter(Intent.ACTION_SCREEN_OFF);
         screen.addAction(Intent.ACTION_SCREEN_ON);
         ContextCompat.registerReceiver(this, screenReceiver, screen, ContextCompat.RECEIVER_NOT_EXPORTED);

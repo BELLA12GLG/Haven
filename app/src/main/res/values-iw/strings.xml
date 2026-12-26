@@ -59,14 +59,9 @@
     <string name="settings_cross_profile_file_chooser">מעבורת קבצים</string>
     <string name="uninstall_fail_system_app">לא ניתן להסיר את ההתקנה של אפליקציות מערכת בפרופיל של-Haven אין שליטה עליו.</string>
     <string name="settings_block_contacts_searching">חסום חיפוש אנשי קשר</string>
-    <string name="settings_services">שירותים</string>
     <string name="settings_auto_freeze_service">שירות הקפאה אוטומטית</string>
     <string name="settings_auto_freeze_delay">השהיית הקפאה אוטומטית</string>
     <string name="settings_dont_freeze_foreground">דלג על אפליקציות חזית</string>
-    <string name="settings_about">אודות</string>
-    <string name="settings_version">גירסה</string>
-    <string name="settings_translate">תרגם</string>
-    <string name="settings_bug_report">דוח באגים / מעקב אחר בעיות</string>
     <string name="uninstall_success">היישום \"%s\" הוסר בהצלחה</string>
     <string name="freeze_success">האפליקציה \"%s\" הוקפאה בהצלחה</string>
     <string name="unsupported_launcher">לא ניתן להוסיף קיצורי דרך למפעיל שלך. אנא צור קשר עם המפתח לקבלת מידע נוסף.</string>
@@ -79,7 +74,6 @@
     <string name="clone_success">היישום \"%s\" שוכפל בהצלחה</string>
     <string name="work_profile_not_found">פרופיל עבודה לא נמצא. אנא הפעל מחדש את האפליקציה כדי להקצות מחדש את הפרופיל.</string>
     <string name="settings_dont_freeze_foreground_desc">אל תקפיא אפליקציות בחזית (עם פעילות גלויה) כאשר אתה נועל את המסך. זה יכול להיות שימושי עבור אפליקציות כמו נגני מוזיקה, אבל תצטרך להקפיא אותן באופן ידני באמצעות \"קיצור דרך להקפאת אצווה\" לאחר מכן.</string>
-    <string name="settings_source_code">קוד מקור</string>
     <string name="settings_block_contacts_searching_desc">דחיית גישה מהפרופיל הראשי לאנשי קשר בתוך פרופיל העבודה.</string>
     <string name="unfreeze_success">האפליקציה \"%s\" הופשרה בהצלחה</string>
     <string name="clone_fail_system_app">לא ניתן לשכפל אפליקציות מערכת לפרופיל של-Haven אין שליטה עליו.</string>
@@ -213,7 +207,6 @@
     <string name="settings_experience_mode_pref_title">Haven מצב החוויה</string>
     <string name="mode_isolation_disabled_hint">תכונות בידוד מוסתרות במצב רק לוצא. תפעיל אותן בהגדרות מצב חוויה.</string>
     <string name="work_service_unavailable">חיבור מחדש Haven לפרופיל עבודה פעיל להמשיך.</string>
-    <string name="no_activity_for_link">שום אפליקציה מותקנת לא יכולה לפתוח את הקישור הזה.</string>
     <string name="settings_work_debugging">אפשרת תיקון תיקון פרופיל עבודה (ADB ו Shizuku)</string>
     <string name="settings_work_debugging_desc">פיקוח פיקוח גישה לפרופיל העבודה. Shizuku אישור ההקנה והיישום ניהול בנפרד Shizuku.</string>
     <string name="settings_work_debugging_warning">מורשה ADB לקוחות ו Shizuku אפליקציות יכולות לקבל גישה מוגברת לפירמציות עבודה ונתונים. רק תפעיל זאת אם אתה סומך על המכשיר והאפליקציות עם גישה לחיזוק.</string>

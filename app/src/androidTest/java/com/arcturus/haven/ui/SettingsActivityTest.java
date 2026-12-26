@@ -45,8 +45,35 @@ public class SettingsActivityTest {
 
         Preference profilePolicies = fragment.findPreference("settings_work_profile_policies");
         assertNotNull(profilePolicies);
+        assertNotNull(fragment.findPreference("settings_freeze_groups"));
+        assertNotNull(fragment.findPreference("settings_work_background"));
+        assertNull(fragment.findPreference("settings_version"));
         assertNull(fragment.findPreference("work_policy_app_permissions"));
         assertNull(fragment.findPreference("work_policy_screen_capture"));
+    }
+
+    @Test
+    public void freezeGroupsPageSurvivesRecreationAndNavigatesBack() {
+        try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(SettingsActivity.class)) {
+            scenario.onActivity(activity -> {
+                SettingsFragment settings = (SettingsFragment) activity.getSupportFragmentManager()
+                        .findFragmentById(R.id.settings_fragment_container);
+                Preference groups = settings.findPreference("settings_freeze_groups");
+                assertNotNull(groups);
+                groups.performClick();
+                activity.getSupportFragmentManager().executePendingTransactions();
+                assertEquals(activity.getString(R.string.freeze_groups), activity.getTitle().toString());
+            });
+            scenario.recreate();
+            scenario.onActivity(activity -> {
+                assertEquals(activity.getString(R.string.freeze_groups), activity.getTitle().toString());
+                assertEquals(FreezeGroupsFragment.class, activity.getSupportFragmentManager()
+                        .findFragmentById(R.id.settings_fragment_container).getClass());
+                activity.onSupportNavigateUp();
+                activity.getSupportFragmentManager().executePendingTransactions();
+                assertEquals(activity.getString(R.string.settings), activity.getTitle().toString());
+            });
+        }
     }
 
     @Test

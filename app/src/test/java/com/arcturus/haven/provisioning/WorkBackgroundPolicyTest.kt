@@ -1,0 +1,66 @@
+package com.arcturus.haven.provisioning
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class WorkBackgroundPolicyTest {
+    @Test
+    fun allowlistWinsAndEmptyDenylistSelectsNothing() {
+        val installed = setOf("com.example.one", "com.example.two")
+        val allow = setOf("com.example.one")
+        assertEquals(setOf("com.example.two"), WorkBackgroundPolicy.targets(installed, allow, installed, false))
+        assertEquals(setOf("com.example.two"), WorkBackgroundPolicy.targets(installed, allow, emptySet(), true))
+        assertTrue(WorkBackgroundPolicy.targets(installed, allow, emptySet(), false).isEmpty())
+    }
+
+    @Test
+    fun visibleTransitionArmsOneTicketAndReturningClearsIt() {
+        val transition = WorkBackgroundPolicy.Transition()
+        var sequence = 0L
+        fun observe(state: WorkBackgroundPolicy.Visibility) = transition.observe(state) { ++sequence }
+        val visible = WorkBackgroundPolicy.Visibility.VISIBLE
+        val background = WorkBackgroundPolicy.Visibility.BACKGROUND
+        assertFalse(observe(background))
+        assertTrue(observe(visible))
+        assertTrue(observe(background))
+        assertEquals(1L, transition.ticket)
+        assertFalse(observe(background))
+        assertTrue(observe(visible))
+        assertEquals(0L, transition.ticket)
+        assertTrue(observe(background))
+        assertEquals(2L, transition.ticket)
+        assertTrue(observe(WorkBackgroundPolicy.Visibility.UNKNOWN))
+        assertEquals(0L, transition.ticket)
+    }
+
+    @Test
+    fun recognizesAospStateAndIgnoresIdleNoise() {
+        assertEquals(1010021 to WorkBackgroundPolicy.Visibility.VISIBLE,
+            WorkBackgroundPolicy.visibilityEvent("1010021 procstate TOP  seq 9 capability 7"))
+        assertEquals(1010021 to WorkBackgroundPolicy.Visibility.BACKGROUND,
+            WorkBackgroundPolicy.visibilityEvent("1010021 procstate CAC  seq 10 capability 0"))
+        assertEquals(1010021 to WorkBackgroundPolicy.Visibility.UNKNOWN,
+            WorkBackgroundPolicy.visibilityEvent("1010021 gone disabled"))
+        assertEquals(null, WorkBackgroundPolicy.visibilityEvent("1010021 idle"))
+    }
+
+    @Test
+    fun excludesHavenAndSharedUidsEvenWhenOnlyOnePackageIsThirdParty() {
+        val all = """
+            package:com.arcturus.haven uid:1010010
+            package:com.example.one uid:1010011
+            package:com.example.shared uid:1010012
+            package:com.example.system uid:1010012
+        """.trimIndent()
+        val thirdParty = all.lineSequence().filterNot { "system" in it }.joinToString("\n")
+        assertEquals(mapOf("com.example.one" to 1010011),
+            WorkBackgroundPolicy.inventory(10, "com.arcturus.haven", all, thirdParty))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun rejectsUidFromPersonalProfile() {
+        WorkBackgroundPolicy.inventory(10, "com.arcturus.haven", "package:com.arcturus.haven uid:10010", "")
+    }
+}

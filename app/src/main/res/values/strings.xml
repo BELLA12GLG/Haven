@@ -68,7 +68,7 @@
 
     <!-- Settings Options -->
     <string name="settings">Settings</string>
-    <string name="settings_interaction">Interaction</string>
+    <string name="settings_interaction">Cross-profile &amp; compatibility</string>
     <string name="settings_cross_profile_file_chooser">File Shuttle</string>
     <string name="settings_cross_profile_file_chooser_desc">When enabled, you\'ll be able to browse / view / pick / copy files in Haven from main profile and vice-versa, ONLY through Documents UI (named Files or Documents on your launcher) or apps with Documents UI support (they only gain temporary access to files you choose in Documents UI), while still pertaining the filesystem isolation.</string>
     <string name="settings_cross_profile_picker">Allow file picking between profiles</string>
@@ -85,22 +85,11 @@
     <string name="settings_block_contacts_searching_desc">Deny access from main profile to contacts inside work profile.</string>
     <string name="settings_payment_stub">Payment Service Stub</string>
     <string name="settings_payment_stub_desc">Enable a fake NFC payment service in the main profile, so that the "contactless payments" option under Settings - NFC becomes enabled to allow you to choose a payment app inside the work profile. This works around an Android bug that makes it impossible to select a payment app inside the work profile if none is available in the main profile.</string>
-    <string name="settings_services">Services</string>
-    <string name="settings_auto_freeze_service">Auto Freeze Service</string>
+    <string name="settings_auto_freeze_service">Lock screen freezing</string>
     <string name="settings_auto_freeze_service_desc">When the screen is locked, automatically freeze apps launched from \"Unfreeze &amp; Launch Shortcut\".</string>
-    <string name="settings_auto_freeze_delay">Auto Freeze Delay</string>
-    <string name="settings_dont_freeze_foreground">Skip Foreground Apps</string>
+    <string name="settings_auto_freeze_delay">Freeze delay</string>
+    <string name="settings_dont_freeze_foreground">Exclude foreground apps</string>
     <string name="settings_dont_freeze_foreground_desc">Do NOT freeze foreground apps (with visible activity) when you lock your screen. This can be useful for apps like music players, but you\'ll need to manually freeze them through \"Batch Freeze Shortcut\" afterwards.</string>
-    <string name="settings_about">About</string>
-    <string name="settings_version">Version</string>
-    <string name="settings_source_code">Source Code</string>
-    <string name="settings_source_code_url" translatable="false">https://github.com/Kenneth-Cho-InfoSec/Haven</string>
-    <string name="settings_translate">Translate</string>
-    <string name="settings_translate_url" translatable="false">https://github.com/Kenneth-Cho-InfoSec/Haven</string>
-    <string name="settings_bug_report">Bug Report / Issue Tracker</string>
-    <string name="settings_bug_report_url" translatable="false">https://github.com/Kenneth-Cho-InfoSec/Haven/issues</string>
-    <string name="settings_patreon" translatable="false">Patreon</string>
-    <string name="settings_patreon_url" translatable="false">https://www.patreon.com/PeterCxy</string>
 
     <!-- Toast Long Texts -->
     <string name="provision_finished">Haven setup complete. Now restarting Haven. If Haven didn\'t start automatically, you may launch it again from your launcher.</string>
@@ -244,7 +233,6 @@
     <string name="settings_experience_mode_pref_title">Haven experience mode</string>
     <string name="mode_isolation_disabled_hint">Isolation features are hidden in Launcher-only mode. Enable them in Experience mode settings.</string>
     <string name="work_service_unavailable">Reconnect Haven to an active work profile to continue.</string>
-    <string name="no_activity_for_link">No installed app can open this link.</string>
     <string name="settings_work_debugging">Allow work-profile debugging (ADB and Shizuku)</string>
     <string name="settings_work_debugging_desc">Controls debugging access to the work profile. Shizuku setup and app permissions are managed separately in Shizuku.</string>
     <string name="settings_work_debugging_warning">Authorized ADB clients and Shizuku apps may gain elevated access to work apps and data. Only enable this if you trust the device and apps with debugging access.</string>
@@ -292,10 +280,6 @@
     <string name="work_policy_group_sharing">Cross-profile sharing</string>
     <string name="work_policy_loading">Loading permissions…</string>
     <string name="freeze_all_empty">No apps are selected for auto-freeze.</string>
-    <string name="auto_freeze_choose_apps">Choose apps for auto-freeze</string>
-    <string name="auto_freeze_no_eligible_apps">No eligible work apps.</string>
-    <string name="auto_freeze_save">Save selection</string>
-    <string name="auto_freeze_save_and_run">Save and freeze now</string>
     <string name="suspend_work_app">Suspend (keep launcher icon)</string>
     <string name="freeze_work_app_and_hide_icon">Freeze (hide launcher icon)</string>
     <string name="suspend_work_app_success">Application “%s” suspended</string>
@@ -305,4 +289,45 @@
     <string name="shizuku_stop_unconfirmed">Suspended %s. Android did not confirm a force stop. Check work-profile debugging access.</string>
     <string name="shizuku_stop_debugging_required">Enable work-profile debugging to use Shizuku force stop.</string>
     <string name="list_item_suspended">[Suspended] %s</string>
+    <string name="settings_freeze_category">Freezing</string>
+    <string name="settings_work_category">Work profile</string>
+    <string name="settings_mode_category">Experience mode</string>
+    <string name="freeze_groups">Freeze groups</string>
+    <string name="freeze_groups_execute">Freeze enabled groups</string>
+    <string name="freeze_groups_empty_action">Select apps in Settings → Freeze groups first.</string>
+    <string name="freeze_group_default">Default group</string>
+    <string name="freeze_group_create">New group</string>
+    <string name="freeze_group_rename">Rename group</string>
+    <string name="freeze_group_delete">Delete group</string>
+    <string name="freeze_group_delete_message">Delete %s? Its apps will stay installed.</string>
+    <string name="freeze_group_manage">Manage %s</string>
+    <string name="freeze_group_app_count">Apps selected: %d</string>
+    <string name="freeze_group_apps">Select apps</string>
+    <string name="freeze_group_name_length">Enter a group name of 1–60 characters.</string>
+    <string name="freeze_group_search">Search apps</string>
+    <string name="freeze_group_select_visible">Select or clear results</string>
+    <string name="work_background">Background management</string>
+    <string name="work_background_rules">Background rules</string>
+    <string name="work_background_apps">Target apps</string>
+    <string name="work_background_start">Start monitoring</string>
+    <string name="work_background_stop">Stop monitoring</string>
+    <string name="work_background_connecting">Connecting to Shizuku…</string>
+    <string name="work_background_active">Work profile rules are active.</string>
+    <string name="work_background_inactive">Monitoring is off.</string>
+    <string name="work_background_unavailable">Check Shizuku authorization and work profile debugging.</string>
+    <string name="work_background_watch_unavailable">App state monitoring is unavailable. Lock cleanup can still run.</string>
+    <string name="work_background_action">Background action</string>
+    <string name="work_background_cache">Freeze cached processes</string>
+    <string name="work_background_cache_unavailable">Cached process freezing is unavailable</string>
+    <string name="work_background_force_stop">Force stop</string>
+    <string name="work_background_delay">Background delay</string>
+    <string name="work_background_seconds">%d s</string>
+    <string name="work_background_lock">Lock screen cleanup</string>
+    <string name="work_background_scope">Cleanup scope</string>
+    <string name="work_background_deny_only">Denylist only</string>
+    <string name="work_background_all_except">All except allowlist</string>
+    <string name="work_background_allow">Allowlist</string>
+    <string name="work_background_deny">Denylist</string>
+    <string name="work_background_last_result">Last cleanup</string>
+    <string name="work_background_result">Stopped %1$d of %2$d selected apps.</string>
 </resources>

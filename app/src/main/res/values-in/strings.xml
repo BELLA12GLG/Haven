@@ -52,16 +52,10 @@
     <string name="unfreeze_and_launch">Cairkan dan Luncurkan</string>
     <string name="settings_block_contacts_searching">Blokir Pencarian Kontak</string>
     <string name="settings_block_contacts_searching_desc">Tolak akses dari profil utama ke kontak di dalam profil kerja.</string>
-    <string name="settings_services">Layanan</string>
     <string name="settings_auto_freeze_service">Layanan Pembekuan Otomatis</string>
     <string name="settings_auto_freeze_service_desc">Saat layar terkunci, secara otomatis bekukan aplikasi yang diluncurkan dari \"Cabut &amp; Luncurkan Pintasan\".</string>
     <string name="settings_auto_freeze_delay">Penundaan Pembekuan Otomatis</string>
     <string name="settings_dont_freeze_foreground">Lewati Aplikasi Latar Depan</string>
-    <string name="settings_about">Tentang</string>
-    <string name="settings_version">Versi</string>
-    <string name="settings_source_code">Kode Sumber</string>
-    <string name="settings_translate">Terjemah</string>
-    <string name="settings_bug_report">Laporan Masalah / Pelacak Masalah</string>
     <string name="provision_finished">Pengaturan tempat berlindung selesai. Sekarang memulai kembali Haven. Jika Haven tidak memulai secara otomatis, Anda dapat meluncurkannya lagi dari peluncur.</string>
     <string name="work_profile_not_found">Profil kerja tidak ditemukan. Mulai ulang aplikasi untuk menyediakan ulang profil.</string>
     <string name="clone_success">Aplikasi \"%s\" berhasil digandakan</string>
@@ -211,7 +205,6 @@
     <string name="settings_experience_mode_pref_title">Haven Mode pengalaman</string>
     <string name="mode_isolation_disabled_hint">Fitur isolasi tersembunyi dalam mode hanya peluncur.</string>
     <string name="work_service_unavailable">Berhubung kembali Haven untuk melanjutkan profil kerja aktif.</string>
-    <string name="no_activity_for_link">Tidak ada aplikasi yang terpasang yang bisa membuka tautan ini.</string>
     <string name="settings_work_debugging">Memungkinkan debugging profil kerja (ADB dan Shizuku)</string>
     <string name="settings_work_debugging_desc">Kontrol debugging akses ke profil kerja. Shizuku Permit pengaturan dan aplikasi dikelola secara terpisah di Shizuku.</string>
     <string name="settings_work_debugging_warning">Berwenang ADB klien dan Shizuku aplikasi dapat mendapatkan akses yang lebih tinggi ke aplikasi kerja dan data. hanya memungkinkan ini jika Anda mempercayai perangkat dan aplikasi dengan akses debugging.</string>

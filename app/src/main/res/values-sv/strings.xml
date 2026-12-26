@@ -12,9 +12,6 @@
     <string name="settings_auto_freeze_service_desc">När skärmen är låst, frys automatiskt appar som startas från \"Tina upp &amp; Starta\"-genvägen.</string>
     <string name="settings_auto_freeze_delay">Fördröjning av automatisk frysning</string>
     <string name="settings_dont_freeze_foreground_desc">Frys INTE förgrundsappar (med synlig aktivitet) när skärmen låsas. Detta kan vara användbart för appar som musikspelare, men du måste frysa dem manuellt genom \"Batch Freeze\"-genvägen efteråt.</string>
-    <string name="settings_about">Om</string>
-    <string name="settings_version">Version</string>
-    <string name="settings_source_code">Källkod</string>
     <string name="clone_success">Applikationen \"%s\" klonades framgångsrikt</string>
     <string name="uninstall_success">Applikationen \"%s\" avinstallerades framgångsrikt</string>
     <string name="freeze_success">Applikationen \"%s\" har frysts framgångsrikt</string>
@@ -57,11 +54,8 @@
     <string name="settings">Inställningar</string>
     <string name="settings_interaction">Interaktion</string>
     <string name="settings_cross_profile_file_chooser">File Shuttle</string>
-    <string name="settings_translate">Översätt</string>
     <string name="setup_wizard_ready_text">Välj Android system wizard eller användning Shizuku att skapa eller avsluta en arbetsprofil.</string>
     <string name="setup_wizard_compatibility">Kompatibilitet</string>
-    <string name="settings_services">Tjänster</string>
-    <string name="settings_bug_report">Buggrapport / Problemspårare</string>
     <string name="provision_finished">Installationen av Haven är klar. Nu startar Haven om. Om Haven inte startade om automatiskt kan du göra det från din launcher.</string>
     <string name="settings_cross_profile_file_chooser_desc">När det är aktiverat kommer du att kunna bläddra / visa / välja / kopiera filer i Haven från huvudprofilen och vice versa, ENDAST via funktionen \"Documents UI\" (som heter Files eller Documents på din launcher) eller via appar med \"Documents UI\"-stöd (de får bara tillfällig åtkomst till filer du väljer i Documents UI), medan filsystemets isolering fortsätter att gälla.</string>
     <string name="setup_wizard_permissions">Några ord om behörigheter</string>
@@ -212,7 +206,6 @@
     <string name="settings_experience_mode_pref_title">Haven upplevelseläge</string>
     <string name="mode_isolation_disabled_hint">Isolationfunktioner är dolda i endast-lanseringsläge.</string>
     <string name="work_service_unavailable">Återkoppla Haven En aktiv arbetsprofil för att fortsätta.</string>
-    <string name="no_activity_for_link">Ingen installerad app kan öppna länken.</string>
     <string name="settings_work_debugging">Tillåt att avvegar arbetsprofilen (ADB och Shizuku)</string>
     <string name="settings_work_debugging_desc">Kontrollerar avvaktan av åtkomst till arbetsprofilen. Shizuku Installations- och apptillstånd hanteras separat i Shizuku.</string>
     <string name="settings_work_debugging_warning">Tillåtna ADB kunder och Shizuku Appen kan få ökad tillgång till arbetsappar och data. Detta kan endast göras om du litar på enheten och apparna med avvaktan.</string>

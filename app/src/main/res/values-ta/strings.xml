@@ -72,17 +72,11 @@
     <string name="settings_block_contacts_searching_desc">வேலைப் புரோபிலில் உள்ள தொடர்புகளுக்கு பிரதான சுயவிவரத்தில் இருந்து அணுகலை மறுத்தல்.</string>
     <string name="settings_payment_stub">கட்டண சேவை ஸ்டப்</string>
     <string name="settings_payment_stub_desc">ஒரு போலி செயல்படுத்த NFC பிரதான சுயவிவரத்தில் கட்டண சேவை, எனவே Settings கீழ் \"contactless payments\" விருப்பம் - NFC வேலை சுயவிவரத்தில் ஒரு கட்டண பயன்பாட்டை தேர்வு செய்ய உங்களை அனுமதிக்கும். Android பிரதான சுயவிவரத்தில் எதுவும் கிடைக்கவில்லை என்றால், வேலை சுயவிவரத்திற்குள் ஒரு கட்டண பயன்பாட்டைத் தேர்ந்தெடுப்பது சாத்தியமற்றதாக இருக்கும் பிழை.</string>
-    <string name="settings_services">சேவைகள்</string>
     <string name="settings_auto_freeze_service">தானியங்கி உறைதல் சேவை</string>
     <string name="settings_auto_freeze_service_desc">திரை பூட்டப்படும்போது, \"Unfreeze &amp; Launch Shortcut\" இலிருந்து தொடங்கப்பட்ட பயன்பாடுகளை தானாக முடக்கு.</string>
     <string name="settings_auto_freeze_delay">தானியங்கி உறைதல் தாமதம்</string>
     <string name="settings_dont_freeze_foreground">முன்னணி பயன்பாடுகளை தவிர்க்கவும்</string>
     <string name="settings_dont_freeze_foreground_desc">உங்கள் திரையை பூட்டும்போது முன்னணி பயன்பாடுகளை (பார்வை செயல்திறன் கொண்டவை) உறைக்க வேண்டாம். இது இசை பிளேயர்கள் போன்ற பயன்பாடுகளுக்கு பயனுள்ளதாக இருக்கும், ஆனால் நீங்கள் பின்னர் \"பேட்ச் ஃப்ரீஸ் குறுக்குவழி\" வழியாக கைமுறையாக அவற்றை உறைக்க வேண்டும்.</string>
-    <string name="settings_about">பற்றி</string>
-    <string name="settings_version">பதிப்பு</string>
-    <string name="settings_source_code">மூலக் குறியீடு</string>
-    <string name="settings_translate">மொழிபெயர்ப்பு</string>
-    <string name="settings_bug_report">பிழை அறிக்கை / சிக்கல் கண்காணிப்பு</string>
     <string name="provision_finished">Haven அமைப்பு முடிந்தது. இப்போது மறுதொடக்கம் Haven. . Haven தானாக தொடங்கவில்லை, நீங்கள் உங்கள் ஏவுகணை இருந்து மீண்டும் தொடங்க முடியும்.</string>
     <string name="work_profile_not_found">வேலை சுயவிவரம் காணப்படவில்லை. தயவுசெய்து பயன்பாட்டை மறுதொடக்கம் செய்து சுயவிவரத்தை மீண்டும் வழங்கவும்.</string>
     <string name="work_mode_disabled">நீங்கள் தொடங்கும் போது வேலை முறை முடக்கப்பட்டுள்ளது போல் தெரிகிறது Havenநீங்கள் இப்போது அதை இயக்கியிருந்தால், தயவு செய்து தொடங்கவும் Haven மீண்டும்.</string>
@@ -204,7 +198,6 @@
     <string name="settings_experience_mode_pref_title">Haven அனுபவ முறை</string>
     <string name="mode_isolation_disabled_hint">தனிமைப்படுத்தல் அம்சங்கள் வெறும் துவக்கத்தில் மறைக்கப்பட்டுள்ளன. அவற்றை அனுபவ பயன்முறை அமைப்புகளில் செயல்படுத்தவும்.</string>
     <string name="work_service_unavailable">மீண்டும் இணைக்கவும் Haven ஒரு செயலில் வேலை சுயவிவரம் தொடர.</string>
-    <string name="no_activity_for_link">எந்த நிறுவப்பட்ட பயன்பாடும் இந்த இணைப்பைத் திறக்க முடியாது.</string>
     <string name="settings_work_debugging">பணிபுரியும் சுயவிவரத்தை சரிசெய்ய அனுமதி (ADB மற்றும் Shizuku)</string>
     <string name="settings_work_debugging_desc">பணி சுயவிவரத்திற்கான அணுகலை சரிசெய்தல் கட்டுப்பாடுகள். Shizuku நிறுவல் மற்றும் பயன்பாட்டு அனுமதிகள் தனித்தனியாக நிர்வகிக்கப்படுகின்றன Shizuku.</string>
     <string name="settings_work_debugging_warning">அங்கீகாரம் ADB வாடிக்கையாளர்கள் மற்றும் Shizuku பயன்பாடுகள் வேலை பயன்பாடுகள் மற்றும் தரவுகளை அதிகரிக்கும் அணுகலைப் பெறலாம். நீங்கள் சாதனம் மற்றும் பயன்பாடுகளை பிழைத்திருத்த அணுகலை நம்பினால் மட்டுமே இதைச் செய்ய முடியும்.</string>

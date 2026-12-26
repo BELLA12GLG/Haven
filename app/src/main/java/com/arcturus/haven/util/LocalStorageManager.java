@@ -3,14 +3,9 @@ package com.arcturus.haven.util;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 public class LocalStorageManager {
     public static final String PREF_IS_SETTING_UP = "is_setting_up";
     public static final String PREF_HAS_SETUP = "has_setup";
-    public static final String PREF_AUTO_FREEZE_LIST_WORK_PROFILE = "auto_freeze_list_work_profile";
     public static final String PREF_CROSS_PROFILE_FILE_CHOOSER = "cross_profile_file_chooser";
     public static final String PREF_CROSS_PROFILE_PICKER = "cross_profile_picker";
     public static final String PREF_AUTH_KEY = "auth_key";
@@ -20,8 +15,6 @@ public class LocalStorageManager {
     public static final String PREF_AUTO_FREEZE_DELAY = "auto_freeze_delay";
     public static final String PREF_BLOCK_CONTACTS_SEARCHING = "block_contacts_searching";
     public static final String PREF_PAYMENT_STUB = "payment_stub";
-
-    private static final String LIST_DIVIDER = ",";
 
     private static LocalStorageManager sInstance = null;
     private SharedPreferences mPrefs = null;
@@ -71,29 +64,4 @@ public class LocalStorageManager {
         mPrefs.edit().putString(pref, value).apply();
     }
 
-    public String[] getStringList(String pref) {
-        String stored = mPrefs.getString(pref, "");
-        return Arrays.stream(stored.split(LIST_DIVIDER))
-                .filter(item -> !item.isEmpty()).toArray(String[]::new);
-    }
-
-    public void setStringList(String pref, String[] list) {
-        mPrefs.edit().putString(pref, Utility.stringJoin(LIST_DIVIDER, list)).apply();
-    }
-
-    public boolean stringListContains(String pref, String item) {
-        return Arrays.asList(getStringList(pref)).indexOf(item) >= 0;
-    }
-
-    public synchronized void appendStringList(String pref, String newItem) {
-        if (newItem == null || newItem.isEmpty() || stringListContains(pref, newItem)) return;
-        String str = mPrefs.getString(pref, "");
-        mPrefs.edit().putString(pref, str.isEmpty() ? newItem : str + LIST_DIVIDER + newItem).apply();
-    }
-
-    public synchronized void removeFromStringList(String pref, String item) {
-        List<String> list = new ArrayList<>(Arrays.asList(getStringList(pref)));
-        list.removeIf(item::equals);
-        setStringList(pref, list.toArray(new String[]{}));
-    }
 }

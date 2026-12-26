@@ -54,16 +54,10 @@
     <string name="settings_block_contacts_searching">Блокирајте претрагу контаката</string>
     <string name="settings_block_contacts_searching_desc">Забрани приступ са главног профила контактима унутар радног профила.</string>
     <string name="settings_auto_freeze_service_desc">Када је екран закључан, аутоматски замрзни апликације покренуте са „Одмрзни и покрени пречица“.</string>
-    <string name="settings_services">Услуге</string>
     <string name="settings_auto_freeze_service">Услуга аутоматског замрзавања</string>
     <string name="settings_auto_freeze_delay">Одгађање аутоматског замрзавања</string>
     <string name="settings_dont_freeze_foreground">Прескочи апликације у првом плану</string>
     <string name="settings_dont_freeze_foreground_desc">НЕМОЈТЕ да замрзавате апликације у првом плану (са видљивом активношћу) када закључате екран. Ово може бити корисно за апликације као што су музички плејери, али ћете након тога морати ручно да их замрзнете преко „Пречица за групно замрзавање“.</string>
-    <string name="settings_about">О апликацији</string>
-    <string name="settings_version">Верзија</string>
-    <string name="settings_source_code">Изворни код</string>
-    <string name="settings_translate">Превод</string>
-    <string name="settings_bug_report">Пријава грешке / Праћење проблема</string>
     <string name="provision_finished">Подешавање Шелтера је завршено. Сада поново покрећемо Шелтер. Ако се Шелтер није покренуо аутоматски, можете га поново покренути из покретача.</string>
     <string name="work_profile_not_found">Радни профил није пронађен. Поново покрените апликацију да бисте поново обезбедили профил.</string>
     <string name="work_mode_disabled">Изгледа да сте онемогућили радни режим док сте покретали Шелтер. Ако сте га сада омогућили, покрените Шелтер поново.</string>
@@ -213,7 +207,6 @@
     <string name="settings_experience_mode_pref_title">Haven режим искуства</string>
     <string name="mode_isolation_disabled_hint">Изолационе функције су скривене у режиму само за ланчере.</string>
     <string name="work_service_unavailable">Поново повезање Haven да настави активну радну профил.</string>
-    <string name="no_activity_for_link">Ниједна инсталирана апликација не може отворити ову линк.</string>
     <string name="settings_work_debugging">Дозволите дебгурање радног профила (ADB и Shizuku)</string>
     <string name="settings_work_debugging_desc">Контролира дебгурање доступа на профил рада. Shizuku Уређивање и дозволе апликације се управљају одвојено у Shizuku.</string>
     <string name="settings_work_debugging_warning">Овластено ADB клијентима и Shizuku апликације могу добити повећани приступ пословним апликацијама и подацима. То се може омогућити само ако верујете у уређај и апликације са дебэг-ом пристаном.</string>

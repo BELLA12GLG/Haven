@@ -76,17 +76,11 @@
     <string name="settings_block_contacts_searching_desc">Відмовляйте доступу з головного профілю до контактів в профілі роботи.</string>
     <string name="settings_payment_stub">Стоб платного обслуговування</string>
     <string name="settings_payment_stub_desc">Отримати фальшиву NFC платежна служба в основному профілі, так що варіант \"безконтактні платежі\" в параграфі Постачання - NFC Ви можете вибрати платіжну програму в профілі роботи. Android помилка, яка робить неможливим вибрати платіжну програму в робочому профілі, якщо жодна з них не доступна в головному профілі.</string>
-    <string name="settings_services">Послуги</string>
     <string name="settings_auto_freeze_service">Автомобільний заморожувальний сервіс</string>
     <string name="settings_auto_freeze_service_desc">Коли екран зачинено, автоматично заморозіть додатки, запущені з \"Узморозіть і запустити короткокометражку\".</string>
     <string name="settings_auto_freeze_delay">Автозаможна запізнення</string>
     <string name="settings_dont_freeze_foreground">Перелічити попередні програми</string>
     <string name="settings_dont_freeze_foreground_desc">Не заморозуйте прикладання на першому місці (з видимою активності), коли забираєте екрани. Це може бути корисно для таких додатків, як музичні плеєри, але після цього вам доведеться ручно заморозити їх через \"Батх замороження короткометраж\".</string>
-    <string name="settings_about">Про</string>
-    <string name="settings_version">Версія</string>
-    <string name="settings_source_code">Кід джерела</string>
-    <string name="settings_translate">Переведіть</string>
-    <string name="settings_bug_report">Звіт про помилки / відстежувач проблем</string>
     <string name="provision_finished">Haven Створення завершено. HavenЯкщо … Haven якщо він не запускається автоматично, ви можете запустити його знову з вашого пускового.</string>
     <string name="work_profile_not_found">Профіль роботи не знайшов. Будь ласка, перезавантажте додаток, щоб повторно надати профіль.</string>
     <string name="work_mode_disabled">Виглядає, що ви виключили режим роботи під час запуска HavenЯкщо ви вже включили його, будь ласка, почнете. Haven - Знову.</string>
@@ -210,7 +204,6 @@
     <string name="settings_experience_mode_pref_title">Haven режим досвіду</string>
     <string name="mode_isolation_disabled_hint">Ізоляційні функції приховані в режимі тільки запуска.</string>
     <string name="work_service_unavailable">Перез\'єднання Haven активний профіль роботи, щоб продовжити.</string>
-    <string name="no_activity_for_link">Ні одна встановлена програма не може відкрити цю посиланню.</string>
     <string name="settings_work_debugging">Дозвольте дебґувати профіль роботи (ADB і Shizuku)</string>
     <string name="settings_work_debugging_desc">Контроль відладження доступу до профілю роботи. Shizuku Установка і дозволи додатків управляються окремо в Shizuku.</string>
     <string name="settings_work_debugging_warning">Авторизовано ADB клієнтів та Shizuku приложения можуть отримати підвищений доступ до робочих додатків і даних. це можливо тільки якщо ви довіряєте пристрою та додаткам з доступом до дебґування.</string>

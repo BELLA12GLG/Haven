@@ -16,15 +16,10 @@
     <string name="settings">Ρυθμίσεις</string>
     <string name="settings_interaction">Αλληλεπίδραση</string>
     <string name="settings_block_contacts_searching">Αποκλεισμός αναζήτησης εφαρμογών</string>
-    <string name="settings_services">Υπηρεσίες</string>
     <string name="settings_auto_freeze_service">Υπηρεσία αυτόματου παγώματος εφαρμογών</string>
     <string name="settings_cross_profile_file_chooser">Ευέλικτη Διαχείριση Αρχείων</string>
     <string name="settings_auto_freeze_delay">Καθυστέρηση αυτόματου παγώματος</string>
     <string name="settings_dont_freeze_foreground">Παράβλεψη εφαρμογών που βρίσκονται στο προσκήνιο</string>
-    <string name="settings_about">Σχετικά με την εφαρμογή</string>
-    <string name="settings_version">Έκδοση</string>
-    <string name="settings_source_code">Πηγαίος κώδικας</string>
-    <string name="settings_translate">Μετάφραση</string>
     <string name="clone_success">Η εφαρμογή \"%s\" κλωνοποιήθηκε επιτυχώς</string>
     <string name="uninstall_success">Η εφαρμογή \"%s\" απεγκαταστάθηκε επιτυχώς</string>
     <string name="freeze_success">Η εφαρμογή \"%s\" πάγωσε επιτυχώς</string>
@@ -41,7 +36,6 @@
 \nΠροτείνουμε να διαβάσεις τις πληροφορίες που ακολουθούν προσεκτικά.</string>
     <string name="settings_dont_freeze_foreground_desc">Παράβλεψη παγώματος εφαρμογών που βρίσκονται στο προσκήνιο (με εμφανή δραστηριότητα) όταν κλειδώνει η οθόνη. Αυτό μπορεί να φανεί χρήσιμο για εφαρμογές όπως εφαρμογές αναπαραγωγής μουσικής, αλλά θα χρειαστεί αυτές να παγώσουν ενεργά μέσω της συντόμευσης \"Πάγωσε Αυτόματα\" σε δεύτερο χρόνο.</string>
     <string name="setup_wizard_ready">Έτοιμος/η;</string>
-    <string name="settings_bug_report">Αναφορά προβλήματος (bug) / Παρακολούθηση προβλημάτων</string>
     <string name="request_system_alert">Το Haven χρειάζεται την άδεια <b>Εμφάνιση πάνω σε άλλες εφαρμογές</b> για τη σωστή λειτουργία της δυνατότητας \"Έξυπνη Διαχείριση Αρχείων\". Ενεργοποίησε την άδεια <b>και για τις δύο</b> εφαρμογές Haven που θα εμφανιστούν στην επόμενη οθόνη, αφού πατήσεις \"ΟΚ\". Η άδεια αυτή χρειάζεται για τη δυνατότητα χρήσης της δυνατότητας \"Έξυπνη Διαχείριση Αρχείων\" στο παρασκήνιο.</string>
     <string name="setup_wizard_please_wait">Λίγη υπομονή…</string>
     <string name="setup_wizard_please_wait_text">Προσπάθεια ενεργοποίησης του Προφίλ Εργασίας και παραμετροποίησης του Haven στη συσκευή.</string>
@@ -212,7 +206,6 @@
     <string name="settings_experience_mode_pref_title">Haven κατάσταση εμπειρίας</string>
     <string name="mode_isolation_disabled_hint">Οι λειτουργίες απομόνωσης είναι κρυμμένες στη λειτουργία μόνο του εκτόξευσης.</string>
     <string name="work_service_unavailable">Ανασύνδεση Haven Επενδύσεις</string>
-    <string name="no_activity_for_link">Καμία εγκατεστημένη εφαρμογή δεν μπορεί να ανοίξει αυτό το σύνδεσμο.</string>
     <string name="settings_work_debugging">Επιτρέψτε την απορρόφηση του προφίλ εργασίας (ADB και Shizuku)</string>
     <string name="settings_work_debugging_desc">Ελέγχουν την πρόσβαση αποσυνθηκών στο προφίλ εργασίας. Shizuku Οι άδειες εγκατάστασης και εφαρμογής διαχειρίζονται χωριστά στο Shizuku.</string>
     <string name="settings_work_debugging_warning">Επιτρέπεται ADB πελάτες και Shizuku Οι εφαρμογές μπορούν να αποκτήσουν αυξημένη πρόσβαση σε εφαρμογές εργασίας και δεδομένα.</string>

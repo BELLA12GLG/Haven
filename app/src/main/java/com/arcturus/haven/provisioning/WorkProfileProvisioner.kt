@@ -1,18 +1,22 @@
 package com.arcturus.haven.provisioning
 
+import android.app.KeyguardManager
 import android.content.ComponentName
 import android.content.Context
 import android.os.Binder
+import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.os.Process
 import android.os.UserHandle
 import com.arcturus.haven.receivers.HavenDeviceAdminReceiver
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
 
 /** Shizuku loads this binder in its ADB shell process. All operations have fixed arguments. */
-class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() {
+class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisioner.Stub() {
     private val appUid = context.applicationInfo.uid
     private val packageName = context.packageName
     private val admin = ComponentName(packageName, HavenDeviceAdminReceiver::class.java.name)
@@ -133,6 +137,13 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
         }
     }
 
+    private val watchLock = Any()
+    private val uidStatePattern = Regex("""\d+ \(([A-Z_]+)\)""")
+    private val columns = Regex("""\s+""")
+    private val sequence = AtomicLong()
+    private val transitions = mutableMapOf<Int, WorkBackgroundPolicy.Transition>()
+    @Volatile private var watcher: java.lang.Process? = null
+
     @Synchronized
     override fun forceStopWorkApp(targetPackage: String): Boolean {
         checkCaller()
@@ -156,10 +167,188 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
         }
     }
 
+    override fun backgroundCapabilities(): Int {
+        checkCaller()
+        return safe(0) {
+            eligible(workUser())
+            val help = command("am", "help", timeoutSeconds = 5)
+            if ("force-stop" !in help || "get-uid-state" !in help) return@safe 0
+            val watch = "watch-uids" in help
+            val cache = watch && Build.VERSION.SDK_INT >= 34 &&
+                help.lineSequence().any { it.trimStart().startsWith("freeze ") } &&
+                safe(false, ::freezerEnabled)
+            WorkBackgroundPolicy.STOP or (if (watch) WorkBackgroundPolicy.WATCH else 0) or
+                (if (cache) WorkBackgroundPolicy.CACHE else 0)
+        }
+    }
+
+    @Synchronized
+    override fun cleanLockedApps(
+        all: Boolean, allow: List<String>, deny: List<String>, guard: IWorkActionGuard,
+    ): IntArray {
+        checkCaller()
+        return safe(intArrayOf(-1, 0)) {
+            val power = context.getSystemService(PowerManager::class.java)
+            val keyguard = context.getSystemService(KeyguardManager::class.java)
+            fun stillLocked() = guard.canApply() && !power.isInteractive && keyguard.isKeyguardLocked
+            if (!stillLocked()) return@safe intArrayOf(0, 0)
+            val user = workUser()
+            val inventory = eligible(user)
+            val targets = WorkBackgroundPolicy.targets(inventory.keys, allow.toSet(), deny.toSet(), all)
+            var applied = 0
+            for (name in targets) {
+                if (!stillLocked()) break
+                val uid = inventory.getValue(name)
+                if (safe(false) {
+                    uidState(uid) in WorkBackgroundPolicy.lockStates &&
+                        isInstalledAs(user, name, uid) && stillLocked() && stop(user, name)
+                }) applied++
+                if (Thread.currentThread().isInterrupted) break
+            }
+            intArrayOf(applied, targets.size)
+        }
+    }
+
+    @Synchronized
+    override fun watchBackground(packages: List<String>, observer: IWorkUidObserver): Boolean {
+        checkCaller()
+        synchronized(watchLock) {
+            watcher?.destroyForcibly()
+            watcher = null
+            transitions.clear()
+        }
+        if (packages.isEmpty()) return true
+        return safe(false) {
+            val requested = packages.toHashSet()
+            val targets = eligible(workUser()).filterKeys { it in requested }
+                .entries.associate { it.value to it.key }
+            if (targets.isEmpty()) return@safe false
+            val process = ProcessBuilder("/system/bin/am", "watch-uids").redirectErrorStream(true).start()
+            synchronized(watchLock) { watcher = process }
+            Thread({
+                try {
+                    process.inputStream.bufferedReader().useLines { lines ->
+                        lines.forEach { line ->
+                            if (line.startsWith("Watching uid states") && watcher === process) observer.onReady()
+                            val (uid, state) = WorkBackgroundPolicy.visibilityEvent(line) ?: return@forEach
+                            val name = targets[uid] ?: return@forEach
+                            val ticket = synchronized(watchLock) {
+                                if (watcher !== process) return@synchronized null
+                                val transition = transitions.getOrPut(uid) { WorkBackgroundPolicy.Transition() }
+                                if (transition.observe(state, sequence::incrementAndGet)) transition.ticket else null
+                            }
+                            if (ticket != null) observer.onState(name, ticket)
+                        }
+                    }
+                } catch (_: Exception) {
+                    // Loss of the observer invalidates every outstanding action.
+                } finally {
+                    process.destroyForcibly()
+                    val closed = synchronized(watchLock) {
+                        if (watcher !== process) false else {
+                            watcher = null
+                            transitions.clear()
+                            true
+                        }
+                    }
+                    if (closed) safe(Unit) { observer.onClosed() }
+                }
+            }, "Haven work UID observer").apply { isDaemon = true; start() }
+            true
+        }
+    }
+
+    @Synchronized
+    override fun applyBackground(
+        targetPackage: String, ticket: Long, cache: Boolean, guard: IWorkActionGuard,
+    ): Boolean {
+        checkCaller()
+        return safe(false) {
+            if (ticket <= 0 || !guard.canApply()) return@safe false
+            val user = workUser()
+            val uid = eligible(user)[targetPackage] ?: return@safe false
+            val power = context.getSystemService(PowerManager::class.java)
+            val keyguard = context.getSystemService(KeyguardManager::class.java)
+            fun allowed(): Boolean {
+                if (!guard.canApply()) return false
+                return power.isInteractive && !keyguard.isKeyguardLocked && synchronized(watchLock) {
+                    watcher?.isAlive == true && transitions[uid]?.ticket == ticket
+                }
+            }
+            if (!allowed()) return@safe false
+            val state = uidState(uid)
+            if (state !in WorkBackgroundPolicy.backgroundStates) return@safe false
+            if (!cache) return@safe allowed() && stop(user, targetPackage)
+
+            if (Build.VERSION.SDK_INT < 34 || state !in WorkBackgroundPolicy.cacheStates || !freezerEnabled()) {
+                return@safe false
+            }
+            val processes = processes(uid, targetPackage)
+            var applied = false
+            for ((pid, name) in processes) {
+                if (uidState(uid) !in WorkBackgroundPolicy.cacheStates ||
+                    processes(uid, targetPackage)[pid] != name || !allowed()) break
+                val output = command("am", "freeze", pid, timeoutSeconds = 4)
+                if (output.lineSequence().none { it.startsWith("Freezing process $name ($pid) sticky=false") }) {
+                    return@safe false
+                }
+                applied = true
+            }
+            applied
+        }
+    }
+
+    private fun workUser(): Int {
+        check(command("am", "get-current-user", timeoutSeconds = 4).trim() == "0")
+        val profile = readUsers(timeoutSeconds = 4).single { it.isManagedProfile && it.parentId == 0 }
+        check(profile.id > 0 && !profile.isUnavailable)
+        val owner = readOwners(timeoutSeconds = 4)[profile.id]
+        check(owner != null && isHavenOwner(owner))
+        return profile.id
+    }
+
+    private fun eligible(user: Int): Map<String, Int> = WorkBackgroundPolicy.inventory(
+        user, packageName,
+        command("pm", "list", "packages", "-U", "--user", user.toString(), timeoutSeconds = 5, outputLimit = 512 * 1024),
+        command("pm", "list", "packages", "-U", "--user", user.toString(), "-3", timeoutSeconds = 5, outputLimit = 512 * 1024),
+    )
+
+    private fun uidState(uid: Int): String? = uidStatePattern.matchEntire(
+        command("am", "get-uid-state", uid.toString(), timeoutSeconds = 4).trim(),
+    )?.groupValues?.get(1)
+
+    private fun isInstalledAs(user: Int, target: String, uid: Int) =
+        command("pm", "list", "packages", "-U", "-3", "--user", user.toString(), target, timeoutSeconds = 4)
+            .lineSequence().any { it.trim() == "package:$target uid:$uid" }
+
+    private fun stop(user: Int, target: String) =
+        command("am", "force-stop", "--user", user.toString(), target, timeoutSeconds = 5).isBlank()
+
+    private fun freezerEnabled() =
+        command("dumpsys", "activity", "settings", timeoutSeconds = 5, outputLimit = 128 * 1024)
+            .lineSequence().any { it.trim() == "use_freezer=true" }
+
+    private fun processes(uid: Int, target: String): Map<String, String> =
+        command("ps", "-A", "-o", "UID,PID,NAME", timeoutSeconds = 4, outputLimit = 512 * 1024)
+            .lineSequence().map { it.trim().split(columns, limit = 3) }
+            .filter { it.size == 3 && it[0].toIntOrNull() == uid && (it[1].toIntOrNull() ?: 0) > 0 }
+            .filter { it[2] == target || it[2].startsWith("$target:") }
+            .associate { it[1] to it[2] }
+
+    private fun <T> safe(fallback: T, action: () -> T): T = try {
+        action()
+    } catch (_: InterruptedException) {
+        Thread.currentThread().interrupt()
+        fallback
+    } catch (_: Exception) {
+        fallback
+    }
+
     override fun destroy() {
         check(Binder.getCallingUid() == appUid || Binder.getCallingUid() == Process.myUid()) {
             "Unexpected provisioning service caller"
         }
+        watcher?.destroyForcibly()
         kotlin.system.exitProcess(0)
     }
 
@@ -220,16 +409,19 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
         }
     }
 
-    private fun command(executable: String, vararg args: String, timeoutSeconds: Long = 25): String {
+    private fun command(executable: String, vararg args: String, timeoutSeconds: Long = 25,
+                        outputLimit: Int = 48 * 1024): String {
         val process = ProcessBuilder("/system/bin/$executable", *args).redirectErrorStream(true).start()
         val output = ByteArrayOutputStream()
+        var truncated = false
         val reader = Thread {
             runCatching {
                 process.inputStream.use { input ->
                     val chunk = ByteArray(2048)
                     var read = input.read(chunk)
                     while (read >= 0) {
-                        val available = (48 * 1024 - output.size()).coerceAtLeast(0)
+                        val available = (outputLimit - output.size()).coerceAtLeast(0)
+                        if (read > available) truncated = true
                         if (available > 0) output.write(chunk, 0, read.coerceAtMost(available))
                         read = input.read(chunk)
                     }
@@ -243,6 +435,7 @@ class WorkProfileProvisioner(context: Context) : IWorkProfileProvisioner.Stub() 
             check(process.waitFor(timeoutSeconds, TimeUnit.SECONDS)) { "Android command timed out" }
             reader.join(2000)
             check(!reader.isAlive) { "Android command output did not close" }
+            check(!truncated) { "Android command output exceeded its limit" }
             val text = output.toString(Charsets.UTF_8.name())
             check(process.exitValue() == 0) { text.trim().ifEmpty { "Android returned exit code ${process.exitValue()}" } }
             return text

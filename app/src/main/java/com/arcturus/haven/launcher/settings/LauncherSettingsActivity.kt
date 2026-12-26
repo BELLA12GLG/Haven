@@ -92,6 +92,7 @@ import com.arcturus.haven.launcher.launcher.NotificationHighlightService
 import com.arcturus.haven.launcher.launcher.WorkspaceGestureActionPickerDialog
 import com.arcturus.haven.services.IHavenService
 import com.arcturus.haven.ui.MainActivity
+import com.arcturus.haven.ui.SettingsActivity
 import com.arcturus.haven.ui.SetupWizardActivity
 import com.arcturus.haven.ui.WelcomeModeActivity
 import com.arcturus.haven.util.SettingsManager
@@ -1884,6 +1885,9 @@ class LauncherSettingsActivity : ComponentActivity() {
                 renderPage()
             }
             menuRow("apps", "Open full Isolation Manager", CYAN) { openIsolationManager() }
+            menuRow("security", getString(R.string.settings_work_category), MINT) {
+                withWorkService { work -> startActivity(SettingsActivity.fromLauncher(this, work)) }
+            }
         }
 
         val manager = SettingsManager.getInstance()
@@ -2993,7 +2997,7 @@ class LauncherSettingsActivity : ComponentActivity() {
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_ASSIST, "Google Now/Discovery", "NAVIGATION", "search", "Open the Android digital assistant, if available."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_SETTINGS, "Preferences", "NAVIGATION", "appearance", "Open Haven settings."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_OPEN_VAULT, "Haven Vault", "NAVIGATION", "security", "Open the Haven Vault drawer page."),
-            GesturePickerOption(LauncherSettings.GESTURE_ACTION_FREEZE_ALL_WORK, "Freeze isolated apps", "SYSTEM", "lock", "Batch freeze all apps on the Auto-Freeze list."),
+            GesturePickerOption(LauncherSettings.GESTURE_ACTION_FREEZE_ALL_WORK, "Freeze isolated apps", "SYSTEM", "lock", "Freeze apps from enabled freeze groups."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_TOGGLE_WORK_PROFILE, "Pause / resume work profile", "SYSTEM", "lock", "Toggle Android Quiet Mode for the work profile."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_APP_INDEX, "Search apps by index", "NAVIGATION", "search", "Open All apps with its search field ready."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_WEB_PAGE, "Open web page", "NAVIGATION", "share", "Open a saved address in the browser."),

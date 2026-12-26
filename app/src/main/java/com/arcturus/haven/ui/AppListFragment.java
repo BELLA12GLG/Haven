@@ -41,9 +41,8 @@ import com.arcturus.haven.services.ILoadIconCallback;
 import com.arcturus.haven.services.IHavenService;
 import com.arcturus.haven.services.HavenService;
 import com.arcturus.haven.util.ApplicationInfoWrapper;
-import com.arcturus.haven.util.LocalStorageManager;
+import com.arcturus.haven.util.FreezeGroups;
 import com.arcturus.haven.util.Utility;
-import com.arcturus.haven.util.SettingsManager;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -345,8 +344,7 @@ public class AppListFragment extends BaseFragment {
                 menu.add(Menu.NONE, MENU_ITEM_SHIZUKU_STOP, Menu.NONE, R.string.shizuku_stop_work_app);
             }
             menu.add(Menu.NONE, MENU_ITEM_PERMISSIONS, Menu.NONE, R.string.work_policy_app_permissions);
-            boolean autoFreezeEnabled = LocalStorageManager.getInstance().stringListContains(
-                    LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, app.getPackageName());
+            boolean autoFreezeEnabled = FreezeGroups.enabledPackages().contains(app.getPackageName());
             if (!app.isSystem() || autoFreezeEnabled) {
                 menu.add(Menu.NONE, MENU_ITEM_AUTO_FREEZE, Menu.NONE, R.string.auto_freeze)
                         .setCheckable(true).setChecked(autoFreezeEnabled);
@@ -436,16 +434,12 @@ public class AppListFragment extends BaseFragment {
                         app.getLabel(), null);
                 return true;
             case MENU_ITEM_AUTO_FREEZE:
-                boolean orig = LocalStorageManager.getInstance().stringListContains(
-                        LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, app.getPackageName());
+                boolean orig = FreezeGroups.enabledPackages().contains(app.getPackageName());
 
                 if (!orig) {
-                    LocalStorageManager.getInstance().appendStringList(
-                            LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, app.getPackageName());
-                    SettingsManager.getInstance().enableAutoFreezeService();
+                    FreezeGroups.addApp(app.getPackageName());
                 } else {
-                    LocalStorageManager.getInstance().removeFromStringList(
-                            LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, app.getPackageName());
+                    FreezeGroups.removeApp(app.getPackageName(), true);
                     try {
                         mService.cancelPendingAutoFreeze(Collections.singletonList(app.getPackageName()));
                     } catch (RemoteException | SecurityException ignored) {
@@ -524,8 +518,7 @@ public class AppListFragment extends BaseFragment {
     void installAppCallback(int result, ApplicationInfoWrapper app, boolean isInstall) {
         if (result == Activity.RESULT_OK) {
             if (mIsRemote && !isInstall) {
-                LocalStorageManager.getInstance().removeFromStringList(
-                        LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, app.getPackageName());
+                FreezeGroups.removeApp(app.getPackageName(), false);
             }
             String message = getString(isInstall ? R.string.clone_success : R.string.uninstall_success);
             message = String.format(message, app.getLabel());

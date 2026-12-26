@@ -66,16 +66,10 @@
     <string name="create_unfreeze_shortcut">ساخت میانبر رفع قفل و یا اجرا کردن</string>
     <string name="settings_block_contacts_searching">بستن جستجوی مخاطبین</string>
     <string name="settings_block_contacts_searching_desc">گرفتن دسترسی مخاطبین از پروفایل اصلی داخل پروفایل کاری.</string>
-    <string name="settings_services">سرویس‌ها</string>
     <string name="settings_auto_freeze_service">سرویس قفل خودکار</string>
     <string name="settings_auto_freeze_service_desc">در زمان قفل بودن صفحه، به طور خودکار برنامه‌های باز شده از \"میانبر رفع قفل و باز کردن\" را قفل کن.</string>
     <string name="settings_auto_freeze_delay">تاخیر قفل خودکار</string>
     <string name="settings_dont_freeze_foreground">رد کردن برنامه‌های ‎پیش‌زمینه</string>
-    <string name="settings_about">درباره</string>
-    <string name="settings_version">نسخه</string>
-    <string name="settings_source_code">سورس کد</string>
-    <string name="settings_translate">ترجمه</string>
-    <string name="settings_bug_report">گزارش مشکلات / ردیاب مشکلات</string>
     <string name="provision_finished">راه‌اندازی شلتر انجام شد. اکنون شلتر را ریستارت میکنیم. اگر برنامه به طور خودکار باز نشد، دوباره آن را باز کنید.</string>
     <string name="work_profile_not_found">پروفایل کاری یافت نشد. لطفا برنامه را ریستارت کنید تا پروفایل دوباره آماده شود.</string>
     <string name="uninstall_success">برنامه %s با موفقیت حذف شده است</string>
@@ -212,7 +206,6 @@
     <string name="settings_experience_mode_pref_title">Haven حالت تجربه</string>
     <string name="mode_isolation_disabled_hint">ویژگی های انزوا در حالت فقط لانچر پنهان شده است. آنها را در تنظیمات حالت تجربه فعال کنید.</string>
     <string name="work_service_unavailable">دوباره وصل Haven به یک پروفایل کار فعال ادامه دهید.</string>
-    <string name="no_activity_for_link">هیچ اپلیکیشن نصب شده ای نمی تواند این لینک را باز کند.</string>
     <string name="settings_work_debugging">اجازه دادن به تخفیف پروفایل کار (ADB و Shizuku)</string>
     <string name="settings_work_debugging_desc">کنترل دسترسی به پروفایل کار Shizuku تنظیم و مجوزهای برنامه به طور جداگانه در Shizuku.</string>
     <string name="settings_work_debugging_warning">مجاز ADB مشتریان و Shizuku برنامه ها ممکن است دسترسی بیشتر به برنامه های کاری و داده ها داشته باشند. این امکان را فقط در صورتی فراهم کنید که به دستگاه و برنامه های دارای دسترسی به اشکال زدایی اعتماد داشته باشید.</string>

@@ -72,17 +72,11 @@
     <string name="settings_block_contacts_searching_desc">কাজের প্রোফাইলের ভিতরে থাকা পরিচিতিগুলির জন্য প্রধান প্রোফাইল থেকে অ্যাক্সেস অস্বীকার করুন।</string>
     <string name="settings_payment_stub">পেমেন্ট সার্ভিস স্টুব</string>
     <string name="settings_payment_stub_desc">একটি ভুয়া সক্ষম করুন NFC মূল প্রোফাইলে পেমেন্ট পরিষেবা, যাতে সেটিংসের অধীনে \"কন্ট্যাক্টহীন পেমেন্ট\" বিকল্পটি - NFC কাজ প্রোফাইলের ভিতরে একটি পেমেন্ট অ্যাপ্লিকেশন নির্বাচন করতে আপনাকে অনুমতি দেয়। Android বাগ যা প্রধান প্রোফাইলে কোনও পেমেন্ট অ্যাপ্লিকেশন না থাকলে কাজের প্রোফাইলে একটি পেমেন্ট অ্যাপ্লিকেশান নির্বাচন করা অসম্ভব করে তোলে।</string>
-    <string name="settings_services">পরিষেবা</string>
     <string name="settings_auto_freeze_service">অটো ফ্রিজ সার্ভিস</string>
     <string name="settings_auto_freeze_service_desc">স্ক্রিন লক হয়ে গেলে, \"Unfreeze &amp; Launch Shortcut\" থেকে শুরু হওয়া অ্যাপ্লিকেশনগুলি স্বয়ংক্রিয়ভাবে বন্ধ করুন।</string>
     <string name="settings_auto_freeze_delay">অটো ফ্রিজ বিলম্ব</string>
     <string name="settings_dont_freeze_foreground">পূর্ববর্তী অ্যাপ্লিকেশনগুলি স্লিপ করুন</string>
     <string name="settings_dont_freeze_foreground_desc">আপনার স্ক্রিন লক করার সময় ফ্রন্টগ্রাউন্ড অ্যাপ্লিকেশনগুলি (দৃশ্যমান ক্রিয়াকলাপ সহ) বন্ধ করবেন না। এটি সঙ্গীত প্লেয়ারের মতো অ্যাপ্লিকেশনগুলির জন্য দরকারী হতে পারে, তবে আপনাকে পরে \"বেচ ফ্রিজ শর্টকাট\" এর মাধ্যমে তাদের নিজে বন্ধ করতে হবে।</string>
-    <string name="settings_about">সম্পর্কে</string>
-    <string name="settings_version">সংস্করণ</string>
-    <string name="settings_source_code">সোর্স কোড</string>
-    <string name="settings_translate">অনুবাদ</string>
-    <string name="settings_bug_report">বাগ রিপোর্ট / ইস্যু ট্র্যাকার</string>
     <string name="provision_finished">Haven সেটআপ সম্পন্ন. এখন পুনরায় চালু Havenযদি … Haven স্বয়ংক্রিয়ভাবে শুরু হয়নি, আপনি আপনার লঞ্চার থেকে এটি আবার চালু করতে পারেন.</string>
     <string name="work_profile_not_found">কাজের প্রোফাইল পাওয়া যায়নি. প্রোফাইলটি পুনরায় যোগ করার জন্য দয়া করে অ্যাপটি পুনরায় চালু করুন।</string>
     <string name="work_mode_disabled">দেখে মনে হচ্ছে আপনি শুরু করার সময় কাজ মোড নিষ্ক্রিয় Havenযদি আপনি এখনই এটি সক্ষম করেছেন, দয়া করে শুরু করুন Haven আবারও।</string>
@@ -204,7 +198,6 @@
     <string name="settings_experience_mode_pref_title">Haven অভিজ্ঞতা মোড</string>
     <string name="mode_isolation_disabled_hint">বিচ্ছিন্নতা বৈশিষ্ট্যগুলি শুধুমাত্র লঞ্চার মোডে লুকানো থাকে। অভিজ্ঞতা মোড সেটিংসে এগুলি সক্ষম করুন।</string>
     <string name="work_service_unavailable">পুনরায় সংযোগ Haven একটি সক্রিয় কাজের প্রোফাইল অব্যাহত রাখতে।</string>
-    <string name="no_activity_for_link">কোন ইনস্টল করা অ্যাপ এই লিঙ্কটি খুলতে পারে না।</string>
     <string name="settings_work_debugging">কাজের প্রোফাইল ডিবাগিং (ADB এবং Shizuku)</string>
     <string name="settings_work_debugging_desc">কাজের প্রোফাইলের অ্যাক্সেস ডিবাগিং নিয়ন্ত্রণ করে। Shizuku সেটআপ এবং অ্যাপ্লিকেশন অনুমতিগুলি পৃথকভাবে পরিচালিত হয় Shizuku.</string>
     <string name="settings_work_debugging_warning">অনুমোদিত ADB ক্লায়েন্ট এবং Shizuku অ্যাপ্লিকেশনগুলি কাজের অ্যাপ্লিকেশন এবং ডেটাতে উচ্চতর অ্যাক্সেস পেতে পারে। আপনি যদি ডিভাইস এবং ডিবাগিং অ্যাক্সেস সহ অ্যাপ্লিকেশনগুলিতে বিশ্বাস করেন তবেই এটি সক্ষম করুন।</string>

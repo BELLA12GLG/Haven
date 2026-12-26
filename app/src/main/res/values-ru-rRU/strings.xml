@@ -21,10 +21,6 @@
     <string name="create_freeze_all_shortcut">Ярлык групповой заморозки</string>
     <string name="freeze_all_shortcut">Заморозить</string>
     <string name="settings">Настройки</string>
-    <string name="settings_about">О программе</string>
-    <string name="settings_version">Версия</string>
-    <string name="settings_source_code">Исходный код</string>
-    <string name="settings_bug_report">Отслеживание проблем</string>
     <string name="provision_finished">Настройка Haven завершена. Перезапускам Haven. Если Haven не откроется сам, запустите его из вашего лаучнера.</string>
     <string name="work_profile_not_found">Рабочий профиль не найден. Перезапустите приложение, чтобы пересоздать профиль.</string>
     <string name="work_mode_disabled">Похоже, что вы отключили рабочий режим, пока Haven запускался. Если вы включили его сейчас, то перезапустите Haven.</string>
@@ -51,13 +47,11 @@
     <string name="settings_auto_freeze_service_desc">При блокировке экрана автоматически замораживать приложения, запущенные с помощью ярлыка \"Разморозить и запустить\".</string>
     <string name="settings_auto_freeze_delay">Задержка автозаморозки</string>
     <string name="request_storage_manager">Haven необходим доступ ко <b>всем файлам</b> для переноса файлов. Пожалуйста, дайте разрешение приложениям Haven в <b>ОБОИХ</b> профилях (основном и рабочем) в диалогах, которые появятся после того, как вы нажмёте \"OK\".</string>
-    <string name="settings_services">Службы</string>
     <string name="continue_anyway">Всё равно продолжить</string>
     <string name="notifications_important">Haven: важное</string>
     <string name="install_app_to_profile">Установить APK в Haven</string>
     <string name="install_app_to_profile_success">Приложение установлено в рабочий профиль.</string>
     <string name="settings_block_contacts_searching">Не отслеживать контакты</string>
-    <string name="settings_translate">Перевод</string>
     <string name="settings_block_contacts_searching_desc">Запретить получение доступа к контактам рабочего профиля из основного профиля.</string>
     <string name="settings_cross_profile_file_chooser_desc">Если включено, вы сможете искать/просматривать/выбирать/копировать файлы в Haven из рабочего профиля и обратно ТОЛЬКО через системный менеджер файлов (он называется \"Файлы\" или \"Документы\" на вашем устройстве) или через приложения, поддерживающие Documents UI (с помощью них возможно получить лишь временный доступ к файлам), при этом изоляция файловой системы останется нетронутой.</string>
     <string name="show_all_warning">Управление скрытыми в списке приложениями может привести к разного рода нестабильностям и сбоям, однако эта функция может оказаться полезной в случаях, когда в некачественно настроенных производителем прошивках не включены все необходимые системные приложения в рабочем профиле по умолчанию. Продолжайте на свой страх и риск.</string>
@@ -214,7 +208,6 @@
     <string name="settings_experience_mode_pref_title">Haven режим опыта</string>
     <string name="mode_isolation_disabled_hint">Функции изоляции скрыты в режиме только запуска.</string>
     <string name="work_service_unavailable">Переключить Haven к активной работе, чтобы продолжить.</string>
-    <string name="no_activity_for_link">Ни одно установленное приложение не может открыть эту ссылку.</string>
     <string name="settings_work_debugging">Разрешить дебюгирование профиля работы (ADB и Shizuku)</string>
     <string name="settings_work_debugging_desc">Контроль дебъюгирования доступа к профилю работы. Shizuku Разрешения на установку и приложение управляются отдельно в Shizuku.</string>
     <string name="settings_work_debugging_warning">Разрешенное ADB клиентов и Shizuku приложения могут получить повышенный доступ к рабочим приложениям и данным.</string>

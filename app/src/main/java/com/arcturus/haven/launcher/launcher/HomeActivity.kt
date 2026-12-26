@@ -168,7 +168,7 @@ import com.arcturus.haven.ui.ManagedRestrictionsDialog
 import com.arcturus.haven.ui.SetupWizardActivity
 import com.arcturus.haven.ui.WelcomeModeActivity
 import com.arcturus.haven.util.ApplicationInfoWrapper
-import com.arcturus.haven.util.LocalStorageManager
+import com.arcturus.haven.util.FreezeGroups
 import com.arcturus.haven.util.SettingsManager
 import com.arcturus.haven.util.UriForwardProxy
 import com.arcturus.haven.util.Utility
@@ -2369,8 +2369,7 @@ class HomeActivity : ComponentActivity() {
             }
             workProfileApps = result.apps
             if (vaultItems.isEmpty() && result.apps.isNotEmpty()) {
-                val autoFreeze = LocalStorageManager.getInstance()
-                    .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE).toSet()
+                val autoFreeze = FreezeGroups.enabledPackages()
                 vaultItems = result.apps.map { app ->
                     VaultAppItem(
                         packageName = app.entry.packageName,
@@ -2406,8 +2405,7 @@ class HomeActivity : ComponentActivity() {
                             val crossPkgs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                 runCatching { workService.crossProfilePackages }.getOrDefault(emptyList()).toMutableSet()
                             } else mutableSetOf()
-                            val autoFreezeSet = LocalStorageManager.getInstance()
-                                .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE).toSet()
+                            val autoFreezeSet = FreezeGroups.enabledPackages()
 
                             runOnUiThread {
                                 if (isFinishing || isDestroyed || !drawerShowingWorkAppsPage || request != workProfileAppsLoadVersion) {
@@ -4649,10 +4647,9 @@ class HomeActivity : ComponentActivity() {
     }
 
     private fun toggleAutoFreeze(item: VaultAppItem) {
-        val storage = LocalStorageManager.getInstance()
-        val currently = storage.stringListContains(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
+        val currently = FreezeGroups.enabledPackages().contains(item.packageName)
         if (currently) {
-            storage.removeFromStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
+            FreezeGroups.removeApp(item.packageName, onlyEnabled = true)
             withHavenProfileSession("op_auto_freeze", getString(R.string.work_service_unavailable)) { work, _ ->
                 try {
                     work.cancelPendingAutoFreeze(listOf(item.packageName))
@@ -4661,8 +4658,7 @@ class HomeActivity : ComponentActivity() {
                 }
             }
         } else {
-            storage.appendStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
-            SettingsManager.getInstance().enableAutoFreezeService()
+            FreezeGroups.addApp(item.packageName)
         }
         vaultItems = vaultItems.map { if (it.packageName == item.packageName) it.copy(isAutoFreeze = !currently) else it }
         renderVaultHeader()
@@ -4734,8 +4730,7 @@ class HomeActivity : ComponentActivity() {
             invoke = { workService, callback -> workService.uninstallApp(wrapper, callback) },
         ) { result ->
             if (result == Activity.RESULT_OK) {
-                LocalStorageManager.getInstance().removeFromStringList(
-                    LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, item.packageName)
+                FreezeGroups.removeApp(item.packageName, onlyEnabled = false)
                 vaultIconCache.delete(item.packageName)
                 toast(getString(R.string.uninstall_success, item.label))
                 loadWorkProfileApps()

@@ -44,6 +44,7 @@ import com.arcturus.haven.util.AuthenticationUtility;
 import com.arcturus.haven.util.FileProviderProxy;
 import com.arcturus.haven.util.InstallationProgressListener;
 import com.arcturus.haven.util.LocalStorageManager;
+import com.arcturus.haven.util.FreezeGroups;
 import com.arcturus.haven.util.SettingsManager;
 import com.arcturus.haven.util.Utility;
 
@@ -54,6 +55,7 @@ import java.io.OutputStream;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -560,11 +562,11 @@ public class DummyActivity extends ComponentActivity {
             Intent intent = new Intent(UNFREEZE_AND_LAUNCH);
             Utility.transferIntentToProfile(this, intent);
             String packageName = getIntent().getStringExtra("packageName");
+            Set<String> freezeTargets = FreezeGroups.enabledPackages();
             intent.putExtra("packageName", packageName);
             intent.putExtra("shouldFreeze",
                     SettingsManager.getInstance().getAutoFreezeServiceEnabled() &&
-                            LocalStorageManager.getInstance()
-                                .stringListContains(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, packageName));
+                            freezeTargets.contains(packageName));
             if (getIntent().hasExtra("linkedPackages")) {
                 // Multiple apps should be unfrozen here
                 String[] packages = getIntent().getStringExtra("linkedPackages").split(",");
@@ -574,8 +576,7 @@ public class DummyActivity extends ComponentActivity {
                     // Apps in linkedPackages may also need to be auto-frozen
                     // thus, we loop through them and fetch the settings
                     packagesShouldFreeze[i] = SettingsManager.getInstance().getAutoFreezeServiceEnabled() &&
-                            LocalStorageManager.getInstance()
-                                    .stringListContains(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, packages[i]);
+                            freezeTargets.contains(packages[i]);
                 }
                 intent.putExtra("linkedPackages", packages);
                 intent.putExtra("linkedPackagesShouldFreeze", packagesShouldFreeze);
@@ -641,8 +642,7 @@ public class DummyActivity extends ComponentActivity {
         if (!mIsProfileOwner) {
             Intent intent = new Intent(FREEZE_ALL_IN_LIST);
             Utility.transferIntentToProfile(this, intent);
-            String[] list = LocalStorageManager.getInstance()
-                    .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE);
+            String[] list = FreezeGroups.enabledPackages().toArray(new String[0]);
             intent.putExtra("list", list);
             startActivity(intent);
             finish();
@@ -661,11 +661,8 @@ public class DummyActivity extends ComponentActivity {
             }
             boolean allFrozen = true;
             for (String pkg : new java.util.LinkedHashSet<>(java.util.Arrays.asList(list))) {
-                if (Utility.setWorkAppHidden(this, pkg, true)) {
-                    FreezeService.removeFromQueue(pkg);
-                } else {
-                    allFrozen = false;
-                }
+                if (Utility.setWorkAppHidden(this, pkg, true)) FreezeService.removeFromQueue(pkg);
+                else allFrozen = false;
             }
             if (!FreezeService.hasPendingAppToFreeze()) stopService(new Intent(this, FreezeService.class));
             Toast.makeText(this, allFrozen ? R.string.freeze_all_success : R.string.freeze_all_partial,

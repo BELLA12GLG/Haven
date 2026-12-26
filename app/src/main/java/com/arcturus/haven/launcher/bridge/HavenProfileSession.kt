@@ -209,6 +209,11 @@ object HavenProfileSession {
         drainPending { it.onReady(main, work) }
     }
 
+    fun retain(consumerTag: String) {
+        activeConsumers.add(consumerTag)
+        mainHandler.removeCallbacks(idleDisconnectRunnable)
+    }
+
     fun release(consumerTag: String = "default") {
         activeConsumers.remove(consumerTag)
         if (activeConsumers.isEmpty()) {

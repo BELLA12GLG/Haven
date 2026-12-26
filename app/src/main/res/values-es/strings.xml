@@ -57,13 +57,8 @@
     <string name="settings_cross_profile_file_chooser_desc">Cuando esta habilitado, seras capaz de buscar / ver / seleccionar / copiar archivos dentro de Haven del perfil principal y viceversa. Únicamente a través de la interfaz de documentos (llamada Archivos o Documentos en tu lanzador de aplicaciones) o aplicaciones con soporte para interfaz de archivos (únicamente obtienen acceso temporal a los archivos que escogiste en la interfaz de documentos), mientras aun pertenecen al sistema de archivos aislado.</string>
     <string name="settings_block_contacts_searching">Bloquear búsqueda de contactos</string>
     <string name="settings_block_contacts_searching_desc">Denegar acceso del perfil principal a los contactos dentro del perfil de trabajo.</string>
-    <string name="settings_services">Servicios</string>
     <string name="settings_auto_freeze_delay">Retraso de la suspensión automática</string>
     <string name="settings_dont_freeze_foreground_desc">NO suspendas aplicaciones en el fondo (con actividad visible) cuando bloquees la pantalla. Esto puede ser útil para aplicaciones como reproductores de música, pero vas a necesitar suspenderlas a través de \"Acceso directo a suspensión por lote\" más tarde.</string>
-    <string name="settings_version">Versión</string>
-    <string name="settings_source_code">Código fuente</string>
-    <string name="settings_translate">Traducir</string>
-    <string name="settings_bug_report">Reporte de errores/ Seguimiento de problemas</string>
     <string name="request_usage_stats">Haven necesita el permiso <b> Estadísticas de uso</b> para hacer esto. Por favor habilita el permiso para <b>AMBAS</b> de las aplicaciones Haven mostradas en la ventana siguiente a que presiones \"Ok\". No hacerlo causara que esta característica no funcione adecuadamente.</string>
     <string name="launch_app_fail">No se puede lanzar la aplicación %s por que no tiene interfaz gráfica.</string>
     <string name="request_storage_manager">Haven necesita acceder a <b>Todos los archivos</b> para el selector de archivos. Por favor habilita el permiso para <b>AMBAS</b> aplicaciones Haven (Personal / Trabajo) en la ventana siguiente al presionar \"Ok\".</string>
@@ -88,7 +83,6 @@
     <string name="settings_auto_freeze_service">Servicio de auto suspensión</string>
     <string name="settings_auto_freeze_service_desc">Cuando la pantalla esta bloqueada, automáticamente suspende las aplicaciones iniciadas con \"Acceso directo a Reanudar e iniciar\".</string>
     <string name="settings_dont_freeze_foreground">Omitir aplicaciones de fondo</string>
-    <string name="settings_about">Acerca de</string>
     <string name="setup_wizard_back">De vuelta</string>
     <string name="setup_wizard_next">- ¿Qué ?</string>
     <string name="payment_stub_description">Servicio de pago Stub (NO USO)</string>
@@ -213,7 +207,6 @@
     <string name="settings_experience_mode_pref_title">Haven modo de experiencia</string>
     <string name="mode_isolation_disabled_hint">Las características de aislamiento están ocultas en el modo solo para lanzador.</string>
     <string name="work_service_unavailable">Reconectar Haven A un perfil de trabajo activo para continuar.</string>
-    <string name="no_activity_for_link">Ninguna aplicación instalada puede abrir este enlace.</string>
     <string name="settings_work_debugging">Permitir el depuración del perfil de trabajo (ADB y Shizuku)</string>
     <string name="settings_work_debugging_desc">Controles de depuración del acceso al perfil de trabajo. Shizuku las autorizaciones de configuración y aplicación se gestionan por separado en Shizuku.</string>
     <string name="settings_work_debugging_warning">Autorizado ADB los clientes y Shizuku Las aplicaciones pueden obtener un acceso elevado a las aplicaciones de trabajo y a los datos. solo se habilitará esto si confía en el dispositivo y las aplicaciones con acceso de depuración.</string>

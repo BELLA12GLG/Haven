@@ -19,7 +19,6 @@ import android.widget.Toast;
 
 import java.util.Locale;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import androidx.activity.EdgeToEdge;
@@ -43,10 +42,9 @@ import com.arcturus.haven.HavenApplication;
 import com.arcturus.haven.services.HavenService;
 import com.arcturus.haven.services.IAppInstallCallback;
 import com.arcturus.haven.services.IHavenService;
-import com.arcturus.haven.services.IGetAppsCallback;
-import com.arcturus.haven.util.ApplicationInfoWrapper;
 import com.arcturus.haven.services.IStartActivityProxy;
 import com.arcturus.haven.util.LocalStorageManager;
+import com.arcturus.haven.util.FreezeGroups;
 import com.arcturus.haven.util.SettingsManager;
 import com.arcturus.haven.util.UriForwardProxy;
 import com.arcturus.haven.util.Utility;
@@ -75,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
     // Two services running in main / work profile
     private IHavenService mServiceMain = null;
     private IHavenService mServiceWork = null;
+    private boolean mFreezeRunning;
 
     // Show all applications or not
     // default to false
@@ -388,7 +387,7 @@ public class MainActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
         if (itemId == R.id.main_menu_freeze_all) {
-            chooseAutoFreezeApps();
+            freezeEnabledGroups();
             return true;
         }
         if (itemId == R.id.main_menu_settings || itemId == R.id.main_menu_work_profile_policies) {
@@ -432,92 +431,35 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @MainThread
-    private void chooseAutoFreezeApps() {
-        if (mServiceWork != null) {
-            try {
-                mServiceWork.getApps(new IGetAppsCallback.Stub() {
-                    @Override
-                    public void callback(List<ApplicationInfoWrapper> apps) {
-                        runOnUiThread(() -> {
-                            if (!isFinishing() && !isDestroyed()) showAutoFreezeApps(apps);
-                        });
-                    }
-                }, false);
-                return;
-            } catch (RemoteException ignored) {
-                // The work profile may have gone offline.
-            }
-        }
-        Toast.makeText(this, R.string.work_service_unavailable, Toast.LENGTH_SHORT).show();
-    }
-
-    private void showAutoFreezeApps(List<ApplicationInfoWrapper> apps) {
-        String pref = LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE;
-        List<String> saved = Arrays.asList(mStorage.getStringList(pref));
-        List<ApplicationInfoWrapper> eligible = new ArrayList<>();
-        for (ApplicationInfoWrapper app : apps) {
-            if (!app.isSystem()) eligible.add(app);
-        }
-        if (eligible.isEmpty()) {
-            Toast.makeText(this, R.string.auto_freeze_no_eligible_apps, Toast.LENGTH_SHORT).show();
+    private void freezeEnabledGroups() {
+        if (mFreezeRunning) return;
+        List<String> packages = new ArrayList<>(FreezeGroups.enabledPackages());
+        if (packages.isEmpty()) {
+            Toast.makeText(this, R.string.freeze_groups_empty_action, Toast.LENGTH_SHORT).show();
             return;
         }
-
-        CharSequence[] labels = new CharSequence[eligible.size()];
-        boolean[] checked = new boolean[eligible.size()];
-        for (int i = 0; i < eligible.size(); i++) {
-            ApplicationInfoWrapper app = eligible.get(i);
-            labels[i] = app.getLabel() + "\n" + app.getPackageName();
-            checked[i] = saved.contains(app.getPackageName());
-        }
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.auto_freeze_choose_apps)
-                .setMultiChoiceItems(labels, checked, (dialog, which, selected) -> checked[which] = selected)
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.auto_freeze_save, (dialog, which) -> saveAutoFreezeApps(eligible, checked, false))
-                .setNeutralButton(R.string.auto_freeze_save_and_run,
-                        (dialog, which) -> saveAutoFreezeApps(eligible, checked, true))
-                .show();
-    }
-
-    private void saveAutoFreezeApps(List<ApplicationInfoWrapper> apps, boolean[] checked, boolean freezeNow) {
-        List<String> selected = new ArrayList<>();
-        for (int i = 0; i < apps.size(); i++) {
-            if (checked[i]) selected.add(apps.get(i).getPackageName());
-        }
-        String pref = LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE;
-        List<String> removed = new ArrayList<>(Arrays.asList(mStorage.getStringList(pref)));
-        removed.removeAll(selected);
-        mStorage.setStringList(pref, selected.toArray(new String[0]));
-        if (!selected.isEmpty()) SettingsManager.getInstance().enableAutoFreezeService();
-        if (freezeNow && selected.isEmpty()) {
-            Toast.makeText(this, R.string.freeze_all_empty, Toast.LENGTH_SHORT).show();
-        }
-        if (removed.isEmpty() && (!freezeNow || selected.isEmpty())) return;
-
         IHavenService work = mServiceWork;
         if (work == null) {
             Toast.makeText(this, R.string.work_service_unavailable, Toast.LENGTH_SHORT).show();
             return;
         }
+        mFreezeRunning = true;
         new Thread(() -> {
-            int message = 0;
+            int message;
             try {
-                if (!removed.isEmpty()) work.cancelPendingAutoFreeze(removed);
-                if (freezeNow && !selected.isEmpty()) {
-                    message = work.freezeWorkApps(selected) == selected.size()
-                            ? R.string.freeze_all_success : R.string.freeze_all_partial;
-                }
+                message = work.freezeWorkApps(packages) == packages.size()
+                        ? R.string.freeze_all_success : R.string.freeze_all_partial;
             } catch (RemoteException | SecurityException ignored) {
                 message = R.string.work_service_unavailable;
             }
             int result = message;
-            if (result != 0) runOnUiThread(() -> {
+            runOnUiThread(() -> {
+                mFreezeRunning = false;
                 if (isFinishing() || isDestroyed()) return;
                 Toast.makeText(this, result, Toast.LENGTH_SHORT).show();
                 mUiViewModel.refreshApps(true);
             });
-        }, "Haven auto-freeze selection").start();
+        }, "Haven freeze groups").start();
     }
 
     private void applyShowAllToggle(MenuItem item) {
