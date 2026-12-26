@@ -3,19 +3,15 @@ package com.arcturus.haven.ui
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.View
 import android.widget.Toast
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.preference.CheckBoxPreference
 import androidx.preference.PreferenceCategory
-import androidx.preference.PreferenceFragmentCompat
 import com.arcturus.haven.R
 import com.arcturus.haven.services.IHavenService
 import com.arcturus.haven.services.WorkProfilePolicy
 import java.util.concurrent.Executors
 
-class WorkProfilePoliciesFragment : PreferenceFragmentCompat() {
+class WorkProfilePoliciesFragment : SettingsPageFragment() {
     private var service: IHavenService? = null
     private val controls = mutableMapOf<WorkProfilePolicy, CheckBoxPreference>()
     private var busy = false
@@ -51,14 +47,6 @@ class WorkProfilePoliciesFragment : PreferenceFragmentCompat() {
                 controls[policy] = control
                 category.addPreference(control)
             }
-        }
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        ViewCompat.setOnApplyWindowInsetsListener(listView) { list, insets ->
-            list.setPaddingRelative(0, 0, 0, insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom)
-            WindowInsetsCompat.CONSUMED
         }
     }
 

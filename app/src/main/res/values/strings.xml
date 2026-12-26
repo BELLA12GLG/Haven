@@ -305,7 +305,14 @@
     <string name="freeze_group_apps">Select apps</string>
     <string name="freeze_group_name_length">Enter a group name of 1–60 characters.</string>
     <string name="freeze_group_search">Search apps</string>
-    <string name="freeze_group_select_visible">Select or clear results</string>
+    <string name="work_app_picker_loading">Loading work apps…</string>
+    <string name="work_app_picker_empty">No work apps to select.</string>
+    <string name="work_app_picker_no_matches">No matching apps.</string>
+    <string name="work_app_picker_clear_visible">Clear visible</string>
+    <string name="work_app_picker_count">%1$d selected</string>
+    <string name="work_app_picker_save">Save selection</string>
+    <string name="work_app_picker_unavailable_app">Saved app unavailable</string>
+    <string name="freeze_group_select_visible">Select visible</string>
     <string name="work_background">Background management</string>
     <string name="work_background_rules">Background rules</string>
     <string name="work_background_apps">Target apps</string>
@@ -330,4 +337,8 @@
     <string name="work_background_deny">Denylist</string>
     <string name="work_background_last_result">Last cleanup</string>
     <string name="work_background_result">Stopped %1$d of %2$d selected apps.</string>
+    <string name="freeze_group_enabled">Use this group</string>
+    <string name="settings_system_page_unavailable">This system settings page is unavailable.</string>
+    <string name="settings_freeze_groups_summary">Choose which work apps to freeze together.</string>
+    <string name="settings_work_background_summary">Manage background activity and lock screen cleanup.</string>
 </resources>

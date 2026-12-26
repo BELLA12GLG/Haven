@@ -1,24 +1,18 @@
 package com.arcturus.haven.ui;
 
 import android.app.ActivityManager;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.provider.Settings;
-import android.view.View;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.preference.CheckBoxPreference;
 import androidx.preference.DropDownPreference;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceFragmentCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -31,7 +25,7 @@ import com.arcturus.haven.util.Utility;
 
 import java.util.Arrays;
 
-public class SettingsFragment extends PreferenceFragmentCompat implements Preference.OnPreferenceChangeListener {
+public class SettingsFragment extends SettingsPageFragment implements Preference.OnPreferenceChangeListener {
     private static final String SETTINGS_EXPERIENCE_MODE = "settings_experience_mode";
     private static final String SETTINGS_CROSS_PROFILE_FILE_CHOOSER = "settings_cross_profile_file_chooser";
     private static final String SETTINGS_CROSS_PROFILE_PICKER = "settings_cross_profile_picker";
@@ -57,21 +51,11 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     private DropDownPreference mPrefAutoFreezeDelay = null;
 
     @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(androidx.preference.R.id.recycler_view), (v, windowInsets) -> {
-            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPaddingRelative(0, 0, 0, insets.bottom);
-            return WindowInsetsCompat.CONSUMED;
-        });
-    }
-
-    @Override
     public void onCreatePreferences(Bundle bundle, String s) {
         addPreferencesFromResource(R.xml.preferences_settings);
         mServiceWork = SettingsActivity.workService(requireActivity().getIntent());
         findPreference("settings_work_profile_policies").setOnPreferenceClickListener(ignored -> {
-            startActivity(SettingsActivity.createIntent(requireContext(), mServiceWork, true));
+            ((SettingsActivity) requireActivity()).openPage(new WorkProfilePoliciesFragment());
             return true;
         });
 
@@ -173,7 +157,9 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     }
 
     private void updateAutoFreezeDelay() {
-        mPrefAutoFreezeDelay.setSummary(getString(R.string.format_minutes, mManager.getAutoFreezeDelay() / 60));
+        int seconds = mManager.getAutoFreezeDelay();
+        mPrefAutoFreezeDelay.setValue(String.valueOf(seconds));
+        mPrefAutoFreezeDelay.setSummary(getString(R.string.format_minutes, seconds / 60));
     }
 
     private void refreshWorkDebugging() {
@@ -232,7 +218,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
                 boolean hasPermission = ensureSpecialAccessPermission(() -> {
                     try {
                         return mServiceWork.hasAllFileAccessPermission() && Utility.checkAllFileAccessPermission();
-                    } catch (RemoteException e) {
+                    } catch (RemoteException | SecurityException | IllegalStateException e) {
                         return false;
                     }
                 }, R.string.request_storage_manager, Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
@@ -251,7 +237,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
                 hasPermission = ensureSpecialAccessPermission(() -> {
                     try {
                         return mServiceWork.hasSystemAlertPermission() && Utility.checkSystemAlertPermission(getContext());
-                    } catch (RemoteException e) {
+                    } catch (RemoteException | SecurityException | IllegalStateException e) {
                         return false;
                     }
                 }, R.string.request_system_alert, Settings.ACTION_MANAGE_OVERLAY_PERMISSION);
@@ -286,7 +272,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             boolean hasPermission = ensureSpecialAccessPermission(() -> {
                 try {
                     return mServiceWork.hasUsageStatsPermission() && Utility.checkUsageStatsPermission(getContext());
-                } catch (RemoteException e) {
+                } catch (RemoteException | SecurityException | IllegalStateException e) {
                     return false;
                 }
             }, R.string.request_usage_stats, Settings.ACTION_USAGE_ACCESS_SETTINGS);
@@ -313,7 +299,14 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
             new MaterialAlertDialogBuilder(requireContext())
                     .setMessage(alertRes)
                     .setPositiveButton(android.R.string.ok,
-                            (dialog, which) -> startActivity(new Intent(settingsAction)))
+                            (dialog, which) -> {
+                                try {
+                                    startActivity(new Intent(settingsAction));
+                                } catch (ActivityNotFoundException | SecurityException e) {
+                                    Toast.makeText(requireContext(), R.string.settings_system_page_unavailable,
+                                            Toast.LENGTH_SHORT).show();
+                                }
+                            })
                     .setNegativeButton(android.R.string.cancel,
                             (dialog, which) -> dialog.dismiss())
                     .show();

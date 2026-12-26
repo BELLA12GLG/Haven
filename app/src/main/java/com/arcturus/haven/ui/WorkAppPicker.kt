@@ -1,61 +1,270 @@
 package com.arcturus.haven.ui
 
-import android.content.Context
-import android.text.InputType
+import android.content.pm.ApplicationInfo
+import android.graphics.Bitmap
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.RemoteException
+import android.util.LruCache
+import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.ListView
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
 import com.arcturus.haven.R
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.arcturus.haven.services.IGetAppsCallback
+import com.arcturus.haven.services.IHavenService
+import com.arcturus.haven.services.ILoadIconCallback
+import com.arcturus.haven.util.ApplicationInfoWrapper
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 
-internal object WorkAppPicker {
-    fun show(context: Context, title: CharSequence, apps: Map<String, String>,
-             selected: Set<String>, save: (Set<String>) -> Unit) {
-        val selection = selected.toMutableSet()
-        var visible = emptyList<String>()
-        val search = EditText(context).apply {
-            setHint(R.string.freeze_group_search)
-            inputType = InputType.TYPE_CLASS_TEXT
-            isSingleLine = true
-        }
-        val list = ListView(context).apply {
-            choiceMode = ListView.CHOICE_MODE_MULTIPLE
-            setOnItemClickListener { _, _, position, _ ->
-                val name = visible[position]
-                if (isItemChecked(position)) selection.add(name) else selection.remove(name)
+class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
+    val pageTitle: String get() = requireArguments().getString(TITLE).orEmpty()
+
+    private val main = Handler(Looper.getMainLooper())
+    private val baseline by lazy { requireArguments().packages(INITIAL) }
+    private var selection = mutableSetOf<String>()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        selection = (savedInstanceState?.packages(SELECTION) ?: baseline).toMutableSet()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putStringArrayList(SELECTION, ArrayList(selection))
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val search = view.findViewById<EditText>(R.id.work_app_picker_search)
+        val status = view.findViewById<TextView>(R.id.work_app_picker_status)
+        val count = view.findViewById<TextView>(R.id.work_app_picker_count)
+        val group = view.findViewById<TextView>(R.id.work_app_picker_group)
+        val toggle = view.findViewById<MaterialButton>(R.id.work_app_picker_select_visible)
+        val save = view.findViewById<MaterialButton>(R.id.work_app_picker_save)
+        val list = view.findViewById<RecyclerView>(R.id.work_app_picker_list)
+        val service = SettingsActivity.workService(requireActivity().intent)
+        val title = requireArguments().getString(GROUP)
+        group.text = title
+        group.isVisible = !title.isNullOrEmpty()
+
+        var apps = emptyList<App>()
+        var visible = emptyList<App>()
+        var message = R.string.work_app_picker_loading
+        lateinit var adapter: AppAdapter
+        fun render() {
+            val query = search.text.toString().trim()
+            visible = apps.filter {
+                it.label.contains(query, ignoreCase = true) ||
+                    it.packageName.contains(query, ignoreCase = true)
+            }
+            adapter.submitList(visible.map { Row(it, it.packageName in selection) })
+            count.text = getString(R.string.work_app_picker_count, selection.size)
+            toggle.setText(if (visible.isNotEmpty() && visible.all { it.packageName in selection }) {
+                R.string.work_app_picker_clear_visible
+            } else R.string.freeze_group_select_visible)
+            toggle.isEnabled = visible.isNotEmpty()
+            save.isEnabled = message == 0
+            status.isVisible = visible.isEmpty()
+            if (status.isVisible) {
+                status.setText(when {
+                    message != 0 -> message
+                    apps.isEmpty() -> R.string.work_app_picker_empty
+                    else -> R.string.work_app_picker_no_matches
+                })
             }
         }
-        fun filter() {
-            val query = search.text.trim()
-            visible = apps.keys.filter { it.contains(query, true) || apps.getValue(it).contains(query, true) }
-            list.adapter = ArrayAdapter(context, android.R.layout.simple_list_item_multiple_choice,
-                visible.map { apps.getValue(it) })
-            visible.forEachIndexed { index, name -> list.setItemChecked(index, name in selection) }
+
+        adapter = AppAdapter(service, main) { name ->
+            if (!selection.add(name)) selection.remove(name)
+            render()
         }
-        val content = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            val padding = (24 * resources.displayMetrics.density).toInt()
-            setPadding(padding, 0, padding, 0)
-            addView(search)
-            addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                resources.displayMetrics.heightPixels / 3))
+        list.layoutManager = LinearLayoutManager(requireContext())
+        list.adapter = adapter
+        search.doAfterTextChanged { render() }
+        toggle.setOnClickListener {
+            val names = visible.map(App::packageName)
+            if (names.all(selection::contains)) selection.removeAll(names.toSet())
+            else selection.addAll(names)
+            render()
         }
-        search.doAfterTextChanged { filter() }
-        filter()
-        val dialog = MaterialAlertDialogBuilder(context).setTitle(title).setView(content)
-            .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(android.R.string.ok) { _, _ -> save(selection.toSet()) }
-            .setNeutralButton(R.string.freeze_group_select_visible, null).create()
-        dialog.setOnShowListener {
-            dialog.getButton(android.content.DialogInterface.BUTTON_NEUTRAL).setOnClickListener {
-                if (visible.all(selection::contains)) selection.removeAll(visible.toSet())
-                else selection.addAll(visible)
-                filter()
+        save.setOnClickListener {
+            if (parentFragmentManager.isStateSaved) return@setOnClickListener
+            save.isEnabled = false
+            if (selection != baseline) {
+                parentFragmentManager.setFragmentResult(
+                    requireNotNull(requireArguments().getString(RESULT_KEY)),
+                    bundleOf(
+                        TARGET to requireArguments().getString(TARGET),
+                        ADDED to ArrayList(selection - baseline),
+                        REMOVED to ArrayList(baseline - selection),
+                    ),
+                )
+            }
+            parentFragmentManager.popBackStack()
+        }
+        render()
+
+        val timeout = Runnable {
+            if (this.view === view) {
+                message = R.string.work_service_unavailable
+                render()
             }
         }
-        dialog.show()
+        main.postDelayed(timeout, 8_000)
+        if (service == null) {
+            main.removeCallbacks(timeout)
+            timeout.run()
+            return
+        }
+        try {
+            service.getApps(object : IGetAppsCallback.Stub() {
+                override fun callback(result: MutableList<ApplicationInfoWrapper>?) {
+                    main.post {
+                        if (this@WorkAppPicker.view !== view) return@post
+                        main.removeCallbacks(timeout)
+                        if (result == null) {
+                            timeout.run()
+                            return@post
+                        }
+                        val installed = result.mapNotNull { app ->
+                            val info = app.info ?: return@mapNotNull null
+                            val name = info.packageName ?: return@mapNotNull null
+                            if (app.isSystem || info.flags and ApplicationInfo.FLAG_INSTALLED == 0) {
+                                return@mapNotNull null
+                            }
+                            App(name, app.label?.takeIf(String::isNotBlank) ?: name, app)
+                        }.associateBy(App::packageName)
+                        val unavailable = (baseline - installed.keys).sorted().map { name ->
+                            App(name, getString(R.string.work_app_picker_unavailable_app), null)
+                        }
+                        apps = installed.values + unavailable
+                        message = 0
+                        render()
+                    }
+                }
+            }, false)
+        } catch (_: RemoteException) {
+            main.removeCallbacks(timeout)
+            timeout.run()
+        } catch (_: SecurityException) {
+            main.removeCallbacks(timeout)
+            timeout.run()
+        }
+    }
+
+    override fun onDestroyView() {
+        main.removeCallbacksAndMessages(null)
+        super.onDestroyView()
+    }
+
+    private data class App(val packageName: String, val label: String, val info: ApplicationInfoWrapper?)
+    private data class Row(val app: App, val checked: Boolean)
+
+    private class AppAdapter(
+        private val service: IHavenService?,
+        private val main: Handler,
+        private val toggle: (String) -> Unit,
+    ) : ListAdapter<Row, AppAdapter.Holder>(object : DiffUtil.ItemCallback<Row>() {
+        override fun areItemsTheSame(oldItem: Row, newItem: Row) =
+            oldItem.app.packageName == newItem.app.packageName
+
+        override fun areContentsTheSame(oldItem: Row, newItem: Row) = oldItem == newItem
+    }) {
+        private val icons = LruCache<String, Bitmap>(64)
+
+        init {
+            stateRestorationPolicy = RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = Holder(
+            LayoutInflater.from(parent.context).inflate(R.layout.app_list_item, parent, false) as MaterialCardView,
+        ).also { holder ->
+            holder.card.isCheckable = true
+            holder.card.findViewById<View>(R.id.list_app_select_order).visibility = View.INVISIBLE
+            holder.card.setCheckedIconResource(R.drawable.ic_feed_check)
+            holder.card.checkedIconTint = ContextCompat.getColorStateList(
+                parent.context, R.color.md_theme_onPrimaryContainer,
+            )
+        }
+
+        override fun onBindViewHolder(holder: Holder, position: Int) {
+            val (app, checked) = getItem(position)
+            holder.card.isChecked = checked
+            holder.card.setCardBackgroundColor(holder.card.context.getColor(
+                if (checked) R.color.md_theme_primaryContainer else R.color.md_theme_surfaceContainer,
+            ))
+            holder.card.setOnClickListener { toggle(app.packageName) }
+            holder.label.text = app.label
+            holder.label.maxLines = 2
+            holder.packageName.text = app.packageName
+            holder.packageName.maxLines = 2
+            if (holder.boundApp == app.packageName) return
+            holder.boundApp = app.packageName
+            val cached = icons.get(app.packageName)
+            if (cached != null) {
+                holder.icon.setImageBitmap(cached)
+                return
+            }
+            holder.icon.setImageDrawable(holder.icon.context.packageManager.defaultActivityIcon)
+            if (app.info == null) return
+            try {
+                service?.loadIcon(app.info, object : ILoadIconCallback.Stub() {
+                    override fun callback(icon: Bitmap?) {
+                        if (icon == null) return
+                        main.post {
+                            icons.put(app.packageName, icon)
+                            if (holder.boundApp == app.packageName) holder.icon.setImageBitmap(icon)
+                        }
+                    }
+                })
+            } catch (_: RemoteException) {
+                // Keep the placeholder if the work profile goes away.
+            } catch (_: SecurityException) {
+                // Keep the placeholder if icon access is revoked.
+            }
+        }
+
+        class Holder(val card: MaterialCardView) : RecyclerView.ViewHolder(card) {
+            val icon: ImageView = card.findViewById(R.id.list_app_icon)
+            val label: TextView = card.findViewById(R.id.list_app_title)
+            val packageName: TextView = card.findViewById(R.id.list_app_package)
+            var boundApp: String? = null
+        }
+    }
+
+    companion object {
+        internal const val TARGET = "target"
+        private const val TITLE = "title"
+        private const val GROUP = "group"
+        private const val RESULT_KEY = "result_key"
+        private const val INITIAL = "initial"
+        private const val SELECTION = "selection"
+        private const val ADDED = "added"
+        private const val REMOVED = "removed"
+
+        internal fun create(resultKey: String, target: String, title: String,
+                            selected: Set<String>, group: String? = null) = WorkAppPicker().apply {
+            arguments = bundleOf(RESULT_KEY to resultKey, TARGET to target, TITLE to title,
+                INITIAL to ArrayList(selected), GROUP to group)
+        }
+
+        internal fun applyChanges(result: Bundle, current: Set<String>): Set<String> =
+            (current - result.packages(REMOVED)) + result.packages(ADDED)
+
+        private fun Bundle.packages(key: String) = getStringArrayList(key).orEmpty().toSet()
     }
 }

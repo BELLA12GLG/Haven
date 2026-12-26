@@ -3,10 +3,15 @@ package com.arcturus.haven.ui;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.IBinder;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import com.arcturus.haven.R;
@@ -17,6 +22,7 @@ public class SettingsActivity extends AppCompatActivity {
     private static final String SHOW_POLICIES = "show_work_profile_policies";
 
     private static final String LAUNCHER_SESSION = "launcher_profile_session";
+    private boolean openingPage;
     private final String launcherConsumer = "haven-settings-" + java.util.UUID.randomUUID();
 
     public static Intent fromLauncher(Context context, IHavenService work) {
@@ -36,7 +42,8 @@ public class SettingsActivity extends AppCompatActivity {
     @Nullable
     static IHavenService workService(Intent intent) {
         Bundle extras = intent.getBundleExtra("extras");
-        return IHavenService.Stub.asInterface(extras == null ? null : extras.getBinder("profile_service"));
+        IBinder binder = extras == null ? null : extras.getBinder("profile_service");
+        return binder != null && binder.isBinderAlive() ? IHavenService.Stub.asInterface(binder) : null;
     }
 
     @Override
@@ -47,6 +54,13 @@ public class SettingsActivity extends AppCompatActivity {
             HavenProfileSession.INSTANCE.retain(launcherConsumer);
         }
         setContentView(R.layout.activity_settings);
+        View root = findViewById(R.id.settings_root);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+            view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
         setSupportActionBar(findViewById(R.id.settings_toolbar));
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         boolean showPolicies = getIntent().getBooleanExtra(SHOW_POLICIES, false);
@@ -61,15 +75,20 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void updateTitle() {
+        openingPage = false;
         Fragment page = getSupportFragmentManager().findFragmentById(R.id.settings_fragment_container);
         if (page instanceof FreezeGroupsFragment) setTitle(R.string.freeze_groups);
         else if (page instanceof WorkBackgroundFragment) setTitle(R.string.work_background);
         else if (page instanceof WorkProfilePoliciesFragment) setTitle(R.string.work_policy_title);
+        else if (page instanceof WorkAppPicker) setTitle(((WorkAppPicker) page).getPageTitle());
         else setTitle(R.string.settings);
     }
 
     void openPage(Fragment fragment) {
+        if (openingPage || getSupportFragmentManager().isStateSaved()) return;
+        openingPage = true;
         getSupportFragmentManager().beginTransaction()
+                .setReorderingAllowed(true)
                 .replace(R.id.settings_fragment_container, fragment)
                 .addToBackStack(null)
                 .commit();

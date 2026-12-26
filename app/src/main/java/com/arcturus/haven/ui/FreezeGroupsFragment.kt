@@ -1,24 +1,28 @@
 package com.arcturus.haven.ui
 
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.os.RemoteException
 import android.widget.EditText
 import android.widget.Toast
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import com.arcturus.haven.R
-import com.arcturus.haven.services.IGetAppsCallback
-import com.arcturus.haven.util.ApplicationInfoWrapper
 import com.arcturus.haven.util.FreezeGroups
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-class FreezeGroupsFragment : PreferenceFragmentCompat() {
+class FreezeGroupsFragment : SettingsPageFragment() {
     private val work get() = SettingsActivity.workService(requireActivity().intent)
 
-    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) = render()
+    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+        render()
+        parentFragmentManager.setFragmentResultListener(PICK_GROUP_APPS, this) { _, result ->
+            val id = result.getString(WorkAppPicker.TARGET) ?: return@setFragmentResultListener
+            mutate {
+                FreezeGroups.update(id) { it.copy(packages = WorkAppPicker.applyChanges(result, it.packages)) }
+            }
+        }
+    }
 
     private fun render() {
         preferenceScreen = preferenceManager.createPreferenceScreen(requireContext()).apply {
@@ -27,17 +31,23 @@ class FreezeGroupsFragment : PreferenceFragmentCompat() {
                 setOnPreferenceClickListener { editName(null); true }
             })
             FreezeGroups.read().forEach { group ->
-                addPreference(SwitchPreferenceCompat(context).apply {
+                val section = PreferenceCategory(context).apply { title = label(group) }
+                addPreference(section)
+                section.addPreference(SwitchPreferenceCompat(context).apply {
                     isPersistent = false
-                    title = label(group)
-                    summary = getString(R.string.freeze_group_app_count, group.packages.size)
+                    setTitle(R.string.freeze_group_enabled)
                     isChecked = group.enabled
                     setOnPreferenceChangeListener { _, enabled ->
-                        mutate { FreezeGroups.update(group.id) { it.copy(enabled = enabled as Boolean) } }
+                        mutate(redraw = false) { FreezeGroups.update(group.id) { it.copy(enabled = enabled as Boolean) } }
                         true
                     }
                 })
-                addPreference(Preference(context).apply {
+                section.addPreference(Preference(context).apply {
+                    setTitle(R.string.freeze_group_apps)
+                    summary = getString(R.string.freeze_group_app_count, group.packages.size)
+                    setOnPreferenceClickListener { pick(group); true }
+                })
+                section.addPreference(Preference(context).apply {
                     title = getString(R.string.freeze_group_manage, label(group))
                     setOnPreferenceClickListener { manage(group); true }
                 })
@@ -47,7 +57,7 @@ class FreezeGroupsFragment : PreferenceFragmentCompat() {
 
     private fun label(group: FreezeGroups.Group) = group.name ?: getString(R.string.freeze_group_default)
 
-    private fun mutate(update: () -> Unit) {
+    private fun mutate(redraw: Boolean = true, update: () -> Unit) {
         val before = FreezeGroups.enabledPackages()
         update()
         val removed = before - FreezeGroups.enabledPackages()
@@ -61,7 +71,7 @@ class FreezeGroupsFragment : PreferenceFragmentCompat() {
                 Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show()
             }
         }
-        render()
+        if (redraw) render()
     }
 
     private fun editName(group: FreezeGroups.Group?) {
@@ -92,12 +102,11 @@ class FreezeGroupsFragment : PreferenceFragmentCompat() {
 
     private fun manage(group: FreezeGroups.Group) {
         MaterialAlertDialogBuilder(requireContext()).setTitle(label(group))
-            .setItems(arrayOf(getString(R.string.freeze_group_apps), getString(R.string.freeze_group_rename),
+            .setItems(arrayOf(getString(R.string.freeze_group_rename),
                 getString(R.string.freeze_group_delete))) { _, action ->
                 when (action) {
-                    0 -> pick(group)
-                    1 -> editName(group)
-                    2 -> MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.freeze_group_delete)
+                    0 -> editName(group)
+                    1 -> MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.freeze_group_delete)
                         .setMessage(getString(R.string.freeze_group_delete_message, label(group)))
                         .setNegativeButton(android.R.string.cancel, null)
                         .setPositiveButton(android.R.string.ok) { _, _ ->
@@ -107,28 +116,15 @@ class FreezeGroupsFragment : PreferenceFragmentCompat() {
             }.show()
     }
 
-    private val main = Handler(Looper.getMainLooper())
-
     private fun pick(group: FreezeGroups.Group) {
-        val service = work
-        val requested = runCatching {
-            checkNotNull(service).getApps(object : IGetAppsCallback.Stub() {
-                override fun callback(apps: MutableList<ApplicationInfoWrapper>?) {
-                    main.post {
-                        if (view == null || !isResumed) return@post
-                        val current = FreezeGroups.read().firstOrNull { it.id == group.id } ?: return@post
-                        val labels = apps.orEmpty().filterNot(ApplicationInfoWrapper::isSystem)
-                            .associate { it.packageName to "${it.label}\n${it.packageName}" }.toMutableMap()
-                        current.packages.forEach { labels.putIfAbsent(it, it) }
-                        WorkAppPicker.show(requireContext(), label(current), labels, current.packages) { selected ->
-                            mutate { FreezeGroups.update(current.id) { it.copy(packages = selected) } }
-                        }
-                    }
-                }
-            }, false)
-        }
-        if (requested.isFailure) {
-            Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show()
-        }
+        val current = FreezeGroups.read().firstOrNull { it.id == group.id } ?: return
+        (requireActivity() as SettingsActivity).openPage(
+            WorkAppPicker.create(PICK_GROUP_APPS, current.id,
+                getString(R.string.freeze_group_apps), current.packages, label(current)),
+        )
+    }
+
+    private companion object {
+        const val PICK_GROUP_APPS = "freeze_group_app_selection"
     }
 }

@@ -12,19 +12,16 @@ import androidx.core.content.edit
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
-import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.arcturus.haven.R
 import com.arcturus.haven.provisioning.ShizukuAppStop
 import com.arcturus.haven.provisioning.WorkBackgroundPolicy
 import com.arcturus.haven.provisioning.WorkBackgroundService
 import com.arcturus.haven.provisioning.WorkBackgroundStore
-import com.arcturus.haven.services.IGetAppsCallback
-import com.arcturus.haven.util.ApplicationInfoWrapper
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import rikka.shizuku.Shizuku
 
-class WorkBackgroundFragment : PreferenceFragmentCompat() {
+class WorkBackgroundFragment : SettingsPageFragment() {
     private lateinit var store: WorkBackgroundStore
     private lateinit var status: Preference
     private lateinit var cacheMode: Preference
@@ -63,6 +60,7 @@ class WorkBackgroundFragment : PreferenceFragmentCompat() {
             rules.addPreference(cacheMode)
             rules.addPreference(ListPreference(context).apply {
                 isPersistent = false
+                key = "work_background_delay"
                 setTitle(R.string.work_background_delay)
                 entryValues = arrayOf("5", "15", "30", "60", "120", "300")
                 entries = entryValues.map { getString(R.string.work_background_seconds, it.toString().toInt()) }.toTypedArray()
@@ -77,6 +75,7 @@ class WorkBackgroundFragment : PreferenceFragmentCompat() {
             addPreference(lock)
             lock.addPreference(SwitchPreferenceCompat(context).apply {
                 isPersistent = false
+                key = "work_background_lock"
                 setTitle(R.string.work_background_lock)
                 isChecked = store.lock
                 setOnPreferenceChangeListener { _, newValue ->
@@ -87,6 +86,7 @@ class WorkBackgroundFragment : PreferenceFragmentCompat() {
             })
             lockMode = ListPreference(context).apply {
                 isPersistent = false
+                key = "work_background_scope"
                 setTitle(R.string.work_background_scope)
                 entries = arrayOf(getString(R.string.work_background_deny_only), getString(R.string.work_background_all_except))
                 entryValues = arrayOf("deny", "all")
@@ -111,6 +111,18 @@ class WorkBackgroundFragment : PreferenceFragmentCompat() {
                 isVisible = false
             }
             lock.addPreference(report)
+        }
+        parentFragmentManager.setFragmentResultListener(PICK_WORK_APPS, this) { _, result ->
+            val key = result.getString(WorkAppPicker.TARGET) ?: return@setFragmentResultListener
+            val current = when (key) {
+                "background" -> store.background
+                "allow" -> store.allow
+                "deny" -> store.deny
+                else -> return@setFragmentResultListener
+            }
+            val selection = WorkAppPicker.applyChanges(result, current)
+            store.preferences.edit { putStringSet(key, selection) }
+            findPreference<Preference>(key)?.summary = count(selection.size)
         }
         refreshLock()
         refreshStatus(WorkBackgroundService.state.value)
@@ -209,25 +221,9 @@ class WorkBackgroundFragment : PreferenceFragmentCompat() {
     }
 
     private fun pick(title: Int, key: String, selected: Set<String>) {
-        val work = SettingsActivity.workService(requireActivity().intent)
-        val row = preferenceScreen.findPreference<Preference>(key)
-        val requested = runCatching {
-            checkNotNull(work).getApps(object : IGetAppsCallback.Stub() {
-                override fun callback(apps: MutableList<ApplicationInfoWrapper>?) {
-                    main.post {
-                        if (!isResumed || view == null) return@post
-                        val labels = apps.orEmpty().filterNot(ApplicationInfoWrapper::isSystem)
-                            .associate { it.packageName to "${it.label}\n${it.packageName}" }.toMutableMap()
-                        selected.forEach { labels.putIfAbsent(it, it) }
-                        WorkAppPicker.show(requireContext(), getText(title), labels, selected) { selection ->
-                            store.preferences.edit { putStringSet(key, selection) }
-                            row?.summary = count(selection.size)
-                        }
-                    }
-                }
-            }, false)
-        }
-        if (requested.isFailure) Toast.makeText(requireContext(), R.string.work_service_unavailable, Toast.LENGTH_SHORT).show()
+        (requireActivity() as SettingsActivity).openPage(
+            WorkAppPicker.create(PICK_WORK_APPS, key, getString(title), selected),
+        )
     }
 
     private fun row(title: Int, click: () -> Unit) = Preference(requireContext()).apply {
@@ -243,5 +239,6 @@ class WorkBackgroundFragment : PreferenceFragmentCompat() {
 
     private companion object {
         const val REQUEST = 7391
+        const val PICK_WORK_APPS = "background_app_selection"
     }
 }

@@ -6,6 +6,8 @@
 
         <androidx.preference.Preference
             android:key="settings_freeze_groups"
+            android:summary="@string/settings_freeze_groups_summary"
+            android:icon="@drawable/ic_freeze_tinted"
             android:title="@string/freeze_groups" />
 
         <androidx.preference.CheckBoxPreference
@@ -16,6 +18,7 @@
         <androidx.preference.DropDownPreference
             android:dependency="settings_auto_freeze_service"
             android:key="settings_auto_freeze_delay"
+            android:persistent="false"
             android:title="@string/settings_auto_freeze_delay" />
 
         <androidx.preference.CheckBoxPreference
@@ -39,6 +42,8 @@
 
         <androidx.preference.Preference
             android:key="settings_work_background"
+            android:summary="@string/settings_work_background_summary"
+            android:icon="@drawable/ic_work"
             android:title="@string/work_background" />
 
         <androidx.preference.CheckBoxPreference
