@@ -278,7 +278,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
             if (!allowed()) return@safe false
             val state = uidState(uid)
             if (state !in WorkBackgroundPolicy.backgroundStates) return@safe false
-            if (!cache) return@safe allowed() && stop(user, targetPackage)
+            if (!cache) return@safe isInstalledAs(user, targetPackage, uid) && allowed() && stop(user, targetPackage)
 
             if (Build.VERSION.SDK_INT < 34 || state !in WorkBackgroundPolicy.cacheStates || !freezerEnabled()) {
                 return@safe false

@@ -65,7 +65,9 @@ class WorkBackgroundFragment : SettingsPageFragment() {
                 entryValues = arrayOf("5", "15", "30", "60", "120", "300")
                 entries = entryValues.map { getString(R.string.work_background_seconds, it.toString().toInt()) }.toTypedArray()
                 value = store.delay.toString()
-                summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
+                summaryProvider = Preference.SummaryProvider<ListPreference> { pref ->
+                    getString(R.string.work_background_seconds, pref.value.toIntOrNull() ?: store.delay)
+                }
                 setOnPreferenceChangeListener { _, newValue ->
                     store.preferences.edit { putInt("delay", (newValue as String).toInt()) }
                     true
@@ -161,7 +163,13 @@ class WorkBackgroundFragment : SettingsPageFragment() {
         val running = message !in setOf(R.string.work_background_inactive, R.string.work_background_unavailable)
         status.setTitle(if (running) R.string.work_background_stop else R.string.work_background_start)
         status.setSummary(message)
-        cacheMode.setSummary(if (store.cache) R.string.work_background_cache else R.string.work_background_force_stop)
+        val cacheAvailable = ((current?.capabilities ?: 0) and WorkBackgroundPolicy.CACHE) != 0
+        cacheMode.setSummary(when {
+            !store.cache -> R.string.work_background_force_stop
+            running && message != R.string.work_background_connecting && !cacheAvailable ->
+                R.string.work_background_cache_unavailable
+            else -> R.string.work_background_cache
+        })
     }
 
     private fun refreshLock() {
@@ -201,7 +209,9 @@ class WorkBackgroundFragment : SettingsPageFragment() {
         val started = runCatching {
             ContextCompat.startForegroundService(context, Intent(context, WorkBackgroundService::class.java))
         }
-        if (started.isFailure) {
+        if (started.isSuccess) {
+            WorkBackgroundService.state.value = WorkBackgroundService.Status(R.string.work_background_connecting)
+        } else {
             store.preferences.edit { putBoolean("enabled", false) }
             unavailable()
         }

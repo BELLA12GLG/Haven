@@ -61,11 +61,18 @@ class WorkBackgroundService : Service() {
     private var watched = emptySet<String>()
     @Volatile private var shell: IWorkProfileProvisioner? = null
     @Volatile private var active = false
-    @Volatile private var generation = 0L
+    @Volatile private var backgroundRevision = 0L
+    @Volatile private var lockRevision = 0L
+    private var watchReady = false
 
     private val connectTimeout = Runnable { fail() }
     private val watchTimeout = Runnable {
-        if (active) state.value = Status(R.string.work_background_watch_unavailable, capabilities and WorkBackgroundPolicy.CACHE.inv())
+        if (active) {
+            watchReady = false
+            clearBackgroundActions()
+            state.value = Status(R.string.work_background_watch_unavailable,
+                capabilities and WorkBackgroundPolicy.CACHE.inv())
+        }
     }
     private val permissionCheck = object : Runnable {
         override fun run() {
@@ -76,10 +83,7 @@ class WorkBackgroundService : Service() {
     }
     private val death = Shizuku.OnBinderDeadListener { main.post { if (active) fail() } }
     private val updatePackages = Runnable {
-        if (active && store.background.isNotEmpty()) {
-            clearBackgroundActions()
-            observe()
-        }
+        if (active && store.background.isNotEmpty()) observe()
     }
     private val packagesChanged = object : LauncherApps.Callback() {
         private fun refresh(user: UserHandle) {
@@ -89,21 +93,27 @@ class WorkBackgroundService : Service() {
         }
         override fun onPackageAdded(packageName: String, user: UserHandle) = refresh(user)
         override fun onPackageRemoved(packageName: String, user: UserHandle) = refresh(user)
-        override fun onPackageChanged(packageName: String, user: UserHandle) = Unit
+        override fun onPackageChanged(packageName: String, user: UserHandle) = refresh(user)
         override fun onPackagesAvailable(names: Array<out String>, user: UserHandle, replacing: Boolean) = refresh(user)
         override fun onPackagesUnavailable(names: Array<out String>, user: UserHandle, replacing: Boolean) = refresh(user)
     }
-    private val rulesChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-        cancelActions()
-        stopLockCheck()
-        if (!store.enabled) stopSelf()
-        else {
-            if (store.background != watched) observe()
+    private val rulesChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (!active) return@OnSharedPreferenceChangeListener
+        if (!store.enabled) {
+            clearBackgroundActions()
+            stopLockCheck()
+            stopSelf()
+            return@OnSharedPreferenceChangeListener
+        }
+        when (key) {
+            "background" -> if (store.background != watched) observe()
+            "cache", "delay" -> reschedulePending()
+            "lock", "all", "allow", "deny" -> stopLockCheck()
         }
     }
     private val screen = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            cancelActions()
+            clearBackgroundActions()
             stopLockCheck()
             if (intent.action != Intent.ACTION_SCREEN_OFF || !active || !store.lock) return
             lockDeadline = SystemClock.elapsedRealtime() + LOCK_TIMEOUT
@@ -122,7 +132,7 @@ class WorkBackgroundService : Service() {
             }
             val service = shell
             if (keyguard.isKeyguardLocked && service != null && capabilities and WorkBackgroundPolicy.STOP != 0) {
-                val version = generation
+                val revision = lockRevision
                 val deadline = lockDeadline
                 val allow = store.allow
                 val deny = store.deny
@@ -130,7 +140,7 @@ class WorkBackgroundService : Service() {
                 worker.execute {
                     val guard = object : IWorkActionGuard.Stub() {
                         override fun canApply() = SystemClock.elapsedRealtime() < deadline &&
-                            valid(service, version) && store.lock && store.all == all &&
+                            lockRevision == revision && valid(service) && store.lock && store.all == all &&
                             store.allow == allow && store.deny == deny &&
                             !power.isInteractive && keyguard.isKeyguardLocked
                     }
@@ -138,7 +148,7 @@ class WorkBackgroundService : Service() {
                         service.cleanLockedApps(all, allow.toList(), deny.toList(), guard)
                     }.getOrNull()
                     main.post {
-                        if (active && generation == version) {
+                        if (active && lockRevision == revision) {
                             result.value = Result(counts?.getOrNull(0) ?: -1, counts?.getOrNull(1) ?: 0)
                             stopLockCheck()
                         }
@@ -216,6 +226,8 @@ class WorkBackgroundService : Service() {
     private fun observe() {
         val service = shell ?: return
         if (capabilities and WorkBackgroundPolicy.STOP == 0) return
+        clearBackgroundActions()
+        watchReady = false
         val targets = store.background
         watched = targets
         main.removeCallbacks(watchTimeout)
@@ -231,6 +243,7 @@ class WorkBackgroundService : Service() {
                 main.post {
                     if (active && currentObserver === this) {
                         main.removeCallbacks(watchTimeout)
+                        watchReady = true
                         state.value = Status(R.string.work_background_active, capabilities)
                     }
                 }
@@ -238,14 +251,13 @@ class WorkBackgroundService : Service() {
 
             override fun onState(packageName: String, ticket: Long) {
                 main.post {
-                    if (active && currentObserver === this) schedule(packageName, ticket)
+                    if (active && watchReady && currentObserver === this) schedule(packageName, ticket)
                 }
             }
 
             override fun onClosed() {
                 main.post {
                     if (active && currentObserver === this) {
-                        clearBackgroundActions()
                         main.removeCallbacks(watchTimeout)
                         watchTimeout.run()
                     }
@@ -277,43 +289,55 @@ class WorkBackgroundService : Service() {
             tickets.remove(name)
             return
         }
-        tickets[name] = ticket
-        val version = generation
-        val cache = store.cache
         val service = shell ?: return
-        if (cache && capabilities and WorkBackgroundPolicy.CACHE == 0) return
+        val cache = store.cache
+        val delay = store.delay
+        if (cache && capabilities and WorkBackgroundPolicy.CACHE == 0) {
+            tickets.remove(name)
+            return
+        }
+        tickets[name] = ticket
+        val revision = backgroundRevision
         val task = Runnable {
             scheduled.remove(name)
             worker.execute {
-                val guard = object : IWorkActionGuard.Stub() {
-                    override fun canApply() = tickets[name] == ticket && valid(service, version) &&
-                        name in store.background && store.cache == cache && power.isInteractive && !keyguard.isKeyguardLocked
-                }
-                if (guard.canApply()) {
-                    val applied = runCatching { service.applyBackground(name, ticket, cache, guard) }.getOrDefault(false)
-                    if (!applied) Log.d("Haven", "A background rule did not apply")
+                try {
+                    val guard = object : IWorkActionGuard.Stub() {
+                        override fun canApply() = tickets[name] == ticket && backgroundRevision == revision &&
+                            valid(service) && name in store.background && store.cache == cache &&
+                            store.delay == delay && power.isInteractive && !keyguard.isKeyguardLocked
+                    }
+                    if (guard.canApply()) {
+                        val applied = runCatching { service.applyBackground(name, ticket, cache, guard) }.getOrDefault(false)
+                        if (!applied) Log.d("Haven", "A background rule did not apply")
+                    }
+                } finally {
+                    tickets.remove(name, ticket)
                 }
             }
         }
         scheduled[name] = task
-        main.postDelayed(task, store.delay * 1000L)
+        main.postDelayed(task, delay * 1000L)
     }
 
-    private fun valid(service: IWorkProfileProvisioner, version: Long) =
-        active && generation == version && shell === service && store.enabled && ShizukuAppStop.isAvailable()
+    private fun valid(service: IWorkProfileProvisioner) =
+        active && shell === service && store.enabled && ShizukuAppStop.isAvailable()
 
-    private fun cancelActions() {
-        generation++
-        clearBackgroundActions()
+    private fun reschedulePending() {
+        backgroundRevision++
+        val pending = scheduled.keys.mapNotNull { name -> tickets[name]?.let { name to it } }
+        pending.forEach { (name, ticket) -> schedule(name, ticket) }
     }
 
     private fun clearBackgroundActions() {
+        backgroundRevision++
         tickets.clear()
         scheduled.values.forEach(main::removeCallbacks)
         scheduled.clear()
     }
 
     private fun stopLockCheck() {
+        lockRevision++
         main.removeCallbacks(checkLock)
         lockWake?.let { wake -> if (wake.isHeld) runCatching { wake.release() } }
         lockWake = null
@@ -329,7 +353,7 @@ class WorkBackgroundService : Service() {
     override fun onDestroy() {
         active = false
         shell = null
-        cancelActions()
+        clearBackgroundActions()
         stopLockCheck()
         main.removeCallbacksAndMessages(null)
         worker.shutdownNow()

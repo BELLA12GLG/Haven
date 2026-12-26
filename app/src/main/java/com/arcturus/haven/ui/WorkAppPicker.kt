@@ -14,7 +14,6 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -107,11 +106,11 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
             if (selection != baseline) {
                 parentFragmentManager.setFragmentResult(
                     requireNotNull(requireArguments().getString(RESULT_KEY)),
-                    bundleOf(
-                        TARGET to requireArguments().getString(TARGET),
-                        ADDED to ArrayList(selection - baseline),
-                        REMOVED to ArrayList(baseline - selection),
-                    ),
+                    Bundle().apply {
+                        putString(TARGET, requireArguments().getString(TARGET))
+                        putStringArrayList(ADDED, ArrayList(selection - baseline))
+                        putStringArrayList(REMOVED, ArrayList(baseline - selection))
+                    },
                 )
             }
             parentFragmentManager.popBackStack()
@@ -258,8 +257,13 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
 
         internal fun create(resultKey: String, target: String, title: String,
                             selected: Set<String>, group: String? = null) = WorkAppPicker().apply {
-            arguments = bundleOf(RESULT_KEY to resultKey, TARGET to target, TITLE to title,
-                INITIAL to ArrayList(selected), GROUP to group)
+            arguments = Bundle().apply {
+                putString(RESULT_KEY, resultKey)
+                putString(TARGET, target)
+                putString(TITLE, title)
+                putStringArrayList(INITIAL, ArrayList(selected))
+                putString(GROUP, group)
+            }
         }
 
         internal fun applyChanges(result: Bundle, current: Set<String>): Set<String> =
