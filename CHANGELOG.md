@@ -1,3 +1,9 @@
+1.0.12
+===
+
+- Fix Shizuku background monitoring startup on Android builds that print valid activity manager help and exit with status 255.
+- Report activity command help failures, failed UID state queries, and unrecognized UID state output separately.
+
 1.0.11
 ===
 
