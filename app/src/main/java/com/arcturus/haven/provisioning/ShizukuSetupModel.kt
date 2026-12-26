@@ -30,7 +30,7 @@ class ShizukuSetupModel(application: Application) : AndroidViewModel(application
     val state = MutableLiveData(State(R.string.setup_shizuku_explanation))
     private val handler = Handler(Looper.getMainLooper())
     private val args = Shizuku.UserServiceArgs(ComponentName(application, WorkProfileProvisioner::class.java))
-        .tag("haven-work-profile").daemon(false).processNameSuffix("profile_setup").version(4)
+        .tag("haven-work-profile").daemon(false).processNameSuffix("profile_setup").version(5)
     private var connection: ServiceConnection? = null
     private var verificationDeadline = 0L
     private val retryVerification = Runnable { publishVerification() }

@@ -7,6 +7,10 @@ internal object WorkBackgroundPolicy {
     const val PROFILE_UNAVAILABLE = -1
     const val INVENTORY_UNAVAILABLE = -2
     const val COMMANDS_UNAVAILABLE = -3
+    const val USER_CHECK_FAILED = -4
+    const val USER_LIST_UNAVAILABLE = -5
+    const val OWNER_LIST_UNAVAILABLE = -6
+    const val OWNER_NOT_HAVES = -7
 
     private val uidStateOutput = Regex("""-?\d+\s+\(([A-Z_]+)\)""")
 

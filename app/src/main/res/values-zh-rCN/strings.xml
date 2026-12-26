@@ -296,6 +296,10 @@
     <string name="work_background_connection_timeout">连接 Shizuku 监控服务超时。</string>
     <string name="work_background_checks_timeout">Android 检查工作资料超时，请重试。</string>
     <string name="work_background_profile_unavailable">无法核实存在可用且由 HaveS 管理的工作资料。</string>
+    <string name="work_background_user_check_failed">Shizuku 无法确认 Android 当前处于主用户。</string>
+    <string name="work_background_user_list_unavailable">Shizuku 无法读取或识别 Android 用户列表。</string>
+    <string name="work_background_owner_list_unavailable">Shizuku 无法读取或识别 Android 管理员所有者列表。</string>
+    <string name="work_background_owner_not_haves">Android 未将 HaveS 列为此工作资料的所有者。</string>
     <string name="work_background_inventory_unavailable">Shizuku 未能从 Android 获取可核实的工作应用列表。</string>
     <string name="work_background_commands_unavailable">此系统没有提供后台监控所需的 Android 命令。</string>
     <string name="work_background_profile_paused">工作资料已暂停，请先开启工作资料再重试。</string>

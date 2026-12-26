@@ -6,7 +6,9 @@ internal object ProfileInventory {
     private val parent = Regex("""\(parentId=(\d+)\)""")
     private val summaryRow = Regex("""UserInfo\{(\d+):.*:[\da-fA-F]+\}(.*)""")
     private val dumpParent = Regex("""(?:\bparentId=|\bprofileGroupId:\s*)(\d+)""")
-    private val ownerRow = Regex("""User\s+(\d+): admin=([^,\s]+)(.*)""")
+    private val ownerRow = Regex(
+        """User\s+(\d+):\s+admin=([^,\s/]+/[^,\s/]+),(DeviceOwner|ProfileOwner|ManagedProfileOwner\(parentUserId=\d+\))(?:,Affiliated)?""",
+    )
 
     data class User(val id: Int, val type: String, val parentId: Int?, val flags: String) {
         val isManagedProfile get() = if (type.isBlank()) {
@@ -87,11 +89,22 @@ internal object ProfileInventory {
         val count = Regex("""(\d+) owners?:""").matchEntire(lines.firstOrNull().orEmpty())
             ?.groupValues?.get(1)?.toIntOrNull()
         require(count != null && lines.size == count + 1) { "Unexpected Android administrator list" }
-        val entries = lines.drop(1).associate { line ->
+        val owners = mutableMapOf<Int, String>()
+        val managedAdminUsers = mutableSetOf<Int>()
+        for (line in lines.drop(1)) {
             val match = requireNotNull(ownerRow.matchEntire(line)) { "An administrator entry has an unknown format" }
-            match.groupValues[1].toInt() to match.groupValues[2]
+            val (rawUser, component, role) = match.destructured
+            val user = rawUser.toInt()
+            // Android lists each active admin in a managed profile separately from its policy owner.
+            if (role.startsWith("ManagedProfileOwner(")) {
+                managedAdminUsers.add(user)
+            } else {
+                require(owners.put(user, component) == null) { "Android reported conflicting policy owners" }
+            }
         }
-        require(entries.size == count) { "The Android administrator list contains duplicate IDs" }
-        return entries
+        require(owners.keys.containsAll(managedAdminUsers)) {
+            "Android reports managed-profile administrators without confirming their policy owner"
+        }
+        return owners
     }
 }

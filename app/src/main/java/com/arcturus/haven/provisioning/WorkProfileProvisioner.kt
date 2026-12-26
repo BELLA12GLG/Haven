@@ -149,11 +149,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
         if (!Regex("""[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+""").matches(targetPackage)
             || targetPackage == packageName) return false
         return try {
-            check(command("am", "get-current-user", timeoutSeconds = 4).trim() == "0")
-            val profile = readUsers(timeoutSeconds = 4).single { it.isManagedProfile && it.parentId == 0 && !it.isUnavailable }
-            val owner = readOwners(timeoutSeconds = 4)[profile.id]
-            check(owner != null && isHavenOwner(owner))
-            val user = profile.id.toString()
+            val user = workUser().toString()
             val thirdPartyApps = command("pm", "list", "packages", "-3", "--user", user,
                 targetPackage, timeoutSeconds = 5)
             check(thirdPartyApps.lineSequence().any { it.trim() == "package:$targetPackage" })
@@ -168,7 +164,11 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
 
     override fun backgroundCapabilities(): Int {
         checkCaller()
-        val user = safe<Int?>(null) { workUser() } ?: return WorkBackgroundPolicy.PROFILE_UNAVAILABLE
+        val user = try {
+            workUser()
+        } catch (e: WorkProfileCheckFailure) {
+            return e.status
+        }
         val inventory = safe<Map<String, Int>?>(null) { eligible(user) }
         if (inventory == null) return WorkBackgroundPolicy.INVENTORY_UNAVAILABLE
         return safe(WorkBackgroundPolicy.COMMANDS_UNAVAILABLE) {
@@ -297,12 +297,23 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
         }
     }
 
+    private class WorkProfileCheckFailure(val status: Int) : IllegalStateException()
+
     private fun workUser(): Int {
-        check(command("am", "get-current-user", timeoutSeconds = 4).trim() == "0")
-        val profile = readUsers(timeoutSeconds = 4).single { it.isManagedProfile && it.parentId == 0 }
-        check(profile.id > 0 && !profile.isUnavailable)
-        val owner = readOwners(timeoutSeconds = 4)[profile.id]
-        check(owner != null && isHavenOwner(owner))
+        if (!safe(false) { command("am", "get-current-user", timeoutSeconds = 4).trim() == "0" }) {
+            throw WorkProfileCheckFailure(WorkBackgroundPolicy.USER_CHECK_FAILED)
+        }
+        val users = safe<List<ProfileInventory.User>?>(null) { readUsers(timeoutSeconds = 4) }
+            ?: throw WorkProfileCheckFailure(WorkBackgroundPolicy.USER_LIST_UNAVAILABLE)
+        val profile = users.singleOrNull { it.isManagedProfile && it.parentId == 0 }
+        if (profile == null || profile.id <= 0 || profile.isUnavailable) {
+            throw WorkProfileCheckFailure(WorkBackgroundPolicy.PROFILE_UNAVAILABLE)
+        }
+        val owners = safe<Map<Int, String>?>(null) { readOwners(timeoutSeconds = 4) }
+            ?: throw WorkProfileCheckFailure(WorkBackgroundPolicy.OWNER_LIST_UNAVAILABLE)
+        if (owners[profile.id]?.let(::isHavenOwner) != true) {
+            throw WorkProfileCheckFailure(WorkBackgroundPolicy.OWNER_NOT_HAVES)
+        }
         return profile.id
     }
 

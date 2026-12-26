@@ -324,6 +324,10 @@
     <string name="work_background_connection_timeout">Timed out connecting to the Shizuku monitoring service.</string>
     <string name="work_background_checks_timeout">Android did not finish checking the work profile. Try again.</string>
     <string name="work_background_profile_unavailable">No available HaveS-owned work profile could be verified.</string>
+    <string name="work_background_user_check_failed">Shizuku could not verify that Android is in the primary user.</string>
+    <string name="work_background_user_list_unavailable">Shizuku could not read or recognize the Android user list.</string>
+    <string name="work_background_owner_list_unavailable">Shizuku could not read or recognize the Android policy owner list.</string>
+    <string name="work_background_owner_not_haves">Android did not list HaveS as the owner of this work profile.</string>
     <string name="work_background_inventory_unavailable">Android did not return a verifiable work-app list through Shizuku.</string>
     <string name="work_background_commands_unavailable">This system does not expose the Android commands required to monitor work apps.</string>
     <string name="work_background_profile_paused">Turn on the paused work profile and try again.</string>

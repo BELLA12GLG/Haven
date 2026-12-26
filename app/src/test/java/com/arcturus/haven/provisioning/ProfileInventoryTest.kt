@@ -120,6 +120,47 @@ class ProfileInventoryTest {
     }
 
     @Test
+    fun recognizesProfileOwnerAlongsideManagedProfileAdminRows() {
+        val report = """
+            4 owners:
+            User  0: admin=com.example.device/.Admin,DeviceOwner,Affiliated
+            User 10: admin=com.arcturus.haven/.receivers.HavenDeviceAdminReceiver,ProfileOwner
+            User 10: admin=com.arcturus.haven/.receivers.HavenDeviceAdminReceiver,ManagedProfileOwner(parentUserId=0)
+            User 10: admin=com.example.other/.Admin,ManagedProfileOwner(parentUserId=0)
+        """.trimIndent()
+        assertEquals(
+            mapOf(0 to "com.example.device/.Admin", 10 to "com.arcturus.haven/.receivers.HavenDeviceAdminReceiver"),
+            ProfileInventory.parseOwners(report),
+        )
+    }
+
+    @Test
+    fun keepsForeignProfileOwnerWhenHaveSIsOnlyAnActiveAdmin() {
+        val report = """
+            2 owners:
+            User 10: admin=com.arcturus.haven/.receivers.HavenDeviceAdminReceiver,ManagedProfileOwner(parentUserId=0)
+            User 10: admin=com.example.other/.Admin,ProfileOwner
+        """.trimIndent()
+        assertEquals(mapOf(10 to "com.example.other/.Admin"), ProfileInventory.parseOwners(report))
+    }
+
+    @Test
+    fun rejectsAuxiliaryAdminsWithoutAConfirmedOwnerAndConflictingOwners() {
+        assertThrows(IllegalArgumentException::class.java) {
+            ProfileInventory.parseOwners("1 owner:\nUser 10: admin=com.example/.Admin,ManagedProfileOwner(parentUserId=0)")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            ProfileInventory.parseOwners(
+                """
+                2 owners:
+                User 10: admin=com.example.first/.Admin,ProfileOwner
+                User 10: admin=com.example.second/.Admin,ProfileOwner
+                """.trimIndent(),
+            )
+        }
+    }
+
+    @Test
     fun identifiesOwnerAndRejectsMalformedList() {
         assertEquals(emptyMap<Int, String>(), ProfileInventory.parseOwners("no owners"))
         assertEquals(
