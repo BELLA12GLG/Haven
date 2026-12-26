@@ -127,7 +127,7 @@ class WorkBackgroundFragment : SettingsPageFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         WorkMonitoringControl.bind(this, status)
-        WorkBackgroundService.state.observe(viewLifecycleOwner, ::refreshStatus)
+        WorkBackgroundService.state.observe(viewLifecycleOwner) { current -> refreshStatus(current) }
         if (arguments?.getBoolean(FOCUS_SCOPE) == true) scrollToPreference("work_background_scope")
         WorkBackgroundService.result.observe(viewLifecycleOwner) { result ->
             report.isVisible = result != null

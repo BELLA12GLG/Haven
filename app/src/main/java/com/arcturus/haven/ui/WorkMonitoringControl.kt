@@ -10,6 +10,7 @@ import androidx.core.content.edit
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.Observer
 import androidx.preference.SwitchPreferenceCompat
 import com.arcturus.haven.R
 import com.arcturus.haven.provisioning.ShizukuAppStop
@@ -92,7 +93,10 @@ internal object WorkMonitoringControl {
         })
         Shizuku.addRequestPermissionResultListener(listener)
         render(WorkBackgroundService.state.value)
-        WorkBackgroundService.state.observe(owner, ::render)
+        // With fragment reordering, both settings views may briefly have live owners.
+        WorkBackgroundService.state.observe(owner, object : Observer<WorkBackgroundService.Status?> {
+            override fun onChanged(value: WorkBackgroundService.Status?) = render(value)
+        })
         control.setOnPreferenceChangeListener { _, enable ->
             if (enable != true) {
                 store.preferences.edit { putBoolean("enabled", false) }
