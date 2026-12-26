@@ -1,3 +1,9 @@
+1.0.13
+===
+
+- Use a synchronous, permission-protected preparation call when Flyme skips the Shizuku setup broadcast.
+- Require an acknowledgement from HaveS in the managed profile before asking Android to assign the profile owner.
+
 1.0.12
 ===
 
