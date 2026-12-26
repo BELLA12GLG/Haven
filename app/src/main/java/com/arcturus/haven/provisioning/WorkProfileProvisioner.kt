@@ -87,7 +87,17 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
                 verifyProfile(profile)
                 command("pm", "install-existing", "--user", user, packageName)
                 stage = "prepare-profile"
-                requireBroadcastSuccess(broadcast(user, ShizukuProfileReceiver.PREPARE))
+                ProfilePreparation.confirm(
+                    broadcastOutput = broadcast(user, ShizukuProfileReceiver.PREPARE),
+                    prepareDirectly = {
+                        verifyProfile(profile)
+                        command(
+                            "content", "call", "--user", user,
+                            "--uri", "content://$packageName.work_profile_preparation",
+                            "--method", ProfilePreparationProvider.METHOD_PREPARE,
+                        )
+                    },
+                )
                 stage = "assign-profile-owner"
                 verifyProfile(profile)
                 val assignment = ProfileOwnerAssignment.assign(
@@ -427,12 +437,6 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
     private fun broadcast(user: String, action: String) = command(
         "am", "broadcast", "--user", user, "-f", "0x20", "-a", action, "-n", receiver.flattenToString(),
     )
-
-    private fun requireBroadcastSuccess(output: String) {
-        check(Regex("""Broadcast completed: result=-1(?:,|\s|$)""").containsMatchIn(output)) {
-            output.trim().ifEmpty { "The work-profile receiver did not confirm initialization" }
-        }
-    }
 
     private fun command(executable: String, vararg args: String, timeoutSeconds: Long = 25,
                         outputLimit: Int = 48 * 1024, acceptsExit: (Int) -> Boolean = { it == 0 }): String {

@@ -15,16 +15,23 @@ import com.arcturus.haven.util.Utility
 /** Explicit setup requests are protected by the manifest's device-owner management permission. */
 class ShizukuProfileReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R ||
-            context.getSystemService(UserManager::class.java)?.isManagedProfile != true) return
-
-        val state = context.getSharedPreferences("work_profile_provisioning", Context.MODE_PRIVATE)
-        if (intent.action == PREPARE) {
-            val prepared = state.edit().putBoolean("pending", true).commit()
-            if (prepared && isOrderedBroadcast) resultCode = Activity.RESULT_OK
+        if (!isManagedProfile(context)) {
+            if (intent.action == PREPARE && isOrderedBroadcast) {
+                resultData = "HaveS receiver is not running in a managed profile"
+            }
             return
         }
 
+        if (intent.action == PREPARE) {
+            val prepared = markPrepared(context)
+            if (isOrderedBroadcast) {
+                if (prepared) resultCode = Activity.RESULT_OK
+                else resultData = "HaveS could not save the profile preparation flag"
+            }
+            return
+        }
+
+        val state = preparationState(context)
         val shouldFinish = intent.action == FINISH ||
             (intent.action == DevicePolicyManager.ACTION_PROFILE_OWNER_CHANGED && state.getBoolean("pending", false))
         if (!shouldFinish || !Utility.isHavenManagedProfile(context)) return
@@ -42,6 +49,16 @@ class ShizukuProfileReceiver : BroadcastReceiver() {
     }
 
     companion object {
+        internal fun isManagedProfile(context: Context): Boolean =
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+                context.getSystemService(UserManager::class.java)?.isManagedProfile == true
+
+        internal fun markPrepared(context: Context): Boolean =
+            preparationState(context).edit().putBoolean("pending", true).commit()
+
+        private fun preparationState(context: Context) =
+            context.getSharedPreferences("work_profile_provisioning", Context.MODE_PRIVATE)
+
         const val PREPARE = "com.arcturus.haven.action.PREPARE_SHIZUKU_PROFILE"
         const val FINISH = "com.arcturus.haven.action.FINISH_SHIZUKU_PROFILE"
     }
