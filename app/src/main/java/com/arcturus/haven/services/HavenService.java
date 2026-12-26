@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.RestrictionEntry;
 import android.content.RestrictionsManager;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -556,10 +557,31 @@ public class HavenService extends Service {
 
     @SuppressWarnings("deprecation")
     private List<ApplicationInfo> getInstalledApplications(int flags) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            return mPackageManager.getInstalledApplications(PackageManager.ApplicationInfoFlags.of(flags));
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                return mPackageManager.getInstalledApplications(PackageManager.ApplicationInfoFlags.of(flags));
+            }
+            return mPackageManager.getInstalledApplications(flags);
+        } catch (SecurityException applicationQueryFailure) {
+            if (!mIsProfileOwner) throw applicationQueryFailure;
+
+            // Some systems reject application enumeration inside a managed profile.
+            // Try the package enumeration API with the same user context and flags.
+            try {
+                List<PackageInfo> packages = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                        ? mPackageManager.getInstalledPackages(PackageManager.PackageInfoFlags.of(flags))
+                        : mPackageManager.getInstalledPackages(flags);
+                List<ApplicationInfo> applications = new ArrayList<>(packages.size());
+                for (PackageInfo pkg : packages) {
+                    if (pkg.applicationInfo != null) applications.add(pkg.applicationInfo);
+                }
+                android.util.Log.i("Haven", "Read work inventory through package enumeration");
+                return applications;
+            } catch (RuntimeException packageQueryFailure) {
+                packageQueryFailure.addSuppressed(applicationQueryFailure);
+                throw packageQueryFailure;
+            }
         }
-        return mPackageManager.getInstalledApplications(flags);
     }
 
     static boolean updateWidgetProviderAllowlist(Set<String> packages, String packageName, boolean enabled) {
