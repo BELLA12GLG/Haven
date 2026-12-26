@@ -142,7 +142,7 @@ class ProfileInventoryTest {
             """.trimIndent(),
         )
         assertEquals(
-            mapOf(profile.id to "com.arcturus.haven/.receivers.HavenDeviceAdminReceiver"),
+            mapOf(profile.id to ProfileInventory.Owner("com.arcturus.haven/.receivers.HavenDeviceAdminReceiver", true)),
             owners,
         )
     }
@@ -157,7 +157,10 @@ class ProfileInventoryTest {
             User 10: admin=com.example.other/.Admin,ManagedProfileOwner(parentUserId=0)
         """.trimIndent()
         assertEquals(
-            mapOf(0 to "com.example.device/.Admin", 10 to "com.arcturus.haven/.receivers.HavenDeviceAdminReceiver"),
+            mapOf(
+                0 to ProfileInventory.Owner("com.example.device/.Admin", false),
+                10 to ProfileInventory.Owner("com.arcturus.haven/.receivers.HavenDeviceAdminReceiver", true),
+            ),
             ProfileInventory.parseOwners(report),
         )
     }
@@ -169,7 +172,7 @@ class ProfileInventoryTest {
             User 10: admin=com.arcturus.haven/.receivers.HavenDeviceAdminReceiver,ManagedProfileOwner(parentUserId=0)
             User 10: admin=com.example.other/.Admin,ProfileOwner
         """.trimIndent()
-        assertEquals(mapOf(10 to "com.example.other/.Admin"), ProfileInventory.parseOwners(report))
+        assertEquals(mapOf(10 to ProfileInventory.Owner("com.example.other/.Admin", true)), ProfileInventory.parseOwners(report))
     }
 
     @Test
@@ -190,9 +193,9 @@ class ProfileInventoryTest {
 
     @Test
     fun identifiesOwnerAndRejectsMalformedList() {
-        assertEquals(emptyMap<Int, String>(), ProfileInventory.parseOwners("no owners"))
+        assertEquals(emptyMap<Int, ProfileInventory.Owner>(), ProfileInventory.parseOwners("no owners"))
         assertEquals(
-            mapOf(12 to "com.example/.Admin"),
+            mapOf(12 to ProfileInventory.Owner("com.example/.Admin", true)),
             ProfileInventory.parseOwners("1 owner:\nUser 12: admin=com.example/.Admin,ProfileOwner"),
         )
         assertThrows(IllegalArgumentException::class.java) { ProfileInventory.parseOwners("about: no owners") }

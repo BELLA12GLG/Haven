@@ -83,13 +83,15 @@ internal object ProfileInventory {
         return users
     }
 
-    fun parseOwners(output: String): Map<Int, String> {
+    data class Owner(val component: String, val isProfileOwner: Boolean)
+
+    fun parseOwners(output: String): Map<Int, Owner> {
         val lines = output.lineSequence().map(String::trim).filter(String::isNotEmpty).toList()
         if (lines.size == 1 && lines[0] in setOf("no owners", "0 owners:")) return emptyMap()
         val count = Regex("""(\d+) owners?:""").matchEntire(lines.firstOrNull().orEmpty())
             ?.groupValues?.get(1)?.toIntOrNull()
         require(count != null && lines.size == count + 1) { "Unexpected Android administrator list" }
-        val owners = mutableMapOf<Int, String>()
+        val owners = mutableMapOf<Int, Owner>()
         val managedAdminUsers = mutableSetOf<Int>()
         for (line in lines.drop(1)) {
             val match = requireNotNull(ownerRow.matchEntire(line)) { "An administrator entry has an unknown format" }
@@ -99,7 +101,7 @@ internal object ProfileInventory {
             if (role.startsWith("ManagedProfileOwner(")) {
                 managedAdminUsers.add(user)
             } else {
-                require(owners.put(user, component) == null) { "Android reported conflicting policy owners" }
+                require(owners.put(user, Owner(component, role == "ProfileOwner")) == null) { "Android reported conflicting policy owners" }
             }
         }
         require(owners.keys.containsAll(managedAdminUsers)) {

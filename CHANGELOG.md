@@ -1,3 +1,10 @@
+1.0.11
+===
+
+- Fix Shizuku background monitoring and work-profile verification on Android builds that list a profile owner and its active administrators under the same user ID.
+- Require the profile-owner role and the exact HaveS administrator component before applying work-profile actions.
+- Show separate errors for unreadable user or owner lists and profiles owned by another administrator.
+
 1.0.10
 ===
 

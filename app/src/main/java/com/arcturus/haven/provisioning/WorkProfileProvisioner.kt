@@ -50,7 +50,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
             stage = "inspect-owners"
             val existingOwners = readOwnersWithRetry()
 
-            val profileOwner: String?
+            val profileOwner: ProfileInventory.Owner?
             if (existing == null) {
                 check(0 !in existingOwners) { "The primary user already has an administrator" }
                 stage = "create-profile"
@@ -309,7 +309,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
         if (profile == null || profile.id <= 0 || profile.isUnavailable) {
             throw WorkProfileCheckFailure(WorkBackgroundPolicy.PROFILE_UNAVAILABLE)
         }
-        val owners = safe<Map<Int, String>?>(null) { readOwners(timeoutSeconds = 4) }
+        val owners = safe<Map<Int, ProfileInventory.Owner>?>(null) { readOwners(timeoutSeconds = 4) }
             ?: throw WorkProfileCheckFailure(WorkBackgroundPolicy.OWNER_LIST_UNAVAILABLE)
         if (owners[profile.id]?.let(::isHavenOwner) != true) {
             throw WorkProfileCheckFailure(WorkBackgroundPolicy.OWNER_NOT_HAVES)
@@ -397,7 +397,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
     private fun readOwners(timeoutSeconds: Long = 25) =
         ProfileInventory.parseOwners(command("dpm", "list-owners", timeoutSeconds = timeoutSeconds))
 
-    private fun readOwnersWithRetry(): Map<Int, String> {
+    private fun readOwnersWithRetry(): Map<Int, ProfileInventory.Owner> {
         repeat(2) {
             try {
                 return readOwners(timeoutSeconds = 4)
@@ -414,7 +414,8 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
         return readOwners(timeoutSeconds = 4)
     }
 
-    private fun isHavenOwner(owner: String) = ComponentName.unflattenFromString(owner) == admin
+    private fun isHavenOwner(owner: ProfileInventory.Owner) =
+        owner.isProfileOwner && ComponentName.unflattenFromString(owner.component) == admin
 
     private fun broadcast(user: String, action: String) = command(
         "am", "broadcast", "--user", user, "-f", "0x20", "-a", action, "-n", receiver.flattenToString(),

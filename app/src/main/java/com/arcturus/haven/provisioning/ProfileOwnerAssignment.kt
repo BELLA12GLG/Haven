@@ -6,13 +6,13 @@ import java.io.IOException
 internal object ProfileOwnerAssignment {
     data class Outcome(val confirmed: Boolean, val detail: String)
 
-    fun assign(
-        readOwner: () -> String?,
-        isExpectedOwner: (String) -> Boolean,
+    fun <T : Any> assign(
+        readOwner: () -> T?,
+        isExpectedOwner: (T) -> Boolean,
         assignOwner: () -> Unit,
         pause: () -> Unit,
     ): Outcome {
-        fun verify(owner: String): Outcome {
+        fun verify(owner: T): Outcome {
             check(isExpectedOwner(owner)) { "The work profile belongs to another administrator" }
             return Outcome(true, "")
         }
