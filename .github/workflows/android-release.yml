@@ -83,8 +83,12 @@ jobs:
             echo "::error::Release APK is debuggable."
             exit 1
           fi
-          if ! grep -q "^package: name='com.arcturus.haven'" "$RUNNER_TEMP/haven-apk-badging.txt"; then
-            echo "::error::Release APK does not use Haven's production package ID."
+          if ! grep -Fq "package: name='com.arcturus.haven' " "$RUNNER_TEMP/haven-apk-badging.txt"; then
+            echo "::error::Release APK does not use the production package ID."
+            exit 1
+          fi
+          if ! grep -Fxq "application-label:'HaveS'" "$RUNNER_TEMP/haven-apk-badging.txt"; then
+            echo "::error::Release APK does not use the HaveS application label."
             exit 1
           fi
           version="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" "$RUNNER_TEMP/haven-apk-badging.txt")"
@@ -94,7 +98,7 @@ jobs:
           previous_tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
           previous_apk="$RUNNER_TEMP/haven-previous-release.apk"
           gh release download "$previous_tag" --repo "$GITHUB_REPOSITORY" \
-            --pattern 'Haven-*.apk' --output "$previous_apk"
+            --pattern 'Haven-*.apk' --pattern 'HaveS-*.apk' --output "$previous_apk"
           "$tools/apksigner" verify --verbose --print-certs "$previous_apk" > "$RUNNER_TEMP/haven-previous-apk-cert.txt"
           previous_cert="$(awk '/certificate SHA-256 digest:/ { print $NF; exit }' "$RUNNER_TEMP/haven-previous-apk-cert.txt")"
           previous_signers="$(awk '/Number of signers:/ { print $NF; exit }' "$RUNNER_TEMP/haven-previous-apk-cert.txt")"
@@ -103,16 +107,16 @@ jobs:
             exit 1
           fi
           "$tools/aapt" dump badging "$previous_apk" > "$RUNNER_TEMP/haven-previous-apk-badging.txt"
-          grep -q "^package: name='com.arcturus.haven'" "$RUNNER_TEMP/haven-previous-apk-badging.txt"
+          grep -Fq "package: name='com.arcturus.haven' " "$RUNNER_TEMP/haven-previous-apk-badging.txt"
           previous_code="$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" "$RUNNER_TEMP/haven-previous-apk-badging.txt")"
           if [[ ! "$previous_code" =~ ^[0-9]+$ ]] || (( version_code <= previous_code )); then
             echo "::error::The version code must be higher than the latest release."
             exit 1
           fi
           mkdir -p dist
-          cp "$apk" "dist/Haven-$version.apk"
+          cp "$apk" "dist/HaveS-$version.apk"
           cd dist
-          sha256sum "Haven-$version.apk" > "Haven-$version.apk.sha256"
+          sha256sum "HaveS-$version.apk" > "HaveS-$version.apk.sha256"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "certificate=$cert" >> "$GITHUB_OUTPUT"
 
@@ -147,7 +151,7 @@ jobs:
           set -euo pipefail
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ && "$CERTIFICATE" =~ ^[0-9a-f]{64}$ ]]
-          apk="Haven-$VERSION.apk"
+          apk="HaveS-$VERSION.apk"
           sha256sum --check "$apk.sha256"
           tag="v$VERSION"
           ref_path="repos/$GITHUB_REPOSITORY/git/ref/tags/$tag"
@@ -161,5 +165,5 @@ jobs:
             exit 1
           fi
           gh release create "$tag" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "Haven $VERSION" --generate-notes \
+            --verify-tag --title "HaveS $VERSION" --generate-notes \
             --notes "APK signing certificate SHA-256: \`$CERTIFICATE\`"

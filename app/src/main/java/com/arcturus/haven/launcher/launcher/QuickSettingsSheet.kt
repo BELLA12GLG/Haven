@@ -189,7 +189,7 @@ class QuickSettingsSheet(
             Triple("add", "Add icon", actions.onAddIcon),
             Triple("folder_add", "Add folder", actions.onAddFolder),
             Triple("widget", "Add widget", actions.onAddWidget),
-            if (isolationEnabled) Triple("security", "Haven Vault", actions.onOpenVault) else null,
+            if (isolationEnabled) Triple("security", "HaveS Vault", actions.onOpenVault) else null,
             if (isolationEnabled) Triple("lock", "Freeze all", actions.onFreezeAll) else null,
             Triple("page_add", "Add page", actions.onAddPage),
         ).forEach { (glyph, label, action) -> actionStrip.addView(actionTile(glyph, label, action)) }

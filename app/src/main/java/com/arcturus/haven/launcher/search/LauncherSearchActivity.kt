@@ -683,7 +683,7 @@ class LauncherSearchActivity : ComponentActivity() {
     }
 
     private fun addVaultAppRow(app: LaunchableApp) {
-        resultList.addView(resultRow(app.entry.label, "Haven Vault", appIcon(app)) {
+        resultList.addView(resultRow(app.entry.label, "HaveS Vault", appIcon(app)) {
             val intent = Intent(DummyActivity.UNFREEZE_AND_LAUNCH).apply {
                 component = ComponentName(this@LauncherSearchActivity, DummyActivity::class.java)
                 putExtra("packageName", app.entry.packageName)

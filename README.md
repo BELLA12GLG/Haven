@@ -1,37 +1,37 @@
-# Haven
+# HaveS
 
-[![Android CI](https://github.com/Kenneth-Cho-InfoSec/Haven/actions/workflows/android-ci.yml/badge.svg)](https://github.com/Kenneth-Cho-InfoSec/Haven/actions/workflows/android-ci.yml)
+[![Android CI](https://github.com/BELLA12GLG/Haven/actions/workflows/android-ci.yml/badge.svg)](https://github.com/BELLA12GLG/Haven/actions/workflows/android-ci.yml)
 ![Platform](https://img.shields.io/badge/platform-Android-green)
 ![Language](https://img.shields.io/badge/language-Kotlin%20%26%20Java-blue)
 ![License](https://img.shields.io/badge/license-GPLv3-informational)
 
 <p align="center">
-  <img src="docs/images/haven-icon.png" alt="Haven app icon" width="128" />
+  <img src="docs/images/haven-icon.png" alt="HaveS app icon" width="128" />
 </p>
 
-Haven is a Free and Open-Source Android **Home Launcher & Work Profile Isolation** app. Originally a modernized fork in the Shelter / Island lineage, Haven brings together a customizable daily Android launcher and managed Work Profile app isolation inside a single modular application (`com.arcturus.haven`) built for modern Android releases with a Material Design 3 Expressive UI.
+HaveS is a Free and Open-Source Android **Home Launcher & Work Profile Isolation** app. Originally a modernized fork in the Shelter / Island lineage, HaveS brings together a customizable daily Android launcher and managed Work Profile app isolation inside a single modular application (`com.arcturus.haven`) built for modern Android releases with a Material Design 3 Expressive UI.
 
-Haven installs as a separate app under `com.arcturus.haven` and does not upgrade or replace existing installs of Shelter, Island, or other Work Profile managers.
+HaveS installs as a separate app under `com.arcturus.haven` and does not upgrade or replace existing installs of Shelter, Island, or other Work Profile managers.
 
 ## Overview
 
 - **Problem:** Android Work Profile isolation tools keep untrusted or noisy apps contained, but legacy Shelter / Island codebases need current SDK targeting, dependency upkeep, hardened cross-profile IPC, and smoother day-to-day launcher workflows to stay practical on modern devices.
-- **Approach:** Haven preserves the auditable Profile Owner isolation model while expanding into a unified launcher + vault workspace with modular experience modes, hardened cross-profile IPC, and a streamlined Kotlin/Java codebase.
+- **Approach:** HaveS preserves the auditable Profile Owner isolation model while expanding into a unified launcher + vault workspace with modular experience modes, hardened cross-profile IPC, and a streamlined Kotlin/Java codebase.
 - **Result:** Users can choose between an integrated launcher with Work Profile vault controls, a standalone launcher, or the classic two-tab Isolation Manager—while keeping the app auditable, modular, and current up to Android 17 (API 37).
 
 ## Modular Experience Modes
 
-On first launch (`WelcomeModeActivity`), or at any time from Settings, you can choose how Haven runs:
+On first launch (`WelcomeModeActivity`), or at any time from Settings, you can choose how HaveS runs:
 
-- **Launcher & Isolation** *(default)*: Full Haven Home launcher, high-performance app drawer, unified on-device search, and integrated Haven Vault (Work Profile) management.
+- **Launcher & Isolation** *(default)*: Full HaveS Home launcher, high-performance app drawer, unified on-device search, and integrated HaveS Vault (Work Profile) management.
 - **Launcher only**: Clean Android home screen, app drawer, widgets, feed, and on-device search without provisioning a Work Profile or surfacing isolation controls.
-- **Isolation only**: Classic two-tab Personal / Work Profile Isolation Manager (`MainActivity`), automatically disabling Haven's `HOME` launcher component when it is not needed.
+- **Isolation only**: Classic two-tab Personal / Work Profile Isolation Manager (`MainActivity`), automatically disabling HaveS's `HOME` launcher component when it is not needed.
 
 ## Features
 
 ### Home Screen & Workspace
 
-- **Clean Workspace**: Distraction-free home grid (no top-right shield overlay button) with a fixed 6-row icon grid, configurable 4–8 columns, adjustable column spacing, live icon size slider, optional labels, customizable 4-app Dock, and Haven Search capsule.
+- **Clean Workspace**: Distraction-free home grid (no top-right shield overlay button) with a fixed 6-row icon grid, configurable 4–8 columns, adjustable column spacing, live icon size slider, optional labels, customizable 4-app Dock, and HaveS Search capsule.
 - **Clock, Date, Weather & Battery**: Built-in header with optional approximate-location weather via Open-Meteo (customizable size, color, position, and background) and a Battery tile with detail popup.
 - **Widgets & Widget Stacks**: Separate scrollable Widget area supporting standard Android widgets, widget resizing, **Widget Stacks** (horizontal or vertical swipe, optional auto-rotate interval, reset-on-return, and drag-to-reorder), plus built-in **Battery**, **Icon Group**, and **Vault Control** widgets.
 - **Your Feed**: Optional built-in RSS/Atom reader (`FeedActivity`).
@@ -41,14 +41,14 @@ On first launch (`WelcomeModeActivity`), or at any time from Settings, you can c
 
 - **High-Throughput Icon Rendering**: Wallpaper-backed `RecyclerView` grid powered by a dual-pool async icon rendering and prewarming pipeline (`DrawerIconPipeline`) and LRU-cached high-resolution icon normalization (`CircularAppIconDrawable`), supporting adaptive shapes and third-party icon packs.
 - **Flexible Organization**: All Apps, App Index, and Search launch views; category filtering; custom drag-to-reorder and sorting by name, usage, install time, or icon color; hidden apps; and optional active notification dots (`NotificationHighlightService`).
-- **Configurable Vault Switcher Bar**: The **Personal / Haven Vault** tab switcher bar in the app drawer is **disabled by default** and can be toggled on or off in Settings (swipe and drawer menu switching remain available whenever isolation is enabled).
+- **Configurable Vault Switcher Bar**: The **Personal / HaveS Vault** tab switcher bar in the app drawer is **disabled by default** and can be toggled on or off in Settings (swipe and drawer menu switching remain available whenever isolation is enabled).
 
-### Haven Search
+### HaveS Search
 
-- Fast on-device search (`LauncherSearchActivity`) across installed apps (and optionally Haven Vault apps), contacts, media, calendar events, published app shortcuts, and Android settings destinations.
+- Fast on-device search (`LauncherSearchActivity`) across installed apps (and optionally HaveS Vault apps), contacts, media, calendar events, published app shortcuts, and Android settings destinations.
 - Optional web suggestions (Google, DuckDuckGo, Bing) and Play Store lookup.
 
-### Haven Vault (Work Profile Isolation)
+### HaveS Vault (Work Profile Isolation)
 
 - **Managed Profile Provisioning**: Guided Setup Wizard with copyable device/provisioning diagnostics for troubleshooting vendor ROM behavior.
 - **App Lifecycle & Freezing**: Install APKs directly into the Work Profile, clone compatible apps between Personal and Work Profile, pause/resume Quiet Mode, one-tap **Unfreeze & Launch**, batch **Freeze all**, and configurable **Auto-Freeze** on screen lock (with delay and foreground-app exclusions).
@@ -62,20 +62,20 @@ On first launch (`WelcomeModeActivity`), or at any time from Settings, you can c
 ## Creating a Work Profile with Shizuku
 
 On Android 12 or later, start Shizuku v13 or later using wireless or USB
-debugging. From Haven's setup wizard, choose **Set up work profile with
+debugging. From HaveS's setup wizard, choose **Set up work profile with
 Shizuku**. If the system wizard already ran, the same option is in the Isolation
-Manager's Settings. Authorize Haven if Shizuku prompts you.
+Manager's Settings. Authorize HaveS if Shizuku prompts you.
 
 The fallback creates a profile for the primary Android user when none exists.
-With one existing managed profile, it can finish a profile Haven owns or assign
-Haven to an unowned one after you choose to continue. It preserves existing
+With one existing managed profile, it can finish a profile HaveS owns or assign
+HaveS to an unowned one after you choose to continue. It preserves existing
 apps and data, and stops if Android reports another administrator, multiple
 managed profiles for that user, or an unrecognized result. Some vendor ROMs
 still block the Android shell provisioning APIs. Use the on-screen stage and
 **Copy diagnostics** to identify where the ROM stopped the operation.
 
 A new work profile starts with the apps selected by the system. If the work tab
-opens in Haven, install more apps from the work-profile store, or long-press an
+opens in HaveS, install more apps from the work-profile store, or long-press an
 app in the personal tab and choose **Clone to work profile**. **Show All Apps**
 includes packages that the normal app-list filter hides.
 
@@ -100,13 +100,13 @@ includes packages that the normal app-list filter hides.
 
 - **Hardened Cross-Profile IPC**: Cross-profile intent forwarding via `DummyActivity` is gated by signature-level permission `com.arcturus.haven.permission.INTERNAL_PROFILE_IPC`, and `AuthenticationUtility` binds HMAC signatures to action, timestamp, and single-use nonces.
 - **Profile Owner Isolation**: Android's `DevicePolicyManager` and `HavenDeviceAdminReceiver` own Work Profile provisioning, Quiet Mode, app freezing, and managed app restrictions.
-- **Work-profile debugging**: In the isolation manager's Settings, **Allow work-profile debugging (ADB and Shizuku)** controls Haven's Android debugging restriction in the managed profile. The setting reflects Android's effective policy. Start Shizuku and grant any requested app permission in Shizuku itself. Vendor ROM or administrator policy may still prevent debugging. Disable the setting when finished.
-- **Work-profile recovery**: Haven freezes eligible third-party apps only in its managed profile and preserves their data. Haven and system packages are protected from freeze and uninstall through Haven. A work profile shares the Android OS with the personal profile. Use a disposable emulator snapshot for failure tests that require disabling essential packages, changing root-level settings, or intentionally breaking provisioning.
+- **Work-profile debugging**: In the isolation manager's Settings, **Allow work-profile debugging (ADB and Shizuku)** controls HaveS's Android debugging restriction in the managed profile. The setting reflects Android's effective policy. Start Shizuku and grant any requested app permission in Shizuku itself. Vendor ROM or administrator policy may still prevent debugging. Disable the setting when finished.
+- **Work-profile recovery**: HaveS freezes eligible third-party apps only in its managed profile and preserves their data. HaveS and system packages are protected from freeze and uninstall through HaveS. A work profile shares the Android OS with the personal profile. Use a disposable emulator snapshot for failure tests that require disabling essential packages, changing root-level settings, or intentionally breaking provisioning.
 - **Modular Package Layout (`com.arcturus.haven`)**:
   - `core/` — Modular experience mode management (`HavenExperienceMode`, `HavenModePreferences`).
   - `launcher/` — Kotlin launcher modules: `bridge/` (profile/vault session & icon cache), `core/` (data repositories, models, accessibility service, settings, UI utilities), `launcher/` (Home screen, drawer pipeline, RSS feed, quick settings, icon packs), `search/`, `settings/`, and `widgets/`.
   - `ui/`, `services/`, `receivers/`, `util/`, and `aidl/` — Work Profile DPC manager, File Shuttle (`FileShuttleService`, `CrossProfileDocumentsProvider`, `FileProviderProxy`), `FreezeService`, `PaymentStubService`, and cross-profile AIDL interfaces.
-- **Codebase Footprint & Quality**: `84` Kotlin files, `29` Java files, and `11` AIDL interfaces verified by `92` JVM unit tests (`app/src/test/java/com/arcturus/haven/`).
+- **Codebase Footprint & Quality**: `84` Kotlin files, `29` Java files, and `11` AIDL interfaces verified by `114` JVM unit tests (`app/src/test/java/com/arcturus/haven/`).
 
 ## Build & Test
 
@@ -132,20 +132,20 @@ On Windows, use `gradlew.bat` instead of `./gradlew`. Release packaging (`packag
 
 - **Core Work Profile Permissions**: App discovery across Personal and Work Profiles requires `QUERY_ALL_PACKAGES`. File Shuttle accesses shared storage directly and requires `MANAGE_EXTERNAL_STORAGE`. Both permissions are restricted for Google Play distribution and require a policy eligibility review before publishing there; F-Droid and direct APK channels follow separate rules.
 - **Optional Launcher Permissions**: Requested only when you enable the corresponding feature—approximate foreground location (`ACCESS_COARSE_LOCATION`) and network (`INTERNET`) for Open-Meteo weather, RSS feeds, and web suggestions; Contacts, Calendar, and Media (`READ_CONTACTS`, `READ_CALENDAR`, `READ_MEDIA_*`) for on-device search; Notification Listener for notification dots; Usage Stats for usage sorting; and Accessibility Service (`canRetrieveWindowContent="false"`) strictly for lock/system gesture actions.
-- **Vendor ROM Compatibility**: Haven relies on Android's Work Profile and Device Policy APIs. Vendor ROMs that disable or heavily alter managed profiles may fail provisioning or restrict features.
-- **Separate Package Identity**: Because Haven uses `com.arcturus.haven`, it does not inherit profile ownership, data, shortcuts, or permissions from Shelter, Island, or older `io.github.kennethchoinfosec.haven` builds.
-- **Upgrading from 0.1.x**: Haven 1.x has a different Android application ID. Keep the old profile owner installed to preserve access to an existing work profile. Read the [migration and signing notes](docs/RELEASING.md) before changing versions or removing a profile.
+- **Vendor ROM Compatibility**: HaveS relies on Android's Work Profile and Device Policy APIs. Vendor ROMs that disable or heavily alter managed profiles may fail provisioning or restrict features.
+- **Separate Package Identity**: Because HaveS uses `com.arcturus.haven`, it does not inherit profile ownership, data, shortcuts, or permissions from Shelter, Island, or older `io.github.kennethchoinfosec.haven` builds.
+- **Upgrading from 0.1.x**: HaveS 1.x has a different Android application ID. Keep the old profile owner installed to preserve access to an existing work profile. Read the [migration and signing notes](docs/RELEASING.md) before changing versions or removing a profile.
 - **F-Droid**: A build under the historic application ID cannot update to `com.arcturus.haven` through Android's normal update flow. Publication under the new ID requires a separate F-Droid package entry. This repository does not control its publication schedule.
-- **Uninstalling Haven**: Removing a Work Profile deletes the apps, accounts, and local data inside it. Export or back up anything you need before removing it in Android Settings.
+- **Uninstalling HaveS**: Removing a Work Profile deletes the apps, accounts, and local data inside it. Export or back up anything you need before removing it in Android Settings.
 
 ## Documentation, Source & Issues
 
-- **Source**: https://github.com/Kenneth-Cho-InfoSec/Haven
-- **Issues**: https://github.com/Kenneth-Cho-InfoSec/Haven/issues
+- **Source**: https://github.com/BELLA12GLG/Haven
+- **Issues**: https://github.com/BELLA12GLG/Haven/issues
 - **Issue Remediation Notes**: [docs/ISSUE_REMEDIATION.md](docs/ISSUE_REMEDIATION.md)
 - **Release Signing Guide**: [docs/RELEASING.md](docs/RELEASING.md)
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)
 
 ## License
 
-Haven is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+HaveS is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).

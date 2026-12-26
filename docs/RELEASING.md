@@ -78,9 +78,9 @@ update in place.
 
 Dispatch **Android Release** on `main`. The workflow runs the unit tests, Android
 Lint and the complete instrumentation suite on an API 35 emulator. Before
-publishing, it checks that the APK uses the production package ID, carries the
-same signer as the latest GitHub release, and has a higher Android version code.
-The latest release must include one APK named `Haven-*.apk` for this comparison.
+publishing, it checks the HaveS label, production package ID, signing certificate
+continuity, and higher Android version code. The latest release must contain
+one matching APK named `HaveS-*.apk` or `Haven-*.apk` for this comparison.
 
 The release includes the verified APK, its SHA-256 checksum and the signing
 certificate fingerprint. The tag must point to the exact source commit

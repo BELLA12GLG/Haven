@@ -69,7 +69,7 @@ class WorkspaceIconEditorDialog(
                     WorkspaceIconSource.DEFAULT to "Default",
                     WorkspaceIconSource.ADAPTIVE to "Adaptive icons",
                     WorkspaceIconSource.NOT_ADAPTIVE to "Not adaptive",
-                    WorkspaceIconSource.TERES to "Haven",
+                    WorkspaceIconSource.TERES to "HaveS",
                 )
                 options.forEachIndexed { index, (source, optionLabel) ->
                     addView(
@@ -95,7 +95,7 @@ class WorkspaceIconEditorDialog(
                 }
             }
             addView(sourceRow("From gallery", android.R.drawable.ic_menu_gallery, onClick = dismissThen(onGallery)), rowParams(10))
-            addView(sourceRow("Haven", null, teresArtwork, dismissThen { onSelect(WorkspaceIconSource.TERES) }), rowParams(0))
+            addView(sourceRow("HaveS", null, teresArtwork, dismissThen { onSelect(WorkspaceIconSource.TERES) }), rowParams(0))
             addView(sourceRow("Installed icon packs", android.R.drawable.ic_menu_manage, onClick = dismissThen(onInstalledPacks)), rowParams(0))
             addView(sourceRow("Circle background color", android.R.drawable.ic_menu_edit, onClick = dismissThen(onBackgroundColor)), rowParams(0))
         }, ViewGroup.LayoutParams(-1, -2))

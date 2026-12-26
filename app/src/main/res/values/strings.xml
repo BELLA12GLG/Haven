@@ -1,24 +1,24 @@
 <resources>
-    <string name="app_name" translatable="false">Haven</string>
+    <string name="app_name" translatable="false">HaveS</string>
     <string name="setup_wizard_back">Back</string>
     <string name="setup_wizard_next">Next</string>
     <string name="first_run_alert_cancel">Bye</string>
     <string name="first_run_alert_continue">Continue</string>
-    <string name="device_admin_label" translatable="false">Haven</string>
+    <string name="device_admin_label" translatable="false">HaveS</string>
     <string name="device_admin_desc">App Isolation Service</string>
     <string name="payment_stub_description">Payment Service Stub (DO NOT USE)</string>
 
     <!-- Setup Wizard -->
-    <string name="setup_wizard_welcome">Welcome to Haven</string>
-    <string name="setup_wizard_welcome_text">Haven uses Android Work Profiles to run selected apps in a separate space.</string>
+    <string name="setup_wizard_welcome">Welcome to HaveS</string>
+    <string name="setup_wizard_welcome_text">HaveS uses Android Work Profiles to run selected apps in a separate space.</string>
     <string name="setup_wizard_permissions">A word on permissions</string>
-    <string name="setup_wizard_permissions_text">During setup, Android makes Haven the work profile administrator. Haven can manage apps and settings inside that profile.</string>
+    <string name="setup_wizard_permissions_text">During setup, Android makes HaveS the work profile administrator. HaveS can manage apps and settings inside that profile.</string>
     <string name="setup_wizard_compatibility">Compatibility</string>
     <string name="setup_wizard_compatibility_text">Android setup can behave differently on vendor ROMs. If the system wizard cannot finish, choose setup with Shizuku or copy the setup details. Keep any existing work profile and its data.</string>
     <string name="setup_wizard_ready">Ready?</string>
     <string name="setup_wizard_ready_text">Choose the Android system wizard or use Shizuku to create or finish a work profile.</string>
     <string name="setup_wizard_please_wait">Please wait…</string>
-    <string name="setup_wizard_please_wait_text">We are trying to initialize Work Profile and set up Haven on your device.</string>
+    <string name="setup_wizard_please_wait_text">We are trying to initialize Work Profile and set up HaveS on your device.</string>
     <string name="setup_wizard_failed">Setup failed</string>
     <string name="setup_wizard_failed_text">Android setup did not finish. Use Shizuku to check an existing work profile or copy the details to see where setup stopped. Removing a work profile deletes the apps and data inside it.</string>
     <string name="setup_copy_diagnostics">Copy details</string>
@@ -27,22 +27,22 @@
     <string name="setup_wizard_action_required_text">If Android asks you to finish work profile setup, tap the notification. You can also use Shizuku to check and finish an existing profile.</string>
 
     <!-- Notifications -->
-    <string name="notifications_important">Haven Important</string>
-    <string name="service_title">Haven Service</string>
-    <string name="service_desc">Haven is now running &#8230;</string>
+    <string name="notifications_important">HaveS Important</string>
+    <string name="service_title">HaveS Service</string>
+    <string name="service_desc">HaveS is now running &#8230;</string>
     <string name="service_auto_freeze_title">Auto-freeze pending</string>
-    <string name="service_auto_freeze_desc">Haven will auto-freeze apps launched from \"Unfreeze &amp; Launch\" on the next screen lock event.</string>
+    <string name="service_auto_freeze_desc">HaveS will auto-freeze apps launched from \"Unfreeze &amp; Launch\" on the next screen lock event.</string>
     <string name="service_auto_freeze_now">Freeze Now</string>
     <string name="app_installing">Installing…</string>
 
     <!-- Main UI -->
     <string name="fragment_profile_main">Main</string>
-    <string name="fragment_profile_work">Haven</string>
+    <string name="fragment_profile_work">HaveS</string>
     <string name="list_item_disabled">[Frozen] %s</string>
     <string name="batch_operation">Batch operation</string>
 
     <!-- App Context Menu -->
-    <string name="clone_to_work_profile">Clone to Haven (Work Profile)</string>
+    <string name="clone_to_work_profile">Clone to HaveS (Work Profile)</string>
     <string name="clone_to_main_profile">Clone to Main Profile</string>
     <string name="uninstall_app">Uninstall</string>
     <string name="freeze_app">Freeze</string>
@@ -60,7 +60,7 @@
     <string name="freeze_all">Batch Freeze</string>
     <string name="create_freeze_all_shortcut">Create Batch Freeze Shortcut</string>
     <string name="freeze_all_shortcut">Freeze</string>
-    <string name="install_app_to_profile">Install APK into Haven</string>
+    <string name="install_app_to_profile">Install APK into HaveS</string>
     <string name="install_app_to_profile_success">Application installation finished in work profile.</string>
     <string name="show_all">Show All Apps</string>
     <string name="show_all_warning">Manipulating apps that are hidden from the list could cause crashes and all sorts of unexpected behavior. However, this feature can be useful when faulty vendor-customized ROMs does not enable all necessary system apps in work profile by default. If you continue, you are on your own.</string>
@@ -70,12 +70,12 @@
     <string name="settings">Settings</string>
     <string name="settings_interaction">Cross-profile &amp; compatibility</string>
     <string name="settings_cross_profile_file_chooser">File Shuttle</string>
-    <string name="settings_cross_profile_file_chooser_desc">When enabled, you\'ll be able to browse / view / pick / copy files in Haven from main profile and vice-versa, ONLY through Documents UI (named Files or Documents on your launcher) or apps with Documents UI support (they only gain temporary access to files you choose in Documents UI), while still pertaining the filesystem isolation.</string>
+    <string name="settings_cross_profile_file_chooser_desc">When enabled, you\'ll be able to browse / view / pick / copy files in HaveS from main profile and vice-versa, ONLY through Documents UI (named Files or Documents on your launcher) or apps with Documents UI support (they only gain temporary access to files you choose in Documents UI), while still pertaining the filesystem isolation.</string>
     <string name="settings_cross_profile_picker">Allow file picking between profiles</string>
     <string name="settings_cross_profile_picker_desc">Lets apps request files from the other profile through Android\'s system pickers. Access is limited to files you choose and is off by default.</string>
     <string name="managed_restrictions_title">Managed restrictions: %1$s</string>
     <string name="managed_restrictions_none">This app does not publish editable managed restrictions.</string>
-    <string name="managed_restrictions_unsupported">This restriction uses a nested format that Haven cannot edit yet.</string>
+    <string name="managed_restrictions_unsupported">This restriction uses a nested format that HaveS cannot edit yet.</string>
     <string name="managed_restrictions_saved">Managed app restrictions saved.</string>
     <string name="managed_restrictions_save_failed">Could not save these app restrictions.</string>
     <string name="managed_restrictions_load_failed">Could not load managed restrictions for this app.</string>
@@ -92,22 +92,22 @@
     <string name="settings_dont_freeze_foreground_desc">Do NOT freeze foreground apps (with visible activity) when you lock your screen. This can be useful for apps like music players, but you\'ll need to manually freeze them through \"Batch Freeze Shortcut\" afterwards.</string>
 
     <!-- Toast Long Texts -->
-    <string name="provision_finished">Haven setup complete. Now restarting Haven. If Haven didn\'t start automatically, you may launch it again from your launcher.</string>
+    <string name="provision_finished">HaveS setup complete. Now restarting HaveS. If HaveS didn\'t start automatically, you may launch it again from your launcher.</string>
     <string name="work_profile_not_found">Work profile not found. Please restart the app to re-provision the profile.</string>
-    <string name="work_mode_disabled">It looks like you have disabled Work Mode while starting Haven. If you have enabled it now, please start Haven again.</string>
+    <string name="work_mode_disabled">It looks like you have disabled Work Mode while starting HaveS. If you have enabled it now, please start HaveS again.</string>
     <string name="clone_success">Application \"%s\" cloned successfully</string>
     <string name="uninstall_success">Application \"%s\" uninstalled successfully</string>
     <string name="freeze_success">Application \"%s\" frozen successfully</string>
     <string name="unfreeze_success">Application \"%s\" unfrozen successfully</string>
-    <string name="clone_fail_system_app">Cannot clone system apps to a profile that Haven has no control of.</string>
-    <string name="uninstall_fail_system_app">Haven protects system apps from uninstall.</string>
+    <string name="clone_fail_system_app">Cannot clone system apps to a profile that HaveS has no control of.</string>
+    <string name="uninstall_fail_system_app">HaveS protects system apps from uninstall.</string>
     <string name="app_operation_cancelled">The app operation was cancelled or could not be started. Please try again.</string>
     <string name="unsupported_launcher">Cannot add shortcuts to your launcher. Please contact the developer for more information.</string>
     <string name="freeze_all_success">All apps in \"Auto Freeze\" list have been frozen successfully.</string>
-    <string name="request_usage_stats">Haven needs <b>Usage Stats</b> permission to do this. Please enable the permission for <b>BOTH OF THE TWO</b> Haven apps shown in the dialog after you press \"Ok\". Failing to do so will cause this feature to not work properly.</string>
+    <string name="request_usage_stats">HaveS needs <b>Usage Stats</b> permission to do this. Please enable the permission for <b>BOTH OF THE TWO</b> HaveS apps shown in the dialog after you press \"Ok\". Failing to do so will cause this feature to not work properly.</string>
     <string name="launch_app_fail">Cannot launch app %s because it has no GUI.</string>
-    <string name="request_storage_manager">Haven needs access to <b>All Files</b> for File Shuttle. Please enable the permission for <b>BOTH OF THE TWO </b> (Personal / Work) Haven apps shown in the dialog after you press \"Ok\".</string>
-    <string name="request_system_alert">Haven needs to <b>Draw over Other Apps</b> in order for File Shuttle to function correctly. Please enable the permission for <b>BOTH OF THE TWO </b> (Personal / Work) Haven apps shown in the dialog after you press \"Ok\". This permission is used to start File Shuttle services in the background.</string>
+    <string name="request_storage_manager">HaveS needs access to <b>All Files</b> for File Shuttle. Please enable the permission for <b>BOTH OF THE TWO </b> (Personal / Work) HaveS apps shown in the dialog after you press \"Ok\".</string>
+    <string name="request_system_alert">HaveS needs to <b>Draw over Other Apps</b> in order for File Shuttle to function correctly. Please enable the permission for <b>BOTH OF THE TWO </b> (Personal / Work) HaveS apps shown in the dialog after you press \"Ok\". This permission is used to start File Shuttle services in the background.</string>
 
     <!-- MIUI -->
     <string name="miui_cannot_clone">Cloning non-system apps to another profile is currently not possible on MIUI. Please clone your system\'s app store (e.g. <b>Play Store</b>) into the other profile and then install apps from there.</string>
@@ -117,23 +117,23 @@
     <string name="format_minutes">%d min</string>
 
     <!-- Launcher & Vault -->
-    <string name="isolation_manager_title">Haven Isolation Manager</string>
-    <string name="launcher_settings_title">Haven settings</string>
+    <string name="isolation_manager_title">HaveS Isolation Manager</string>
+    <string name="launcher_settings_title">HaveS settings</string>
     <string name="icon_group_widget_description">A 4×4 group of app icons arranged around your wallpaper.</string>
     <string name="battery_widget_description">A responsive battery level widget that changes shape as it is resized.</string>
-    <string name="vault_widget_description">Quick status, Haven Vault access, and one-tap Freeze All for isolated apps.</string>
+    <string name="vault_widget_description">Quick status, HaveS Vault access, and one-tap Freeze All for isolated apps.</string>
     <string name="feed_title">Your Feed</string>
     <string name="apps_title">Apps</string>
     <string name="folder_label">Folder</string>
-    <string name="accessibility_action_service_label">Haven system actions</string>
-    <string name="accessibility_action_service_description">Allows Haven to open Android system panels, show Recents, and lock the screen when you choose those actions. Haven does not retrieve screen content or act on accessibility event notifications.</string>
+    <string name="accessibility_action_service_label">HaveS system actions</string>
+    <string name="accessibility_action_service_description">Allows HaveS to open Android system panels, show Recents, and lock the screen when you choose those actions. HaveS does not retrieve screen content or act on accessibility event notifications.</string>
 
     <!-- Widgets & Launcher UI -->
     <string name="widget_battery_content_description">Battery level</string>
     <string name="widget_battery_placeholder">—%%</string>
     <string name="widget_icon_group_app_icon">App shortcut</string>
     <string name="widget_icon_group_empty_hint">Choose apps in widget settings</string>
-    <string name="widget_vault_title">Haven Vault</string>
+    <string name="widget_vault_title">HaveS Vault</string>
     <string name="widget_vault_checking">Checking profile…</string>
     <string name="widget_vault_open_button">Vault</string>
     <string name="widget_vault_freeze_button">Freeze</string>
@@ -166,12 +166,12 @@
     <string name="widget_picker_sample_battery_percent" translatable="false">50%%</string>
     <string name="widget_picker_battery_sizes">Responsive · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">Profile status · Open Vault · Freeze all</string>
-    <string name="widget_picker_work_profile_label">Haven (Work Profile)</string>
+    <string name="widget_picker_work_profile_label">HaveS (Work Profile)</string>
 
     <string name="home_weather_prompt">Tap for weather</string>
     <string name="home_drawer_title">All apps</string>
     <string name="home_drawer_tab_personal">Personal</string>
-    <string name="home_drawer_tab_vault">Haven Vault</string>
+    <string name="home_drawer_tab_vault">HaveS Vault</string>
     <string name="vault_state_unprovisioned_title">Work profile not set up</string>
     <string name="vault_state_unprovisioned_subtitle">Create an isolated Work Profile to clone and freeze apps.</string>
     <string name="vault_action_setup">Set up</string>
@@ -218,21 +218,21 @@
     <string name="settings_double_tap_title">Double tap</string>
 
     <!-- Welcome & Modular Experience Mode -->
-    <string name="welcome_mode_title">Choose how you use Haven</string>
+    <string name="welcome_mode_title">Choose how you use HaveS</string>
     <string name="welcome_mode_subtitle">Pick the modules you want active on this device. You can switch modes anytime in Settings.</string>
     <string name="welcome_mode_recommended">Recommended</string>
     <string name="welcome_mode_both_title">Launcher &amp; Isolation</string>
-    <string name="welcome_mode_both_desc">Use Haven as your home screen and app drawer with built-in Haven Vault app isolation.</string>
+    <string name="welcome_mode_both_desc">Use HaveS as your home screen and app drawer with built-in HaveS Vault app isolation.</string>
     <string name="welcome_mode_launcher_title">Launcher only</string>
     <string name="welcome_mode_launcher_desc">Use the customizable home screen, widgets, gestures, and fast app drawer without work-profile isolation UI.</string>
     <string name="welcome_mode_isolation_title">Isolation only</string>
-    <string name="welcome_mode_isolation_desc">Keep your current home screen and manage isolated apps, freezing, and File Shuttle inside Haven.</string>
+    <string name="welcome_mode_isolation_desc">Keep your current home screen and manage isolated apps, freezing, and File Shuttle inside HaveS.</string>
     <string name="welcome_mode_continue">Continue</string>
     <string name="welcome_mode_apply">Apply mode</string>
     <string name="settings_experience_mode_title">Experience mode</string>
-    <string name="settings_experience_mode_pref_title">Haven experience mode</string>
+    <string name="settings_experience_mode_pref_title">HaveS experience mode</string>
     <string name="mode_isolation_disabled_hint">Isolation features are hidden in Launcher-only mode. Enable them in Experience mode settings.</string>
-    <string name="work_service_unavailable">Reconnect Haven to an active work profile to continue.</string>
+    <string name="work_service_unavailable">Reconnect HaveS to an active work profile to continue.</string>
     <string name="settings_work_debugging">Allow work-profile debugging (ADB and Shizuku)</string>
     <string name="settings_work_debugging_desc">Controls debugging access to the work profile. Shizuku setup and app permissions are managed separately in Shizuku.</string>
     <string name="settings_work_debugging_warning">Authorized ADB clients and Shizuku apps may gain elevated access to work apps and data. Only enable this if you trust the device and apps with debugging access.</string>
@@ -241,21 +241,21 @@
     <string name="freeze_all_partial">Some work apps could not be frozen. Protected apps were skipped.</string>
     <string name="app_operation_failed">Android could not complete the package operation.</string>
     <string name="setup_shizuku_title">Set up work profile with Shizuku</string>
-    <string name="setup_shizuku_explanation">Haven can create a managed profile or finish one it owns. If a single existing work profile has no administrator, Haven can take ownership and keep its apps and data. Profiles managed by another app are left alone. Start Shizuku via wireless or USB debugging before continuing.</string>
+    <string name="setup_shizuku_explanation">HaveS can create a managed profile or finish one it owns. If a single existing work profile has no administrator, HaveS can take ownership and keep its apps and data. Profiles managed by another app are left alone. Start Shizuku via wireless or USB debugging before continuing.</string>
     <string name="setup_shizuku_continue">Continue with Shizuku</string>
     <string name="setup_shizuku_working">Checking and setting up the work profile…</string>
-    <string name="setup_shizuku_verifying">Connecting to Haven inside the work profile…</string>
+    <string name="setup_shizuku_verifying">Connecting to HaveS inside the work profile…</string>
     <string name="setup_shizuku_unsupported">This setup route requires Android 12 or later and must run from the primary Android user.</string>
     <string name="setup_shizuku_not_running">Could not connect to Shizuku. Start or restart it, then try again.</string>
     <string name="setup_shizuku_backend">Start Shizuku v13 or later using wireless or USB debugging for this setup.</string>
-    <string name="setup_shizuku_permission_denied">Allow Haven in Shizuku’s authorized apps before continuing.</string>
-    <string name="setup_shizuku_failed">Haven could not finish configuring the work profile. Review the stage below or copy the details.</string>
-    <string name="setup_shizuku_verify_failed">Haven could not connect to the work profile. Turn on the work profile or unlock it if prompted, then try again. The setup details identify the stage Android reached.</string>
+    <string name="setup_shizuku_permission_denied">Allow HaveS in Shizuku’s authorized apps before continuing.</string>
+    <string name="setup_shizuku_failed">HaveS could not finish configuring the work profile. Review the stage below or copy the details.</string>
+    <string name="setup_shizuku_verify_failed">HaveS could not connect to the work profile. Turn on the work profile or unlock it if prompted, then try again. The setup details identify the stage Android reached.</string>
     <string name="settings_shizuku_setup_summary">Create or finish a work profile when the Android setup wizard is incomplete.</string>
     <string name="setup_shizuku_stage_users">Could not verify the Android user list.</string>
     <string name="setup_shizuku_stage_admin">Could not verify or assign the profile administrator.</string>
     <string name="setup_shizuku_stage_create">Could not create or start the work profile.</string>
-    <string name="setup_shizuku_stage_finish">Could not connect Haven to the work profile.</string>
+    <string name="setup_shizuku_stage_finish">Could not connect HaveS to the work profile.</string>
     <string name="work_policy_title">Work profile policies</string>
     <string name="work_policy_screen_capture">Block screenshots and screen recording</string>
     <string name="work_policy_camera">Block camera</string>
@@ -322,16 +322,16 @@
     <string name="work_background_unavailable">Check Shizuku authorization and work profile debugging.</string>
     <string name="work_background_shizuku_not_running">Start Shizuku before enabling background monitoring.</string>
     <string name="work_background_shizuku_backend">Restart Shizuku 13 or later using wireless or USB debugging. Root mode is not supported here.</string>
-    <string name="work_background_shizuku_permission">Authorize Haven in Shizuku, then try again.</string>
-    <string name="work_background_debugging_required">In Haven settings, turn on “Allow work-profile debugging” before enabling monitoring.</string>
+    <string name="work_background_shizuku_permission">Authorize HaveS in Shizuku, then try again.</string>
+    <string name="work_background_debugging_required">In HaveS settings, turn on “Allow work-profile debugging” before enabling monitoring.</string>
     <string name="work_background_connection_failed">Shizuku could not connect to the monitoring service. Restart Shizuku and retry.</string>
     <string name="work_background_connection_timeout">Timed out connecting to the Shizuku monitoring service.</string>
     <string name="work_background_checks_timeout">Android did not finish checking the work profile. Try again.</string>
-    <string name="work_background_profile_unavailable">No available Haven-owned work profile could be verified.</string>
+    <string name="work_background_profile_unavailable">No available HaveS-owned work profile could be verified.</string>
     <string name="work_background_inventory_unavailable">Android did not return a verifiable work-app list through Shizuku.</string>
     <string name="work_background_commands_unavailable">This system does not expose the Android commands required to monitor work apps.</string>
     <string name="work_background_profile_paused">Turn on the paused work profile and try again.</string>
-    <string name="work_background_primary_required">Open Haven in the primary profile to start background monitoring.</string>
+    <string name="work_background_primary_required">Open HaveS in the primary profile to start background monitoring.</string>
     <string name="work_background_start_failed">Android blocked the monitoring service from starting. Return to this page and retry.</string>
     <string name="work_background_no_rules">Monitoring is on. Select target apps or enable lock-screen cleanup.</string>
     <string name="work_background_lock_only">Lock-screen cleanup is on. No apps are selected for background monitoring.</string>
@@ -357,7 +357,7 @@
     <string name="settings_work_profile_title">Work profile settings</string>
     <string name="work_background_monitor">Background monitoring</string>
     <string name="work_background_apply_scope">Save cleanup scope</string>
-    <string name="work_background_confirm_all">When the screen locks, Haven can stop eligible work apps outside the allowlist. Add apps you want to keep before using this scope.</string>
+    <string name="work_background_confirm_all">When the screen locks, HaveS can stop eligible work apps outside the allowlist. Add apps you want to keep before using this scope.</string>
     <string name="work_background_targets_protected">%1$d selected · %2$d protected by allowlist</string>
     <string name="work_background_allow_summary">%1$d apps · excluded from background actions and lock cleanup</string>
     <string name="work_background_deny_inactive">%1$d apps · used in denylist-only mode</string>

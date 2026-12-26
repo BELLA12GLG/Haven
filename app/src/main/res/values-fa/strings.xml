@@ -8,43 +8,43 @@
     <string name="settings_cross_profile_file_chooser">شاتل فایل</string>
     <string name="first_run_alert_cancel">خدانگهدار</string>
     <string name="first_run_alert_continue">ادامه</string>
-    <string name="setup_wizard_welcome_text">شلتر (Haven) یک برنامه است که بتوانید اپلیکیشن های دیگر را در یک محیط ایزوله باز کنید. این عملیات با استفاده از قابلیت <b>Work Profile</b> اندروید امکان‌پذیر شده‌است.
+    <string name="setup_wizard_welcome_text">شلتر (HaveS) یک برنامه است که بتوانید اپلیکیشن های دیگر را در یک محیط ایزوله باز کنید. این عملیات با استفاده از قابلیت <b>Work Profile</b> اندروید امکان‌پذیر شده‌است.
 \n
 \nروی \"بعدی\" کلیک کنید تا ما اطلاعات بیشتری را درباره‌ی استفاده از شلتر در اختیار شما بگذاریم و همچنین در پروسه‌ی تنظیم برنامه شما را راهنمایی کنیم.
 \n
 \nپیشنهاد میکنیم تا همه‌ی صفحات بعدی را با دقت بخوانید.</string>
-    <string name="setup_wizard_permissions_text">به صورت پیش‌فرضف شلتر درخواستی برای دسترسی‌های خاص ندارد. اما با ورود به پروسه‌ی تنظیم برنامه، Haven تلاش خواهد کرد که یک Work Profile را آماده کند، بنابراین، <b>profile manager</b> برای پروفایل مربوطه میشود.
+    <string name="setup_wizard_permissions_text">به صورت پیش‌فرضف شلتر درخواستی برای دسترسی‌های خاص ندارد. اما با ورود به پروسه‌ی تنظیم برنامه، HaveS تلاش خواهد کرد که یک Work Profile را آماده کند، بنابراین، <b>profile manager</b> برای پروفایل مربوطه میشود.
 \n
-\nاین به Haven تعداد زیادی دسترسی را در داخل پروفایل میدهد، چیزی مشابه Device Admin، اما محدود به آن پروفایل. Profile manager بودن برای اکثر قابلیت‌های Haven ضروری است.
+\nاین به HaveS تعداد زیادی دسترسی را در داخل پروفایل میدهد، چیزی مشابه Device Admin، اما محدود به آن پروفایل. Profile manager بودن برای اکثر قابلیت‌های HaveS ضروری است.
 \n
-\nبرخی قابلیت‌های ویژه‌ی Haven ممکن از دسترسی‎‌هایی <b>خارج از</b> آن Work Profile را احتیاج داشته باشند. در صورت نیاز و زمانی که قابلیت‌های ویژه را روشن می‌کنید، Haven برای این دسترسی‌ها به صورت مجزا درخواستی ارسال میکند.</string>
+\nبرخی قابلیت‌های ویژه‌ی HaveS ممکن از دسترسی‎‌هایی <b>خارج از</b> آن Work Profile را احتیاج داشته باشند. در صورت نیاز و زمانی که قابلیت‌های ویژه را روشن می‌کنید، HaveS برای این دسترسی‌ها به صورت مجزا درخواستی ارسال میکند.</string>
     <string name="setup_wizard_compatibility_text">Android تنظیم می تواند در ROM های فروشنده متفاوت رفتار کند. اگر دستیار سیستم نمی تواند تمام شود، تنظیم با Shizuku یا جزئیات تنظیمات را کپی کنید. هر پروفایل کاری موجود و داده های آن را نگه دارید.</string>
     <string name="setup_wizard_failed_text">Android نصب تموم نشده Shizuku برای بررسی یک پروفایل کاری موجود یا کپی کردن جزئیات برای دیدن جایی که تنظیم متوقف شده است. حذف یک پروفایل کاری برنامه ها و داده های موجود را حذف می کند.</string>
     <string name="setup_wizard_action_required_text">اگر Android از شما می خواهد که تنظیم پروفایل کار را تمام کنید، به اطلاعیه ضربه بزنید. Shizuku برای بررسی و تکمیل یک پروفایل موجود.</string>
-    <string name="service_auto_freeze_desc">Haven برنامه‌های باز شده از \"شکستن قفل و باز کردن\" را در دستور قفل صفحه‌ی بعدی به طور خودکار قفل می‌کند.</string>
+    <string name="service_auto_freeze_desc">HaveS برنامه‌های باز شده از \"شکستن قفل و باز کردن\" را در دستور قفل صفحه‌ی بعدی به طور خودکار قفل می‌کند.</string>
     <string name="create_freeze_all_shortcut">ساخت میانبر قفل گروهی</string>
     <string name="install_app_to_profile">نصب APK داخل شلتر</string>
     <string name="show_all_warning">دستکاری برنامه‌هایی که داخل لیست نمایش داده نشده‌اند می‌تواند باعث خروج از برنامه و انواع دیگر مشکلات شود. البته این قابلیت می‌تواند در زمان وجود رام دستکاری شده توسط سازنده مفید شود اگر همه‌ی برنامه‌های سیستمی فعال نشده‌اند. اگر ادامه دهید، مسئولیت آن با خود شماست.</string>
     <string name="documents_ui">باز کردن بخش مستندات</string>
-    <string name="settings_cross_profile_file_chooser_desc">اگر فعال شود تنها از طریق Documents UI (فایل‌ها و مستندات دارای نام داخل لانچر) یا برنامه‌های دارای قابلیت Documents UI (به مدت موقت به فایل هایی که انتخاب میکنید دسترسی میگیرند) می‌توانید از طریق Haven، فایل های پروفایل اصلی را ببنید / انتخاب کنید و یا کپی کنید، در عین اینکه ساختار ایزوله را حفظ می‌کنیم.</string>
+    <string name="settings_cross_profile_file_chooser_desc">اگر فعال شود تنها از طریق Documents UI (فایل‌ها و مستندات دارای نام داخل لانچر) یا برنامه‌های دارای قابلیت Documents UI (به مدت موقت به فایل هایی که انتخاب میکنید دسترسی میگیرند) می‌توانید از طریق HaveS، فایل های پروفایل اصلی را ببنید / انتخاب کنید و یا کپی کنید، در عین اینکه ساختار ایزوله را حفظ می‌کنیم.</string>
     <string name="settings_dont_freeze_foreground_desc">در زمان قفل شدن صفحه، برنامه‌های پس‌زمینه‌ی قابل مشاهده را قفل نکن. این قابلیت برای برنامه‌های پخش موسیقی می‌تواند مفید باشد، اما ممکن است لازم باشد به طور دستی از \"میانبر قفل جمعی\" آنها را قفل کنید.</string>
     <string name="work_mode_disabled">به نظر میاد شما Work Mode را هنگام راه‌ندازی شلتر غیرفعال کرده‌اید. اگر آن را فعال کرده‌اید، لطفا شلتر را دوباره باز کنید.</string>
     <string name="clone_fail_system_app">امکان کپی برنامه‌های سیستمی به یک پروفایل که شلتر کنترلی بر آن ندارد نیست.</string>
     <string name="request_usage_stats">برای اینکار، شلتر نیازمند دسترسی <b>Usage Stats</b> است. لطفا پس از کلیک کردن روی \"Ok\" داخل دیالوگ، این دسترسی را برای <b>هر دوی</b> اپ‌های شلتر فعال کنید. اگر اینکار انجام نگیرد این قابلیت به درستی کار نخواهد نکرد.</string>
     <string name="request_storage_manager">شلتر برای شاتل فایل نیازمند دسترسی به <b>All Files</b> دارد. لطفا این دسترسی را برای <b>هر دوی</b> برنامه‌های شلتر که با زدن روی \"Ok\" داخل دیالوگ نمایش داده می‌شود فعال کنید.</string>
     <string name="device_admin_desc">سرویس ایزوله‌سازی برنامه</string>
-    <string name="setup_wizard_welcome">به شلتر (Haven) خوش آمدید</string>
+    <string name="setup_wizard_welcome">به شلتر (HaveS) خوش آمدید</string>
     <string name="setup_wizard_permissions">صحبتی درباره‌ی دسترسی ها</string>
     <string name="setup_wizard_compatibility">سازگاری</string>
     <string name="setup_wizard_ready">آماده‌اید؟</string>
     <string name="setup_wizard_ready_text">انتخاب کن Android دستیار سیستم یا استفاده Shizuku برای ایجاد یا تکمیل پروفایل کاری.</string>
     <string name="setup_wizard_please_wait">لطفا صبر کنید…</string>
-    <string name="setup_wizard_please_wait_text">در حال تلاش برای راه اندازی Work Profile و Haven روی دستگاه شما هستیم.</string>
+    <string name="setup_wizard_please_wait_text">در حال تلاش برای راه اندازی Work Profile و HaveS روی دستگاه شما هستیم.</string>
     <string name="setup_wizard_failed">راه‌اندازی به مشکل خورد</string>
     <string name="setup_wizard_action_required">اقدامی نیاز است</string>
-    <string name="notifications_important">پیام مهم Haven</string>
-    <string name="service_title">سرویس Haven</string>
-    <string name="service_desc">Haven در حال اجرا است …</string>
+    <string name="notifications_important">پیام مهم HaveS</string>
+    <string name="service_title">سرویس HaveS</string>
+    <string name="service_desc">HaveS در حال اجرا است …</string>
     <string name="service_auto_freeze_title">منتظر قفل خودکار هستیم</string>
     <string name="service_auto_freeze_now">قفل کن</string>
     <string name="app_installing">در حال نصب…</string>
@@ -94,7 +94,7 @@
     <string name="settings_cross_profile_picker_desc">اجازه می دهد تا اپلیکیشن ها از طریق پروفایل دیگر فایل های Android. . . . . رسائي به پرونده هاي انتخاب شده محدود شده و بطور پيش فرض خاموش شده</string>
     <string name="managed_restrictions_title">محدودیت های مدیریت شده: %1$s</string>
     <string name="managed_restrictions_none">این برنامه محدودیت های مدیریت شده قابل ویرایش را منتشر نمی کند.</string>
-    <string name="managed_restrictions_unsupported">این محدودیت از یک قالب سرپوش استفاده می کند که Haven هنوز نميتونم تصميم بدم</string>
+    <string name="managed_restrictions_unsupported">این محدودیت از یک قالب سرپوش استفاده می کند که HaveS هنوز نميتونم تصميم بدم</string>
     <string name="managed_restrictions_saved">محدودیت های برنامه مدیریت شده ذخیره شده است.</string>
     <string name="managed_restrictions_save_failed">نتونستم اين محدودیت هاي برنامه رو حفظ کنم</string>
     <string name="managed_restrictions_load_failed">نتوانستم محدودیت های مدیریت شده را برای این اپلیکیشن بارگذاری کنم.</string>
@@ -104,21 +104,21 @@
     <string name="settings_payment_stub_desc">جعلي را فعال کن NFC سرویس پرداخت در پروفایل اصلی، به طوری که گزینه \"پرداخت بدون تماس\" در Settings - NFC این امکان را برای شما فراهم می کند تا یک برنامه پرداخت را در پروفایل کار انتخاب کنید. Android خطا که انتخاب یک برنامه پرداخت در پروفایل کار را غیرممکن می کند اگر در پروفایل اصلی موجود نباشد.</string>
     <string name="app_operation_cancelled">آپراتيشن اين اپل كسر يا نتونست شروع شود. لطفاً دوباره امتحان كنيد.</string>
     <string name="format_minutes">%d دقیقه</string>
-    <string name="isolation_manager_title">Haven مدیر تعزیر</string>
-    <string name="launcher_settings_title">Haven تنظیمات</string>
+    <string name="isolation_manager_title">HaveS مدیر تعزیر</string>
+    <string name="launcher_settings_title">HaveS تنظیمات</string>
     <string name="icon_group_widget_description">یک گروه 4×4 از آیکون های اپلیکیشن در اطراف دیالوگ شما قرار گرفته است.</string>
     <string name="battery_widget_description">یک ویجت سطح باتری پاسخگو که شکل را با تغییر اندازه تغییر می دهد.</string>
-    <string name="vault_widget_description">وضعیت سریع Haven دسترسی به قفسه و یک ضربه تمام برنامه ها را منجمد کنید</string>
+    <string name="vault_widget_description">وضعیت سریع HaveS دسترسی به قفسه و یک ضربه تمام برنامه ها را منجمد کنید</string>
     <string name="feed_title">خوراک شما</string>
     <string name="apps_title">اپلیکیشن ها</string>
     <string name="folder_label">پوشه</string>
-    <string name="accessibility_action_service_label">Haven اقدامات سیستم</string>
-    <string name="accessibility_action_service_description">اجازه می دهد Haven باز کردن Android پنل های سیستم، نمایش \"استفاده های اخیر\" و قفل کردن صفحه زمانی که شما این اقدامات را انتخاب می کنید. Haven محتوای صفحه نمایش را باز نمی گیرد و یا در اطلاعیه های رویداد دسترسی عمل نمی کند.</string>
+    <string name="accessibility_action_service_label">HaveS اقدامات سیستم</string>
+    <string name="accessibility_action_service_description">اجازه می دهد HaveS باز کردن Android پنل های سیستم، نمایش \"استفاده های اخیر\" و قفل کردن صفحه زمانی که شما این اقدامات را انتخاب می کنید. HaveS محتوای صفحه نمایش را باز نمی گیرد و یا در اطلاعیه های رویداد دسترسی عمل نمی کند.</string>
     <string name="widget_battery_content_description">سطح باتری</string>
     <string name="widget_battery_placeholder">—%%</string>
     <string name="widget_icon_group_app_icon">راه کوتاه اپلیکیشن</string>
     <string name="widget_icon_group_empty_hint">برنامه ها را در تنظیمات ابزارک انتخاب کنید</string>
-    <string name="widget_vault_title">Haven خزانه</string>
+    <string name="widget_vault_title">HaveS خزانه</string>
     <string name="widget_vault_checking">پروفایل رو چک میکنم</string>
     <string name="widget_vault_open_button">خزانه</string>
     <string name="widget_vault_freeze_button">یخ زده</string>
@@ -144,11 +144,11 @@
     <string name="widget_picker_stack_summary">بین ابزارها حرکت کنید · افقی یا عمودی</string>
     <string name="widget_picker_battery_sizes">پاسخگویی · 2×1، 1×2، 2×2، 3×2</string>
     <string name="widget_picker_vault_summary">وضعیت پروفایل · پوشه باز · همه چیز را منجمد کنید</string>
-    <string name="widget_picker_work_profile_label">Haven (پروفیل کار)</string>
+    <string name="widget_picker_work_profile_label">HaveS (پروفیل کار)</string>
     <string name="home_weather_prompt">برای هواشناسی استفاده کنید</string>
     <string name="home_drawer_title">تمام اپلیکیشن ها</string>
     <string name="home_drawer_tab_personal">شخصی</string>
-    <string name="home_drawer_tab_vault">Haven خزانه</string>
+    <string name="home_drawer_tab_vault">HaveS خزانه</string>
     <string name="vault_state_unprovisioned_title">پروفایل کار تنظیم نشده</string>
     <string name="vault_state_unprovisioned_subtitle">یک پروفایل کاری جداگانه برای کلر و منجمد کردن برنامه ها ایجاد کنید.</string>
     <string name="vault_action_setup">آماده شده</string>
@@ -191,21 +191,21 @@
     <string name="settings_icon_size_cd">اندازه آیکون %1$d دپ</string>
     <string name="settings_icon_size_summary">آیکون های Home و dock را با هم تغییر دهید.</string>
     <string name="settings_double_tap_title">دوتا ضربه</string>
-    <string name="welcome_mode_title">انتخاب کنید که چگونه استفاده می کنید Haven</string>
+    <string name="welcome_mode_title">انتخاب کنید که چگونه استفاده می کنید HaveS</string>
     <string name="welcome_mode_subtitle">ماژول هایی را که می خواهید فعال در این دستگاه انتخاب کنید. می توانید هر زمان در تنظیمات حالت را تغییر دهید.</string>
     <string name="welcome_mode_recommended">توصیه می شود</string>
     <string name="welcome_mode_both_title">راه اندازی و جداسازی</string>
-    <string name="welcome_mode_both_desc">استفاده Haven به عنوان صفحه اصلی و کشوی اپلیکیشن شما با ساخت و ساز Haven -آپس هاي گودام رو جدا کن</string>
+    <string name="welcome_mode_both_desc">استفاده HaveS به عنوان صفحه اصلی و کشوی اپلیکیشن شما با ساخت و ساز HaveS -آپس هاي گودام رو جدا کن</string>
     <string name="welcome_mode_launcher_title">فقط از راه اندازی</string>
     <string name="welcome_mode_launcher_desc">از صفحه اصلی، ابزارها، حرکات و کشوی سریع برنامه بدون استفاده از پروفایل کاری استفاده کنید.</string>
     <string name="welcome_mode_isolation_title">تنها از جداسازی</string>
-    <string name="welcome_mode_isolation_desc">صفحه اصلی فعلی خود را نگه دارید و برنامه های جداگانه، منجمد شدن و شاتل فایل را در داخل مدیریت کنید Haven.</string>
+    <string name="welcome_mode_isolation_desc">صفحه اصلی فعلی خود را نگه دارید و برنامه های جداگانه، منجمد شدن و شاتل فایل را در داخل مدیریت کنید HaveS.</string>
     <string name="welcome_mode_continue">ادامه بده</string>
     <string name="welcome_mode_apply">حالت اعمال</string>
     <string name="settings_experience_mode_title">حالت تجربه</string>
-    <string name="settings_experience_mode_pref_title">Haven حالت تجربه</string>
+    <string name="settings_experience_mode_pref_title">HaveS حالت تجربه</string>
     <string name="mode_isolation_disabled_hint">ویژگی های انزوا در حالت فقط لانچر پنهان شده است. آنها را در تنظیمات حالت تجربه فعال کنید.</string>
-    <string name="work_service_unavailable">دوباره وصل Haven به یک پروفایل کار فعال ادامه دهید.</string>
+    <string name="work_service_unavailable">دوباره وصل HaveS به یک پروفایل کار فعال ادامه دهید.</string>
     <string name="settings_work_debugging">اجازه دادن به تخفیف پروفایل کار (ADB و Shizuku)</string>
     <string name="settings_work_debugging_desc">کنترل دسترسی به پروفایل کار Shizuku تنظیم و مجوزهای برنامه به طور جداگانه در Shizuku.</string>
     <string name="settings_work_debugging_warning">مجاز ADB مشتریان و Shizuku برنامه ها ممکن است دسترسی بیشتر به برنامه های کاری و داده ها داشته باشند. این امکان را فقط در صورتی فراهم کنید که به دستگاه و برنامه های دارای دسترسی به اشکال زدایی اعتماد داشته باشید.</string>
@@ -214,21 +214,21 @@
     <string name="freeze_all_partial">بعضی از برنامه های کاری نمی توانستند منجمد شوند. برنامه های محافظت شده از آنها استفاده نمی شد.</string>
     <string name="app_operation_failed">Android نتونستم عملیات بسته بندی رو تموم کنم</string>
     <string name="setup_shizuku_title">پروفایل کار رو با Shizuku</string>
-    <string name="setup_shizuku_explanation">Haven می تواند یک پروفایل مدیریت شده ایجاد کند یا یکی را که در اختیار دارد تکمیل کند. اگر یک پروفایل کاری موجود دارای هیچ مدیر نیست، Haven می تواند مالکیت و نگهداری برنامه ها و داده های خود را. پروفایل های مدیریت شده توسط برنامه دیگری تنها باقی می ماند. شروع Shizuku از طریق بی سیم یا USB قبل از ادامه کار، دیبگ کردن</string>
+    <string name="setup_shizuku_explanation">HaveS می تواند یک پروفایل مدیریت شده ایجاد کند یا یکی را که در اختیار دارد تکمیل کند. اگر یک پروفایل کاری موجود دارای هیچ مدیر نیست، HaveS می تواند مالکیت و نگهداری برنامه ها و داده های خود را. پروفایل های مدیریت شده توسط برنامه دیگری تنها باقی می ماند. شروع Shizuku از طریق بی سیم یا USB قبل از ادامه کار، دیبگ کردن</string>
     <string name="setup_shizuku_continue">ادامه بده Shizuku</string>
     <string name="setup_shizuku_working">چک کردن و تنظیم پروفایل کار…</string>
-    <string name="setup_shizuku_verifying">اتصال به Haven داخل پروفایل کار…</string>
+    <string name="setup_shizuku_verifying">اتصال به HaveS داخل پروفایل کار…</string>
     <string name="setup_shizuku_unsupported">این مسیر راه اندازی نیاز به Android 12 یا بعد از آن و باید از ابتدا Android کاربر</string>
     <string name="setup_shizuku_not_running">نتونستم با Shizukuشروعش کن يا دوباره شروعش کن، بعد دوباره امتحان کن</string>
     <string name="setup_shizuku_backend">شروع کن Shizuku v13 یا بعد از آن با استفاده از سیم و یا USB براي اين ترتيبات، تخريبات</string>
-    <string name="setup_shizuku_permission_denied">اجازه بده Haven در Shizukuقبل از ادامه برنامه های مجاز</string>
-    <string name="setup_shizuku_failed">Haven نمی توانستم پروفایل کار را پیکربندی کنم. مرحله زیر را بررسی کنید یا جزئیات را کپی کنید.</string>
-    <string name="setup_shizuku_verify_failed">Haven نمی توانستم با پروفایل کار ارتباط برقرار کنم. پروفایل کار را روشن کنید یا اگر خواسته شود باز کنید، سپس دوباره امتحان کنید. جزئیات تنظیم مرحله را شناسایی می کند Android دستش رسید</string>
+    <string name="setup_shizuku_permission_denied">اجازه بده HaveS در Shizukuقبل از ادامه برنامه های مجاز</string>
+    <string name="setup_shizuku_failed">HaveS نمی توانستم پروفایل کار را پیکربندی کنم. مرحله زیر را بررسی کنید یا جزئیات را کپی کنید.</string>
+    <string name="setup_shizuku_verify_failed">HaveS نمی توانستم با پروفایل کار ارتباط برقرار کنم. پروفایل کار را روشن کنید یا اگر خواسته شود باز کنید، سپس دوباره امتحان کنید. جزئیات تنظیم مرحله را شناسایی می کند Android دستش رسید</string>
     <string name="settings_shizuku_setup_summary">ایجاد یا تکمیل یک پروفایل کاری زمانی که Android راهنماي راه اندازی نامکمل است.</string>
     <string name="setup_shizuku_stage_users">نتونستم تایید کنم Android لیست کاربران</string>
     <string name="setup_shizuku_stage_admin">نتوانستم پروفایل مدیر رو تایید کنم و یا بهش اختصاص بدم</string>
     <string name="setup_shizuku_stage_create">نتوانستم پروفایل کار رو ایجاد کنم و شروع کنم</string>
-    <string name="setup_shizuku_stage_finish">نتونستم ارتباط برقرار کنم Haven به پروفایل کار</string>
+    <string name="setup_shizuku_stage_finish">نتونستم ارتباط برقرار کنم HaveS به پروفایل کار</string>
     <string name="work_policy_title">خط‌مشی‌های نمایه کاری</string>
     <string name="work_policy_screen_capture">مسدود کردن عکس‌برداری و ضبط صفحه</string>
     <string name="work_policy_camera">مسدود کردن دوربین</string>

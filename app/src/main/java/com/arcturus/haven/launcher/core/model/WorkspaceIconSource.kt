@@ -5,7 +5,7 @@ enum class WorkspaceIconSource(val storageKey: String, val label: String) {
     DEFAULT("default", "Default"),
     ADAPTIVE("adaptive", "Adaptive icons"),
     NOT_ADAPTIVE("not_adaptive", "Not adaptive"),
-    TERES("teres", "Haven"),
+    TERES("teres", "HaveS"),
     GALLERY("gallery", "From gallery"),
     ICON_PACK("icon_pack", "From icon pack");
 

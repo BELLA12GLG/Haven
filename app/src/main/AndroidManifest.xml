@@ -298,7 +298,7 @@
         <receiver
             android:name=".launcher.widgets.VaultControlWidgetProvider"
             android:exported="true"
-            android:label="Haven Vault">
+            android:label="@string/widget_vault_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

@@ -123,7 +123,7 @@ class WidgetPickerActivity : ComponentActivity() {
         val batteryWidget = ownWidgets.firstOrNull { it.provider.className == BatteryWidgetProvider::class.java.name }
         val vaultWidget = ownWidgets.firstOrNull { it.provider.className == VaultControlWidgetProvider::class.java.name }
         if (query.isBlank() && !stackTargetPicker) {
-            addSectionTitle("Haven widgets", "Launcher & isolation widgets made for Home")
+            addSectionTitle("HaveS widgets", "Launcher & isolation widgets made for Home")
             val cards = buildList {
                 iconGroup?.let { add(iconGroupCard(it)) }
                 add(widgetStackCard())
@@ -152,7 +152,7 @@ class WidgetPickerActivity : ComponentActivity() {
 
         val matchingOwnWidgets = if (stackTargetPicker || query.isNotBlank()) ownWidgets.filter { it.matchesQuery() } else emptyList()
         if (matchingOwnWidgets.isNotEmpty()) {
-            addSectionTitle("Haven widgets", "Launcher widgets made for Home")
+            addSectionTitle("HaveS widgets", "Launcher widgets made for Home")
             matchingOwnWidgets.forEach { content.addView(widgetRow(it), LinearLayout.LayoutParams(-1, dp(68))) }
         }
 
@@ -335,7 +335,7 @@ class WidgetPickerActivity : ComponentActivity() {
     private fun vaultControlWidgetCard(info: AppWidgetProviderInfo): View = showcaseCard(
         title = getString(R.string.widget_vault_title),
         summary = getString(R.string.widget_picker_vault_summary),
-        description = "Haven Vault widget, quick vault open and batch freeze",
+        description = "HaveS Vault widget, quick vault open and batch freeze",
         outerPadDp = 10, previewRadiusDp = 18, titleSizeSp = 16f, summarySizeSp = 11f,
         textHorizontalPadDp = 2, textTopPadDp = 8, onClick = { choose(info) },
     ) {

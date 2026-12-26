@@ -58,7 +58,7 @@ internal object ProfileOwnerAssignment {
             }
 
             if (completed || !knownUnowned) {
-                return Outcome(false, failure?.message ?: "Waiting for Android to report Haven as profile owner")
+                return Outcome(false, failure?.message ?: "Waiting for Android to report HaveS as profile owner")
             }
             if (attempt == 1) throw checkNotNull(failure)
         }

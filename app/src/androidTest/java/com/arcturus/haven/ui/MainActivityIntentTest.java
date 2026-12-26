@@ -3,6 +3,7 @@ package com.arcturus.haven.ui;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import androidx.test.InstrumentationRegistry;
 import androidx.test.runner.AndroidJUnit4;
 
@@ -15,6 +16,18 @@ import static org.junit.Assert.assertNull;
 
 @RunWith(AndroidJUnit4.class)
 public class MainActivityIntentTest {
+    @Test
+    public void installedNameChangesWithoutChangingAndroidIdentity() throws PackageManager.NameNotFoundException {
+        Context context = InstrumentationRegistry.getTargetContext();
+        PackageManager packages = context.getPackageManager();
+
+        assertEquals("com.arcturus.haven", context.getPackageName());
+        assertEquals("HaveS", packages.getApplicationLabel(context.getApplicationInfo()).toString());
+        ComponentName admin = new ComponentName("com.arcturus.haven",
+                "com.arcturus.haven.receivers.HavenDeviceAdminReceiver");
+        assertEquals("HaveS", packages.getReceiverInfo(admin, 0).loadLabel(packages).toString());
+    }
+
     @Test
     public void restartIntentIsExplicitAndContainsNoForwardedInput() {
         Context context = InstrumentationRegistry.getTargetContext();

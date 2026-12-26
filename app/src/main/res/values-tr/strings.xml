@@ -6,7 +6,7 @@
     <string name="setup_wizard_ready">Hazır mısınız?</string>
     <string name="settings">Ayarlar</string>
     <string name="setup_wizard_please_wait">Lütfen bekleyin…</string>
-    <string name="setup_wizard_welcome">Haven\'a hoş geldiniz</string>
+    <string name="setup_wizard_welcome">HaveS\'a hoş geldiniz</string>
     <string name="search">Ara</string>
     <string name="freeze_all_shortcut">Dondur</string>
     <string name="clone_success">\"%s\" uygulaması başarıyla klonlandı</string>
@@ -15,9 +15,9 @@
     <string name="first_run_alert_cancel">İptal</string>
     <string name="device_admin_desc">Uygulama İzolasyon Hizmeti</string>
     <string name="setup_wizard_failed">Kurulum başarısız</string>
-    <string name="notifications_important">Haven (Önemli)</string>
-    <string name="service_title">Haven Hizmeti</string>
-    <string name="service_desc">Haven şu an çalışıyor…</string>
+    <string name="notifications_important">HaveS (Önemli)</string>
+    <string name="service_title">HaveS Hizmeti</string>
+    <string name="service_desc">HaveS şu an çalışıyor…</string>
     <string name="uninstall_app">Kaldır</string>
     <string name="app_installing">Yükleniyor…</string>
     <string name="freeze_app">Dondur</string>
@@ -58,31 +58,31 @@
     <string name="settings_cross_profile_file_chooser">Dosya Köprüsü</string>
     <string name="settings_auto_freeze_service_desc">Ekranınızı kilitlediğinizde, \"Aktifleştir &amp; Çalıştır\" kısayolu üzerinden başlatılan uygulamalar otomatik olarak dondurulacaktır.</string>
     <string name="miui_cannot_clone">MIUI yüklü cihazlarda sistem dışı uygulamaların klonlanması henüz mümkün değildir. Lütfen sisteminizde yüklü olan uygulama mağazasını (örn. <b>Google Play Store</b>) iş profilinize klonlayın ve sistem dışı uygulamaları bu klon mağaza üzerinden yükleyin.</string>
-    <string name="clone_fail_system_app">Haven, yetkisi dışında kalan bir profile sistem uygulamalarını klonlayamaz.</string>
-    <string name="uninstall_fail_system_app">Haven, yetkisi dışında kalan bir profilden sistem uygulamalarını kaldıramaz.</string>
-    <string name="work_profile_not_found">İş profili bulunamadı. İş profilini tekrar atamak için lütfen Haven\'ı yeniden başlatın.</string>
-    <string name="setup_wizard_welcome_text">Haven, Android\'in <b>İş Profili</b> özelliğini kullanarak diğer uygulamaları izole bir profilde çalıştırmanızı sağlayan bir uygulamadır.
+    <string name="clone_fail_system_app">HaveS, yetkisi dışında kalan bir profile sistem uygulamalarını klonlayamaz.</string>
+    <string name="uninstall_fail_system_app">HaveS, yetkisi dışında kalan bir profilden sistem uygulamalarını kaldıramaz.</string>
+    <string name="work_profile_not_found">İş profili bulunamadı. İş profilini tekrar atamak için lütfen HaveS\'ı yeniden başlatın.</string>
+    <string name="setup_wizard_welcome_text">HaveS, Android\'in <b>İş Profili</b> özelliğini kullanarak diğer uygulamaları izole bir profilde çalıştırmanızı sağlayan bir uygulamadır.
 \n
-\n\"İleri\" seçeneğine tıklarsanız sizi Haven ve kurulum süreci hakkında detaylı bir şekilde bilgilendireceğiz.
+\n\"İleri\" seçeneğine tıklarsanız sizi HaveS ve kurulum süreci hakkında detaylı bir şekilde bilgilendireceğiz.
 \n
 \nTüm bilgileri dikkatlice okumanızı tavsiye ederiz.</string>
     <string name="setup_wizard_failed_text">Android Kurulum bitmedi. Shizuku Bir iş profili çıkarmak, içinde bulunan uygulamaları ve verileri silmektedir.</string>
-    <string name="setup_wizard_permissions_text">Haven, çalışmak için herhangi bir izne ihityaç duymaz ancak kurulum sürecini başlattığınızda Haven bir İş Profili oluşturmayı deneyecek ve bu İş Profilinin <b>profil yöneticisi</b> olacaktır.
+    <string name="setup_wizard_permissions_text">HaveS, çalışmak için herhangi bir izne ihityaç duymaz ancak kurulum sürecini başlattığınızda HaveS bir İş Profili oluşturmayı deneyecek ve bu İş Profilinin <b>profil yöneticisi</b> olacaktır.
 \n
-\nProfil yöneticisi, bir Cihaz Yöneticisi kadar kapsamlı yetkilere sahiptir fakat bu yetkiler sadece yönetilen profil için geçerlidir. Bu yetkiler Haven\'ın sorunsuz bir şekilde çalışması için gereklidir.
+\nProfil yöneticisi, bir Cihaz Yöneticisi kadar kapsamlı yetkilere sahiptir fakat bu yetkiler sadece yönetilen profil için geçerlidir. Bu yetkiler HaveS\'ın sorunsuz bir şekilde çalışması için gereklidir.
 \n
-\nHaven, bazı gelişmiş özellikler için iş profili <b>dışında</b> başka izinlere ihtiyaç duyabilir. Bu özellikleri kullandığınız zaman Haven sizden bu izinleri isteyecektir.</string>
+\nHaveS, bazı gelişmiş özellikler için iş profili <b>dışında</b> başka izinlere ihtiyaç duyabilir. Bu özellikleri kullandığınız zaman HaveS sizden bu izinleri isteyecektir.</string>
     <string name="setup_wizard_ready_text">Seç Android Sistem sihirbazı veya kullanımı Shizuku Bir iş profili oluşturmak veya tamamlamak için.</string>
     <string name="setup_wizard_action_required_text">Eğer Android İş profilini kurmayı tamamlamanızı istediğinde, bildirime dokunun. Shizuku Var olan bir profil kontrol etmek ve tamamlamak için.</string>
-    <string name="setup_wizard_please_wait_text">İş Profili oluşturuluyor ve Haven kurulumu yapılıyor.</string>
+    <string name="setup_wizard_please_wait_text">İş Profili oluşturuluyor ve HaveS kurulumu yapılıyor.</string>
     <string name="settings_dont_freeze_foreground">Önplandaki Uygulamalar Dondurulmasın</string>
-    <string name="provision_finished">Kurulum tamamlandı. Haven yeniden başlatılıyor. Eğer otomatik başlatma gerçekleşmezse, lütfen Haven\'ı ana ekran uygulamanız üzerinden tekrar başlatın.</string>
+    <string name="provision_finished">Kurulum tamamlandı. HaveS yeniden başlatılıyor. Eğer otomatik başlatma gerçekleşmezse, lütfen HaveS\'ı ana ekran uygulamanız üzerinden tekrar başlatın.</string>
     <string name="settings_dont_freeze_foreground_desc">Ekranınızı kilitlediğinizde önplanda çalışan ve görünür etkinliğe sahip olan uygulamalar dondurulmaz. Bu özellik sayesinde müzik çalar gibi uygulamaları daha rahat bir şekilde kullanabilirsiniz ancak sonrasında bu uygulamaları \"Çoklu Dondurma Kısayolu\" üzerinden dondurmanız gerekir.</string>
-    <string name="work_mode_disabled">Uygulama başlatılırken İş Profilinin devre dışı bırakıldığı tespit edildi. İş Profilini etkinleştirdiyseniz, değişikliklerin uygulanması için lütfen Haven\'ı yeniden başlatın.</string>
+    <string name="work_mode_disabled">Uygulama başlatılırken İş Profilinin devre dışı bırakıldığı tespit edildi. İş Profilini etkinleştirdiyseniz, değişikliklerin uygulanması için lütfen HaveS\'ı yeniden başlatın.</string>
     <string name="settings_cross_profile_file_chooser_desc">Etkinleştirildiğinde iki profil arasında dosya göz atma, görüntüleme, seçme ve kopyalama işlemleri yapılabilir hale gelir. Bu işlemler, dosya sistemi izolasyonunu bozmadan, YALNIZCA Dosya Gezgini (sisteminizde Dosyalar veya Belgeler olarak adlandırılır) veya Dosya Gezgini özelliğine sahip uygulamalar üzerinden yapılır (bu özelliğe sahip uygulamaların seçtiğiniz dosyalara erişimi geçicidir).</string>
-    <string name="request_storage_manager">Dosya Köprüsü özelliğini kullanmak için Haven\'ın <b>Tüm Dosyalara</b> erişmesi gerekiyor. Lütfen \"Tamam\" seçeneğine tıkladıktan sonra <b>İKİ Haven UYGULAMASINA DA</b> (Kişisel / İş) bu izni verin.</string>
-    <string name="request_system_alert">Dosya Köprüsü özelliğinin düzgün bir şekilde çalışabilmesi için Haven\'ın <b>Diğer Uygulamalar Üzerinde Göster</b> iznine ihtiyacı var. Lütfen \"Tamam\" seçeneğine tıkladıktan sonra <b>İKİ Haven UYGULAMASINA DA</b> (Kişisel / İş) bu izni verin. Söz konusu izin, Dosya Köprüsü hizmetlerini arkaplanda başlatmak için kullanılır.</string>
-    <string name="request_usage_stats">Bu özelliği kullanmak için Haven\'ın <b>Kullanım Erişimi</b> iznine ihtiyacı var. Lütfen \"Tamam\" seçeneğine tıkladıktan sonra <b>İKİ Haven UYGULAMASINA DA</b> (Kişisel / İş) bu izni verin, aksi takdirde söz konusu özellik düzgün bir şekilde çalışmayabilir.</string>
+    <string name="request_storage_manager">Dosya Köprüsü özelliğini kullanmak için HaveS\'ın <b>Tüm Dosyalara</b> erişmesi gerekiyor. Lütfen \"Tamam\" seçeneğine tıkladıktan sonra <b>İKİ HaveS UYGULAMASINA DA</b> (Kişisel / İş) bu izni verin.</string>
+    <string name="request_system_alert">Dosya Köprüsü özelliğinin düzgün bir şekilde çalışabilmesi için HaveS\'ın <b>Diğer Uygulamalar Üzerinde Göster</b> iznine ihtiyacı var. Lütfen \"Tamam\" seçeneğine tıkladıktan sonra <b>İKİ HaveS UYGULAMASINA DA</b> (Kişisel / İş) bu izni verin. Söz konusu izin, Dosya Köprüsü hizmetlerini arkaplanda başlatmak için kullanılır.</string>
+    <string name="request_usage_stats">Bu özelliği kullanmak için HaveS\'ın <b>Kullanım Erişimi</b> iznine ihtiyacı var. Lütfen \"Tamam\" seçeneğine tıkladıktan sonra <b>İKİ HaveS UYGULAMASINA DA</b> (Kişisel / İş) bu izni verin, aksi takdirde söz konusu özellik düzgün bir şekilde çalışmayabilir.</string>
     <string name="setup_wizard_back">Geri dön .</string>
     <string name="setup_wizard_next">Sonraki .</string>
     <string name="payment_stub_description">Ödeme Hizmetleri (KÜNTÜRMEME)</string>
@@ -94,7 +94,7 @@
     <string name="settings_cross_profile_picker_desc">Uygulamaların diğer profilden dosyaları talep etmesine izin verir AndroidGiriş seçtiğiniz dosyalara sınırlıdır ve varsayılan olarak kapatılır.</string>
     <string name="managed_restrictions_title">Yönetilen kısıtlamalar: %1$s</string>
     <string name="managed_restrictions_none">Bu uygulama düzenlenebilir yönetilebilir kısıtlamalar yayınlamaz.</string>
-    <string name="managed_restrictions_unsupported">Bu kısıtlama , bir yuva biçimini kullanır . Haven Henüz düzenleyemiyorum.</string>
+    <string name="managed_restrictions_unsupported">Bu kısıtlama , bir yuva biçimini kullanır . HaveS Henüz düzenleyemiyorum.</string>
     <string name="managed_restrictions_saved">Uygulama kısıtlamaları kaydedildi.</string>
     <string name="managed_restrictions_save_failed">Bu uygulama kısıtlamalarını kaydetemedim.</string>
     <string name="managed_restrictions_load_failed">Bu uygulama için yönetilen kısıtlamaları yükleyemedim.</string>
@@ -104,21 +104,21 @@
     <string name="settings_payment_stub_desc">Sahte bir etkinleştir NFC Ana profilde ödeme hizmeti, böylece Settings\'deki \"kontaktsız ödeme\" seçeneği - NFC Bu, iş profili içinde bir ödeme uygulamasını seçmenizi sağlar. Android Ana profilde mevcut olmayan iş profili içinde ödeme uygulamasının seçilmesi imkansız hale getiren bir hata.</string>
     <string name="app_operation_cancelled">Uygulama işlevi iptal edildi veya başlatılamadı.</string>
     <string name="format_minutes">%d Min.</string>
-    <string name="isolation_manager_title">Haven İzolasyon Yöneticisi</string>
-    <string name="launcher_settings_title">Haven ayarları</string>
+    <string name="isolation_manager_title">HaveS İzolasyon Yöneticisi</string>
+    <string name="launcher_settings_title">HaveS ayarları</string>
     <string name="icon_group_widget_description">Duvar kağıdınız etrafında yerleştirilen 4×4 uygulama simgeleri.</string>
     <string name="battery_widget_description">Boyut değiştirildiğinde şeklini değiştiren yanıtlayıcı bir pil seviyesinin widget.</string>
-    <string name="vault_widget_description">Hızlı durum. Haven Kapalı erişim ve tek dokunarak tüm uygulamaları dondur.</string>
+    <string name="vault_widget_description">Hızlı durum. HaveS Kapalı erişim ve tek dokunarak tüm uygulamaları dondur.</string>
     <string name="feed_title">Beslenme</string>
     <string name="apps_title">Uygulamalar</string>
     <string name="folder_label">Dizin</string>
-    <string name="accessibility_action_service_label">Haven Sistem eylemleri</string>
-    <string name="accessibility_action_service_description">İzin verir Haven Açmak için Android Sistem panelleri, Recent\'leri göster ve bu eylemleri seçtiğinizde ekranı kilitleyin. Haven Ekran içeriğini geri almaz veya erişilebilirlik olayı bildirimlerine göre hareket etmez.</string>
+    <string name="accessibility_action_service_label">HaveS Sistem eylemleri</string>
+    <string name="accessibility_action_service_description">İzin verir HaveS Açmak için Android Sistem panelleri, Recent\'leri göster ve bu eylemleri seçtiğinizde ekranı kilitleyin. HaveS Ekran içeriğini geri almaz veya erişilebilirlik olayı bildirimlerine göre hareket etmez.</string>
     <string name="widget_battery_content_description">Batarya seviyesi</string>
     <string name="widget_battery_placeholder">—%%</string>
     <string name="widget_icon_group_app_icon">Uygulama kısayolu</string>
     <string name="widget_icon_group_empty_hint">Widget ayarlarında uygulamaları seç</string>
-    <string name="widget_vault_title">Haven Kafayı</string>
+    <string name="widget_vault_title">HaveS Kafayı</string>
     <string name="widget_vault_checking">Profili kontrol ediyorum…</string>
     <string name="widget_vault_open_button">Kafayı</string>
     <string name="widget_vault_freeze_button">Dondurma</string>
@@ -144,11 +144,11 @@
     <string name="widget_picker_stack_summary">Widgetler arasında kaydır · Düz veya dikey</string>
     <string name="widget_picker_battery_sizes">Cevaplı · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">Profil Durumu · Açık Kapalı · Hepsini Dondur</string>
-    <string name="widget_picker_work_profile_label">Haven (İş Profili)</string>
+    <string name="widget_picker_work_profile_label">HaveS (İş Profili)</string>
     <string name="home_weather_prompt">Hava durumu için kullan</string>
     <string name="home_drawer_title">Tüm uygulamalar</string>
     <string name="home_drawer_tab_personal">Kişisel</string>
-    <string name="home_drawer_tab_vault">Haven Kafayı</string>
+    <string name="home_drawer_tab_vault">HaveS Kafayı</string>
     <string name="vault_state_unprovisioned_title">İş profilleri kurulmamış</string>
     <string name="vault_state_unprovisioned_subtitle">Kullanımları klonlamak ve dondurmak için ayrı bir İş Profili oluşturun.</string>
     <string name="vault_action_setup">- Yapılandır .</string>
@@ -191,21 +191,21 @@
     <string name="settings_icon_size_cd">İkon boyutu %1$d Dp</string>
     <string name="settings_icon_size_summary">Home ve dok simgeleri birlikte değiştirir.</string>
     <string name="settings_double_tap_title">Çift dokunuş</string>
-    <string name="welcome_mode_title">Kullanım yöntemini seçin Haven</string>
+    <string name="welcome_mode_title">Kullanım yöntemini seçin HaveS</string>
     <string name="welcome_mode_subtitle">Bu cihazda aktif olmak istediğiniz modülleri seçin. Ayarlar\'da her zaman mod değiştirebilirsiniz.</string>
     <string name="welcome_mode_recommended">Önerilen</string>
     <string name="welcome_mode_both_title">Başlatıcı ve İzolasyon</string>
-    <string name="welcome_mode_both_desc">Kullanım Haven Ekran ve uygulama çekmecesinizin içinde yerleştirilmiş Haven - Kulübü izole etme.</string>
+    <string name="welcome_mode_both_desc">Kullanım HaveS Ekran ve uygulama çekmecesinizin içinde yerleştirilmiş HaveS - Kulübü izole etme.</string>
     <string name="welcome_mode_launcher_title">Sadece fırlatıcı</string>
     <string name="welcome_mode_launcher_desc">İş profili izole UI olmadan özelleştirilebilir ana ekranı, widgetleri, hareketleri ve hızlı uygulama çekmecesini kullanın.</string>
     <string name="welcome_mode_isolation_title">Yalnızca izolasyon</string>
-    <string name="welcome_mode_isolation_desc">Şu anki ana ekranınızı koruyun ve içerde ayrı uygulamaları, dondurma ve Dosya Şuttle\'u yönetin Haven.</string>
+    <string name="welcome_mode_isolation_desc">Şu anki ana ekranınızı koruyun ve içerde ayrı uygulamaları, dondurma ve Dosya Şuttle\'u yönetin HaveS.</string>
     <string name="welcome_mode_continue">Devam et .</string>
     <string name="welcome_mode_apply">Uygulama modusu</string>
     <string name="settings_experience_mode_title">Deneyim modusu</string>
-    <string name="settings_experience_mode_pref_title">Haven deneyim modusu</string>
+    <string name="settings_experience_mode_pref_title">HaveS deneyim modusu</string>
     <string name="mode_isolation_disabled_hint">İzolasyon özellikleri sadece Başlatıcı modunda gizlenir.</string>
-    <string name="work_service_unavailable">Yeniden bağlan Haven Bu süreci devam ettirmek için aktif bir iş profili oluşturmak.</string>
+    <string name="work_service_unavailable">Yeniden bağlan HaveS Bu süreci devam ettirmek için aktif bir iş profili oluşturmak.</string>
     <string name="settings_work_debugging">İş profilleri (ADB ve Shizuku)</string>
     <string name="settings_work_debugging_desc">İş profiline hata ayıklama erişimini denetler. Shizuku kurulumu ve uygulama izinleri Shizuku üzerinden yönetilir.</string>
     <string name="settings_work_debugging_warning">Yetkilendirilmiş ADB müşteriler ve Shizuku Bu uygulamaların iş uygulamalarına ve verilere erişiminin yükseltilmesi mümkün.</string>
@@ -214,21 +214,21 @@
     <string name="freeze_all_partial">Bazı iş uygulamaları dondurulmadı. Korunan uygulamalar atladı.</string>
     <string name="app_operation_failed">Android paket işlemini tamamlayamadı.</string>
     <string name="setup_shizuku_title">İş profilini oluştur Shizuku</string>
-    <string name="setup_shizuku_explanation">Haven Eğer mevcut bir iş profili bir yöneticisi yoksa, Haven Bu uygulamaların sahibi olmak ve uygulamalarını ve verilerini korumak için kullanılabilir. Shizuku kablosuz veya USB devam etmeden önce debugging.</string>
+    <string name="setup_shizuku_explanation">HaveS Eğer mevcut bir iş profili bir yöneticisi yoksa, HaveS Bu uygulamaların sahibi olmak ve uygulamalarını ve verilerini korumak için kullanılabilir. Shizuku kablosuz veya USB devam etmeden önce debugging.</string>
     <string name="setup_shizuku_continue">Devam edin Shizuku</string>
     <string name="setup_shizuku_working">İş profilini kontrol etmek ve ayarlamak…</string>
-    <string name="setup_shizuku_verifying">Bağlantı Haven İş profilinin içinde…</string>
+    <string name="setup_shizuku_verifying">Bağlantı HaveS İş profilinin içinde…</string>
     <string name="setup_shizuku_unsupported">Bu kurulum yolu Android 12 veya daha sonra ve ilk sınıftan başlamak zorundadır. Android Kullanıcı.</string>
     <string name="setup_shizuku_not_running">Bağlanamadım . ShizukuBaşlatın ya da yeniden başlatın, sonra tekrar deneyin.</string>
     <string name="setup_shizuku_backend">Başlayın Shizuku V13 veya daha sonra kablosuz veya USB Bu ayar için debugging.</string>
-    <string name="setup_shizuku_permission_denied">İzin ver . Haven İçinde Shizuku?? devam etmeden önce yetkili uygulamalar.</string>
-    <string name="setup_shizuku_failed">Haven İş profilini yapılandırmayı bitiremedim. Aşağıdaki aşamayı gözden geçirin veya detayları kopyalayın.</string>
-    <string name="setup_shizuku_verify_failed">Haven İş profili ile bağlantı kuramadı. İş profili açın veya istese kilitlensin, sonra tekrar deneyin. Android - Yetişmiş.</string>
+    <string name="setup_shizuku_permission_denied">İzin ver . HaveS İçinde Shizuku?? devam etmeden önce yetkili uygulamalar.</string>
+    <string name="setup_shizuku_failed">HaveS İş profilini yapılandırmayı bitiremedim. Aşağıdaki aşamayı gözden geçirin veya detayları kopyalayın.</string>
+    <string name="setup_shizuku_verify_failed">HaveS İş profili ile bağlantı kuramadı. İş profili açın veya istese kilitlensin, sonra tekrar deneyin. Android - Yetişmiş.</string>
     <string name="settings_shizuku_setup_summary">İş profili oluşturmak veya tamamlamak Android Kurulum sihirbazı eksik.</string>
     <string name="setup_shizuku_stage_users">Verilebilmiyor Android Kullanıcı listesini.</string>
     <string name="setup_shizuku_stage_admin">Profil yöneticisini doğrulayamadı veya atadı.</string>
     <string name="setup_shizuku_stage_create">İş profilini oluşturamadım ve başlatamadım.</string>
-    <string name="setup_shizuku_stage_finish">Bağlanamadım. Haven İş profiline.</string>
+    <string name="setup_shizuku_stage_finish">Bağlanamadım. HaveS İş profiline.</string>
     <string name="work_policy_title">İş profili politikaları</string>
     <string name="work_policy_screen_capture">Ekran görüntülerini ve ekran kaydını engelle</string>
     <string name="work_policy_camera">Kamerayı engelle</string>

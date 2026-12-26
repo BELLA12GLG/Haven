@@ -280,7 +280,7 @@ class LauncherSettingsActivity : ComponentActivity() {
         if (page == "root") {
             toolbar.addView(ImageView(this).apply {
                 setImageResource(R.drawable.ic_teres_mark)
-                contentDescription = "Haven"
+                contentDescription = "HaveS"
                 scaleType = ImageView.ScaleType.FIT_CENTER
             }, LinearLayout.LayoutParams(dp(if (rootUsesLightSurface) 48 else 24), dp(if (rootUsesLightSurface) 48 else 24)).apply {
                 marginEnd = dp(if (rootUsesLightSurface) 16 else 24)
@@ -468,8 +468,8 @@ class LauncherSettingsActivity : ComponentActivity() {
         val pageRows = buildMap<String, () -> Unit> {
             put("home") { menuRow("home", "Home screen", BLUE, trailing = "handle", reorderId = "home") { navigate("home") } }
             put("app_page") { menuRow("apps", "App page", BLUE, trailing = "handle", reorderId = "app_page") { navigate("app_page") } }
-            if (isolationEnabled) put("vault") { menuRow("security", "Haven Vault", BLUE, trailing = "handle", reorderId = "vault") { navigate("vault") } }
-            put("search") { menuRow("search", "Haven Search", BLUE, trailing = "handle", reorderId = "search") { navigate("search") } }
+            if (isolationEnabled) put("vault") { menuRow("security", "HaveS Vault", BLUE, trailing = "handle", reorderId = "vault") { navigate("vault") } }
+            put("search") { menuRow("search", "HaveS Search", BLUE, trailing = "handle", reorderId = "search") { navigate("search") } }
         }
         val storedOrder = preferences.getString(LauncherSettings.KEY_SETTINGS_PAGE_ORDER, "home,app_page,vault,search")
             .orEmpty().split(',')
@@ -480,7 +480,7 @@ class LauncherSettingsActivity : ComponentActivity() {
         separator(top = 12, bottom = 16)
         sectionLabel("OTHER")
         menuRow("security", "Security and privacy", MUTED) { navigate("privacy") }
-        menuRow("apps", "About Haven", MUTED) { showAbout() }
+        menuRow("apps", "About HaveS", MUTED) { showAbout() }
     }
 
     private fun experienceModeLabel(): String = getString(
@@ -1497,7 +1497,7 @@ class LauncherSettingsActivity : ComponentActivity() {
         switchRow("Show categories", "Add category filters below the search field.", LauncherSettings.KEY_SHOW_CATEGORIES, false)
         if (HavenModePreferences.isIsolationEnabled(this)) {
             switchRow(
-                "Show Personal / Haven Vault bar",
+                "Show Personal / HaveS Vault bar",
                 "Show the tab switcher bar at the top of the app drawer. You can still swipe or use the drawer menu when hidden.",
                 LauncherSettings.KEY_DRAWER_SHOW_VAULT_SWITCHER,
                 false,
@@ -1512,7 +1512,7 @@ class LauncherSettingsActivity : ComponentActivity() {
         switchRow("Keep last position", "Keep the current app page mode and scroll position after leaving it.", LauncherSettings.KEY_DRAWER_KEEP_LAST_POSITION, false)
         menuRow("security", "Hidden apps", CYAN) { openHiddenApps() }
         settingRow("Notification access", "Allow Teres to mark apps with active notifications.", if (notificationAccessGranted()) "On" else "Off") { openNotificationAccess() }
-        settingRow("Haven Search", "Choose app, contact, media, calendar, shortcut, and web results.", "Options") { navigate("search") }
+        settingRow("HaveS Search", "Choose app, contact, media, calendar, shortcut, and web results.", "Options") { navigate("search") }
     }
 
     private fun renderSearchPage() {
@@ -1837,10 +1837,10 @@ class LauncherSettingsActivity : ComponentActivity() {
     }
 
     private fun renderVaultPage() {
-        pageIntro("Configure the isolated Haven Vault drawer page and Search behavior.")
-        switchRow("Show Personal / Haven Vault bar", "Show the tab switcher bar at the top of the app drawer. You can still swipe or use the drawer menu when hidden.", LauncherSettings.KEY_DRAWER_SHOW_VAULT_SWITCHER, false)
+        pageIntro("Configure the isolated HaveS Vault drawer page and Search behavior.")
+        switchRow("Show Personal / HaveS Vault bar", "Show the tab switcher bar at the top of the app drawer. You can still swipe or use the drawer menu when hidden.", LauncherSettings.KEY_DRAWER_SHOW_VAULT_SWITCHER, false)
         switchRow("Show frozen apps in Vault drawer", "Keep frozen work-profile apps visible with a frost badge for one-tap unfreeze and launch.", LauncherSettings.KEY_VAULT_SHOW_FROZEN_APPS, true)
-        switchRow("Include Vault apps in Search", "Show matching Haven Vault apps in Haven Search when the work profile is active.", LauncherSettings.KEY_SEARCH_VAULT_APPS, false)
+        switchRow("Include Vault apps in Search", "Show matching HaveS Vault apps in HaveS Search when the work profile is active.", LauncherSettings.KEY_SEARCH_VAULT_APPS, false)
         separator(top = 8, bottom = 8)
         menuRow("security", "Work Profile & Isolation settings", MINT) { navigate("isolation") }
         menuRow("apps", "Open full Isolation Manager", CYAN) { openIsolationManager() }
@@ -1865,7 +1865,7 @@ class LauncherSettingsActivity : ComponentActivity() {
                 VaultProfileState.UNPROVISIONED -> "Provision an isolated Android Work Profile to clone and freeze apps."
                 VaultProfileState.SETUP_PENDING -> "Tap the system provisioning notification to finalize Work Profile setup."
                 VaultProfileState.PROFILE_PAUSED -> "Work profile apps and background services are paused."
-                else -> "Haven owns and manages your isolated Work Profile."
+                else -> "HaveS owns and manages your isolated Work Profile."
             },
             statusLabel,
         ) {
@@ -2798,7 +2798,7 @@ class LauncherSettingsActivity : ComponentActivity() {
 
     private fun showAbout() {
         val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: "1.0.0"
-        AlertDialog.Builder(this).setTitle("Haven")
+        AlertDialog.Builder(this).setTitle("HaveS")
             .setMessage("Version $version\nApplication ID: $packageName\n\nAn independent Android home screen.")
             .setPositiveButton("Close", null)
             .show()
@@ -2961,9 +2961,9 @@ class LauncherSettingsActivity : ComponentActivity() {
             "home_grid" to "Grid properties",
             "home_dock" to "Dock",
             "app_page" to "App page",
-            "vault" to "Haven Vault",
+            "vault" to "HaveS Vault",
             "isolation" to "Work Profile & Isolation",
-            "search" to "Haven Search",
+            "search" to "HaveS Search",
             "pages" to "Page manager",
             "privacy" to "Security and privacy",
         )
@@ -2995,8 +2995,8 @@ class LauncherSettingsActivity : ComponentActivity() {
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_TOGGLE_DOCK, "Show or hide dock", "NAVIGATION", "home", "Toggle the Home app dock."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_SEARCH, "Search page", "NAVIGATION", "search", "Open Teres Search."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_ASSIST, "Google Now/Discovery", "NAVIGATION", "search", "Open the Android digital assistant, if available."),
-            GesturePickerOption(LauncherSettings.GESTURE_ACTION_SETTINGS, "Preferences", "NAVIGATION", "appearance", "Open Haven settings."),
-            GesturePickerOption(LauncherSettings.GESTURE_ACTION_OPEN_VAULT, "Haven Vault", "NAVIGATION", "security", "Open the Haven Vault drawer page."),
+            GesturePickerOption(LauncherSettings.GESTURE_ACTION_SETTINGS, "Preferences", "NAVIGATION", "appearance", "Open HaveS settings."),
+            GesturePickerOption(LauncherSettings.GESTURE_ACTION_OPEN_VAULT, "HaveS Vault", "NAVIGATION", "security", "Open the HaveS Vault drawer page."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_FREEZE_ALL_WORK, "Freeze isolated apps", "SYSTEM", "lock", "Freeze apps from enabled freeze groups."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_TOGGLE_WORK_PROFILE, "Pause / resume work profile", "SYSTEM", "lock", "Toggle Android Quiet Mode for the work profile."),
             GesturePickerOption(LauncherSettings.GESTURE_ACTION_APP_INDEX, "Search apps by index", "NAVIGATION", "search", "Open All apps with its search field ready."),
@@ -3013,7 +3013,7 @@ class LauncherSettingsActivity : ComponentActivity() {
             LauncherSettings.GESTURE_ACTION_ASSIST to "Google Now/Discovery",
             LauncherSettings.GESTURE_ACTION_TOGGLE_DOCK to "Show or hide dock",
             LauncherSettings.GESTURE_ACTION_SETTINGS to "Preferences",
-            LauncherSettings.GESTURE_ACTION_OPEN_VAULT to "Haven Vault",
+            LauncherSettings.GESTURE_ACTION_OPEN_VAULT to "HaveS Vault",
             LauncherSettings.GESTURE_ACTION_FREEZE_ALL_WORK to "Freeze isolated apps",
             LauncherSettings.GESTURE_ACTION_TOGGLE_WORK_PROFILE to "Pause / resume work profile",
             LauncherSettings.GESTURE_ACTION_APP_INDEX to "Search apps by index",

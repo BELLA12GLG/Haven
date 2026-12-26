@@ -155,7 +155,7 @@ public class SetupWizardActivity extends AppCompatActivity {
     private String getProvisioningDiagnostics() {
         StringBuilder report = new StringBuilder();
         PackageManager packageManager = getPackageManager();
-        report.append("Haven provisioning diagnostics\n")
+        report.append("HaveS provisioning diagnostics\n")
                 .append("Device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
                 .append(" ( ").append(Build.DEVICE).append(" )\n")
                 .append("Android: ").append(Build.VERSION.RELEASE).append(" / API ")
@@ -267,7 +267,7 @@ public class SetupWizardActivity extends AppCompatActivity {
             }
 
             // Provisioning finished, but we still need to tell the user
-            // to click on the notification to bring up Haven inside the
+            // to click on the notification to bring up HaveS inside the
             // profile. Otherwise, the setup will not be complete
             mStorage.setBoolean(LocalStorageManager.PREF_IS_SETTING_UP, true);
             switchToFragment(new ActionRequiredFragment(), false);
@@ -410,7 +410,7 @@ public class SetupWizardActivity extends AppCompatActivity {
                 ClipboardManager clipboard = requireContext().getSystemService(ClipboardManager.class);
                 if (clipboard != null) {
                     clipboard.setPrimaryClip(ClipData.newPlainText(
-                            "Haven provisioning diagnostics", mActivity.getProvisioningDiagnostics()));
+                            "HaveS provisioning diagnostics", mActivity.getProvisioningDiagnostics()));
                     Toast.makeText(requireContext(), R.string.setup_diagnostics_copied, Toast.LENGTH_SHORT).show();
                 }
             });

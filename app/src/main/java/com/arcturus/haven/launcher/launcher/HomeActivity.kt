@@ -308,7 +308,7 @@ class HomeActivity : ComponentActivity() {
                     if (drawerReorderMode) {
                         val payload = DrawerDragPayload(boundApp.entry.componentKey)
                         view.startDragAndDrop(
-                            ClipData.newPlainText("Haven app", boundApp.entry.componentKey),
+                            ClipData.newPlainText("HaveS app", boundApp.entry.componentKey),
                             View.DragShadowBuilder(view),
                             payload,
                             0,
@@ -1091,7 +1091,7 @@ class HomeActivity : ComponentActivity() {
                 .getBoolean(LauncherSettings.KEY_DOCK_VISIBLE, true)) View.VISIBLE else View.GONE
 
         searchButton = TextView(this).apply {
-            text = android.text.SpannableString("Haven search").apply {
+            text = android.text.SpannableString("HaveS search").apply {
                 setSpan(
                     android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
                     0,
@@ -1103,7 +1103,7 @@ class HomeActivity : ComponentActivity() {
             setTypeface(typeface, android.graphics.Typeface.NORMAL)
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
-            contentDescription = "Haven Search"
+            contentDescription = "HaveS Search"
             isFocusable = true
             // The 68 dp capsule follows Smart's measured Home bounds and shares the same
             // bottom baseline as the reference surface on gesture-navigation displays.
@@ -1190,7 +1190,7 @@ class HomeActivity : ComponentActivity() {
             background = roundedDrawable(0x441B2034, dp(22))
         }
         personalTabButton = drawerTabButton(R.string.home_drawer_tab_personal, "Personal apps tab") { showAllAppsPage() }
-        vaultTabButton = drawerTabButton(R.string.home_drawer_tab_vault, "Haven Vault isolated apps tab") { openWorkAppsPage() }
+        vaultTabButton = drawerTabButton(R.string.home_drawer_tab_vault, "HaveS Vault isolated apps tab") { openWorkAppsPage() }
         drawerModeSwitcher.addView(personalTabButton, LinearLayout.LayoutParams(0, dp(36), 1f))
         drawerModeSwitcher.addView(vaultTabButton, LinearLayout.LayoutParams(0, dp(36), 1f).apply { marginStart = dp(4) })
         drawerLayer.addView(drawerModeSwitcher, LinearLayout.LayoutParams(-1, dp(44)).apply {
@@ -1806,13 +1806,13 @@ class HomeActivity : ComponentActivity() {
         drawerEmpty.text = if (drawerShowingWorkAppsPage) {
             val sessionState = HavenProfileSession.inspectState(this)
             when {
-                sessionState == VaultProfileState.UNPROVISIONED -> "Haven Work Profile is not set up yet. Tap Set up above."
+                sessionState == VaultProfileState.UNPROVISIONED -> "HaveS Work Profile is not set up yet. Tap Set up above."
                 sessionState == VaultProfileState.SETUP_PENDING -> "Tap the system provisioning notification to finish setup."
                 sessionState == VaultProfileState.PROFILE_PAUSED || workProfileAppsState == WorkProfileAppLoadState.PROFILE_PAUSED ->
                     "Work profile is paused. Tap Resume above to wake isolated apps."
-                workProfileAppsState == WorkProfileAppLoadState.LOADING && visibleVaultItems.isEmpty() -> "Loading Haven Vault apps…"
+                workProfileAppsState == WorkProfileAppLoadState.LOADING && visibleVaultItems.isEmpty() -> "Loading HaveS Vault apps…"
                 visibleVaultItems.isEmpty() && query.isNotBlank() -> "No isolated apps match this search."
-                visibleVaultItems.isEmpty() -> "No isolated apps installed yet. Long-press any Personal app to clone it into Haven."
+                visibleVaultItems.isEmpty() -> "No isolated apps installed yet. Long-press any Personal app to clone it into HaveS."
                 else -> ""
             }
         } else when {
@@ -2167,8 +2167,8 @@ class HomeActivity : ComponentActivity() {
         drawerReorderMode = false
         selectedDrawerCategory = DrawerCategories.ALL
         setDrawerIndexState(false, null)
-        drawerSearch.hint = "Search Haven Vault"
-        drawerSearch.contentDescription = "Search Haven Vault"
+        drawerSearch.hint = "Search HaveS Vault"
+        drawerSearch.contentDescription = "Search HaveS Vault"
         drawerSearch.text?.clear()
         workProfileApps = emptyList()
         workProfileAppsState = WorkProfileAppLoadState.LOADING
@@ -4299,7 +4299,7 @@ class HomeActivity : ComponentActivity() {
             activity = this,
             palette = currentPalette(),
             anchor = anchor,
-            heading = "Haven Search",
+            heading = "HaveS Search",
             subtitle = "Search apps, contacts, media, calendar, shortcuts, and web.",
             actions = listOf(
                 WorkspacePopupAction("Remove Search", "remove", destructive = true) { confirmRemoveSearchButton() },
@@ -4340,7 +4340,7 @@ class HomeActivity : ComponentActivity() {
         }
         DummyActivity.registerSameProcessRequest(intent)
         runCatching { startActivity(intent) }
-            .onFailure { toast("Could not launch $packageName in Haven") }
+            .onFailure { toast("Could not launch $packageName in HaveS") }
     }
 
     private fun freezeAllAutoFreezeApps() {
@@ -4350,7 +4350,7 @@ class HomeActivity : ComponentActivity() {
         }
         val state = HavenProfileSession.inspectState(this)
         if (state == VaultProfileState.UNPROVISIONED || state == VaultProfileState.SETUP_PENDING) {
-            toast("Set up Haven Work Profile first")
+            toast("Set up HaveS Work Profile first")
             return
         }
         if (state == VaultProfileState.PROFILE_PAUSED) {
@@ -4499,8 +4499,8 @@ class HomeActivity : ComponentActivity() {
         val state = HavenProfileSession.inspectState(this)
         if (state == VaultProfileState.UNPROVISIONED || state == VaultProfileState.SETUP_PENDING) {
             AlertDialog.Builder(this)
-                .setTitle("Set up Haven Work Profile")
-                .setMessage("Set up Haven's isolated Work Profile before cloning $label.")
+                .setTitle("Set up HaveS Work Profile")
+                .setMessage("Set up HaveS's isolated Work Profile before cloning $label.")
                 .setPositiveButton("Set up") { _, _ -> setupWizardLauncher.launch(null) }
                 .setNegativeButton("Cancel", null)
                 .show()
@@ -4639,7 +4639,7 @@ class HomeActivity : ComponentActivity() {
 
     private fun setVaultAppFrozen(item: VaultAppItem, frozen: Boolean) {
         val wrapper = item.wrapper ?: run {
-            toast("Reconnect Haven Vault to change freeze state")
+            toast("Reconnect HaveS Vault to change freeze state")
             loadWorkProfileApps()
             return
         }
@@ -4777,7 +4777,7 @@ class HomeActivity : ComponentActivity() {
         layout = layout.copy(items = layout.items + WorkspaceItem(currentPage, cell, shortcut))
         saveAndRender()
         closeDrawer()
-        toast("Added ${item.label} (Haven) to Home")
+        toast("Added ${item.label} (HaveS) to Home")
     }
 
     private fun handleLaunchIntent(launchIntent: Intent?) {
@@ -5132,7 +5132,7 @@ class HomeActivity : ComponentActivity() {
                 } else {
                     buildList {
                         add("Add to Home" to { addToWorkspace(app) })
-                        if (isIsolationEnabled()) add("Clone to Haven" to { cloneAppToWorkProfile(app.entry.packageName, app.entry.label) })
+                        if (isIsolationEnabled()) add("Clone to HaveS" to { cloneAppToWorkProfile(app.entry.packageName, app.entry.label) })
                         add("App info" to { showAppInfo(app.entry.packageName) })
                         add((if (isHidden) "Show in drawer" else "Hide from drawer") to { setAppHidden(app, !isHidden) })
                         add("Open" to { launchApp(app) })
@@ -6516,7 +6516,7 @@ class HomeActivity : ComponentActivity() {
             drawerReorderMode -> "Arrange apps"
             drawerIndexMode -> "Search apps by index"
             drawerIndexFilter != null -> drawerIndexFilter
-            drawerShowingWorkAppsPage -> "Haven Vault"
+            drawerShowingWorkAppsPage -> "HaveS Vault"
             selectedDrawerCategory == DrawerCategories.ALL -> "All apps"
             else -> selectedDrawerCategory
         }

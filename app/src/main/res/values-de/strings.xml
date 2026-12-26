@@ -3,18 +3,18 @@
     <string name="first_run_alert_cancel">Beenden</string>
     <string name="first_run_alert_continue">Fortsetzen</string>
     <string name="device_admin_desc">App-Isolations-Dienst</string>
-    <string name="notifications_important">Haven - Achtung</string>
-    <string name="service_title">Haven-Dienst</string>
-    <string name="service_desc">Haven läuft jetzt …</string>
+    <string name="notifications_important">HaveS - Achtung</string>
+    <string name="service_title">HaveS-Dienst</string>
+    <string name="service_desc">HaveS läuft jetzt …</string>
     <string name="service_auto_freeze_title">Auto-Frost ausstehend</string>
-    <string name="service_auto_freeze_desc">Bei der nächsten Bildschirmsperre wird Haven die Apps automatisch einfrosten, die durch \"Auftauen &amp; Starten\" gestartet wurden.</string>
+    <string name="service_auto_freeze_desc">Bei der nächsten Bildschirmsperre wird HaveS die Apps automatisch einfrosten, die durch \"Auftauen &amp; Starten\" gestartet wurden.</string>
     <string name="service_auto_freeze_now">Froste jetzt ein</string>
     <string name="app_installing">Wird installiert…</string>
     <string name="fragment_profile_main">Persönlich</string>
-    <string name="fragment_profile_work">Haven</string>
+    <string name="fragment_profile_work">HaveS</string>
     <string name="list_item_disabled">[Eingefrostet] %s</string>
     <string name="batch_operation">Stapelverabeitung</string>
-    <string name="clone_to_work_profile">Klone zu Haven (Arbeits-Profil)</string>
+    <string name="clone_to_work_profile">Klone zu HaveS (Arbeits-Profil)</string>
     <string name="clone_to_main_profile">Klone zum persönlichen Profil</string>
     <string name="uninstall_app">Deinstallieren</string>
     <string name="freeze_app">Einfrosten</string>
@@ -28,7 +28,7 @@
     <string name="freeze_all">Alle einfrosten</string>
     <string name="create_freeze_all_shortcut">Verknüpfung zum Einfrosten aller Apps erzeugen</string>
     <string name="freeze_all_shortcut">Alle Apps Einfrosten</string>
-    <string name="install_app_to_profile">Ein APK in Haven installieren</string>
+    <string name="install_app_to_profile">Ein APK in HaveS installieren</string>
     <string name="install_app_to_profile_success">Die Installation der App im Arbeits-Profil wurde abgeschlossen.</string>
     <string name="show_all">Zeige alle Apps</string>
     <string name="show_all_warning">Die Nutzung von Apps, die in der Liste ausgeblendet sind, kann zu Abstürzen und allem möglichen unerwartetem Verhalten führen. Dieses Feature kann aber nützlich sein, wenn vom Hersteller fehlerhaft angepasste ROMs nicht alle notwendigen System-Apps für das Arbeits-Profil zur Verfügung stellen. Wenn sie fortfahren, handeln Sie auf eigenes Risiko.</string>
@@ -41,21 +41,21 @@
     <string name="settings_auto_freeze_delay">Auto-Frost Verzögerung</string>
     <string name="settings_dont_freeze_foreground">Apps, die im Vordergrund laufen nicht einfrosten</string>
     <string name="settings_dont_freeze_foreground_desc">Apps, die im Vordergrund mit sichtbarer Aktivität laufen, NICHT bei Bildschirmsperre einfrosten. Dies kann für Apps wie Music-Player nützlich sein. Nachträglich können diese über die Verknüpfung \"Batch Freeze Shortcut\" manuell eingefrostet werden.</string>
-    <string name="provision_finished">Die Einrichtung von Haven ist abgeschlossen. Das Programm wird jetzt neu gestartet. Sollte Haven nicht automatisch starten, rufen Sie das Programm erneut manuell über das Haven-Symbol auf.</string>
+    <string name="provision_finished">Die Einrichtung von HaveS ist abgeschlossen. Das Programm wird jetzt neu gestartet. Sollte HaveS nicht automatisch starten, rufen Sie das Programm erneut manuell über das HaveS-Symbol auf.</string>
     <string name="work_profile_not_found">Das Arbeits-Profil wurde nicht gefunden. Bitte starten Sie die App nochmals, um das Profil erneut bereitzustellen.</string>
-    <string name="work_mode_disabled">Anscheinend haben Sie das Arbeits-Profil vor dem Starten von Haven abgeschaltet. Sofern Sie es jetzt eingeschaltet haben, starten Sie Haven erneut.</string>
+    <string name="work_mode_disabled">Anscheinend haben Sie das Arbeits-Profil vor dem Starten von HaveS abgeschaltet. Sofern Sie es jetzt eingeschaltet haben, starten Sie HaveS erneut.</string>
     <string name="clone_success">Die Anwendung \"%s\" wurde erfolgreich geklont</string>
     <string name="uninstall_success">Die Anwendung \"%s\" wurde erfolgreich deinstalliert</string>
     <string name="freeze_success">Die Anwendung \"%s\" wurde erfolgreich eingefrostet</string>
     <string name="unfreeze_success">Die Anwendung \"%s\" wurde erfolgreich aufgetaut</string>
-    <string name="clone_fail_system_app">Das Klonen von System-Apps in ein Profil, auf das Haven keinen Zugriff hat ist fehlgeschlagen.</string>
-    <string name="uninstall_fail_system_app">Die Deinstallation von System-Apps in einem Profil, auf das Haven keinen Zugriff hat, ist fehlgeschlagen.</string>
+    <string name="clone_fail_system_app">Das Klonen von System-Apps in ein Profil, auf das HaveS keinen Zugriff hat ist fehlgeschlagen.</string>
+    <string name="uninstall_fail_system_app">Die Deinstallation von System-Apps in einem Profil, auf das HaveS keinen Zugriff hat, ist fehlgeschlagen.</string>
     <string name="unsupported_launcher">Das Hinzufügen einer Verknüpfung zu Ihrem Startprogramm ist fehlgeschlagen. Bitte kontaktieren sie den Entwickler, um weitere Informationen zu erhalten.</string>
     <string name="freeze_all_success">Alle Anwendungen aus der \"Auto-Frost\" Liste wurden erfolgreich eingefrostet.</string>
-    <string name="request_usage_stats">Haven benötigt Zugriffsrechte auf <b>Nutzungs-Statistiken</b>. Bitte erteilen Sie die nötigen Zugriffsrechte für <b>BEIDE</b> Haven Apps, die nach Klick auf \"OK\" im folgenden Dialog angezeigt werden. Bei Nichterteilung der Zugriffsrechte kann diese Programmfunktion nicht korrekt ausgeführt werden.</string>
+    <string name="request_usage_stats">HaveS benötigt Zugriffsrechte auf <b>Nutzungs-Statistiken</b>. Bitte erteilen Sie die nötigen Zugriffsrechte für <b>BEIDE</b> HaveS Apps, die nach Klick auf \"OK\" im folgenden Dialog angezeigt werden. Bei Nichterteilung der Zugriffsrechte kann diese Programmfunktion nicht korrekt ausgeführt werden.</string>
     <string name="launch_app_fail">Die Anwendung %s konnte nicht gestartet werden, das sie keine grafische Benutzeroberfläche hat.</string>
-    <string name="request_storage_manager">Haven benötigt Zugriff auf <b>Alle Dateien</b> um Datei-Shuttle anbieten zu können. Bitte erteilen Sie die notwendigen Zugriffsrechte für <b>BEIDE</b> (persönliches Profil / Arbeitsprofil) Haven-Apps, die nach dem Klick auf \"OK\" in der nachfolgenden Meldung angezeigt werden.</string>
-    <string name="request_system_alert">Damit der Datei-Shuttle korrekt funktioniert, muss Haven über anderen Anwendungen eingeblendet werden können. Bitte erteilen Sie die notwendigen Zugriffsrechte für <b>BEIDE</b> (persönliches Profil / Arbeitsprofil) Haven-Apps, die nach dem Klick auf \"OK\" in der nachfolgenden Meldung angezeigt werden. Diese Berechtigung wird genutzt, um die Datei-Shuttle-Dienste im Hintergrund zu starten.</string>
+    <string name="request_storage_manager">HaveS benötigt Zugriff auf <b>Alle Dateien</b> um Datei-Shuttle anbieten zu können. Bitte erteilen Sie die notwendigen Zugriffsrechte für <b>BEIDE</b> (persönliches Profil / Arbeitsprofil) HaveS-Apps, die nach dem Klick auf \"OK\" in der nachfolgenden Meldung angezeigt werden.</string>
+    <string name="request_system_alert">Damit der Datei-Shuttle korrekt funktioniert, muss HaveS über anderen Anwendungen eingeblendet werden können. Bitte erteilen Sie die notwendigen Zugriffsrechte für <b>BEIDE</b> (persönliches Profil / Arbeitsprofil) HaveS-Apps, die nach dem Klick auf \"OK\" in der nachfolgenden Meldung angezeigt werden. Diese Berechtigung wird genutzt, um die Datei-Shuttle-Dienste im Hintergrund zu starten.</string>
     <string name="miui_cannot_clone">Das Klonen von Nicht-System-Apps in das Arbeits-Profil ist derzeit unter MIUI nicht möglich. Bitte klonen sie den App-Store Ihres Systems (z.B. <b>Play Store</b>) in ihr Arbeits-Profil und installieren sie ihre benötigten Anwendungen von dort aus.</string>
     <string name="continue_anyway">Trotzdem fortsetzen</string>
     <string name="documents_ui">Datei-Manager-Oberfläche</string>
@@ -63,24 +63,24 @@
     <string name="settings_block_contacts_searching_desc">Zugriff vom persönlichen Profil zu den Kontakten im Arbeitsprofil blockieren.</string>
     <string name="setup_wizard_ready">Bereit?</string>
     <string name="setup_wizard_please_wait">Bitte warten…</string>
-    <string name="setup_wizard_please_wait_text">Wir versuchen, das Arbeitsprofil zu initialisieren und Haven auf deinem Gerät einzurichten.</string>
+    <string name="setup_wizard_please_wait_text">Wir versuchen, das Arbeitsprofil zu initialisieren und HaveS auf deinem Gerät einzurichten.</string>
     <string name="setup_wizard_failed">Einrichtung fehlgeschlagen</string>
     <string name="setup_wizard_action_required">Handeln erforderlich</string>
     <string name="setup_wizard_action_required_text">Wenn Android dich um den Abschluss der Einrichtung bittet, tippe auf die Benachrichtigung. Du kannst ein vorhandenes Arbeitsprofil auch mit Shizuku prüfen und fertig einrichten.</string>
     <string name="setup_wizard_compatibility_text">Herstelleranpassungen können die Einrichtung beeinträchtigen. Wenn der Systemassistent nicht fertig wird, versuche es mit Shizuku oder kopiere die Details. Behalte vorhandene Arbeitsprofile und ihre Daten.</string>
     <string name="setup_wizard_ready_text">Wähle den Android-Einrichtungsassistenten oder verwende Shizuku, um ein Arbeitsprofil einzurichten oder zu vervollständigen.</string>
     <string name="setup_wizard_failed_text">Die Einrichtung des Arbeitsprofils wurde nicht abgeschlossen. Versuche es mit Shizuku oder kopiere die Details. Beim Entfernen eines Arbeitsprofils werden seine Apps und Daten gelöscht.</string>
-    <string name="setup_wizard_welcome">Willkommen bei Haven</string>
-    <string name="setup_wizard_welcome_text">Haven ist eine Anwendung, mit der du andere Anwendungen in einem isolierten Profil ausführen kannst. Dazu nutzt es die <b>Arbeitsprofil</b>-Funktion von Android.
+    <string name="setup_wizard_welcome">Willkommen bei HaveS</string>
+    <string name="setup_wizard_welcome_text">HaveS ist eine Anwendung, mit der du andere Anwendungen in einem isolierten Profil ausführen kannst. Dazu nutzt es die <b>Arbeitsprofil</b>-Funktion von Android.
 \n
-\nKlicke auf \"Weiter\", und wir werden dich mit weiteren Informationen über Haven versorgen und dich durch den Einrichtungsprozess führen.
+\nKlicke auf \"Weiter\", und wir werden dich mit weiteren Informationen über HaveS versorgen und dich durch den Einrichtungsprozess führen.
 \n
 \nWir empfehlen dir, alle folgenden Seiten sorgfältig durchzulesen.</string>
-    <string name="setup_wizard_permissions_text">Standardmäßig wird Haven nicht nach einzelnen Berechtigungen fragen. Allerdings wird Haven, nachdem du den Einrichtungsprozess beginnst, versuchen ein Arbeitsprofil einzurichten und wird infolgedessen <b>Profilverwalter</b> dieses Profils.
+    <string name="setup_wizard_permissions_text">Standardmäßig wird HaveS nicht nach einzelnen Berechtigungen fragen. Allerdings wird HaveS, nachdem du den Einrichtungsprozess beginnst, versuchen ein Arbeitsprofil einzurichten und wird infolgedessen <b>Profilverwalter</b> dieses Profils.
 \n
-\nDies gibt Haven eine umfangreiche Liste an Berechtigungen innerhalb des Profils, vergleichbar mit denen eines Geräteadministrators, allerdings beschränkt auf das Profil. Profilverwalter zu sein ist für die meisten Funktionen von Haven zwingend nötig.
+\nDies gibt HaveS eine umfangreiche Liste an Berechtigungen innerhalb des Profils, vergleichbar mit denen eines Geräteadministrators, allerdings beschränkt auf das Profil. Profilverwalter zu sein ist für die meisten Funktionen von HaveS zwingend nötig.
 \n
-\nEinige erweiterte Funktionen von Haven benötigen eventuell mehr Berechtigungen <b>außerhalb</b> des Arbeitsprofils. Haven wird beim Aktivieren der entsprechenden Funktionen separat nach diesen Berechtigungen fragen, sofern nötig.</string>
+\nEinige erweiterte Funktionen von HaveS benötigen eventuell mehr Berechtigungen <b>außerhalb</b> des Arbeitsprofils. HaveS wird beim Aktivieren der entsprechenden Funktionen separat nach diesen Berechtigungen fragen, sofern nötig.</string>
     <string name="setup_wizard_compatibility">Kompatibilität</string>
     <string name="setup_wizard_permissions">Ein Wort zu den Berechtigungen</string>
     <string name="allow_cross_profile_interaction">Profilübergreifende Interaktion erlauben</string>
@@ -96,7 +96,7 @@
     <string name="settings_cross_profile_picker_desc">Erlaubt Apps, Dateien vom anderen Profil über AndroidDer Zugriff ist auf die von Ihnen gewählten Dateien beschränkt und ist standardmäßig ausgeschaltet.</string>
     <string name="managed_restrictions_title">Verwaltete Beschränkungen: %1$s</string>
     <string name="managed_restrictions_none">Diese App veröffentlicht keine bearbeitbaren verwalteten Beschränkungen.</string>
-    <string name="managed_restrictions_unsupported">Diese Beschränkung verwendet ein vernetztes Format, das Haven Ich kann noch nicht bearbeiten.</string>
+    <string name="managed_restrictions_unsupported">Diese Beschränkung verwendet ein vernetztes Format, das HaveS Ich kann noch nicht bearbeiten.</string>
     <string name="managed_restrictions_saved">Verwaltete App-Beschränkungen gespeichert.</string>
     <string name="managed_restrictions_save_failed">Diese App-Beschränkungen konnten nicht gespeichert werden.</string>
     <string name="managed_restrictions_load_failed">Die verwalteten Einschränkungen für diese App konnten nicht geladen werden.</string>
@@ -104,21 +104,21 @@
     <string name="managed_restrictions_disabled">- Nicht mehr .</string>
     <string name="app_operation_cancelled">Der App-Auftritt wurde abgesagt oder konnte nicht gestartet werden.</string>
     <string name="format_minutes">%d Min.</string>
-    <string name="isolation_manager_title">Haven Isolation Manager</string>
-    <string name="launcher_settings_title">Haven Einstellungen</string>
+    <string name="isolation_manager_title">HaveS Isolation Manager</string>
+    <string name="launcher_settings_title">HaveS Einstellungen</string>
     <string name="icon_group_widget_description">Eine Gruppe von 4x4 App-Ikonen, die sich um Ihre Tapeten herumordnen.</string>
     <string name="battery_widget_description">Ein reaktionsschnelles Batterieniveau-Widget, das sich nach der Umgrößerung verändert.</string>
-    <string name="vault_widget_description">Schnell auf dem Laufenden. Haven Gewölbezugriff und Ein-Taste-Freien Sie alle für isolierte Apps.</string>
+    <string name="vault_widget_description">Schnell auf dem Laufenden. HaveS Gewölbezugriff und Ein-Taste-Freien Sie alle für isolierte Apps.</string>
     <string name="feed_title">Ihr Futter</string>
     <string name="apps_title">Apps</string>
     <string name="folder_label">Folder</string>
-    <string name="accessibility_action_service_label">Haven Systemmaßnahmen</string>
-    <string name="accessibility_action_service_description">Erlaubt Haven zu öffnen Android Systempaneele, zeigen Sie Aktuelle und sperren Sie den Bildschirm, wenn Sie diese Aktionen auswählen. Haven nicht Bildschirminhalte abrufen oder sich auf Benachrichtigungen über Zugänglichkeitsereignisse einhalten.</string>
+    <string name="accessibility_action_service_label">HaveS Systemmaßnahmen</string>
+    <string name="accessibility_action_service_description">Erlaubt HaveS zu öffnen Android Systempaneele, zeigen Sie Aktuelle und sperren Sie den Bildschirm, wenn Sie diese Aktionen auswählen. HaveS nicht Bildschirminhalte abrufen oder sich auf Benachrichtigungen über Zugänglichkeitsereignisse einhalten.</string>
     <string name="widget_battery_content_description">Batterieniveau</string>
     <string name="widget_battery_placeholder">—%%</string>
     <string name="widget_icon_group_app_icon">App-Abkürzung</string>
     <string name="widget_icon_group_empty_hint">Wählen Sie Apps in Widget-Einstellungen aus</string>
-    <string name="widget_vault_title">Haven Gehege</string>
+    <string name="widget_vault_title">HaveS Gehege</string>
     <string name="widget_vault_checking">Ich überprüfe das Profil…</string>
     <string name="widget_vault_open_button">Gehege</string>
     <string name="widget_vault_freeze_button">Einfrieren</string>
@@ -144,11 +144,11 @@
     <string name="widget_picker_stack_summary">Schalten Sie zwischen Widgets · Horizontale oder vertikale</string>
     <string name="widget_picker_battery_sizes">Reaktive · 2x1, 1x2, 2x2, 3x2</string>
     <string name="widget_picker_vault_summary">Profilstatus · Öffnen Sie den Tresor · Alle Eintauchen</string>
-    <string name="widget_picker_work_profile_label">Haven (Arbeitsprofil)</string>
+    <string name="widget_picker_work_profile_label">HaveS (Arbeitsprofil)</string>
     <string name="home_weather_prompt">Anschluss auf das Wetter</string>
     <string name="home_drawer_title">Alle Apps</string>
     <string name="home_drawer_tab_personal">Persönliche</string>
-    <string name="home_drawer_tab_vault">Haven Gehege</string>
+    <string name="home_drawer_tab_vault">HaveS Gehege</string>
     <string name="vault_state_unprovisioned_title">Arbeitsprofil nicht eingerichtet</string>
     <string name="vault_state_unprovisioned_subtitle">Erstellen Sie ein isoliertes Arbeitsprofil, um Apps zu klonen und zu eingefroren.</string>
     <string name="vault_action_setup">Einrichten</string>
@@ -191,21 +191,21 @@
     <string name="settings_icon_size_cd">Ikonengröße %1$d Dp</string>
     <string name="settings_icon_size_summary">Ändert die Home- und Dock-Ikonen zusammen.</string>
     <string name="settings_double_tap_title">Doppelte Klopfen</string>
-    <string name="welcome_mode_title">Wählen Sie, wie Sie verwenden Haven</string>
+    <string name="welcome_mode_title">Wählen Sie, wie Sie verwenden HaveS</string>
     <string name="welcome_mode_subtitle">Wählen Sie die Module aus, die Sie auf diesem Gerät aktivieren möchten.</string>
     <string name="welcome_mode_recommended">Empfohlen</string>
     <string name="welcome_mode_both_title">Launcher und Isolation</string>
-    <string name="welcome_mode_both_desc">Gebrauch Haven als Ihr Startbildschirm und App-Schublade mit eingebauten Haven - Die App ist isoliert.</string>
+    <string name="welcome_mode_both_desc">Gebrauch HaveS als Ihr Startbildschirm und App-Schublade mit eingebauten HaveS - Die App ist isoliert.</string>
     <string name="welcome_mode_launcher_title">Nur für den Start</string>
     <string name="welcome_mode_launcher_desc">Verwenden Sie den anpassbaren Startbildschirm, Widgets, Gesten und den schnellen App-Schubladen ohne Isolation der Arbeitsprofile.</string>
     <string name="welcome_mode_isolation_title">Nur Isolierung</string>
-    <string name="welcome_mode_isolation_desc">Bewahren Sie Ihren aktuellen Startbildschirm und verwalten Sie isolierte Apps, Einfrieren und File Shuttle im Inneren Haven.</string>
+    <string name="welcome_mode_isolation_desc">Bewahren Sie Ihren aktuellen Startbildschirm und verwalten Sie isolierte Apps, Einfrieren und File Shuttle im Inneren HaveS.</string>
     <string name="welcome_mode_continue">Weiter</string>
     <string name="welcome_mode_apply">Anwendungsmodus</string>
     <string name="settings_experience_mode_title">Erlebnismodus</string>
-    <string name="settings_experience_mode_pref_title">Haven Erfahrungsmodus</string>
+    <string name="settings_experience_mode_pref_title">HaveS Erfahrungsmodus</string>
     <string name="mode_isolation_disabled_hint">Isolierungsfunktionen sind im Launcher-Nur-Modus versteckt.</string>
-    <string name="work_service_unavailable">Wiederverbindung Haven Sie werden in der Lage sein, sich auf ein aktives Arbeitsprofil zu konzentrieren.</string>
+    <string name="work_service_unavailable">Wiederverbindung HaveS Sie werden in der Lage sein, sich auf ein aktives Arbeitsprofil zu konzentrieren.</string>
     <string name="settings_work_debugging">Erlaubt die Debug-ADB und Shizuku)</string>
     <string name="settings_work_debugging_desc">Steuerung des Debug-Zugangs zum Arbeitsprofil. Shizuku Die Einrichtung und die Anwendungberechtigungen werden separat in Shizuku.</string>
     <string name="settings_work_debugging_warning">Genehmigung ADB Kunden und Shizuku Die Anwendung kann einen höheren Zugriff auf Arbeits- und Datenprogramme erhalten.</string>
@@ -214,21 +214,21 @@
     <string name="freeze_all_partial">Manche Arbeits-Apps konnten nicht eingefroren werden.</string>
     <string name="app_operation_failed">Android Die Package-Betriebsvorgänge konnten nicht abgeschlossen werden.</string>
     <string name="setup_shizuku_title">Einstellen Sie ein Arbeitsprofil mit Shizuku</string>
-    <string name="setup_shizuku_explanation">Haven Wenn ein einzelnes vorhandenes Arbeitsprofil keinen Administrator hat, Haven Die Profile, die von einer anderen App verwaltet werden, bleiben alleine. Shizuku über drahtlose oder USB Ablenkung vor der Weitergabe.</string>
+    <string name="setup_shizuku_explanation">HaveS Wenn ein einzelnes vorhandenes Arbeitsprofil keinen Administrator hat, HaveS Die Profile, die von einer anderen App verwaltet werden, bleiben alleine. Shizuku über drahtlose oder USB Ablenkung vor der Weitergabe.</string>
     <string name="setup_shizuku_continue">Weiter mit Shizuku</string>
     <string name="setup_shizuku_working">Überprüfen und das Arbeitsprofil einstellen…</string>
-    <string name="setup_shizuku_verifying">Verbindung zu Haven Innerhalb des Arbeitsprofils…</string>
+    <string name="setup_shizuku_verifying">Verbindung zu HaveS Innerhalb des Arbeitsprofils…</string>
     <string name="setup_shizuku_unsupported">Diese Einstellungsroute erfordert Android 12 oder später und muss ab der primären Android Benutzer.</string>
     <string name="setup_shizuku_not_running">Ich konnte nicht mit ShizukuStarten Sie oder starten Sie es neu, dann versuchen Sie es noch einmal.</string>
     <string name="setup_shizuku_backend">Beginnen Sie Shizuku v13 oder höher mit drahtlosem oder USB Debuggen für diese Einstellung.</string>
-    <string name="setup_shizuku_permission_denied">Erlauben Sie . Haven in Shizuku??die autorisierten Anwendungen vor der Weitergabe.</string>
-    <string name="setup_shizuku_failed">Haven Sie können die Daten des Arbeitsprofils nicht konfigurieren.</string>
-    <string name="setup_shizuku_verify_failed">Haven Sie können sich nicht mit dem Arbeitsprofil verbinden. Schalten Sie das Arbeitsprofil ein oder schließen Sie es auf Anforderung frei, dann versuchen Sie es erneut. Android Wir sind erreicht.</string>
+    <string name="setup_shizuku_permission_denied">Erlauben Sie . HaveS in Shizuku??die autorisierten Anwendungen vor der Weitergabe.</string>
+    <string name="setup_shizuku_failed">HaveS Sie können die Daten des Arbeitsprofils nicht konfigurieren.</string>
+    <string name="setup_shizuku_verify_failed">HaveS Sie können sich nicht mit dem Arbeitsprofil verbinden. Schalten Sie das Arbeitsprofil ein oder schließen Sie es auf Anforderung frei, dann versuchen Sie es erneut. Android Wir sind erreicht.</string>
     <string name="settings_shizuku_setup_summary">Erstellen oder beenden Sie ein Arbeitsprofil, wenn die Android Setup Wizard ist unvollständig.</string>
     <string name="setup_shizuku_stage_users">Die Android Benutzerliste.</string>
     <string name="setup_shizuku_stage_admin">Der Profiladministrator konnte nicht überprüft oder zugewiesen werden.</string>
     <string name="setup_shizuku_stage_create">Das Arbeitsprofil konnte nicht erstellt oder gestartet werden.</string>
-    <string name="setup_shizuku_stage_finish">Ich konnte nicht verbinden. Haven - Das ist ein sehr wichtiger Punkt.</string>
+    <string name="setup_shizuku_stage_finish">Ich konnte nicht verbinden. HaveS - Das ist ein sehr wichtiger Punkt.</string>
     <string name="work_policy_title">Richtlinien für das Arbeitsprofil</string>
     <string name="work_policy_screen_capture">Screenshots und Bildschirmaufnahmen sperren</string>
     <string name="work_policy_camera">Kamera sperren</string>

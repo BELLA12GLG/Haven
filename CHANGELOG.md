@@ -1,3 +1,12 @@
+1.0.9
+===
+
+- Renamed the app to HaveS and kept the existing Android package and release signing identity.
+- Diagnose Shizuku startup, authorization, work-profile availability, and Android command failures separately.
+- Give service binding and capability checks independent timeouts, and check UID-state support with a read-only command.
+- Show when background rules are empty or only lock-screen cleanup can run.
+- Verify the app label, package, signer, and increasing version code before publishing.
+
 1.0.8
 ===
 

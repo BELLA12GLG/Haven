@@ -37,7 +37,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
         }
         try {
             check(command("am", "get-current-user").trim() == "0") {
-                "Open Haven in the primary Android user before provisioning"
+                "Open HaveS in the primary Android user before provisioning"
             }
             stage = "inspect-users"
             val users = readUsers()
@@ -54,7 +54,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
             if (existing == null) {
                 check(0 !in existingOwners) { "The primary user already has an administrator" }
                 stage = "create-profile"
-                val output = command("pm", "create-user", "--profileOf", "0", "--managed", "Haven")
+                val output = command("pm", "create-user", "--profileOf", "0", "--managed", "HaveS")
                 profile = checkNotNull(Regex("""(?m)^Success: created user id (\d+)\s*$""")
                     .find(output)?.groupValues?.get(1)?.toIntOrNull()) {
                     "Android did not report the newly created profile ID"
@@ -120,7 +120,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
             // On recent Android versions assigning the owner can disable shell access in the
             // work profile. The system owner-changed broadcast also finishes a prepared profile.
             val finalization = runCatching { broadcast(user, ShizukuProfileReceiver.FINISH) }
-            // The parent still requires an authenticated probe from Haven running as profile owner.
+            // The parent still requires an authenticated probe from HaveS running as profile owner.
             val detail = finalization.fold({ it.trim() }, { it.message.orEmpty() })
             return result(true, listOf(ownerDetail, detail).filter(String::isNotBlank).joinToString("\n"))
         } catch (e: IOException) {
@@ -252,7 +252,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
                     }
                     if (closed) safe(Unit) { observer.onClosed() }
                 }
-            }, "Haven work UID observer").apply { isDaemon = true; start() }
+            }, "HaveS work UID observer").apply { isDaemon = true; start() }
             true
         }
     }
@@ -354,7 +354,7 @@ class WorkProfileProvisioner(private val context: Context) : IWorkProfileProvisi
     private fun checkCaller() {
         if (Binder.getCallingUid() != appUid || Process.myUid() != 2000 ||
             UserHandle.getUserHandleForUid(appUid) != UserHandle.getUserHandleForUid(0)) {
-            throw SecurityException("Shizuku provisioning requires Haven in the primary user and Shizuku started by ADB")
+            throw SecurityException("Shizuku provisioning requires HaveS in the primary user and Shizuku started by ADB")
         }
     }
 

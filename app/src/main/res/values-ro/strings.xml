@@ -7,22 +7,22 @@
     <string name="settings_dont_freeze_foreground">Sariti Aplicatiile din Prim-Plan</string>
     <string name="clone_success">Aplicatia \"%s\" a fost clonata cu succes</string>
     <string name="settings_dont_freeze_foreground_desc">NU ingheta aplicatiile din Prim-Plan (cu activitate vizibila) cand blocati ecranul. Acest lucru poate fi util pentru aplicatii precum playere de muzica, dar va trebui să le înghetati manual prin „Comandă rapidă de Inghetare Grup(lot)” dupa aceea.</string>
-    <string name="provision_finished">Configurarea Haven s-a incheiat. Acum reporniti Haven. Daca Haven nu a pornit automat, il puteți porni din nou manual.</string>
+    <string name="provision_finished">Configurarea HaveS s-a incheiat. Acum reporniti HaveS. Daca HaveS nu a pornit automat, il puteți porni din nou manual.</string>
     <string name="show_all_warning">Manipularea aplicațiilor ascunse din listă ar putea provoca blocări și tot felul de comportamente neașteptate. De asemenea această caracteristică poate fi utilă atunci când ROM-urile defecte personalizate de furnizor nu activează în mod implicit toate aplicațiile de sistem necesare în profilul de lucru. Dacă continuați, sunteți pe cont propriu.</string>
-    <string name="settings_cross_profile_file_chooser_desc">Când este activat, veți putea răsfoi / vizualiza / alege / copia fișiere în Haven din profilul principal și invers, DOAR prin interfața de utilizare a documentelor (denumită Fișiere sau documente pe launcher-ul dvs.) sau aplicații cu suport pentru interfața de utilizare a documentelor (acestea câștigă numai acces temporar la fișierele pe care le alegeți în interfața de utilizare Documente), în timp ce aparține încă izolării sistemului de fișiere.</string>
-    <string name="request_usage_stats">Haven are nevoie de permisiunea <b> Statistici de utilizare </b> pentru a face acest lucru. Activați permisiunea pentru <b> AMBELE </b> aplicații Haven afișate în casetă de dialog după ce apăsați „Ok”. În caz contrar, această caracteristică nu va funcționa corect.</string>
-    <string name="request_system_alert">Haven trebuie să <b> Afiseze peste alte aplicații </b> pentru ca File Shuttle să funcționeze corect. Vă rugăm să activați permisiunea pentru <b> AMBELE </b> (Principal / Lucru) aplicații Haven afișate în caseta de dialog după ce apăsați „Ok”. Această permisiune este utilizată pentru a porni serviciile File Shuttle în fundal.</string>
+    <string name="settings_cross_profile_file_chooser_desc">Când este activat, veți putea răsfoi / vizualiza / alege / copia fișiere în HaveS din profilul principal și invers, DOAR prin interfața de utilizare a documentelor (denumită Fișiere sau documente pe launcher-ul dvs.) sau aplicații cu suport pentru interfața de utilizare a documentelor (acestea câștigă numai acces temporar la fișierele pe care le alegeți în interfața de utilizare Documente), în timp ce aparține încă izolării sistemului de fișiere.</string>
+    <string name="request_usage_stats">HaveS are nevoie de permisiunea <b> Statistici de utilizare </b> pentru a face acest lucru. Activați permisiunea pentru <b> AMBELE </b> aplicații HaveS afișate în casetă de dialog după ce apăsați „Ok”. În caz contrar, această caracteristică nu va funcționa corect.</string>
+    <string name="request_system_alert">HaveS trebuie să <b> Afiseze peste alte aplicații </b> pentru ca File Shuttle să funcționeze corect. Vă rugăm să activați permisiunea pentru <b> AMBELE </b> (Principal / Lucru) aplicații HaveS afișate în caseta de dialog după ce apăsați „Ok”. Această permisiune este utilizată pentru a porni serviciile File Shuttle în fundal.</string>
     <string name="create_freeze_all_shortcut">Creați o comandă rapidă de Inghetare Grup(lot)</string>
     <string name="notifications_important">Important</string>
-    <string name="service_title">Serviciul Haven</string>
-    <string name="service_desc">Haven ruleaza acum …</string>
+    <string name="service_title">Serviciul HaveS</string>
+    <string name="service_desc">HaveS ruleaza acum …</string>
     <string name="service_auto_freeze_title">Auto-inghetare în așteptare</string>
-    <string name="service_auto_freeze_desc">Haven va îngheța automat aplicațiile lansate din „Deblocați și lansați” la următorul eveniment de blocare a ecranului.</string>
+    <string name="service_auto_freeze_desc">HaveS va îngheța automat aplicațiile lansate din „Deblocați și lansați” la următorul eveniment de blocare a ecranului.</string>
     <string name="service_auto_freeze_now">Îngheață acum</string>
     <string name="app_installing">Se instalează …</string>
     <string name="fragment_profile_main">Principal</string>
     <string name="list_item_disabled">[S-a Inghetat] %s</string>
-    <string name="clone_to_work_profile">Clonați la Haven (profilul de lucru)</string>
+    <string name="clone_to_work_profile">Clonați la HaveS (profilul de lucru)</string>
     <string name="uninstall_app">Dezinstalați</string>
     <string name="freeze_app">Îngheaţa</string>
     <string name="unfreeze_app">Dezghețați</string>
@@ -30,11 +30,11 @@
     <string name="unfreeze_and_launch">Dezgheața și Porniti</string>
     <string name="search">Cauta</string>
     <string name="freeze_all_shortcut">Îngheaţa</string>
-    <string name="install_app_to_profile">Instalați APK în Haven</string>
+    <string name="install_app_to_profile">Instalați APK în HaveS</string>
     <string name="settings">Setări</string>
     <string name="settings_interaction">Interacţiune</string>
     <string name="settings_cross_profile_file_chooser">Tranzit de fișiere</string>
-    <string name="fragment_profile_work">Haven</string>
+    <string name="fragment_profile_work">HaveS</string>
     <string name="clone_to_main_profile">Clonați la Profilul Principal</string>
     <string name="auto_freeze">Înghețare Automată</string>
     <string name="allow_cross_profile_widgets">Permiteți widgeturile în Profilul Principal</string>
@@ -42,14 +42,14 @@
     <string name="install_app_to_profile_success">Instalarea aplicației a fost finalizată în Profilul de Lucru.</string>
     <string name="show_all">Afișați toate Aplicațiile</string>
     <string name="documents_ui">Deschideți Interfața de Utilizare a Documentelor</string>
-    <string name="work_mode_disabled">Se pare că ați dezactivat Profilul de Lucru în timp ce porniți Haven. Dacă l-ați activat acum, porniți din nou Haven.</string>
-    <string name="request_storage_manager">Haven are nevoie de acces la <b> Toate fișierele </b> pentru File Shuttle. Vă rugăm să activați permisiunea pentru <b> AMBELE </b> (Principal/ Lucru) aplicații Haven afișate în caseta de dialog după ce apăsați „Ok”.</string>
+    <string name="work_mode_disabled">Se pare că ați dezactivat Profilul de Lucru în timp ce porniți HaveS. Dacă l-ați activat acum, porniți din nou HaveS.</string>
+    <string name="request_storage_manager">HaveS are nevoie de acces la <b> Toate fișierele </b> pentru File Shuttle. Vă rugăm să activați permisiunea pentru <b> AMBELE </b> (Principal/ Lucru) aplicații HaveS afișate în caseta de dialog după ce apăsați „Ok”.</string>
     <string name="settings_block_contacts_searching">Blocați Căutarea Contactelor</string>
     <string name="uninstall_success">Aplicația \"%s\" a fost dezinstalată cu succes</string>
     <string name="freeze_success">Aplicația \"%s\" s-a inghetat cu succes</string>
     <string name="unfreeze_success">Aplicația \"%s\" s-a dezghetat cu succes</string>
-    <string name="clone_fail_system_app">Nu pot clona aplicațiile de sistem la un profil pe care Haven nu îl controlează.</string>
-    <string name="uninstall_fail_system_app">Nu se pot dezinstala aplicațiile de sistem într-un profil pe care Haven nu îl controlează.</string>
+    <string name="clone_fail_system_app">Nu pot clona aplicațiile de sistem la un profil pe care HaveS nu îl controlează.</string>
+    <string name="uninstall_fail_system_app">Nu se pot dezinstala aplicațiile de sistem într-un profil pe care HaveS nu îl controlează.</string>
     <string name="unsupported_launcher">Nu se pot adăuga comenzi rapide la launcher-ul dvs. Vă rugăm să contactați dezvoltatorul pentru mai multe informații.</string>
     <string name="freeze_all_success">Toate aplicațiile din lista „Inghetare Automata” au fost înghețate cu succes.</string>
     <string name="launch_app_fail">Nu se poate porni %s deoarece nu are GUI.</string>
@@ -61,17 +61,17 @@
     <string name="continue_anyway">Continua oricum</string>
     <string name="batch_operation">Operatiune in grup(lot)</string>
     <string name="create_unfreeze_shortcut">Creați Dezgheata și/sau Pornire comandă rapidă</string>
-    <string name="setup_wizard_permissions_text">În mod implicit, Haven nu va cere nicio permisiune individuală. Cu toate acestea, odată ce continuați cu procesul de configurare, Haven va încerca să configureze un profil de lucru și, prin urmare, va deveni <b>managerul de profil</b> al profilului respectiv.
+    <string name="setup_wizard_permissions_text">În mod implicit, HaveS nu va cere nicio permisiune individuală. Cu toate acestea, odată ce continuați cu procesul de configurare, HaveS va încerca să configureze un profil de lucru și, prin urmare, va deveni <b>managerul de profil</b> al profilului respectiv.
 \n
-\nAcest lucru va oferi Haven o listă extinsă de permisiuni în interiorul profilului, comparabilă cu cea a unui administrator de dispozitiv, deși limitată la profil. A fi manager de profil este necesar pentru majoritatea funcționalității Haven.
+\nAcest lucru va oferi HaveS o listă extinsă de permisiuni în interiorul profilului, comparabilă cu cea a unui administrator de dispozitiv, deși limitată la profil. A fi manager de profil este necesar pentru majoritatea funcționalității HaveS.
 \n
-\nUnele funcții avansate ale Haven pot necesita mai multe permisiuni <b>în afara</b> Profilului de serviciu. Când este necesar, Haven va cere aceste permisiuni separat atunci când activați funcțiile corespunzătoare.</string>
-    <string name="setup_wizard_welcome">Bun venit la Haven</string>
+\nUnele funcții avansate ale HaveS pot necesita mai multe permisiuni <b>în afara</b> Profilului de serviciu. Când este necesar, HaveS va cere aceste permisiuni separat atunci când activați funcțiile corespunzătoare.</string>
+    <string name="setup_wizard_welcome">Bun venit la HaveS</string>
     <string name="setup_wizard_permissions">Un cuvânt despre permisiuni</string>
     <string name="setup_wizard_compatibility">Compatibilitate</string>
-    <string name="setup_wizard_welcome_text">Haven este o aplicație care vă ajută să rulați alte aplicații într-un profil izolat. Face acest lucru utilizând funcția <b>Profil de serviciu</b> din Android.
+    <string name="setup_wizard_welcome_text">HaveS este o aplicație care vă ajută să rulați alte aplicații într-un profil izolat. Face acest lucru utilizând funcția <b>Profil de serviciu</b> din Android.
 \n
-\nFaceți clic pe „Următorul” și vă vom oferi mai multe informații despre Haven și vă vom ghida prin procesul de configurare.
+\nFaceți clic pe „Următorul” și vă vom oferi mai multe informații despre HaveS și vă vom ghida prin procesul de configurare.
 \n
 \nVă sugerăm să citiți cu atenție toate paginile următoare.</string>
     <string name="setup_wizard_ready">Pregatit?</string>
@@ -81,7 +81,7 @@
     <string name="setup_wizard_action_required_text">Dacă Android Vă cere să terminați setarea profilului de lucru, apăsați pe notificare. Shizuku pentru a verifica și finaliza un profil existent.</string>
     <string name="setup_wizard_ready_text">Alegeţi Android sistem wizard sau utilizare Shizuku să creeze sau să finalizeze un profil de lucru.</string>
     <string name="setup_wizard_please_wait">Vă rugăm așteptați…</string>
-    <string name="setup_wizard_please_wait_text">Încercăm să inițializam Profilul de lucru și să setăm Haven pe dispozitivul dvs.</string>
+    <string name="setup_wizard_please_wait_text">Încercăm să inițializam Profilul de lucru și să setăm HaveS pe dispozitivul dvs.</string>
     <string name="setup_wizard_failed_text">Android Instalarea nu s- a terminat. Shizuku pentru a verifica un profil de lucru existent sau pentru a copia detaliile pentru a vedea unde a încetat setarea.</string>
     <string name="setup_wizard_back">Înapoi</string>
     <string name="setup_wizard_next">Următorul</string>
@@ -94,7 +94,7 @@
     <string name="settings_cross_profile_picker_desc">Permite aplicațiilor să solicite fișiere din celălalt profil prin AndroidAccesul este limitat la fişierele alese şi este dezactivat prin default.</string>
     <string name="managed_restrictions_title">Restricții gestionate: %1$s</string>
     <string name="managed_restrictions_none">Această aplicație nu publică restricții gestionate editabile.</string>
-    <string name="managed_restrictions_unsupported">Această restricţie foloseşte un format închis care Haven Nu pot edita încă.</string>
+    <string name="managed_restrictions_unsupported">Această restricţie foloseşte un format închis care HaveS Nu pot edita încă.</string>
     <string name="managed_restrictions_saved">Restricții de aplicație gestionate salvat.</string>
     <string name="managed_restrictions_save_failed">Nu am putut salva aceste restricţii de aplicaţie.</string>
     <string name="managed_restrictions_load_failed">Nu am putut încărca restricții gestionate pentru această aplicație.</string>
@@ -104,21 +104,21 @@
     <string name="settings_payment_stub_desc">Activaţi o falsă NFC Serviciul de plată în profilul principal, astfel încât opțiunea \" plăți fără contact\" în Settings - NFC În acest mod, utilizatorul poate alege o aplicaţie de plată în profilul de lucru. Android bug care face imposibilă selectarea unei aplicații de plată în interiorul profilului de lucru dacă nu există nici una în profilul principal.</string>
     <string name="app_operation_cancelled">Operaţiunea aplicaţiei a fost anulată sau nu a putut fi iniţiată.</string>
     <string name="format_minutes">%d min.</string>
-    <string name="isolation_manager_title">Haven Manager de izolare</string>
-    <string name="launcher_settings_title">Haven setări</string>
+    <string name="isolation_manager_title">HaveS Manager de izolare</string>
+    <string name="launcher_settings_title">HaveS setări</string>
     <string name="icon_group_widget_description">Un grup de icoane de aplicații 4×4 aranjate în jurul tapetului.</string>
     <string name="battery_widget_description">Un widget de nivel de baterie care schimbă forma pe măsură ce este redimensionat.</string>
-    <string name="vault_widget_description">Statutul rapid, Haven Accesul la seif şi îngheţarea tuturor aplicaţiilor cu o singură apăsare.</string>
+    <string name="vault_widget_description">Statutul rapid, HaveS Accesul la seif şi îngheţarea tuturor aplicaţiilor cu o singură apăsare.</string>
     <string name="feed_title">Făcând-o</string>
     <string name="apps_title">Aplicații</string>
     <string name="folder_label">Ordinea</string>
-    <string name="accessibility_action_service_label">Haven acțiuni de sistem</string>
-    <string name="accessibility_action_service_description">Permite Haven să deschidă Android Panouri de sistem, arată Recents, și blochează ecranul atunci când alegeți aceste acțiuni. Haven nu recuperează conținutul ecranului sau nu acționează la notificările privind evenimentele de accesibilitate.</string>
+    <string name="accessibility_action_service_label">HaveS acțiuni de sistem</string>
+    <string name="accessibility_action_service_description">Permite HaveS să deschidă Android Panouri de sistem, arată Recents, și blochează ecranul atunci când alegeți aceste acțiuni. HaveS nu recuperează conținutul ecranului sau nu acționează la notificările privind evenimentele de accesibilitate.</string>
     <string name="widget_battery_content_description">Nivelul bateriei</string>
     <string name="widget_battery_placeholder">—%%</string>
     <string name="widget_icon_group_app_icon">Cărtășeala aplicației</string>
     <string name="widget_icon_group_empty_hint">Alegeți aplicațiile în setările widget-urilor</string>
-    <string name="widget_vault_title">Haven Seif</string>
+    <string name="widget_vault_title">HaveS Seif</string>
     <string name="widget_vault_checking">Verific profilul…</string>
     <string name="widget_vault_open_button">Seif</string>
     <string name="widget_vault_freeze_button">Frigorarea</string>
@@ -145,11 +145,11 @@
     <string name="widget_picker_stack_summary">Schimbarea între widget-uri · Horizontal sau vertical</string>
     <string name="widget_picker_battery_sizes">Reactiv · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">Statutul profilului · Deschide seiful · îngheţă totul</string>
-    <string name="widget_picker_work_profile_label">Haven (Profilul de lucru)</string>
+    <string name="widget_picker_work_profile_label">HaveS (Profilul de lucru)</string>
     <string name="home_weather_prompt">Fă-ţi cunoştinţă de vreme</string>
     <string name="home_drawer_title">Toate aplicațiile</string>
     <string name="home_drawer_tab_personal">Personal</string>
-    <string name="home_drawer_tab_vault">Haven Seif</string>
+    <string name="home_drawer_tab_vault">HaveS Seif</string>
     <string name="vault_state_unprovisioned_title">Profilul de lucru nu este stabilit</string>
     <string name="vault_state_unprovisioned_subtitle">Creează un profil de lucru izolat pentru a clona și congela aplicațiile.</string>
     <string name="vault_action_setup">Înfiinţată</string>
@@ -192,21 +192,21 @@
     <string name="settings_icon_size_cd">Dimensiunea icoanei %1$d de la</string>
     <string name="settings_icon_size_summary">Schimbă Home și icoanele de doc împreună.</string>
     <string name="settings_double_tap_title">Duală apăsare</string>
-    <string name="welcome_mode_title">Alegeţi modul în care utilizaţi Haven</string>
+    <string name="welcome_mode_title">Alegeţi modul în care utilizaţi HaveS</string>
     <string name="welcome_mode_subtitle">Alege modulurile pe care vrei să le activezi pe acest dispozitiv.</string>
     <string name="welcome_mode_recommended">Recomandate</string>
     <string name="welcome_mode_both_title">Lanţator şi izolare</string>
-    <string name="welcome_mode_both_desc">Utilizarea Haven ca ecranul de la domiciliu și sertarul de aplicații cu încorporate Haven Izolarea aplicaţiei de la seif.</string>
+    <string name="welcome_mode_both_desc">Utilizarea HaveS ca ecranul de la domiciliu și sertarul de aplicații cu încorporate HaveS Izolarea aplicaţiei de la seif.</string>
     <string name="welcome_mode_launcher_title">Doar lansator</string>
     <string name="welcome_mode_launcher_desc">Utilizați ecranul de pornire personalizabil, widget-urile, gesturile și sertarul de aplicații rapid fără UI de izolare a profilului de lucru.</string>
     <string name="welcome_mode_isolation_title">Numai izolarea</string>
-    <string name="welcome_mode_isolation_desc">Păstrați ecranul de pornire actual și gestionați aplicații izolate, congelare, și Fișiere Shuttle în interior Haven.</string>
+    <string name="welcome_mode_isolation_desc">Păstrați ecranul de pornire actual și gestionați aplicații izolate, congelare, și Fișiere Shuttle în interior HaveS.</string>
     <string name="welcome_mode_continue">Continuă</string>
     <string name="welcome_mode_apply">Aplicarea modului</string>
     <string name="settings_experience_mode_title">Modul experienței</string>
-    <string name="settings_experience_mode_pref_title">Haven mod de experiență</string>
+    <string name="settings_experience_mode_pref_title">HaveS mod de experiență</string>
     <string name="mode_isolation_disabled_hint">Caracteristicile de izolare sunt ascunse în modul doar pentru lansator.</string>
-    <string name="work_service_unavailable">Reconectarea Haven să continue să lucreze activ.</string>
+    <string name="work_service_unavailable">Reconectarea HaveS să continue să lucreze activ.</string>
     <string name="settings_work_debugging">Permite depurarea de profil de lucru (ADB și Shizuku)</string>
     <string name="settings_work_debugging_desc">Controlează accesul de debugging la profilul de lucru. Shizuku Permisiunile de setare și aplicații sunt gestionate separat în Shizuku.</string>
     <string name="settings_work_debugging_warning">Autoritate ADB clienţilor şi Shizuku aplicațiile pot obține acces crescut la aplicațiile de lucru și la datele.</string>
@@ -215,21 +215,21 @@
     <string name="freeze_all_partial">Unele aplicaţii de lucru nu puteau fi îngheţate.</string>
     <string name="app_operation_failed">Android nu a putut finaliza operaţiunea de ambalare.</string>
     <string name="setup_shizuku_title">Configuraţi profilul de lucru cu Shizuku</string>
-    <string name="setup_shizuku_explanation">Haven Dacă un singur profil de lucru existent nu are administrator, Haven Profilele gestionate de o altă aplicaţie sunt lăsate în pace. Shizuku prin intermediul sistemului wireless sau USB debugging înainte de a continua.</string>
+    <string name="setup_shizuku_explanation">HaveS Dacă un singur profil de lucru existent nu are administrator, HaveS Profilele gestionate de o altă aplicaţie sunt lăsate în pace. Shizuku prin intermediul sistemului wireless sau USB debugging înainte de a continua.</string>
     <string name="setup_shizuku_continue">Continuă cu Shizuku</string>
     <string name="setup_shizuku_working">Verificarea şi stabilirea profilului de lucru…</string>
-    <string name="setup_shizuku_verifying">Conectarea la Haven În interiorul profilului de lucru…</string>
+    <string name="setup_shizuku_verifying">Conectarea la HaveS În interiorul profilului de lucru…</string>
     <string name="setup_shizuku_unsupported">Acest traseu de setare necesită Android 12 sau mai târziu și trebuie să se desfășoare de la primă Android utilizator.</string>
     <string name="setup_shizuku_not_running">Nu a putut să se conecteze la ShizukuÎncepe sau reîncepe, apoi încearcă din nou.</string>
     <string name="setup_shizuku_backend">Începeţi Shizuku V13 sau mai târziu, utilizând sisteme wireless sau USB debugging pentru această setare.</string>
-    <string name="setup_shizuku_permission_denied">Permiteţi-mi. Haven în ShizukuAplicaţiile autorizate înainte de a continua.</string>
-    <string name="setup_shizuku_failed">Haven nu a putut termina configurarea profilului de lucru.</string>
-    <string name="setup_shizuku_verify_failed">Haven Nu a putut să se conecteze la profilul de lucru. Acţionaţi profilul de lucru sau desblocaţi-l dacă este solicitat, apoi încercaţi din nou. Detaliile de setare identifică etapa Android - Am ajuns.</string>
+    <string name="setup_shizuku_permission_denied">Permiteţi-mi. HaveS în ShizukuAplicaţiile autorizate înainte de a continua.</string>
+    <string name="setup_shizuku_failed">HaveS nu a putut termina configurarea profilului de lucru.</string>
+    <string name="setup_shizuku_verify_failed">HaveS Nu a putut să se conecteze la profilul de lucru. Acţionaţi profilul de lucru sau desblocaţi-l dacă este solicitat, apoi încercaţi din nou. Detaliile de setare identifică etapa Android - Am ajuns.</string>
     <string name="settings_shizuku_setup_summary">Crearea sau finalizarea unui profil de lucru atunci când Android - Învăţătorul de setare este incomplet.</string>
     <string name="setup_shizuku_stage_users">Nu a putut verifica Android lista utilizatorilor.</string>
     <string name="setup_shizuku_stage_admin">Nu a putut verifica sau atribui administratorul profilului.</string>
     <string name="setup_shizuku_stage_create">Nu a putut crea sau începe profilul de lucru.</string>
-    <string name="setup_shizuku_stage_finish">Nu am putut conecta. Haven la profilul de muncă.</string>
+    <string name="setup_shizuku_stage_finish">Nu am putut conecta. HaveS la profilul de muncă.</string>
     <string name="work_policy_title">Politici pentru profilul de serviciu</string>
     <string name="work_policy_screen_capture">Blochează capturile și înregistrarea ecranului</string>
     <string name="work_policy_camera">Blochează camera</string>

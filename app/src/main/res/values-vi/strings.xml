@@ -2,7 +2,7 @@
 <resources>
     <string name="setup_wizard_failed_text">Android cài đặt không hoàn thành. Shizuku để kiểm tra một hồ sơ làm việc hiện có hoặc sao chép các chi tiết để xem cài đặt đã dừng ở đâu.</string>
     <string name="setup_wizard_action_required_text">Nếu Android yêu cầu bạn hoàn thành thiết lập hồ sơ làm việc, nhấn thông báo. Shizuku để kiểm tra và hoàn thành một hồ sơ hiện có.</string>
-    <string name="service_auto_freeze_desc">Haven sẽ tự động đóng băng các ứng dụng được chạy từ \"Huỷ đóng băng &amp; Chạy\" vào sự kiện khoá màn hình tiếp theo.</string>
+    <string name="service_auto_freeze_desc">HaveS sẽ tự động đóng băng các ứng dụng được chạy từ \"Huỷ đóng băng &amp; Chạy\" vào sự kiện khoá màn hình tiếp theo.</string>
     <string name="unfreeze_app">Huỷ đóng băng</string>
     <string name="allow_cross_profile_widgets">Cho phép tiện ích trong Hồ sơ chính</string>
     <string name="install_app_to_profile_success">Đã hoàn thành cài đặt ứng dụng trong hồ sơ công việc.</string>
@@ -15,17 +15,17 @@
     <string name="setup_wizard_please_wait">Vui lòng đợi…</string>
     <string name="setup_wizard_failed">Thiết lập thất bại</string>
     <string name="setup_wizard_action_required">Yêu cầu hành động</string>
-    <string name="notifications_important">Haven - Quan trọng</string>
-    <string name="service_title">Dịch vụ Haven</string>
-    <string name="service_desc">Haven hiện đang chạy…</string>
+    <string name="notifications_important">HaveS - Quan trọng</string>
+    <string name="service_title">Dịch vụ HaveS</string>
+    <string name="service_desc">HaveS hiện đang chạy…</string>
     <string name="service_auto_freeze_title">Đang chờ tự động đóng băng</string>
     <string name="service_auto_freeze_now">Đóng băng ngay</string>
     <string name="app_installing">Đang cài đặt…</string>
     <string name="fragment_profile_main">Chính</string>
-    <string name="fragment_profile_work">Haven</string>
+    <string name="fragment_profile_work">HaveS</string>
     <string name="list_item_disabled">[Đã đóng băng] %s</string>
     <string name="batch_operation">Hoạt động hàng loạt</string>
-    <string name="clone_to_work_profile">Nhân bản vào Haven (Hồ sơ công việc)</string>
+    <string name="clone_to_work_profile">Nhân bản vào HaveS (Hồ sơ công việc)</string>
     <string name="clone_to_main_profile">Nhân bản vào Hồ sơ chính</string>
     <string name="uninstall_app">Gỡ cài đặt</string>
     <string name="freeze_app">Đóng băng</string>
@@ -37,39 +37,39 @@
     <string name="freeze_all">Đóng băng hàng loạt</string>
     <string name="create_freeze_all_shortcut">Tạo lối tắt Đóng băng hàng loạt</string>
     <string name="freeze_all_shortcut">Đóng băng</string>
-    <string name="install_app_to_profile">Cài đặt APK vào Haven</string>
+    <string name="install_app_to_profile">Cài đặt APK vào HaveS</string>
     <string name="show_all">Hiện tất cả ứng dụng</string>
     <string name="documents_ui">Mở giao diện Tài liệu</string>
     <string name="settings">Cài đặt</string>
     <string name="settings_interaction">Tương tác</string>
     <string name="first_run_alert_cancel">Tạm biệt</string>
-    <string name="setup_wizard_welcome">Chào mừng đến Haven</string>
-    <string name="setup_wizard_welcome_text">Haven là một ứng dụng giúp bạn chạy các ứng dụng khác trong một hồ sơ được cô lập. Nó làm vậy bằng cách sử dụng tính năng <b>Hồ sơ công việc</b> của Android.
+    <string name="setup_wizard_welcome">Chào mừng đến HaveS</string>
+    <string name="setup_wizard_welcome_text">HaveS là một ứng dụng giúp bạn chạy các ứng dụng khác trong một hồ sơ được cô lập. Nó làm vậy bằng cách sử dụng tính năng <b>Hồ sơ công việc</b> của Android.
 \n
-\nNhấn \"Tiếp\", và chúng tôi sẽ cung cấp cho bạn thêm thông tin về Haven, và hướng dẫn bạn qua quá trình thiết lập.
+\nNhấn \"Tiếp\", và chúng tôi sẽ cung cấp cho bạn thêm thông tin về HaveS, và hướng dẫn bạn qua quá trình thiết lập.
 \n
 \nChúng tôi khuyên bạn đọc tất cả những trang sau đây một cách cẩn thận.</string>
-    <string name="setup_wizard_permissions_text">Theo mặc định, Haven sẽ không hỏi bất kỳ quyền riêng biệt nào. Tuy nhiên, khi bạn tiếp tục quá trình thiết lập, Haven sẽ cố thiết lập một Hồ sơ công việc và do đó trở thành <b>người quản lý hồ sơ</b> của hồ sơ đó.
+    <string name="setup_wizard_permissions_text">Theo mặc định, HaveS sẽ không hỏi bất kỳ quyền riêng biệt nào. Tuy nhiên, khi bạn tiếp tục quá trình thiết lập, HaveS sẽ cố thiết lập một Hồ sơ công việc và do đó trở thành <b>người quản lý hồ sơ</b> của hồ sơ đó.
 \n
-\nViệc này sẽ cấp cho Haven một danh sách dài các quyền ở trong hồ sơ, có thể so sánh với một Quản trị viên thiết bị, mặc dù bị giới hạn trong hồ sơ đó. Việc làm người quản lý hồ sơ là cần thiết cho đa số chức năng của Haven.
+\nViệc này sẽ cấp cho HaveS một danh sách dài các quyền ở trong hồ sơ, có thể so sánh với một Quản trị viên thiết bị, mặc dù bị giới hạn trong hồ sơ đó. Việc làm người quản lý hồ sơ là cần thiết cho đa số chức năng của HaveS.
 \n
-\nMột số tính năng nâng cao của Haven có thể sẽ yêu cầu nhiều quyền hơn <b>ở ngoài</b> Hồ sơ công việc. Khi cần, Haven sẽ hỏi các quyền đó một cách riêng biệt khi bạn bật các tính năng tương ứng.</string>
+\nMột số tính năng nâng cao của HaveS có thể sẽ yêu cầu nhiều quyền hơn <b>ở ngoài</b> Hồ sơ công việc. Khi cần, HaveS sẽ hỏi các quyền đó một cách riêng biệt khi bạn bật các tính năng tương ứng.</string>
     <string name="setup_wizard_compatibility_text">Android cài đặt có thể cư xử khác nhau trên các ROM của nhà cung cấp. Nếu trình hướng dẫn hệ thống không thể hoàn thành, hãy chọn cài đặt với Shizuku hoặc sao chép chi tiết thiết lập. Giữ bất kỳ hồ sơ làm việc hiện có và dữ liệu của nó.</string>
     <string name="setup_wizard_ready_text">Chọn Android System wizard hoặc sử dụng Shizuku để tạo ra hoặc hoàn thành hồ sơ công việc.</string>
-    <string name="setup_wizard_please_wait_text">Chúng tôi đang cố khởi tạo Hồ sơ công việc và thiết lập Haven trên thiết bị của bạn.</string>
+    <string name="setup_wizard_please_wait_text">Chúng tôi đang cố khởi tạo Hồ sơ công việc và thiết lập HaveS trên thiết bị của bạn.</string>
     <string name="settings_auto_freeze_delay">Độ trễ tự động đóng băng</string>
     <string name="settings_dont_freeze_foreground">Bỏ qua các ứng dụng ở trước</string>
     <string name="settings_dont_freeze_foreground_desc">KHÔNG đóng băng các ứng dụng ở trước (có hoạt động có thể nhìn thấy được) khi bạn khoá màn hình. Việc này có thể hữu ích đối với các ứng dụng như trình phát nhạc, nhưng sau đó bạn sẽ cần phải đóng băng chúng theo cách thủ công qua \"Lối tắt Đóng băng hàng loạt\".</string>
-    <string name="provision_finished">Thiết lập Haven hoàn tất. Bây giờ đang khởi động lại Haven. Nếu Haven không tự động khởi động, bạn có thể chạy nó lại từ launcher của bạn.</string>
+    <string name="provision_finished">Thiết lập HaveS hoàn tất. Bây giờ đang khởi động lại HaveS. Nếu HaveS không tự động khởi động, bạn có thể chạy nó lại từ launcher của bạn.</string>
     <string name="work_profile_not_found">Không tìm thấy hồ sơ công việc. Vui lòng khởi động lại ứng dụng để quản lý lại hồ sơ.</string>
-    <string name="work_mode_disabled">Có vẻ như bạn đã tắt Chế độ công việc trong khi đang khởi động Haven. Nếu bạn đã bật nó ngay bây giờ, vui lòng khởi động lại Haven.</string>
+    <string name="work_mode_disabled">Có vẻ như bạn đã tắt Chế độ công việc trong khi đang khởi động HaveS. Nếu bạn đã bật nó ngay bây giờ, vui lòng khởi động lại HaveS.</string>
     <string name="freeze_success">Đã đóng băng ứng dụng \"%s\" thành công</string>
-    <string name="clone_fail_system_app">Không thể nhân bản ứng dụng hệ thống vào một hồ sơ mà Haven không thể kiểm soát.</string>
-    <string name="uninstall_fail_system_app">Không thể gỡ cài đặt ứng dụng hệ thống trong một hồ sơ mà Haven không thể kiểm soát.</string>
+    <string name="clone_fail_system_app">Không thể nhân bản ứng dụng hệ thống vào một hồ sơ mà HaveS không thể kiểm soát.</string>
+    <string name="uninstall_fail_system_app">Không thể gỡ cài đặt ứng dụng hệ thống trong một hồ sơ mà HaveS không thể kiểm soát.</string>
     <string name="freeze_all_success">Tất cả ứng dụng trong danh sách \"Tự động đóng băng\" đã được đóng băng thành công.</string>
-    <string name="request_usage_stats">Haven cần quyền <b>Thống kê sử dụng</b> để làm việc này. Vui lòng bật quyền đó cho <b>CẢ HAI</b> ứng dụng Haven được hiện trong hộp thoại sau khi bạn nhấn \"Ok\". Tính năng này sẽ không hoạt động đúng nếu bạn không làm vậy.</string>
+    <string name="request_usage_stats">HaveS cần quyền <b>Thống kê sử dụng</b> để làm việc này. Vui lòng bật quyền đó cho <b>CẢ HAI</b> ứng dụng HaveS được hiện trong hộp thoại sau khi bạn nhấn \"Ok\". Tính năng này sẽ không hoạt động đúng nếu bạn không làm vậy.</string>
     <string name="settings_cross_profile_file_chooser">Chia sẻ tệp</string>
-    <string name="settings_cross_profile_file_chooser_desc">Khi được bật, bạn sẽ có thể duyệt / xem / chọn / sao chép các tệp trong Haven từ hồ sơ chính và ngược lại, CHỈ qua Giao diện Tài liệu (có tên là Tệp hoặc Tài liệu trên launcher của bạn) hoặc các ứng dụng có hỗ trợ Giao diện Tài liệu (chúng chỉ có quyền truy cập tạm thời vào các tệp bạn chọn trong Giao diện Tài liệu), trong khi vẫn giữ sự cô lập hệ thống tệp.</string>
+    <string name="settings_cross_profile_file_chooser_desc">Khi được bật, bạn sẽ có thể duyệt / xem / chọn / sao chép các tệp trong HaveS từ hồ sơ chính và ngược lại, CHỈ qua Giao diện Tài liệu (có tên là Tệp hoặc Tài liệu trên launcher của bạn) hoặc các ứng dụng có hỗ trợ Giao diện Tài liệu (chúng chỉ có quyền truy cập tạm thời vào các tệp bạn chọn trong Giao diện Tài liệu), trong khi vẫn giữ sự cô lập hệ thống tệp.</string>
     <string name="settings_block_contacts_searching">Chặn tìm kiếm danh bạ</string>
     <string name="settings_block_contacts_searching_desc">Từ chối quyền truy cập danh bạ từ hồ sơ chính trong hồ sơ công việc.</string>
     <string name="settings_auto_freeze_service">Dịch vụ tự động đóng băng</string>
@@ -79,8 +79,8 @@
     <string name="unfreeze_success">Đã huỷ đóng băng ứng dụng \"%s\" thành công</string>
     <string name="unsupported_launcher">Không thể thêm lối tắt vào launcher. Vui lòng liên hệ với nhà phát triển để biết thêm thông tin.</string>
     <string name="launch_app_fail">Không thể chạy ứng dụng %s vì nó không có giao diện đồ hoạ.</string>
-    <string name="request_storage_manager">Haven cần quyền truy cập <b>Tất cả tệp</b> cho Chia sẻ tệp. Vui lòng bật quyền đó cho <b>CẢ HAI</b> ứng dụng Haven (Cá nhân / Công việc) được hiện trong hộp thoại sau khi bạn nhấn \"Ok\".</string>
-    <string name="request_system_alert">Haven cần <b>Hiện trên các ứng dụng khác</b> để Chia sẻ tệp hoạt động đúng. Vui lòng bật quyền đó cho <b>CẢ HAI</b> ứng dụng Haven (Cá nhân / Công việc) được hiện trong hộp thoại sau khi bạn nhấn \"Ok\". Quyền này được sử dụng để khởi động các dịch vụ Chia sẻ tệp trong nền.</string>
+    <string name="request_storage_manager">HaveS cần quyền truy cập <b>Tất cả tệp</b> cho Chia sẻ tệp. Vui lòng bật quyền đó cho <b>CẢ HAI</b> ứng dụng HaveS (Cá nhân / Công việc) được hiện trong hộp thoại sau khi bạn nhấn \"Ok\".</string>
+    <string name="request_system_alert">HaveS cần <b>Hiện trên các ứng dụng khác</b> để Chia sẻ tệp hoạt động đúng. Vui lòng bật quyền đó cho <b>CẢ HAI</b> ứng dụng HaveS (Cá nhân / Công việc) được hiện trong hộp thoại sau khi bạn nhấn \"Ok\". Quyền này được sử dụng để khởi động các dịch vụ Chia sẻ tệp trong nền.</string>
     <string name="miui_cannot_clone">Việc nhân bản các ứng dụng không phải hệ thống vào một hồ sơ khác hiện chưa làm được trên MIUI. Vui lòng nhân bản cửa hàng ứng dụng của hệ thống (vd: <b>CH Play</b>) vào hồ sơ khác đó và sau đó là cài đặt các ứng dụng từ đó.</string>
     <string name="continue_anyway">Vẫn tiếp tục</string>
     <string name="setup_wizard_back">Trở lại</string>
@@ -94,7 +94,7 @@
     <string name="settings_cross_profile_picker_desc">Cho phép các ứng dụng yêu cầu các tệp từ hồ sơ khác thông qua AndroidPhiên bản được giới hạn trong các tệp bạn chọn và bị tắt theo mặc định.</string>
     <string name="managed_restrictions_title">Các hạn chế quản lý: %1$s</string>
     <string name="managed_restrictions_none">Ứng dụng này không xuất bản các hạn chế quản lý có thể chỉnh sửa.</string>
-    <string name="managed_restrictions_unsupported">Khắt khe này sử dụng một định dạng tổ hợp Haven chưa thể chỉnh sửa được.</string>
+    <string name="managed_restrictions_unsupported">Khắt khe này sử dụng một định dạng tổ hợp HaveS chưa thể chỉnh sửa được.</string>
     <string name="managed_restrictions_saved">Quản lý các hạn chế ứng dụng được lưu lại.</string>
     <string name="managed_restrictions_save_failed">Không thể lưu được những hạn chế ứng dụng này.</string>
     <string name="managed_restrictions_load_failed">Không thể tải các hạn chế quản lý cho ứng dụng này.</string>
@@ -104,21 +104,21 @@
     <string name="settings_payment_stub_desc">Khả năng giả NFC dịch vụ thanh toán trong hồ sơ chính, do đó tùy chọn \"transaction\" trong Settings - NFC được bật để cho phép bạn chọn một ứng dụng thanh toán trong hồ sơ làm việc. Android lỗi khiến cho việc chọn một ứng dụng thanh toán trong hồ sơ làm việc không thể nếu không có trong hồ sơ chính.</string>
     <string name="app_operation_cancelled">Việc vận hành ứng dụng đã bị hủy hoặc không thể bắt đầu. Xin hãy thử lại.</string>
     <string name="format_minutes">%d m</string>
-    <string name="isolation_manager_title">Haven Người quản lý cách ly</string>
-    <string name="launcher_settings_title">Haven thiết lập</string>
+    <string name="isolation_manager_title">HaveS Người quản lý cách ly</string>
+    <string name="launcher_settings_title">HaveS thiết lập</string>
     <string name="icon_group_widget_description">Một nhóm biểu tượng ứng dụng 4×4 được sắp xếp xung quanh tấm tường của bạn.</string>
     <string name="battery_widget_description">Một widget cấp độ pin đáp ứng thay đổi hình dạng khi nó được đổi kích thước.</string>
-    <string name="vault_widget_description">Tình trạng nhanh chóng, Haven Phiên bản kho và đóng băng tất cả với một cú nhấn cho các ứng dụng riêng biệt.</string>
+    <string name="vault_widget_description">Tình trạng nhanh chóng, HaveS Phiên bản kho và đóng băng tất cả với một cú nhấn cho các ứng dụng riêng biệt.</string>
     <string name="feed_title">Đồ ăn của bạn</string>
     <string name="apps_title">Các ứng dụng</string>
     <string name="folder_label">Dữ liệu</string>
-    <string name="accessibility_action_service_label">Haven các hành động hệ thống</string>
-    <string name="accessibility_action_service_description">Cho phép Haven mở Android các bảng hệ thống, hiển thị Recent, và khóa màn hình khi bạn chọn các hành động đó. Haven không lấy lại nội dung màn hình hoặc hành động trên các thông báo về sự kiện truy cập.</string>
+    <string name="accessibility_action_service_label">HaveS các hành động hệ thống</string>
+    <string name="accessibility_action_service_description">Cho phép HaveS mở Android các bảng hệ thống, hiển thị Recent, và khóa màn hình khi bạn chọn các hành động đó. HaveS không lấy lại nội dung màn hình hoặc hành động trên các thông báo về sự kiện truy cập.</string>
     <string name="widget_battery_content_description">Nồng độ pin</string>
     <string name="widget_battery_placeholder">—%%</string>
     <string name="widget_icon_group_app_icon">Phương tiện tắt ứng dụng</string>
     <string name="widget_icon_group_empty_hint">Chọn ứng dụng trong cài đặt widget</string>
-    <string name="widget_vault_title">Haven Thư phòng</string>
+    <string name="widget_vault_title">HaveS Thư phòng</string>
     <string name="widget_vault_checking">Kiểm tra hồ sơ…</string>
     <string name="widget_vault_open_button">Thư phòng</string>
     <string name="widget_vault_freeze_button">Tự đóng băng</string>
@@ -143,11 +143,11 @@
     <string name="widget_picker_stack_summary">Nhượt giữa các widget · Dốc hoặc dọc</string>
     <string name="widget_picker_battery_sizes">Phản ứng · 2x1, 1x2, 2x2, 3x2</string>
     <string name="widget_picker_vault_summary">Status Profile · Open Vault · Freeze tất cả</string>
-    <string name="widget_picker_work_profile_label">Haven (Tình hình làm việc)</string>
+    <string name="widget_picker_work_profile_label">HaveS (Tình hình làm việc)</string>
     <string name="home_weather_prompt">Nhắm thời tiết</string>
     <string name="home_drawer_title">Tất cả các ứng dụng</string>
     <string name="home_drawer_tab_personal">Cá nhân</string>
-    <string name="home_drawer_tab_vault">Haven Thư phòng</string>
+    <string name="home_drawer_tab_vault">HaveS Thư phòng</string>
     <string name="vault_state_unprovisioned_title">Tương tự làm việc không được thiết lập</string>
     <string name="vault_state_unprovisioned_subtitle">Tạo một hồ sơ làm việc riêng biệt để nhân bản và đóng băng các ứng dụng.</string>
     <string name="vault_action_setup">Đặt ra</string>
@@ -190,21 +190,21 @@
     <string name="settings_icon_size_cd">kích thước biểu tượng %1$d dp</string>
     <string name="settings_icon_size_summary">Thay đổi Home và dock icon cùng nhau.</string>
     <string name="settings_double_tap_title">Nhập hai lần</string>
-    <string name="welcome_mode_title">Chọn cách sử dụng Haven</string>
+    <string name="welcome_mode_title">Chọn cách sử dụng HaveS</string>
     <string name="welcome_mode_subtitle">Chọn các mô-đun bạn muốn hoạt động trên thiết bị này. Bạn có thể chuyển đổi chế độ bất cứ lúc nào trong Cài đặt.</string>
     <string name="welcome_mode_recommended">Ưu tiên</string>
     <string name="welcome_mode_both_title">Thả và cách ly</string>
-    <string name="welcome_mode_both_desc">Sử dụng Haven như màn hình đầu và ngăn kéo ứng dụng của bạn với tích hợp Haven Trẻ khóa ứng dụng khoang.</string>
+    <string name="welcome_mode_both_desc">Sử dụng HaveS như màn hình đầu và ngăn kéo ứng dụng của bạn với tích hợp HaveS Trẻ khóa ứng dụng khoang.</string>
     <string name="welcome_mode_launcher_title">Chỉ cho máy phóng</string>
     <string name="welcome_mode_launcher_desc">Sử dụng màn hình đầu tiên tùy chỉnh, widget, cử chỉ và ngăn kéo ứng dụng nhanh mà không cần UI cách ly hồ sơ làm việc.</string>
     <string name="welcome_mode_isolation_title">Chỉ riêng cách ly</string>
-    <string name="welcome_mode_isolation_desc">Giữ màn hình chủ hiện tại của bạn và quản lý các ứng dụng riêng biệt, đóng băng và chuyển tập tin bên trong Haven.</string>
+    <string name="welcome_mode_isolation_desc">Giữ màn hình chủ hiện tại của bạn và quản lý các ứng dụng riêng biệt, đóng băng và chuyển tập tin bên trong HaveS.</string>
     <string name="welcome_mode_continue">Tiếp tục</string>
     <string name="welcome_mode_apply">Động thái áp dụng</string>
     <string name="settings_experience_mode_title">Chế độ trải nghiệm</string>
-    <string name="settings_experience_mode_pref_title">Haven chế độ kinh nghiệm</string>
+    <string name="settings_experience_mode_pref_title">HaveS chế độ kinh nghiệm</string>
     <string name="mode_isolation_disabled_hint">Các tính năng cách ly được ẩn trong chế độ chỉ cho người khởi động. Khả năng chúng trong cài đặt chế độ trải nghiệm.</string>
-    <string name="work_service_unavailable">Kết nối lại Haven để tiếp tục một hồ sơ làm việc tích cực.</string>
+    <string name="work_service_unavailable">Kết nối lại HaveS để tiếp tục một hồ sơ làm việc tích cực.</string>
     <string name="settings_work_debugging">Cho phép debugging hồ sơ làm việc (ADB và Shizuku)</string>
     <string name="settings_work_debugging_desc">Điều khiển truy cập debugging vào hồ sơ làm việc. Shizuku Setup và app được quản lý riêng biệt trong Shizuku.</string>
     <string name="settings_work_debugging_warning">Được phép ADB khách hàng và Shizuku các ứng dụng có thể có được quyền truy cập cao hơn vào các ứng dụng và dữ liệu làm việc. Chỉ cho phép điều này nếu bạn tin tưởng vào thiết bị và các ứng dụng có quyền truy cập gỡ lỗi.</string>
@@ -213,21 +213,21 @@
     <string name="freeze_all_partial">Một số ứng dụng làm việc không thể được đóng băng.</string>
     <string name="app_operation_failed">Android không thể hoàn thành hoạt động gói.</string>
     <string name="setup_shizuku_title">Thiết lập hồ sơ làm việc với Shizuku</string>
-    <string name="setup_shizuku_explanation">Haven có thể tạo ra một hồ sơ quản lý hoặc hoàn thành một hồ sơ mà nó sở hữu. Nếu một hồ sơ làm việc hiện có không có quản trị viên, Haven có thể chiếm quyền sở hữu và giữ lại ứng dụng và dữ liệu của mình. Shizuku qua không dây hoặc USB debugging trước khi tiếp tục.</string>
+    <string name="setup_shizuku_explanation">HaveS có thể tạo ra một hồ sơ quản lý hoặc hoàn thành một hồ sơ mà nó sở hữu. Nếu một hồ sơ làm việc hiện có không có quản trị viên, HaveS có thể chiếm quyền sở hữu và giữ lại ứng dụng và dữ liệu của mình. Shizuku qua không dây hoặc USB debugging trước khi tiếp tục.</string>
     <string name="setup_shizuku_continue">Tiếp tục với Shizuku</string>
     <string name="setup_shizuku_working">Kiểm tra và thiết lập hồ sơ làm việc…</string>
-    <string name="setup_shizuku_verifying">Kết nối với Haven bên trong hồ sơ công việc…</string>
+    <string name="setup_shizuku_verifying">Kết nối với HaveS bên trong hồ sơ công việc…</string>
     <string name="setup_shizuku_unsupported">Con đường thiết lập này đòi hỏi Android 12 hoặc sau và phải chạy từ tiểu học Android người dùng.</string>
     <string name="setup_shizuku_not_running">Không thể kết nối với ShizukuBắt đầu hoặc khởi động lại, rồi thử lại.</string>
     <string name="setup_shizuku_backend">Bắt đầu Shizuku v13 hoặc sau sử dụng không dây hoặc USB debugging cho thiết lập này.</string>
-    <string name="setup_shizuku_permission_denied">Cho phép Haven trong ShizukuCác ứng dụng được ủy quyền trước khi tiếp tục.</string>
-    <string name="setup_shizuku_failed">Haven không thể hoàn thành cấu hình hồ sơ làm việc. Xem lại giai đoạn dưới đây hoặc sao chép các chi tiết.</string>
-    <string name="setup_shizuku_verify_failed">Haven không thể kết nối với hồ sơ làm việc. bật hồ sơ làm việc hoặc mở khóa nếu được yêu cầu, sau đó thử lại. Chi tiết cài đặt xác định giai đoạn Android được.</string>
+    <string name="setup_shizuku_permission_denied">Cho phép HaveS trong ShizukuCác ứng dụng được ủy quyền trước khi tiếp tục.</string>
+    <string name="setup_shizuku_failed">HaveS không thể hoàn thành cấu hình hồ sơ làm việc. Xem lại giai đoạn dưới đây hoặc sao chép các chi tiết.</string>
+    <string name="setup_shizuku_verify_failed">HaveS không thể kết nối với hồ sơ làm việc. bật hồ sơ làm việc hoặc mở khóa nếu được yêu cầu, sau đó thử lại. Chi tiết cài đặt xác định giai đoạn Android được.</string>
     <string name="settings_shizuku_setup_summary">Tạo hoặc hoàn thành một hồ sơ làm việc khi Android Trình cài đặt Wizard là không đầy đủ.</string>
     <string name="setup_shizuku_stage_users">Không thể xác minh Android danh sách người dùng.</string>
     <string name="setup_shizuku_stage_admin">Không thể xác minh hoặc gán người quản lý hồ sơ.</string>
     <string name="setup_shizuku_stage_create">Không thể tạo hoặc khởi động hồ sơ làm việc.</string>
-    <string name="setup_shizuku_stage_finish">Không thể kết nối Haven đến hồ sơ công việc.</string>
+    <string name="setup_shizuku_stage_finish">Không thể kết nối HaveS đến hồ sơ công việc.</string>
     <string name="work_policy_title">Chính sách hồ sơ công việc</string>
     <string name="work_policy_screen_capture">Chặn chụp và ghi màn hình</string>
     <string name="work_policy_camera">Chặn máy ảnh</string>

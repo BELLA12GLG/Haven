@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="first_run_alert_continue">להמשיך</string>
-    <string name="setup_wizard_welcome">ברוכים הבאים Haven</string>
+    <string name="setup_wizard_welcome">ברוכים הבאים HaveS</string>
     <string name="setup_wizard_permissions">מילה על הרשאות</string>
     <string name="setup_wizard_compatibility">תאימות</string>
     <string name="first_run_alert_cancel">ביי</string>
     <string name="device_admin_desc">שירות בידוד אפליקציות</string>
-    <string name="setup_wizard_welcome_text">Haven הוא יישום שעוזר לך להפעיל יישומים אחרים בפרופיל מבודד. זה עושה זאת על ידי שימוש בתכונה <b>פרופיל עבודה</b> של Android.
+    <string name="setup_wizard_welcome_text">HaveS הוא יישום שעוזר לך להפעיל יישומים אחרים בפרופיל מבודד. זה עושה זאת על ידי שימוש בתכונה <b>פרופיל עבודה</b> של Android.
 \n
-\nלחץ על \"הבא\", ואנו נספק לך מידע נוסף על Haven, וננחה אותך בתהליך ההגדרה.
+\nלחץ על \"הבא\", ואנו נספק לך מידע נוסף על HaveS, וננחה אותך בתהליך ההגדרה.
 \n
 \nאנו ממליצים לקרוא בעיון את כל העמודים הבאים.</string>
     <string name="allow_cross_profile_widgets">אפשר ווידג\'טים בפרופיל הראשי</string>
@@ -16,22 +16,22 @@
     <string name="setup_wizard_ready">מוכן?</string>
     <string name="setup_wizard_ready_text">בחר את Android קישור מערכת או שימוש Shizuku ליצור או לסיים פרופיל עבודה.</string>
     <string name="setup_wizard_please_wait">נא להמתין…</string>
-    <string name="setup_wizard_please_wait_text">אנחנו מנסים לאתחל את פרופיל העבודה ולהגדיר את Haven במכשיר שלך.</string>
+    <string name="setup_wizard_please_wait_text">אנחנו מנסים לאתחל את פרופיל העבודה ולהגדיר את HaveS במכשיר שלך.</string>
     <string name="setup_wizard_failed">ההגדרה נכשלה</string>
     <string name="setup_wizard_action_required">פעולה נדרשת</string>
     <string name="setup_wizard_action_required_text">אם Android הוא מבקש ממך לסיים את הגדרת פרופיל העבודה, לחץ על ההודעה. Shizuku כדי לבדוק ולסיים פרופיל קיים.</string>
     <string name="notifications_important">מקלט חשוב</string>
-    <string name="service_desc">Haven פועל כעת…</string>
+    <string name="service_desc">HaveS פועל כעת…</string>
     <string name="service_auto_freeze_title">הקפאה אוטומטית בהמתנה</string>
-    <string name="service_title">שירות Haven</string>
-    <string name="service_auto_freeze_desc">Haven יקפיא אוטומטית אפליקציות שהושקו מ-\"Unfreeze &amp; Launch\" באירוע נעילת המסך הבא.</string>
+    <string name="service_title">שירות HaveS</string>
+    <string name="service_auto_freeze_desc">HaveS יקפיא אוטומטית אפליקציות שהושקו מ-\"Unfreeze &amp; Launch\" באירוע נעילת המסך הבא.</string>
     <string name="service_auto_freeze_now">להקפיא עכשיו</string>
     <string name="app_installing">מתקין…</string>
     <string name="fragment_profile_main">ראשי</string>
-    <string name="fragment_profile_work">Haven</string>
+    <string name="fragment_profile_work">HaveS</string>
     <string name="list_item_disabled">[מוקפא] %s</string>
     <string name="batch_operation">תפעול אצווה</string>
-    <string name="clone_to_work_profile">שיכפול ל-Haven (פרופיל עבודה)</string>
+    <string name="clone_to_work_profile">שיכפול ל-HaveS (פרופיל עבודה)</string>
     <string name="clone_to_main_profile">שיכפול לפרופיל ראשי</string>
     <string name="uninstall_app">הסר התקנה</string>
     <string name="freeze_app">הקפאה</string>
@@ -44,12 +44,12 @@
     <string name="search">חיפוש</string>
     <string name="create_freeze_all_shortcut">צור קיצור דרך להקפאת אצווה</string>
     <string name="freeze_all_shortcut">הקפאה</string>
-    <string name="install_app_to_profile">התקן APK לתוך Haven</string>
-    <string name="setup_wizard_permissions_text">כברירת מחדל, Haven לא יבקש הרשאות בודדות. עם זאת, לאחר שתמשיך בתהליך ההגדרה, Haven ינסה להגדיר פרופיל עבודה ולפיכך יהפוך ל<b>מנהל הפרופיל</b> של הפרופיל האמור.
+    <string name="install_app_to_profile">התקן APK לתוך HaveS</string>
+    <string name="setup_wizard_permissions_text">כברירת מחדל, HaveS לא יבקש הרשאות בודדות. עם זאת, לאחר שתמשיך בתהליך ההגדרה, HaveS ינסה להגדיר פרופיל עבודה ולפיכך יהפוך ל<b>מנהל הפרופיל</b> של הפרופיל האמור.
 \n
-\nזה יעניק ל-Haven רשימה נרחבת של הרשאות בתוך הפרופיל, הדומה לזו של מנהל מכשיר, אם כי מוגבלת לפרופיל. להיות מנהל הפרופילים הכרחי עבור רוב הפונקציונליות של Haven.
+\nזה יעניק ל-HaveS רשימה נרחבת של הרשאות בתוך הפרופיל, הדומה לזו של מנהל מכשיר, אם כי מוגבלת לפרופיל. להיות מנהל הפרופילים הכרחי עבור רוב הפונקציונליות של HaveS.
 \n
-\nחלק מהתכונות המתקדמות של Haven עשויות לדרוש הרשאות נוספות <b>מחוץ</b> לפרופיל העבודה. בעת הצורך, Haven יבקש את ההרשאות הללו בנפרד כאשר תפעיל את התכונות המתאימות.</string>
+\nחלק מהתכונות המתקדמות של HaveS עשויות לדרוש הרשאות נוספות <b>מחוץ</b> לפרופיל העבודה. בעת הצורך, HaveS יבקש את ההרשאות הללו בנפרד כאשר תפעיל את התכונות המתאימות.</string>
     <string name="setup_wizard_compatibility_text">Android ההתקנה יכולה להתנהג באופן שונה על ROMs של ספקי. אם קוסם המערכת לא יכול לסיים, בחר את ההתקנה עם Shizuku או להעתיק את פרטי ההתקנה. לשמור כל פרופיל עבודה קיים ונתונים שלו.</string>
     <string name="setup_wizard_failed_text">Android ההתקנה לא הסתיימה. Shizuku כדי לבדוק פרופיל עבודה קיים או להעתיק את הפרטים כדי לראות איפה ההקנה הפסיקה.</string>
     <string name="show_all">הצג את כל האפליקציות</string>
@@ -57,7 +57,7 @@
     <string name="settings">הגדרות</string>
     <string name="settings_interaction">אינטראקציה</string>
     <string name="settings_cross_profile_file_chooser">מעבורת קבצים</string>
-    <string name="uninstall_fail_system_app">לא ניתן להסיר את ההתקנה של אפליקציות מערכת בפרופיל של-Haven אין שליטה עליו.</string>
+    <string name="uninstall_fail_system_app">לא ניתן להסיר את ההתקנה של אפליקציות מערכת בפרופיל של-HaveS אין שליטה עליו.</string>
     <string name="settings_block_contacts_searching">חסום חיפוש אנשי קשר</string>
     <string name="settings_auto_freeze_service">שירות הקפאה אוטומטית</string>
     <string name="settings_auto_freeze_delay">השהיית הקפאה אוטומטית</string>
@@ -69,20 +69,20 @@
     <string name="miui_cannot_clone">שכפול אפליקציות שאינן מערכתיות לפרופיל אחר אינו אפשרי כרגע ב-MIUI. נא לשכפל את חנות האפליקציות של המערכת שלך (למשל <b>חנות Play</b>) לפרופיל האחר ולאחר מכן התקן אפליקציות משם.</string>
     <string name="continue_anyway">המשך בכל זאת</string>
     <string name="freeze_all_success">כל האפליקציות ברשימת \"הקפאה אוטומטית\" הוקפאו בהצלחה.</string>
-    <string name="work_mode_disabled">נראה שהשבתת את מצב עבודה בזמן הפעלת Haven. אם הפעלת את זה עכשיו, הפעל שוב את Haven.</string>
-    <string name="provision_finished">הגדרת המקלט הושלמה. כעת מפעיל מחדש את Haven. אם Haven לא הופעל אוטומטית, תוכל להפעיל אותו שוב מהמפעיל שלך.</string>
+    <string name="work_mode_disabled">נראה שהשבתת את מצב עבודה בזמן הפעלת HaveS. אם הפעלת את זה עכשיו, הפעל שוב את HaveS.</string>
+    <string name="provision_finished">הגדרת המקלט הושלמה. כעת מפעיל מחדש את HaveS. אם HaveS לא הופעל אוטומטית, תוכל להפעיל אותו שוב מהמפעיל שלך.</string>
     <string name="clone_success">היישום \"%s\" שוכפל בהצלחה</string>
     <string name="work_profile_not_found">פרופיל עבודה לא נמצא. אנא הפעל מחדש את האפליקציה כדי להקצות מחדש את הפרופיל.</string>
     <string name="settings_dont_freeze_foreground_desc">אל תקפיא אפליקציות בחזית (עם פעילות גלויה) כאשר אתה נועל את המסך. זה יכול להיות שימושי עבור אפליקציות כמו נגני מוזיקה, אבל תצטרך להקפיא אותן באופן ידני באמצעות \"קיצור דרך להקפאת אצווה\" לאחר מכן.</string>
     <string name="settings_block_contacts_searching_desc">דחיית גישה מהפרופיל הראשי לאנשי קשר בתוך פרופיל העבודה.</string>
     <string name="unfreeze_success">האפליקציה \"%s\" הופשרה בהצלחה</string>
-    <string name="clone_fail_system_app">לא ניתן לשכפל אפליקציות מערכת לפרופיל של-Haven אין שליטה עליו.</string>
+    <string name="clone_fail_system_app">לא ניתן לשכפל אפליקציות מערכת לפרופיל של-HaveS אין שליטה עליו.</string>
     <string name="settings_auto_freeze_service_desc">כאשר המסך נעול, הקפיא אוטומטית אפליקציות שהופעלו מ\"בטל הקפאה והפעל קיצור דרך\".</string>
     <string name="show_all_warning">מניפולציה של אפליקציות המוסתרות מהרשימה עלולה לגרום לקריסות ולכל מיני התנהגות בלתי צפויה. עם זאת, תכונה זו יכולה להיות שימושית כאשר ROMs פגומים המותאמים אישית של ספקים אינם מפעילים את כל אפליקציות המערכת הנחוצות בפרופיל העבודה כברירת מחדל. אם תמשיך, אתה לבד.</string>
-    <string name="settings_cross_profile_file_chooser_desc">כאשר מופעל, תוכל לדפדף / להציג / לבחור / להעתיק קבצים ב-Haven מהפרופיל הראשי ולהיפך, רק דרך ממשק המשתמש של מסמכים (ששמו קבצים או מסמכים במפעיל שלך) או אפליקציות עם תמיכה בממשק המשתמש של מסמכים (הם רק מרוויחים גישה זמנית לקבצים שתבחר בממשק המשתמש של מסמכים), תוך שמירה על בידוד מערכת הקבצים.</string>
-    <string name="request_usage_stats">Haven זקוק להרשאת <b>סטטיסטיקות שימוש</b> כדי לעשות זאת. אנא הפעל את ההרשאה עבור אפליקציות מקלט <b>שתיים</b> המוצגות בתיבת הדו-שיח לאחר לחיצה על \"אישור\". אם לא תעשה זאת, תכונה זו לא תפעל כראוי.</string>
-    <string name="request_storage_manager">Haven זקוק לגישה אל <b>כל הקבצים</b> עבור סייר הקבצים. אנא הפעל את ההרשאה עבור יישומי מקלט <b>שניים </b> (אישי / עבודה) המוצגים בתיבת הדו-שיח לאחר לחיצה על \"אישור\".</string>
-    <string name="request_system_alert">Haven צריך <b>לצייר מעל אפליקציות אחרות</b> כדי ש-File Shuttle יפעל כהלכה. אנא הפעל את ההרשאה עבור יישומי מקלט <b>שניים </b> (אישי / עבודה) המוצגים בתיבת הדו-שיח לאחר לחיצה על \"אישור\". הרשאה זו משמשת להפעלת שירותי File Shuttle ברקע.</string>
+    <string name="settings_cross_profile_file_chooser_desc">כאשר מופעל, תוכל לדפדף / להציג / לבחור / להעתיק קבצים ב-HaveS מהפרופיל הראשי ולהיפך, רק דרך ממשק המשתמש של מסמכים (ששמו קבצים או מסמכים במפעיל שלך) או אפליקציות עם תמיכה בממשק המשתמש של מסמכים (הם רק מרוויחים גישה זמנית לקבצים שתבחר בממשק המשתמש של מסמכים), תוך שמירה על בידוד מערכת הקבצים.</string>
+    <string name="request_usage_stats">HaveS זקוק להרשאת <b>סטטיסטיקות שימוש</b> כדי לעשות זאת. אנא הפעל את ההרשאה עבור אפליקציות מקלט <b>שתיים</b> המוצגות בתיבת הדו-שיח לאחר לחיצה על \"אישור\". אם לא תעשה זאת, תכונה זו לא תפעל כראוי.</string>
+    <string name="request_storage_manager">HaveS זקוק לגישה אל <b>כל הקבצים</b> עבור סייר הקבצים. אנא הפעל את ההרשאה עבור יישומי מקלט <b>שניים </b> (אישי / עבודה) המוצגים בתיבת הדו-שיח לאחר לחיצה על \"אישור\".</string>
+    <string name="request_system_alert">HaveS צריך <b>לצייר מעל אפליקציות אחרות</b> כדי ש-File Shuttle יפעל כהלכה. אנא הפעל את ההרשאה עבור יישומי מקלט <b>שניים </b> (אישי / עבודה) המוצגים בתיבת הדו-שיח לאחר לחיצה על \"אישור\". הרשאה זו משמשת להפעלת שירותי File Shuttle ברקע.</string>
     <string name="setup_wizard_back">אחורה.</string>
     <string name="setup_wizard_next">הבא</string>
     <string name="payment_stub_description">סטיב שירות התשלום (לא להשתמש)</string>
@@ -94,7 +94,7 @@
     <string name="settings_cross_profile_picker_desc">מאפשרת להירשם של קבצים מפרופיל אחר באמצעות Androidגישה מוגבלת לקבצים שאתה בוחר ומכבה באופן דפוט.</string>
     <string name="managed_restrictions_title">הגבלות ניהוליות: %1$s</string>
     <string name="managed_restrictions_none">אפליקציה זו לא מפרסמת מגבלות ניהוליות שניתן לערוך.</string>
-    <string name="managed_restrictions_unsupported">הגבלת זו משתמשת בצורת מעובדת Haven עדיין לא יכול לערוך.</string>
+    <string name="managed_restrictions_unsupported">הגבלת זו משתמשת בצורת מעובדת HaveS עדיין לא יכול לערוך.</string>
     <string name="managed_restrictions_saved">הגבלות האפליקציה ניהלו שמורו.</string>
     <string name="managed_restrictions_save_failed">לא יכולתי להציל את הגבלות האפליקציה.</string>
     <string name="managed_restrictions_load_failed">לא יכולתי להטיל הגבלות ניהוליות עבור אפליקציה זו.</string>
@@ -104,21 +104,21 @@
     <string name="settings_payment_stub_desc">תפעיל שווא NFC שירות תשלום בפרופיל הראשי, כך שאפשרות \"תשלומים ללא קשר\" תחת ההסדרים - NFC הוא מאפשר לך לבחור אפליקציה תשלום בתוך הפרופיל העבודה. Android שגיאה שמקשה לבחור אפליקציה תשלום בתוך הפרופיל העבודה אם אין אחת זמינה בפרופיל הראשי.</string>
     <string name="app_operation_cancelled">הפעלה של האפליקציה בוטלה או לא ניתן להתחיל. אנא נסה שוב.</string>
     <string name="format_minutes">%d מיני</string>
-    <string name="isolation_manager_title">Haven מנהל הבידוד</string>
-    <string name="launcher_settings_title">Haven הגדרות</string>
+    <string name="isolation_manager_title">HaveS מנהל הבידוד</string>
+    <string name="launcher_settings_title">HaveS הגדרות</string>
     <string name="icon_group_widget_description">קבוצה של 4×4 של איקונים של אפליקציות מסודרים סביב הקלטת שלך.</string>
     <string name="battery_widget_description">ווידג\'ט ברמה של הסוללה הגון שמשנה את הצורה כשהוא מתאים לגודל.</string>
-    <string name="vault_widget_description">מצב מהיר, Haven גישה למגירה, וחיצה אחת להקפיא את כל האפליקציות מבודדות.</string>
+    <string name="vault_widget_description">מצב מהיר, HaveS גישה למגירה, וחיצה אחת להקפיא את כל האפליקציות מבודדות.</string>
     <string name="feed_title">האוכל שלך</string>
     <string name="apps_title">אפליקציות</string>
     <string name="folder_label">תיק</string>
-    <string name="accessibility_action_service_label">Haven פעולות במערכת</string>
-    <string name="accessibility_action_service_description">מאפשרים Haven לפתוח Android פאנלי מערכת, להראות את \"רצ\'נטס\", ולנעול את המסך כאשר אתה בוחר את הפעולות האלה. Haven לא מצליח לאסוף תוכן המסך או לפעול על ידי הודעות לאירועי הגישה.</string>
+    <string name="accessibility_action_service_label">HaveS פעולות במערכת</string>
+    <string name="accessibility_action_service_description">מאפשרים HaveS לפתוח Android פאנלי מערכת, להראות את \"רצ\'נטס\", ולנעול את המסך כאשר אתה בוחר את הפעולות האלה. HaveS לא מצליח לאסוף תוכן המסך או לפעול על ידי הודעות לאירועי הגישה.</string>
     <string name="widget_battery_content_description">רמת הסוללה</string>
     <string name="widget_battery_placeholder">—%%</string>
     <string name="widget_icon_group_app_icon">קיצור הדרך של האפליקציה</string>
     <string name="widget_icon_group_empty_hint">בחר אפליקציות בהגדרות וויגטים</string>
-    <string name="widget_vault_title">Haven קפאה</string>
+    <string name="widget_vault_title">HaveS קפאה</string>
     <string name="widget_vault_checking">בודק פרופיל…</string>
     <string name="widget_vault_open_button">קפאה</string>
     <string name="widget_vault_freeze_button">קפוא</string>
@@ -145,11 +145,11 @@
     <string name="widget_picker_stack_summary">סוויט בין וויגטים · אופקי או עמוק</string>
     <string name="widget_picker_battery_sizes">מתגובה · 2×1, 1×2, 2×2, 3×2</string>
     <string name="widget_picker_vault_summary">מצב הפרופיל · פתח קסדה · קפיא את כולם</string>
-    <string name="widget_picker_work_profile_label">Haven (פרופיל העבודה)</string>
+    <string name="widget_picker_work_profile_label">HaveS (פרופיל העבודה)</string>
     <string name="home_weather_prompt">תקין את מזג האוויר</string>
     <string name="home_drawer_title">כל האפליקציות</string>
     <string name="home_drawer_tab_personal">אישית</string>
-    <string name="home_drawer_tab_vault">Haven קפאה</string>
+    <string name="home_drawer_tab_vault">HaveS קפאה</string>
     <string name="vault_state_unprovisioned_title">פרופיל עבודה לא הוקם</string>
     <string name="vault_state_unprovisioned_subtitle">ליצור פרופיל עבודה מבודד כדי לקלון ולקרוח אפליקציות.</string>
     <string name="vault_action_setup">-הסדר</string>
@@ -192,21 +192,21 @@
     <string name="settings_icon_size_cd">גודל האייקון %1$d דפ</string>
     <string name="settings_icon_size_summary">משנה את איקונים הבית והדוק יחד.</string>
     <string name="settings_double_tap_title">כפייה כפולה</string>
-    <string name="welcome_mode_title">בחר כיצד להשתמש Haven</string>
+    <string name="welcome_mode_title">בחר כיצד להשתמש HaveS</string>
     <string name="welcome_mode_subtitle">בחר את המודלים שאתה רוצה להיות פעיל במכשיר הזה. אתה יכול לשנות את המוד בכל עת בהגדרות.</string>
     <string name="welcome_mode_recommended">מומלץ</string>
     <string name="welcome_mode_both_title">המשיקה והבודד</string>
-    <string name="welcome_mode_both_desc">שימוש Haven כמו מסך הבית שלך ומגירה אפליקציות עם תקין Haven -מחדל את האפליקציה של הבנק.</string>
+    <string name="welcome_mode_both_desc">שימוש HaveS כמו מסך הבית שלך ומגירה אפליקציות עם תקין HaveS -מחדל את האפליקציה של הבנק.</string>
     <string name="welcome_mode_launcher_title">רק לונצ\'ר</string>
     <string name="welcome_mode_launcher_desc">השתמשו במסך הבית המוגדר, וויגטים, תנועות, ומגירה מהירה של אפליקציות ללא אי-פלאי ייזול פרופיל עבודה.</string>
     <string name="welcome_mode_isolation_title">רק בידוד</string>
-    <string name="welcome_mode_isolation_desc">שמרו על המסך הראשי הנוכחי שלכם וניהלו אפליקציות מבודדות, קפוא, ו-Shuttle קבצים בפנים Haven.</string>
+    <string name="welcome_mode_isolation_desc">שמרו על המסך הראשי הנוכחי שלכם וניהלו אפליקציות מבודדות, קפוא, ו-Shuttle קבצים בפנים HaveS.</string>
     <string name="welcome_mode_continue">המשך</string>
     <string name="welcome_mode_apply">תחיל מצב</string>
     <string name="settings_experience_mode_title">מצב החוויה</string>
-    <string name="settings_experience_mode_pref_title">Haven מצב החוויה</string>
+    <string name="settings_experience_mode_pref_title">HaveS מצב החוויה</string>
     <string name="mode_isolation_disabled_hint">תכונות בידוד מוסתרות במצב רק לוצא. תפעיל אותן בהגדרות מצב חוויה.</string>
-    <string name="work_service_unavailable">חיבור מחדש Haven לפרופיל עבודה פעיל להמשיך.</string>
+    <string name="work_service_unavailable">חיבור מחדש HaveS לפרופיל עבודה פעיל להמשיך.</string>
     <string name="settings_work_debugging">אפשרת תיקון תיקון פרופיל עבודה (ADB ו Shizuku)</string>
     <string name="settings_work_debugging_desc">פיקוח פיקוח גישה לפרופיל העבודה. Shizuku אישור ההקנה והיישום ניהול בנפרד Shizuku.</string>
     <string name="settings_work_debugging_warning">מורשה ADB לקוחות ו Shizuku אפליקציות יכולות לקבל גישה מוגברת לפירמציות עבודה ונתונים. רק תפעיל זאת אם אתה סומך על המכשיר והאפליקציות עם גישה לחיזוק.</string>
@@ -215,21 +215,21 @@
     <string name="freeze_all_partial">חלק מהאפליקציות לעבודה לא יכלו להיות קפואות.</string>
     <string name="app_operation_failed">Android לא יכול להשלים את פעילות החבילה.</string>
     <string name="setup_shizuku_title">להגדיר פרופיל עבודה עם Shizuku</string>
-    <string name="setup_shizuku_explanation">Haven יכול ליצור פרופיל ניהול או לסיים אחד שהוא מחזיק. אם פרופיל עבודה קיים אחד אין מנהל, Haven ניתן לקחת את הבעלות ולהשאיר את האפליקציות והנתונים שלה. הפרופילים המניהולים על ידי אפליקציה אחרת נשארים לבד. Shizuku באמצעות אלחוטית או USB פיקוח פגיעות לפני המשך.</string>
+    <string name="setup_shizuku_explanation">HaveS יכול ליצור פרופיל ניהול או לסיים אחד שהוא מחזיק. אם פרופיל עבודה קיים אחד אין מנהל, HaveS ניתן לקחת את הבעלות ולהשאיר את האפליקציות והנתונים שלה. הפרופילים המניהולים על ידי אפליקציה אחרת נשארים לבד. Shizuku באמצעות אלחוטית או USB פיקוח פגיעות לפני המשך.</string>
     <string name="setup_shizuku_continue">המשך עם Shizuku</string>
     <string name="setup_shizuku_working">לבדוק ולתקן את הפרופיל העבודה…</string>
-    <string name="setup_shizuku_verifying">חיבור Haven בתוך פרופיל העבודה…</string>
+    <string name="setup_shizuku_verifying">חיבור HaveS בתוך פרופיל העבודה…</string>
     <string name="setup_shizuku_unsupported">מסלול ההקנה הזה דורש Android 12 או מאוחר יותר ועליי לנהל את המחזור הראשון Android משתמש.</string>
     <string name="setup_shizuku_not_running">לא יכול להתחבר Shizukuתתחילו או תחזירו, ואז תנסו שוב.</string>
     <string name="setup_shizuku_backend">התחל Shizuku v13 או מאוחר יותר באמצעות אלחוטי או USB פיתוח פתיחה עבור ההקנה הזאת.</string>
-    <string name="setup_shizuku_permission_denied">תן לי. Haven ב Shizuku-היישומים מורשים לפני המשך.</string>
-    <string name="setup_shizuku_failed">Haven לא הצלחתי לסיים את הגדרת הפרופיל.</string>
-    <string name="setup_shizuku_verify_failed">Haven לא יכול להתחבר לפרופיל העבודה. תפעיל את הפרופיל העבודה או לפתוח אותו אם נדרש, ואז ננסה שוב. פרטי ההקנה מזהים את השלב Android הגיעו.</string>
+    <string name="setup_shizuku_permission_denied">תן לי. HaveS ב Shizuku-היישומים מורשים לפני המשך.</string>
+    <string name="setup_shizuku_failed">HaveS לא הצלחתי לסיים את הגדרת הפרופיל.</string>
+    <string name="setup_shizuku_verify_failed">HaveS לא יכול להתחבר לפרופיל העבודה. תפעיל את הפרופיל העבודה או לפתוח אותו אם נדרש, ואז ננסה שוב. פרטי ההקנה מזהים את השלב Android הגיעו.</string>
     <string name="settings_shizuku_setup_summary">ליצור או לסיים פרופיל עבודה כאשר Android קוסם ההקנה אינו מלא.</string>
     <string name="setup_shizuku_stage_users">לא יכול לאמת את Android רשימת משתמשים.</string>
     <string name="setup_shizuku_stage_admin">לא הצליח לאמת או להקצות מנהל הפרופיל.</string>
     <string name="setup_shizuku_stage_create">לא יכול ליצור או להתחיל את הפרופיל העבודה.</string>
-    <string name="setup_shizuku_stage_finish">לא יכולתי להתחבר. Haven לפרופיל העבודה.</string>
+    <string name="setup_shizuku_stage_finish">לא יכולתי להתחבר. HaveS לפרופיל העבודה.</string>
     <string name="work_policy_title">כללי מדיניות בפרופיל העבודה</string>
     <string name="work_policy_screen_capture">חסימת צילומי מסך והקלטות מסך</string>
     <string name="work_policy_camera">חסימת המצלמה</string>

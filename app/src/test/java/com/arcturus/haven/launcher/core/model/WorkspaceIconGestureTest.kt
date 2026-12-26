@@ -33,7 +33,7 @@ class WorkspaceIconGestureTest {
     fun menuSubtitleReflectsAssignedGesture() {
         assertEquals("Swipe left opens Camera", WorkspaceIconGesture.SWIPE_LEFT.menuSubtitle("Camera"))
         assertEquals("Double tap opens Calendar", WorkspaceIconGesture.DOUBLE_TAP.menuSubtitle("Calendar"))
-        assertEquals("Swipe right opens Haven Search", WorkspaceIconGesture.SWIPE_RIGHT.menuSubtitle("Camera", WorkspaceIconGestureAction.SEARCH))
+        assertEquals("Swipe right opens HaveS Search", WorkspaceIconGesture.SWIPE_RIGHT.menuSubtitle("Camera", WorkspaceIconGestureAction.SEARCH))
         assertEquals("Double tap opens the app drawer", WorkspaceIconGesture.DOUBLE_TAP.menuSubtitle("Camera", WorkspaceIconGestureAction.APP_DRAWER))
         assertEquals("Swipe up opens Calendar", WorkspaceIconGesture.SWIPE_UP.menuSubtitle("Camera", WorkspaceIconGestureAction.LAUNCH_APP, "Calendar"))
         assertEquals("Swipe up opens Battery popup", WorkspaceIconGesture.SWIPE_UP.menuSubtitle("Camera", WorkspaceIconGestureAction.POPUP_WIDGET, "Battery"))
