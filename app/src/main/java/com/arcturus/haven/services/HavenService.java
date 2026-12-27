@@ -586,8 +586,8 @@ public class HavenService extends Service {
     private static void deliverInventory(IGetAppsCallback callback, List<ApplicationInfoWrapper> apps) {
         try {
             callback.callback(apps);
-        } catch (RemoteException ignored) {
-            // The caller has disconnected.
+        } catch (RemoteException failure) {
+            android.util.Log.w("Haven", "Could not deliver the app inventory", failure);
         }
     }
 
@@ -614,10 +614,7 @@ public class HavenService extends Service {
                 List<PackageInfo> packages = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                         ? mPackageManager.getInstalledPackages(PackageManager.PackageInfoFlags.of(flags))
                         : mPackageManager.getInstalledPackages(flags);
-                List<ApplicationInfo> applications = new ArrayList<>(packages.size());
-                for (PackageInfo pkg : packages) {
-                    if (pkg.applicationInfo != null) applications.add(pkg.applicationInfo);
-                }
+                List<ApplicationInfo> applications = applicationsFromPackages(packages);
                 android.util.Log.i("Haven", "Read work inventory through package enumeration");
                 return applications;
             } catch (RuntimeException packageQueryFailure) {
@@ -625,6 +622,17 @@ public class HavenService extends Service {
                 throw packageQueryFailure;
             }
         }
+    }
+
+    static List<ApplicationInfo> applicationsFromPackages(List<PackageInfo> packages) {
+        List<ApplicationInfo> applications = new ArrayList<>(packages.size());
+        for (PackageInfo pkg : packages) {
+            if (pkg == null || pkg.applicationInfo == null) {
+                throw new IllegalStateException("Package inventory contains incomplete application data");
+            }
+            applications.add(pkg.applicationInfo);
+        }
+        return applications;
     }
 
     static boolean updateWidgetProviderAllowlist(Set<String> packages, String packageName, boolean enabled) {

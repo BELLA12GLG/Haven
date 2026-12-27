@@ -57,17 +57,12 @@ import java.util.concurrent.Executors;
 public class Utility {
     private static final ExecutorService SHORTCUT_EXECUTOR = Executors.newSingleThreadExecutor();
     // Determine if the current app is the owner of the current profile
-    // TODO: Replace all occurrences of duplicated code to call this function instead
     public static boolean isProfileOwner(Context context) {
         return context.getSystemService(DevicePolicyManager.class)
                 .isProfileOwnerApp(context.getPackageName());
     }
 
-    // Affiliate an Intent to another profile (i.e. the Work profile that we manage)
-    // This method cares nothing about if the other profile even exists.
-    // When there is no other profile, this method would just simply throw
-    // an IndexOutOfBoundException
-    // which can be caught and resolved.
+    // Resolve an intent in the other profile and authenticate the request.
     public static void transferIntentToProfile(Context context, Intent intent) {
         transferIntentToProfileUnsigned(context, intent);
         // Add signature
