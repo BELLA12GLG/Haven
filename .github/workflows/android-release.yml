@@ -33,12 +33,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           version="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle | head -n 1)"
+
           if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error::versionName must be a stable numeric release such as 1.0.18."
             exit 1
           fi
+
           echo "version=$version" >> "$GITHUB_OUTPUT"
+
           if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "release_needed=false" >> "$GITHUB_OUTPUT"
             echo "Stable release v$version already exists; skipping duplicate publication."
@@ -90,10 +94,12 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
+
           if [[ -z "$KEYSTORE_B64" || -z "$KEYSTORE_PASSWORD" || ! "$EXPECTED_CERT" =~ ^[0-9a-f]{64}$ ]]; then
             echo "::error::Configure the Haven release keystore, password and certificate fingerprint."
             exit 1
           fi
+
           if [[ ! "$KEYSTORE_PASSWORD" =~ ^[0-9a-f]{64}$ ]]; then
             echo "::error::The expected signing password is the 64-character hexadecimal password of the Haven personal key."
             exit 1
@@ -101,6 +107,7 @@ jobs:
 
           mkdir -p release
           trap 'rm -f "$GITHUB_WORKSPACE/release/haven-personal.p12" "$GITHUB_WORKSPACE/release/keystore.properties"' EXIT
+
           printf '%s' "$KEYSTORE_B64" | base64 --decode > release/haven-personal.p12
           {
             printf 'storeFile=haven-personal.p12\nkeyAlias=haven-personal\n'
@@ -109,56 +116,105 @@ jobs:
           unset KEYSTORE_B64 KEYSTORE_PASSWORD
 
           bash ./gradlew --no-daemon assembleRelease
+
           apk=app/build/outputs/apk/release/app-release.apk
           tools="$ANDROID_HOME/build-tools/37.0.0"
-          "$tools/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/haven-apk-cert.txt"
+
+          "$tools/apksigner" verify --verbose --print-certs "$apk" \
+            > "$RUNNER_TEMP/haven-apk-cert.txt"
+
           cert="$(awk '/certificate SHA-256 digest:/ { print $NF; exit }' "$RUNNER_TEMP/haven-apk-cert.txt")"
           signers="$(awk '/Number of signers:/ { print $NF; exit }' "$RUNNER_TEMP/haven-apk-cert.txt")"
-          [[ "$cert" == "$EXPECTED_CERT" && "$signers" == 1 ]]
+
+          if [[ "$cert" != "$EXPECTED_CERT" || "$signers" != 1 ]]; then
+            echo "::error::Release APK signing certificate does not match the configured certificate fingerprint."
+            exit 1
+          fi
+
           "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/haven-apk-badging.txt"
           "$tools/aapt" dump permissions "$apk" > "$RUNNER_TEMP/haven-apk-permissions.txt"
+
           if grep -Eq "'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)'" "$RUNNER_TEMP/haven-apk-permissions.txt"; then
             echo "::error::Release APK requests an Android network permission."
             exit 1
           fi
+
           if grep -q '^application-debuggable' "$RUNNER_TEMP/haven-apk-badging.txt"; then
             echo "::error::Release APK is debuggable."
             exit 1
           fi
+
           if ! grep -Fq "package: name='com.arcturus.haven' " "$RUNNER_TEMP/haven-apk-badging.txt"; then
             echo "::error::Release APK does not use the production package ID."
             exit 1
           fi
+
           if ! grep -Fxq "application-label:'HaveS'" "$RUNNER_TEMP/haven-apk-badging.txt"; then
             echo "::error::Release APK does not use the HaveS application label."
             exit 1
           fi
+
           version="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" "$RUNNER_TEMP/haven-apk-badging.txt")"
           version_code="$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" "$RUNNER_TEMP/haven-apk-badging.txt")"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$version_code" =~ ^[0-9]+$ ]]
 
-          previous_tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
-          previous_apk="$RUNNER_TEMP/haven-previous-release.apk"
-          gh release download "$previous_tag" --repo "$GITHUB_REPOSITORY" \
-            --pattern 'Haven-*.apk' --pattern 'HaveS-*.apk' --output "$previous_apk"
-          "$tools/apksigner" verify --verbose --print-certs "$previous_apk" > "$RUNNER_TEMP/haven-previous-apk-cert.txt"
-          previous_cert="$(awk '/certificate SHA-256 digest:/ { print $NF; exit }' "$RUNNER_TEMP/haven-previous-apk-cert.txt")"
-          previous_signers="$(awk '/Number of signers:/ { print $NF; exit }' "$RUNNER_TEMP/haven-previous-apk-cert.txt")"
-          if [[ "$previous_signers" != 1 || "$cert" != "$previous_cert" ]]; then
-            echo "::error::The APK does not preserve the latest release's signing identity."
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || ! "$version_code" =~ ^[0-9]+$ ]]; then
+            echo "::error::Release APK has an invalid version name or version code."
             exit 1
           fi
-          "$tools/aapt" dump badging "$previous_apk" > "$RUNNER_TEMP/haven-previous-apk-badging.txt"
-          grep -Fq "package: name='com.arcturus.haven' " "$RUNNER_TEMP/haven-previous-apk-badging.txt"
-          previous_code="$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" "$RUNNER_TEMP/haven-previous-apk-badging.txt")"
-          if [[ ! "$previous_code" =~ ^[0-9]+$ ]] || (( version_code <= previous_code )); then
-            echo "::error::The version code must be higher than the latest release."
-            exit 1
+
+          releases="$(gh release list \
+            --repo "$GITHUB_REPOSITORY" \
+            --exclude-drafts \
+            --exclude-pre-releases \
+            --limit 1 \
+            --json tagName)"
+
+          previous_tag="$(jq -r '.[0].tagName // empty' <<< "$releases")"
+
+          if [[ -n "$previous_tag" ]]; then
+            previous_apk="$RUNNER_TEMP/haven-previous-release.apk"
+
+            gh release download "$previous_tag" \
+              --repo "$GITHUB_REPOSITORY" \
+              --pattern 'Haven-*.apk' \
+              --pattern 'HaveS-*.apk' \
+              --output "$previous_apk"
+
+            "$tools/apksigner" verify --verbose --print-certs "$previous_apk" \
+              > "$RUNNER_TEMP/haven-previous-apk-cert.txt"
+
+            previous_cert="$(awk '/certificate SHA-256 digest:/ { print $NF; exit }' "$RUNNER_TEMP/haven-previous-apk-cert.txt")"
+            previous_signers="$(awk '/Number of signers:/ { print $NF; exit }' "$RUNNER_TEMP/haven-previous-apk-cert.txt")"
+
+            if [[ "$previous_signers" != 1 || "$cert" != "$previous_cert" ]]; then
+              echo "::error::The APK does not preserve the latest release's signing identity."
+              exit 1
+            fi
+
+            "$tools/aapt" dump badging "$previous_apk" \
+              > "$RUNNER_TEMP/haven-previous-apk-badging.txt"
+
+            if ! grep -Fq "package: name='com.arcturus.haven' " "$RUNNER_TEMP/haven-previous-apk-badging.txt"; then
+              echo "::error::The previous release APK does not use the production package ID."
+              exit 1
+            fi
+
+            previous_code="$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" "$RUNNER_TEMP/haven-previous-apk-badging.txt")"
+
+            if [[ ! "$previous_code" =~ ^[0-9]+$ ]] || (( version_code <= previous_code )); then
+              echo "::error::The version code must be higher than the latest release."
+              exit 1
+            fi
+          else
+            echo "No previous stable release found; using the configured certificate fingerprint for the first release."
           fi
+
           mkdir -p dist
           cp "$apk" "dist/HaveS-$version.apk"
+
           cd dist
           sha256sum "HaveS-$version.apk" > "HaveS-$version.apk.sha256"
+
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "certificate=$cert" >> "$GITHUB_OUTPUT"
 
@@ -191,21 +247,33 @@ jobs:
           CERTIFICATE: ${{ needs.build.outputs.certificate }}
         run: |
           set -euo pipefail
+
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ && "$CERTIFICATE" =~ ^[0-9a-f]{64}$ ]]
+
           apk="HaveS-$VERSION.apk"
           sha256sum --check "$apk.sha256"
+
           tag="v$VERSION"
           ref_path="repos/$GITHUB_REPOSITORY/git/ref/tags/$tag"
+
           if ! tagged_sha="$(gh api "$ref_path" --jq .object.sha 2>/dev/null)"; then
             gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
-              -f ref="refs/tags/$tag" -f sha="$SOURCE_SHA" >/dev/null
+              -f ref="refs/tags/$tag" \
+              -f sha="$SOURCE_SHA" >/dev/null
+
             tagged_sha="$(gh api "$ref_path" --jq .object.sha)"
           fi
+
           if [[ "$tagged_sha" != "$SOURCE_SHA" ]]; then
             echo "::error::Release tag already points to another source commit."
             exit 1
           fi
-          gh release create "$tag" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "HaveS $VERSION" --generate-notes --latest \
+
+          gh release create "$tag" "$apk" "$apk.sha256" \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "HaveS $VERSION" \
+            --generate-notes \
+            --latest \
             --notes "APK signing certificate SHA-256: \`$CERTIFICATE\`"
