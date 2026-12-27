@@ -76,16 +76,21 @@ update in place.
 - `HAVEN_RELEASE_CERT_SHA256` is the lowercase SHA-256 fingerprint of the
   signing certificate, without separators. Store it as an environment variable.
 
-Dispatch **Android Release** on `main`. The workflow runs the unit tests, Android
-Lint and the complete instrumentation suite on an API 35 emulator. Before
-publishing, it checks the HaveS label, production package ID, signing certificate
-continuity, and higher Android version code. The latest release must contain
-one matching APK named `HaveS-*.apk` or `Haven-*.apk` for this comparison.
+The **Android Stable Release** workflow runs automatically on pushes to `main`
+and can also be dispatched manually. Bump `versionName` in `app/build.gradle`
+for a new stable release (for example, `1.0.18`) and increase `versionCode`.
+If that version does not already have a GitHub Release, the workflow runs the
+unit tests, Android Lint and the complete instrumentation suite on an API 35
+emulator, then builds, verifies, signs and publishes the APK as a stable GitHub
+Release. Ordinary pushes that keep the current version skip publication.
 
-The release includes the verified APK, its SHA-256 checksum and the signing
-certificate fingerprint. The tag must point to the exact source commit
-selected for the run. Keep the private key and password out of Git and keep a
-secure backup.
+Before publishing, the workflow checks the HaveS label, production package ID,
+signing certificate continuity and higher Android version code. The latest
+release must contain one matching APK named `HaveS-*.apk` or `Haven-*.apk` for
+this comparison. Each release includes the verified APK, its SHA-256 checksum
+and the signing certificate fingerprint. The tag points to the exact source
+commit selected for the run. Keep the private key and password out of Git and
+keep a secure backup.
 
 ## Keeping a legacy work profile
 

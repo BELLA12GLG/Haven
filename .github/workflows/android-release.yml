@@ -1,6 +1,8 @@
-name: Android Release
+name: Android Stable Release
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,8 +13,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  prepare:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      release_needed: ${{ steps.check.outputs.release_needed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check whether this version needs a stable release
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^[[:space:]]*versionName = "\([^"]*\)".*/\1/p' app/build.gradle | head -n 1)"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::versionName must be a stable numeric release such as 1.0.18."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release_needed=false" >> "$GITHUB_OUTPUT"
+            echo "Stable release v$version already exists; skipping duplicate publication."
+          else
+            echo "release_needed=true" >> "$GITHUB_OUTPUT"
+            echo "Stable release v$version will be built and published."
+          fi
+
+  build:
+    needs: prepare
+    if: needs.prepare.outputs.release_needed == 'true'
     runs-on: ubuntu-latest
     environment: haven-release
     outputs:
@@ -133,7 +170,7 @@ jobs:
           retention-days: 7
 
   publish:
-    needs: build
+    needs: [prepare, build]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -149,7 +186,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.build.outputs.version }}
+          VERSION: ${{ needs.prepare.outputs.version }}
           SOURCE_SHA: ${{ github.sha }}
           CERTIFICATE: ${{ needs.build.outputs.certificate }}
         run: |
@@ -170,5 +207,5 @@ jobs:
             exit 1
           fi
           gh release create "$tag" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --title "HaveS $VERSION" --generate-notes \
+            --verify-tag --title "HaveS $VERSION" --generate-notes --latest \
             --notes "APK signing certificate SHA-256: \`$CERTIFICATE\`"
