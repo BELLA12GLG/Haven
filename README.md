@@ -13,6 +13,10 @@ HaveS is a Free and Open-Source Android **Home Launcher & Work Profile Isolation
 
 HaveS installs as a separate app under `com.arcturus.haven` and does not upgrade or replace existing installs of Shelter, Island, or other Work Profile managers.
 
+## Project Scope
+
+This repository is maintained for the author's personal use. It is not a community support project: feature requests, bug reports, troubleshooting requests, and pull requests are not accepted or monitored. You are welcome to fork the project and maintain your own changes.
+
 ## Overview
 
 - **Problem:** Android Work Profile isolation tools keep untrusted or noisy apps contained, but legacy Shelter / Island codebases need current SDK targeting, dependency upkeep, hardened cross-profile IPC, and smoother day-to-day launcher workflows to stay practical on modern devices.
@@ -137,10 +141,9 @@ On Windows, use `gradlew.bat` instead of `./gradlew`. Release packaging (`packag
 - **F-Droid**: A build under the historic application ID cannot update to `com.arcturus.haven` through Android's normal update flow. Publication under the new ID requires a separate F-Droid package entry. This repository does not control its publication schedule.
 - **Uninstalling HaveS**: Removing a Work Profile deletes the apps, accounts, and local data inside it. Export or back up anything you need before removing it in Android Settings.
 
-## Documentation, Source & Issues
+## Documentation & Source
 
 - **Source**: https://github.com/BELLA12GLG/Haven
-- **Issues**: https://github.com/BELLA12GLG/Haven/issues
 - **Issue Remediation Notes**: [docs/ISSUE_REMEDIATION.md](docs/ISSUE_REMEDIATION.md)
 - **Release Signing Guide**: [docs/RELEASING.md](docs/RELEASING.md)
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)
