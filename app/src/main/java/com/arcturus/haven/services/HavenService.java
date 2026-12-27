@@ -497,7 +497,7 @@ public class HavenService extends Service {
             try {
                 inventory = getInstalledApplications(flags);
             } catch (SecurityException failure) {
-                if (!mIsProfileOwner || automationOnly) throw failure;
+                if (!mIsProfileOwner) throw failure;
                 inventory = readKnownWorkApplications(flags);
                 partial = true;
             }
@@ -529,8 +529,8 @@ public class HavenService extends Service {
                             .comparing(ApplicationInfoWrapper::getLabel, String.CASE_INSENSITIVE_ORDER)
                             .thenComparing(ApplicationInfoWrapper::getPackageName))
                     .collect(Collectors.toList());
-            if (mIsProfileOwner && !automationOnly) {
-                WorkInventoryCache.rememberAll(this, inventory);
+            if (mIsProfileOwner) {
+                if (!automationOnly) WorkInventoryCache.rememberAll(this, inventory);
                 workInventoryPartial = partial;
             }
         } catch (RuntimeException failure) {

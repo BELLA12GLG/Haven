@@ -51,6 +51,7 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
         super.onViewCreated(view, savedInstanceState)
         val search = view.findViewById<EditText>(R.id.work_app_picker_search)
         val status = view.findViewById<TextView>(R.id.work_app_picker_status)
+        val partialNotice = view.findViewById<TextView>(R.id.work_app_picker_partial)
         val count = view.findViewById<TextView>(R.id.work_app_picker_count)
         val group = view.findViewById<TextView>(R.id.work_app_picker_group)
         val toggle = view.findViewById<MaterialCheckBox>(R.id.work_app_picker_select_visible)
@@ -137,6 +138,9 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
         try {
             val callback = object : IGetAppsCallback.Stub() {
                 override fun callback(result: MutableList<ApplicationInfoWrapper>?) {
+                    val partial = if (result == null) false else runCatching {
+                        service.isWorkInventoryPartial
+                    }.getOrDefault(true)
                     main.post {
                         if (this@WorkAppPicker.view !== view) return@post
                         main.removeCallbacks(timeout)
@@ -156,6 +160,7 @@ class WorkAppPicker : Fragment(R.layout.fragment_work_app_picker) {
                             App(name, getString(R.string.work_app_picker_unavailable_app), null)
                         }
                         apps = installed.values + unavailable
+                        partialNotice.isVisible = partial
                         message = 0
                         render()
                     }

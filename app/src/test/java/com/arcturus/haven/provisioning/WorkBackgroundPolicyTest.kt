@@ -124,6 +124,23 @@ class WorkBackgroundPolicyTest {
             WorkBackgroundPolicy.inventory(10, "com.arcturus.haven", all, thirdParty))
     }
 
+    @Test
+    fun partialPickerSelectionCannotAddSharedUidOrMissingPackagesToCleanup() {
+        val all = """
+            package:com.arcturus.haven uid:1010010
+            package:com.example.eligible uid:1010011
+            package:com.example.shared uid:1010012
+            package:com.example.system uid:1010012
+        """.trimIndent()
+        val thirdParty = all.lineSequence().filterNot { "system" in it }.joinToString("\n")
+        val verified = WorkBackgroundPolicy.inventory(10, "com.arcturus.haven", all, thirdParty)
+        val selected = setOf("com.example.eligible", "com.example.shared", "com.example.missing")
+
+        assertEquals(setOf("com.example.eligible"),
+            WorkBackgroundPolicy.targets(verified.keys, emptySet(), selected, false))
+        assertEquals(mapOf("com.example.eligible" to 1010011), verified.filterKeys { it in selected })
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun rejectsUidFromPersonalProfile() {
         WorkBackgroundPolicy.inventory(10, "com.arcturus.haven", "package:com.arcturus.haven uid:10010", "")
